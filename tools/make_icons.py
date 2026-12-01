@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import brand  # noqa: E402
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~')
-SCALE = 0.80          # 120-unit design -> 108 dp canvas, content kept inside the safe zone
+SCALE = 0.62          # 120-unit design -> 108 dp canvas: everything fits inside the circle launchers show (72 dp)
 OFFSET = 54 - 60 * SCALE
 
 # Where each app's launcher icon lives, and the name of its background colour.

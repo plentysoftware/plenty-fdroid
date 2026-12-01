@@ -43,7 +43,8 @@ def icon_svg(slug, size=None):
             s = f.read()
         return s if size is None else s.replace('width="1024" height="1024"', f'width="{size}" height="{size}"', 1)
     name = next((a['name'] for a in APPS if a['slug'] == slug), 'Plenty Connect')
-    return brand.svg(brand.ICONS[slug](), size, name)
+    design = brand.ICONS[slug]()
+    return brand.svg(design if slug == 'connect' else brand.breathe(design), size, name)
 
 
 # ---- brand files --------------------------------------------------------------------------------------------

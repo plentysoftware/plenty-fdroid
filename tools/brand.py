@@ -96,12 +96,41 @@ def todo():
 
 
 def connect():
-    """Plenty Connect, the household server: a house with a sync ring, in the brand colours."""
-    return (tile(NAVY) + '<path d="M34 60L60 38l26 22v26a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6z" fill="#FFFFFF"/>'
-            '<rect x="53" y="66" width="14" height="26" rx="3" fill="' + GREEN + '"/>'
-            '<path d="M24 52A38 38 0 0 1 92 32M96 68A38 38 0 0 1 28 88" stroke="' + MINT + '" stroke-width="6" '
-            'stroke-linecap="round" fill="none"/><path d="M92 20v13H79M28 100V87h13" stroke="' + MINT + '" '
-            'stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')
+    """Plenty Connect, the household server: a server in the middle, the household's phones as dots around it,
+    and the sync arrows round the outside."""
+    import math
+    r = 36
+
+    def pt(a, rad=r):
+        return 60 + rad * math.cos(math.radians(a)), 60 + rad * math.sin(math.radians(a))
+
+    def head(a):
+        x, y = pt(a)
+        t = math.radians(a + 90)
+        pa = (x - 11 * math.cos(t - math.radians(45)), y - 11 * math.sin(t - math.radians(45)))
+        pb = (x - 11 * math.cos(t + math.radians(45)), y - 11 * math.sin(t + math.radians(45)))
+        return (f'<path d="M{pa[0]:.1f} {pa[1]:.1f}L{x:.1f} {y:.1f}L{pb[0]:.1f} {pb[1]:.1f}" stroke="{MINT}" '
+                'stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')
+
+    a1, a2, b1, b2 = pt(195), pt(318), pt(15), pt(138)
+    arcs = (f'<path d="M{a1[0]:.1f} {a1[1]:.1f}A{r} {r} 0 0 1 {a2[0]:.1f} {a2[1]:.1f}" stroke="{MINT}" stroke-width="6" '
+            f'stroke-linecap="round" fill="none"/><path d="M{b1[0]:.1f} {b1[1]:.1f}A{r} {r} 0 0 1 {b2[0]:.1f} {b2[1]:.1f}" '
+            f'stroke="{MINT}" stroke-width="6" stroke-linecap="round" fill="none"/>')
+    dots = ''.join(f'<circle cx="{60 + 23.5 * math.cos(math.radians(a)):.2f}" cy="{60 + 23.5 * math.sin(math.radians(a)):.2f}" '
+                   'r="2.6" fill="#FFFFFF"/>' for a in range(0, 360, 45))
+    server = ('<rect x="51" y="51" width="18" height="18" rx="3.5" fill="#FFFFFF"/>'
+              f'<path d="M54.5 56.5h6.5M54.5 63.5h6.5" stroke="{NAVY}" stroke-width="2.3" stroke-linecap="round"/>'
+              f'<circle cx="65" cy="56.5" r="1.6" fill="{MINT}"/><circle cx="65" cy="63.5" r="1.6" fill="{MINT}"/>')
+    inner = arcs + head(318) + head(138) + dots + server
+    return tile(NAVY) + f'<g transform="translate(60 60) scale(0.86) translate(-60 -60)">{inner}</g>'
+
+
+def breathe(design, scale=0.9):
+    """An app icon with a little more room round its picture, so nothing touches the tile's edge."""
+    m = __import__('re').match(r'(<rect width="120" height="120" rx="30" fill="#[0-9A-Fa-f]{6}"/>)(.*)', design, __import__('re').S)
+    if not m:
+        return design
+    return m.group(1) + f'<g transform="translate(60 60) scale({scale}) translate(-60 -60)">{m.group(2)}</g>'
 
 
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
