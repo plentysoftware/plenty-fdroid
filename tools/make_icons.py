@@ -28,13 +28,14 @@ TARGETS = {
     'calendar': ('plenty-calendar/app/src/main/res', 'calendar_icon_background'),
     'notes': ('plenty-notes/app/src/main/res', 'notes_icon_background'),
     'to-do': ('plenty-to-do/app/src/main/res', 'todo_icon_background'),
+    'connect': ('plenty-connect/android/app/src/main/res', 'connect_icon_background'),
 }
 
 # Default colours for each app (top bar = icon tile, accent = the icon's highlight). See PlentyTheme.
 COLOURS = {
     'talk': ('#13233F', '#17A35B'), 'phone': ('#0E4A4A', '#FFD166'), 'messages': ('#1E4FB3', '#FFB703'),
     'contacts': ('#C0265E', '#FFC23D'), 'calendar': ('#2E2A6B', '#FF6B5B'), 'notes': ('#3D1F5C', '#F2B705'),
-    'to-do': ('#2A2823', '#F5C842'),
+    'to-do': ('#2A2823', '#F5C842'), 'connect': ('#0F1F3A', '#3DDC97'),
 }
 
 H = brand.HANDSET
@@ -63,6 +64,9 @@ MONO = {
     'to-do': '<path d="M30 27h56a3 3 0 0 1 3 3v39L67 93H30a3 3 0 0 1-3-3V30a3 3 0 0 1 3-3z" fill="none" stroke="#FFFFFF" '
              'stroke-width="6" stroke-linejoin="round"/><path d="M40 58l11 11 22-22" stroke="#FFFFFF" stroke-width="8" '
              'stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    'connect': brand.connect().split('<g transform=', 1)[1].join(['<g transform=', '']).replace(brand.MINT, '#FFFFFF')
+               .replace('<rect x="51" y="51" width="18" height="18" rx="3.5" fill="#FFFFFF"/>', '<rect x="52" y="52" width="16" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>')
+               .replace(f'stroke="{brand.NAVY}"', 'stroke="#FFFFFF"'),
 }
 
 A = 'http://schemas.android.com/apk/res/android'

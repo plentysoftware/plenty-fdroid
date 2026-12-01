@@ -8,3 +8,4 @@ d-plenty/plenty-messages
 d-plenty/plenty-contacts
 d-plenty/plenty-calendar
 d-plenty/plenty-notes
+d-plenty/plenty-connect

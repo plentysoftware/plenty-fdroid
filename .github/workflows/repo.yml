@@ -24,8 +24,9 @@ jobs:
         run: |
           mkdir -p fdroid/repo
           grep -v '^\s*#' apps.txt | grep -v '^\s*$' | while read -r app; do
-            # the newest 3 releases of each app (older ones drop out of the repo)
-            for tag in $(gh release list --repo "$app" -L 3 --json tagName -q '.[].tagName' 2>/dev/null); do
+            # the newest 3 releases of each app that have an APK (older ones drop out of the repo). Plenty Connect's
+            # repo also has server releases with no APK: those are skipped.
+            for tag in $(gh api "repos/$app/releases?per_page=30" --jq '[.[] | select(.draft | not) | select(any(.assets[]; .name | endswith(".apk")))][:3][].tag_name' 2>/dev/null); do
               gh release download "$tag" --repo "$app" --pattern '*.apk' -D fdroid/repo --skip-existing 2>/dev/null || true
             done
           done
