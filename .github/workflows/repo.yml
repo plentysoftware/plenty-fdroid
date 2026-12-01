@@ -36,14 +36,19 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fdroidserver
           echo "$FDROID_B64" | base64 -d > "$RUNNER_TEMP/fdroid.p12"
-          cp -r metadata fdroid/ 2>/dev/null || true
+          # names, descriptions, icons and banners for every app (written by tools/make_site.py)
+          cp -r metadata fdroid/
+          cp repo-icon.png fdroid/icon.png
+          mkdir -p fdroid/repo/icons && cp repo-icon.png fdroid/repo/icons/icon.png
           cd fdroid
           cat > config.yml <<CONF
           repo_url: https://d-plenty.github.io/plenty-fdroid/repo
-          repo_name: Plenty
+          repo_name: Plenty Apps
+          repo_icon: icon.png
           repo_description: >-
-            Free, open-source, local-first apps from the Plenty family: Talk, Phone, Messages, Contacts,
-            Calendar, Notes, To Do and Maps. Straight from their GitHub releases.
+            Free, open-source, local-first Android apps from Plenty Apps: Talk, Phone, Messages, Contacts,
+            Calendar, Notes, To Do and Maps. No ads, no account, no tracking. More at
+            https://d-plenty.github.io/plenty-fdroid/
           repo_keyalias: plenty-fdroid
           keystore: $RUNNER_TEMP/fdroid.p12
           keystorepass: $FDROID_PASSWORD
@@ -55,19 +60,11 @@ jobs:
           rm -f config.yml "$RUNNER_TEMP/fdroid.p12"
       - name: Publish to GitHub Pages
         run: |
-          mkdir -p site && cp -r fdroid/repo site/repo
-          cat > site/index.html <<'HTML'
-          <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-          <title>Plenty F-Droid repo</title>
-          <body style="font-family:sans-serif;max-width:40em;margin:2em auto;padding:0 1em">
-          <h1>Plenty apps for F-Droid</h1>
-          <p>In F-Droid, go to Settings, Repositories, +, and add:</p>
-          <p><code>https://d-plenty.github.io/plenty-fdroid/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87</code></p>
-          <p>Or open <a href="repo/index.html">the repo page</a> on your phone.</p>
-          </body></html>
-          HTML
-          touch site/.nojekyll
-          cd site
+          # the Plenty Apps website (site/, written by tools/make_site.py) with the repo inside it
+          mkdir -p out && cp -r site/. out/ && cp -r fdroid/repo out/repo
+          python3 tools/fill_versions.py fdroid/repo/index-v1.json out
+          cd out
+          touch .nojekyll
           git init -q -b gh-pages
           git config user.name "D Plenty"
           git config user.email "d-plenty@users.noreply.github.com"

@@ -1,0 +1,14 @@
+Plenty Calendar brings together the calendars on your phone, the ones you share with your household and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.
+
+* Five views: Month, Week, Day, Agenda and Year, one tap away at the top.
+* Every calendar: This phone, DAVx⁵ and other accounts, side by side in their own colours.
+* Calendar links: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed.
+* Household calendars: Share calendars with your household through Plenty Connect.
+* Reminders: Up to three reminders per event, and repeating events.
+* Import and export: Standard .ics files, to move calendars in or out.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Calendar. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://d-plenty.github.io/plenty-fdroid/

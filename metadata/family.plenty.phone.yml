@@ -1,0 +1,30 @@
+# Written by tools/make_site.py from tools/apps.py: change it there.
+Categories:
+  - Phone & SMS
+License: GPL-3.0-only
+AuthorName: Plenty Apps
+WebSite: https://d-plenty.github.io/plenty-fdroid/phone/
+SourceCode: https://github.com/d-plenty/plenty-talk
+IssueTracker: https://github.com/d-plenty/plenty-phone/issues
+Changelog: https://github.com/d-plenty/plenty-phone/releases
+
+AutoName: Plenty Phone
+Name: Plenty Phone
+Summary: A private phone app for calls and contacts
+Description: |-
+  Plenty Phone is Plenty Talk without the texting: a private phone app for your calls and contacts.
+
+  * Two tabs: Calls and Contacts, in a coloured bar at the bottom.
+  * Pinned people: Up to 8 favourites at the top, one tap to call.
+  * Needs you: Missed calls you haven't returned yet, first.
+  * Calls: A full dialler, speed dial, call back, call details and blocking.
+  * Contacts: Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.
+
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+  On Android 15 and newer, to make it your default app: Settings, Apps, Plenty Phone, the ⋮ menu, Allow restricted settings. Then choose it under Default apps.
+
+  Built on Fossify Phone and Fossify Contacts. Thank you to everyone who made them.
+
+  Part of Plenty Apps: https://d-plenty.github.io/plenty-fdroid/
+

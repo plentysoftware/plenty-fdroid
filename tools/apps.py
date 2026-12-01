@@ -1,0 +1,170 @@
+"""Everything the website, the F-Droid repo and the READMEs say about each Plenty app. Change it here once."""
+
+REPO_URL = 'https://d-plenty.github.io/plenty-fdroid/repo'
+REPO_FP = 'DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87'
+REPO_FP_COLONS = ':'.join(REPO_FP[i:i + 2] for i in range(0, len(REPO_FP), 2))
+APP_FP = '1A:5E:1A:45:D5:A3:11:F2:80:6E:65:D2:73:CE:D9:68:AE:A7:37:F7:D7:0C:9C:5C:8E:B4:BF:E6:2A:45:D8:3B'
+SITE = 'https://d-plenty.github.io/plenty-fdroid'
+GH = 'https://github.com/d-plenty'
+
+FOSSIFY = 'the Fossify team and everyone who worked on Simple Mobile Tools before them'
+
+APPS = [
+    dict(slug='talk', name='Plenty Talk', id='family.plenty.talk', repo='plenty-talk', colour='#13233F',
+         category='Phone & SMS', licence='GPL-3.0-only',
+         summary='Calls, texts and contacts in one private app',
+         tagline='Calls, texts and contacts in one app.',
+         intro='Plenty Talk puts your calls, texts and contacts together in one calm, private app. Everything stays '
+               'on your phone, and it can sync with your household\'s own Plenty Connect server.',
+         features=[
+             ('Three tabs', 'Calls, Messages and Contacts, in a coloured bar at the bottom.'),
+             ('Pinned people', 'Up to 8 favourites at the top, one tap to call or text.'),
+             ('Needs you', 'Missed calls and unread texts you haven\'t got back to yet, first.'),
+             ('Calls', 'A full dialler, speed dial, call back, text, call details and blocking.'),
+             ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock.'),
+             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.'),
+         ],
+         credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
+                  ('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
+                  ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         default_app=True),
+    dict(slug='phone', name='Plenty Phone', id='family.plenty.phone', repo='plenty-phone', colour='#0E4A4A',
+         category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
+         summary='A private phone app for calls and contacts',
+         tagline='Your calls and contacts, simply.',
+         intro='Plenty Phone is Plenty Talk without the texting: a private phone app for your calls and contacts.',
+         features=[
+             ('Two tabs', 'Calls and Contacts, in a coloured bar at the bottom.'),
+             ('Pinned people', 'Up to 8 favourites at the top, one tap to call.'),
+             ('Needs you', 'Missed calls you haven\'t returned yet, first.'),
+             ('Calls', 'A full dialler, speed dial, call back, call details and blocking.'),
+             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.'),
+         ],
+         credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
+                  ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         default_app=True),
+    dict(slug='messages', name='Plenty Messages', id='family.plenty.messages', repo='plenty-messages',
+         colour='#1E4FB3', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
+         summary='Private texting for SMS and picture messages',
+         tagline='Texts and picture messages, kept private.',
+         intro='Plenty Messages is a private texting app for SMS and picture messages (MMS).',
+         features=[
+             ('Two tabs', 'Messages and Contacts, in a coloured bar at the bottom.'),
+             ('Pinned people', 'Up to 8 favourites at the top of your conversations.'),
+             ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock.'),
+             ('Contacts', 'Every account in one list, to start a conversation in a tap.'),
+         ],
+         credits=[('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
+                  ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         default_app=True),
+    dict(slug='contacts', name='Plenty Contacts', id='family.plenty.contacts', repo='plenty-contacts',
+         colour='#C0265E', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
+         summary='Every contact from every account in one place',
+         tagline='Everyone you know, in one place.',
+         intro='Plenty Contacts gathers the people from every account on your phone into one tidy list.',
+         features=[
+             ('Every account', 'This phone, DAVx⁵, Google and more, in one list, with switches for what syncs where.'),
+             ('Pinned people', 'Up to 8 favourites at the top.'),
+             ('Private contacts', 'Kept only in the app, never in an account.'),
+             ('Groups', 'Make groups and text or email a whole group at once.'),
+         ],
+         credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')]),
+    dict(slug='calendar', name='Plenty Calendar', id='family.plenty.calendar', repo='plenty-calendar',
+         colour='#2E2A6B', category='Time', licence='GPL-3.0-only',
+         summary='All your calendars in one place, kept private',
+         tagline='All your calendars, in one place.',
+         intro='Plenty Calendar brings together the calendars on your phone, the ones you share with your household '
+               'and calendar links you subscribe to, with no account and nothing sent anywhere you didn\'t choose.',
+         features=[
+             ('Five views', 'Month, Week, Day, Agenda and Year, one tap away at the top.'),
+             ('Every calendar', 'This phone, DAVx⁵ and other accounts, side by side in their own colours.'),
+             ('Calendar links', 'Subscribe to read-only calendar links (school terms, sport, public holidays), '
+                                'built in, no extra app needed.'),
+             ('Household calendars', 'Share calendars with your household through Plenty Connect.'),
+             ('Reminders', 'Up to three reminders per event, and repeating events.'),
+             ('Import and export', 'Standard .ics files, to move calendars in or out.'),
+         ],
+         credits=[('Fossify Calendar', 'https://github.com/FossifyOrg/Calendar')]),
+    dict(slug='notes', name='Plenty Notes', id='family.plenty.notes', repo='plenty-notes', colour='#3D1F5C',
+         category='Writing', licence='GPL-3.0-only',
+         summary='Notes that are just Markdown files you own',
+         tagline='Notes that are just files.',
+         intro='Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or '
+               'computer can open it, today and in twenty years.',
+         features=[
+             ('Three tabs', 'Notes, Folders and Tags, in a coloured bar at the bottom.'),
+             ('Your folder', 'Pick any folder, including a Nextcloud, Syncthing or Dropbox folder, or keep notes '
+                             'inside the app.'),
+             ('Organise', 'Folders, pins and #tags, with search across titles, text and tags.'),
+             ('Write', 'A formatting row for headings, bold, lists, checkboxes, quotes and links, and a formatted view.'),
+             ('Trash', 'Deleted notes wait in the trash, so you can put them back.'),
+             ('History', 'With Plenty Connect, old versions of every note are kept for 30 days.'),
+         ],
+         credits=[('ideas from Joplin and FUTO Notes (the code is new)', 'https://joplinapp.org/')]),
+    dict(slug='to-do', name='Plenty To Do', id='family.plenty.todo', repo='plenty-to-do', colour='#2A2823',
+         category='Time', licence='GPL-3.0-only',
+         summary='To-do and shopping lists that stay on your phone',
+         tagline='To-do lists that stay on your phone.',
+         intro='Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in step '
+               'with your household and Home Assistant.',
+         features=[
+             ('Three tabs', 'Today, Lists and Shopping, in a coloured bar at the bottom.'),
+             ('Two looks', 'Sticky notes or the calmer Planner, picked when you start and changeable any time.'),
+             ('Lists as notes', 'A grid of colourful lists you can pin, archive and arrange by dragging.'),
+             ('Due dates and reminders', 'Dates, times, reminders before they\'re due and repeats, with a Done button '
+                                         'on the notification.'),
+             ('Shopping', 'Shopping lists get their own tab, with ticked items sliding to the bottom.'),
+             ('Home Assistant', 'Keep lists in step with Home Assistant to-do lists through Plenty Connect.'),
+         ],
+         credits=[]),
+    dict(slug='maps', name='Plenty Maps', id='family.plenty.maps', repo='plenty-maps', colour='#37653F',
+         category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
+         summary='Plenty to explore. Free offline maps with no tracking.',
+         tagline='Plenty to explore.',
+         intro='Plenty Maps is a modern, easy offline maps app. Download the area you need once, then search, get '
+               'directions and navigate with no signal at all. Everything you save stays on your phone.',
+         features=[
+             ('Works offline', 'Search, directions and turn-by-turn voice navigation for driving, walking and cycling.'),
+             ('Navigation', 'Lane guidance, speed limits, speed camera alerts, stops along the way and things to avoid.'),
+             ('Saved', 'Big Home and Work buttons, your own lists with icons and colours, and recorded tracks.'),
+             ('Android Auto', 'The map, search, saved places and turn-by-turn on your car\'s screen (beta).'),
+             ('Your data', 'Export exactly what you pick (KML, KMZ, GPX, GeoJSON, CSV or a full backup), and share '
+                           'places by QR code.'),
+             ('Fresh maps', 'New OpenStreetMap data about once a week, downloaded in the background.'),
+         ],
+         credits=[('the CoMaps map engine', 'https://www.comaps.app/'), ('Organic Maps', 'https://organicmaps.app/'),
+                  ('OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright')],
+         extra_note='Maps download from the CoMaps map servers, which turn OpenStreetMap into offline maps every week. '
+                    'Live traffic, satellite imagery and Street View need paid online services, so they aren\'t here.'),
+]
+
+CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',
+               summary='The household server for the Plenty apps',
+               tagline='Your household\'s own server.',
+               intro='Run Plenty Connect at home, on any NAS, mini PC or old laptop with Docker, and every phone in the '
+                     'house syncs and backs up through it. No account, no cloud, no tracking: everything stays on your '
+                     'server.',
+               features=[
+                   ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists and maps.'),
+                   ('Join with a QR code', 'Point a Plenty app at the QR code on the server\'s web page. Each phone '
+                                           'signs every request with its own key.'),
+                   ('Encrypted', 'Data is encrypted on the server\'s disk, and the link between phone and server is '
+                                 'encrypted too, even at home.'),
+                   ('Home and away', 'Phones try the home address first, then the away address (Cloudflare Tunnel, '
+                                     'a reverse proxy or Tailscale).'),
+                   ('Share in the household', 'Keep things to yourself, share with everyone, or with picked people.'),
+                   ('Home Assistant', 'Household to-do lists in step with Home Assistant.'),
+                   ('Your data, your way', 'Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and '
+                                           'notes (.md) from the web page.'),
+               ])
+
+PROMISES = [
+    ('Private by design', 'No accounts, no ads, no analytics, no tracking. Your data lives on your phone, and on your '
+                          'own household server if you choose one.', 'lock'),
+    ('Open source', 'Every app is free software under the GPL-3.0. Every line is on GitHub for anyone to read, check '
+                    'and improve.', 'code'),
+    ('Secure', 'Signed releases you can verify, an encrypted link to your server, and encryption on its disk.',
+     'shield'),
+    ('Built to last', 'Local-first, so the apps keep working offline and never depend on a company\'s servers. They run '
+                      'on phones back to Android 8, so older phones stay useful.', 'leaf'),
+]
