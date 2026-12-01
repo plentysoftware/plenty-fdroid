@@ -1,0 +1,30 @@
+# Written by tools/make_site.py from tools/apps.py: change it there.
+Categories:
+  - Connectivity
+License: GPL-3.0-only
+AuthorName: Plenty Apps
+WebSite: https://d-plenty.github.io/plenty-fdroid/connect/
+SourceCode: https://github.com/d-plenty/plenty-connect
+IssueTracker: https://github.com/d-plenty/plenty-connect/issues
+Changelog: https://github.com/d-plenty/plenty-connect/releases
+
+AutoName: Plenty Connect
+Name: Plenty Connect
+Summary: Join every Plenty app to your household server, and run it
+Description: |-
+  The phone side of Plenty Connect, your household's own server. Join it once and every Plenty app on the phone joins with it. Admins can run the whole server from here, and sign in to its web page by scanning a code.
+
+  * Every app: Contacts, call history, texts, calendars, notes, to-do lists and maps.
+  * Join with a QR code: Point a Plenty app at the QR code on the server's web page. Each phone signs every request with its own key.
+  * Encrypted: Data is encrypted on the server's disk, and the link between phone and server is encrypted too, even at home.
+  * Home and away: Phones try the home address first, then the away address (Cloudflare Tunnel, a reverse proxy or Tailscale).
+  * Share in the household: Keep things to yourself, share with everyone, or with picked people.
+  * The Plenty Connect app: Join once and every Plenty app on the phone joins with it. Admins run the whole server from their phone, and sign in to the web page by scanning its code.
+  * Everyone their own passphrase: Each person has their own. Admins (you pick them) open the web page; everyone else just syncs.
+  * Home Assistant: Household to-do lists in step with Home Assistant, both ways, and Home Assistant's calendars in Plenty Calendar if you like.
+  * Your data, your way: Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and notes (.md) from the web page.
+
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+  Part of Plenty Apps: https://d-plenty.github.io/plenty-fdroid/
+

@@ -107,8 +107,16 @@ def fdroid_description(a):
     return '\n'.join('  ' + l if l else '' for l in lines)
 
 
+# The Plenty Connect phone app, in the F-Droid repo like the others (the server itself is a Docker image).
+CONNECT_APP = dict(CONNECT, id='family.plenty.connect', category='Connectivity', licence='GPL-3.0-only', credits=[],
+                   summary='Join every Plenty app to your household server, and run it',
+                   intro='The phone side of Plenty Connect, your household\'s own server. Join it once and every '
+                         'Plenty app on the phone joins with it. Admins can run the whole server from here, and sign '
+                         'in to its web page by scanning a code.')
+
+
 def make_metadata():
-    for a in APPS:
+    for a in APPS + [CONNECT_APP]:
         src = a.get('source', a['repo'])
         anti = ''
         if a['slug'] == 'maps':
@@ -305,7 +313,7 @@ def make_app_page(a, connect=False):
     body = f'''<section class="app-hero" style="--app:{a["colour"]}"><div class="wrap app-hero-in">
   {icon_svg(a.get("icon_file", a["slug"]), 132)}
   <div><p class="eyebrow">Plenty Apps · version {ver(key)} (testing)</p><h1>{e(a["name"])}</h1><p class="lede">{e(a["tagline"])}</p>
-  {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
+  {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + SITE + '/#install">Get the phone app</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
   <p class="jump"><a href="#features">What it does</a> · <a href="#install">{"Get it" if not connect else "Run it"}</a> · <a href="#privacy">Privacy</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a> · <a href="{GH}/{a["repo"]}/issues">Report a problem</a> · <a href="{GH}/{a.get("source", a["repo"])}">Source code</a></p></div>
 </div></section>
 <section class="wrap section narrow">

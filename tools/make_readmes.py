@@ -185,8 +185,8 @@ def write(repo, text, icon_slug):
     print('wrote', repo)
 
 
-VERSIONS = {'talk': '0.3.0', 'phone': '0.3.0', 'messages': '0.3.0', 'contacts': '0.3.0', 'calendar': '0.3.0',
-            'notes': '0.3.0', 'to-do': '0.3.0', 'maps': '0.2.1', 'connect': '0.3.0'}
+VERSIONS = {'talk': '0.4.0', 'phone': '0.4.0', 'messages': '0.4.0', 'contacts': '0.4.0', 'calendar': '0.4.0',
+            'notes': '0.4.0', 'to-do': '0.4.0', 'maps': '0.2.1', 'connect': '0.4.0'}
 
 BUILD = {
     'plenty-talk': '''## Build
@@ -274,8 +274,15 @@ services:
 
 Open `http://<your server>:8787`. The first time, it asks for the **setup code** from the server's log (in Dockge:
 open the container's log and look for "setup code"; or set `PLENTY_SETUP_CODE`), so nobody else can claim your
-server first. Then set up your household and passphrase, and scan the QR code from any Plenty app
-(Settings → Plenty Connect).
+server first. Then set up your household and your own passphrase (you're the first admin).
+
+On each phone, install the **Plenty Connect app** (from the [Plenty F-Droid repo](https://d-plenty.github.io/plenty-fdroid/) or the
+[releases](https://github.com/d-plenty/plenty-connect/releases) marked "Android app"), scan the QR code from the web
+page's **Add a phone**, then tap **Join all my apps**: every Plenty app on the phone joins as you, no more scanning.
+You can still join one app on its own from its Settings → Plenty Connect.
+
+Admins can make other people admins and give them a passphrase, and anyone who's an admin can sign in to the web page
+with their name and passphrase, or by scanning its code with the Plenty Connect app.
 
 Every option is in [docs/configuration.md](docs/configuration.md), with a hardened compose file; every route is in
 [docs/api.md](docs/api.md).
@@ -290,6 +297,10 @@ Every app works fully without a server; Plenty Connect is optional.
 Node 22.13 or newer, no npm packages. `npm test` runs the tests; [docs/protocol.md](docs/protocol.md) is what the apps
 and the server agree on, including the encrypted link. Raising the version in `package.json` on `main` makes a release
 and a new image.
+
+The phone app is in [`android/`](android) and builds like the other Plenty apps (`cd android && ./gradlew
+:app:assembleFossDebug`, with the shared code in the `plenty-apps` submodule). Raising `VERSION_NAME` in
+`android/gradle.properties` makes a release tagged `android-v<version>`, which the F-Droid repo picks up.
 
 ## Credits
 

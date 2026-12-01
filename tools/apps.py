@@ -153,7 +153,13 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('Home and away', 'Phones try the home address first, then the away address (Cloudflare Tunnel, '
                                      'a reverse proxy or Tailscale).'),
                    ('Share in the household', 'Keep things to yourself, share with everyone, or with picked people.'),
-                   ('Home Assistant', 'Household to-do lists in step with Home Assistant.'),
+                   ('The Plenty Connect app', 'Join once and every Plenty app on the phone joins with it. Admins run '
+                                              'the whole server from their phone, and sign in to the web page by '
+                                              'scanning its code.'),
+                   ('Everyone their own passphrase', 'Each person has their own. Admins (you pick them) open the web '
+                                                     'page; everyone else just syncs.'),
+                   ('Home Assistant', 'Household to-do lists in step with Home Assistant, both ways, and Home '
+                                      'Assistant\'s calendars in Plenty Calendar if you like.'),
                    ('Your data, your way', 'Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and '
                                            'notes (.md) from the web page.'),
                ])
