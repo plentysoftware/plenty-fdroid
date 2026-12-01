@@ -1,0 +1,76 @@
+name: F-Droid repo
+# Every hour (and when run by hand), collects the newest releases of every app in apps.txt from GitHub
+# and publishes one signed F-Droid repo at https://d-plenty.github.io/plenty-fdroid/repo
+# Needs secrets PLENTY_FDROID_P12_B64 and PLENTY_FDROID_PASSWORD (the F-Droid repo key, alias plenty-fdroid).
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fdroid-repo
+  cancel-in-progress: false
+jobs:
+  repo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the apps' releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fdroid/repo
+          grep -v '^\s*#' apps.txt | grep -v '^\s*$' | while read -r app; do
+            # the newest 3 releases of each app (older ones drop out of the repo)
+            for tag in $(gh release list --repo "$app" -L 3 --json tagName -q '.[].tagName' 2>/dev/null); do
+              gh release download "$tag" --repo "$app" --pattern '*.apk' -D fdroid/repo --skip-existing 2>/dev/null || true
+            done
+          done
+          ls -l fdroid/repo
+      - name: Build and sign the repo
+        env:
+          FDROID_B64: ${{ secrets.PLENTY_FDROID_P12_B64 }}
+          FDROID_PASSWORD: ${{ secrets.PLENTY_FDROID_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fdroidserver
+          echo "$FDROID_B64" | base64 -d > "$RUNNER_TEMP/fdroid.p12"
+          cp -r metadata fdroid/ 2>/dev/null || true
+          cd fdroid
+          cat > config.yml <<CONF
+          repo_url: https://d-plenty.github.io/plenty-fdroid/repo
+          repo_name: Plenty
+          repo_description: >-
+            Free, open-source, local-first apps from the Plenty family: Talk, Phone, Messages, Contacts,
+            Calendar, Notes, To Do and Maps. Straight from their GitHub releases.
+          repo_keyalias: plenty-fdroid
+          keystore: $RUNNER_TEMP/fdroid.p12
+          keystorepass: $FDROID_PASSWORD
+          keypass: $FDROID_PASSWORD
+          keydname: CN=Plenty, O=Plenty
+          CONF
+          chmod 600 config.yml
+          fdroid update --create-metadata --pretty --use-date-from-apk
+          rm -f config.yml "$RUNNER_TEMP/fdroid.p12"
+      - name: Publish to GitHub Pages
+        run: |
+          mkdir -p site && cp -r fdroid/repo site/repo
+          cat > site/index.html <<'HTML'
+          <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+          <title>Plenty F-Droid repo</title>
+          <body style="font-family:sans-serif;max-width:40em;margin:2em auto;padding:0 1em">
+          <h1>Plenty apps for F-Droid</h1>
+          <p>In F-Droid, go to Settings, Repositories, +, and add:</p>
+          <p><code>https://d-plenty.github.io/plenty-fdroid/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87</code></p>
+          <p>Or open <a href="repo/index.html">the repo page</a> on your phone.</p>
+          </body></html>
+          HTML
+          touch site/.nojekyll
+          cd site
+          git init -q -b gh-pages
+          git config user.name "D Plenty"
+          git config user.email "d-plenty@users.noreply.github.com"
+          git add -A
+          git commit -qm "F-Droid repo"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
