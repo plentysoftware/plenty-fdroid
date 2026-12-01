@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Turns the app icons in brand.py into Android adaptive icons (foreground, monochrome and background colour).
+
+    python3 tools/make_icons.py /path/with/the/repos/side/by/side
+
+The icon's tile becomes the adaptive icon's background colour; everything on the tile becomes the foreground,
+scaled into the 66 dp circle every launcher shape shows in full. The monochrome layer (themed icons on
+Android 13+) is a one-colour outline version, defined in MONO below.
+"""
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(__file__))
+import brand  # noqa: E402
+
+BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~')
+SCALE = 0.80          # 120-unit design -> 108 dp canvas, content kept inside the safe zone
+OFFSET = 54 - 60 * SCALE
+
+# Where each app's launcher icon lives, and the name of its background colour.
+TARGETS = {
+    'talk': ('plenty-talk/app/src/main/res', 'talk_icon_background'),
+    'phone': ('plenty-talk/app/src/phone/res', 'talk_icon_background'),
+    'messages': ('plenty-talk/app/src/messages/res', 'talk_icon_background'),
+    'contacts': ('plenty-talk/app/src/contacts/res', 'talk_icon_background'),
+    'calendar': ('plenty-calendar/app/src/main/res', 'calendar_icon_background'),
+    'notes': ('plenty-notes/app/src/main/res', 'notes_icon_background'),
+    'to-do': ('plenty-to-do/app/src/main/res', 'todo_icon_background'),
+}
+
+# Default colours for each app (top bar = icon tile, accent = the icon's highlight). See PlentyTheme.
+COLOURS = {
+    'talk': ('#13233F', '#17A35B'), 'phone': ('#0E4A4A', '#FFD166'), 'messages': ('#1E4FB3', '#FFB703'),
+    'contacts': ('#C0265E', '#FFC23D'), 'calendar': ('#2E2A6B', '#FF6B5B'), 'notes': ('#3D1F5C', '#F2B705'),
+    'to-do': ('#2A2823', '#F5C842'),
+}
+
+H = brand.HANDSET
+MONO = {
+    'talk': '<path d="M24 34a12 12 0 0 1 12-12h48a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12H58l-18 14V78h-4a12 12 0 0 1-12-12z" '
+            'fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>'
+            f'<g transform="translate(37 26) scale(1.95)"><path d="{H}" fill="#FFFFFF"/></g>',
+    'phone': f'<g transform="translate(20 22) scale(3.2)"><path d="{H}" fill="#FFFFFF"/></g>'
+             '<path d="M74 28a20 20 0 0 1 18 18M74 40a8 8 0 0 1 6 6" stroke="#FFFFFF" stroke-width="6" '
+             'stroke-linecap="round" fill="none"/>',
+    'messages': '<path d="M22 36a14 14 0 0 1 14-14h48a14 14 0 0 1 14 14v28a14 14 0 0 1-14 14H52L34 94V78a14 14 0 0 1-12-14z" '
+                'fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>'
+                '<circle cx="44" cy="50" r="6" fill="#FFFFFF"/><circle cx="60" cy="50" r="6" fill="#FFFFFF"/>'
+                '<circle cx="76" cy="50" r="6" fill="#FFFFFF"/>',
+    'contacts': '<rect x="31" y="23" width="64" height="76" rx="12" fill="none" stroke="#FFFFFF" stroke-width="6"/>'
+                '<circle cx="63" cy="50" r="11" fill="#FFFFFF"/><path d="M43 88c3-11 11-17 20-17s17 6 20 17z" fill="#FFFFFF"/>'
+                '<rect x="20" y="36" width="12" height="8" rx="4" fill="#FFFFFF"/><rect x="20" y="58" width="12" height="8" rx="4" fill="#FFFFFF"/>'
+                '<rect x="20" y="78" width="12" height="8" rx="4" fill="#FFFFFF"/>',
+    'calendar': '<rect x="25" y="31" width="70" height="64" rx="12" fill="none" stroke="#FFFFFF" stroke-width="6"/>'
+                '<path d="M25 48h70" stroke="#FFFFFF" stroke-width="6"/>'
+                '<rect x="38" y="18" width="9" height="20" rx="4.5" fill="#FFFFFF"/><rect x="73" y="18" width="9" height="20" rx="4.5" fill="#FFFFFF"/>'
+                '<path d="M51 66l8-5v26" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    'notes': '<path d="M32 25h38l17 17v50a7 7 0 0 1-7 7H32a7 7 0 0 1-7-7V32a7 7 0 0 1 7-7z" fill="none" stroke="#FFFFFF" '
+             'stroke-width="6" stroke-linejoin="round"/><path d="M34 56h30M34 68h24M34 80h16" stroke="#FFFFFF" '
+             'stroke-width="6" stroke-linecap="round"/>',
+    'to-do': '<path d="M30 27h56a3 3 0 0 1 3 3v39L67 93H30a3 3 0 0 1-3-3V30a3 3 0 0 1 3-3z" fill="none" stroke="#FFFFFF" '
+             'stroke-width="6" stroke-linejoin="round"/><path d="M40 58l11 11 22-22" stroke="#FFFFFF" stroke-width="8" '
+             'stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+}
+
+A = 'http://schemas.android.com/apk/res/android'
+
+
+def num(v):
+    return f'{float(v):g}'
+
+
+def rect_path(x, y, w, h, rx):
+    x, y, w, h, rx = map(float, (x, y, w, h, rx))
+    rx = min(rx, w / 2, h / 2)
+    if rx == 0:
+        return f'M{x:g},{y:g}h{w:g}v{h:g}h{-w:g}z'
+    return (f'M{x + rx:g},{y:g}h{w - 2 * rx:g}a{rx:g},{rx:g} 0 0 1 {rx:g},{rx:g}v{h - 2 * rx:g}'
+            f'a{rx:g},{rx:g} 0 0 1 {-rx:g},{rx:g}h{-(w - 2 * rx):g}a{rx:g},{rx:g} 0 0 1 {-rx:g},{-rx:g}'
+            f'v{-(h - 2 * rx):g}a{rx:g},{rx:g} 0 0 1 {rx:g},{-rx:g}z')
+
+
+def circle_path(cx, cy, r):
+    cx, cy, r = map(float, (cx, cy, r))
+    return f'M{cx - r:g},{cy:g}a{r:g},{r:g} 0 1 0 {2 * r:g},0a{r:g},{r:g} 0 1 0 {-2 * r:g},0z'
+
+
+def colour(c):
+    if not c or c == 'none':
+        return None
+    return '#FF' + c.lstrip('#').upper() if len(c) == 7 else c
+
+
+def convert(node, out, indent):
+    pad = '    ' * indent
+    tag = node.tag.split('}')[-1]
+    if tag == 'g':
+        attrs = []
+        t = node.get('transform', '')
+        for kind, args in re.findall(r'(translate|scale|rotate)\(([^)]*)\)', t):
+            a = [float(v) for v in re.split(r'[ ,]+', args.strip())]
+            if kind == 'translate':
+                attrs += [f'android:translateX="{a[0]:g}"', f'android:translateY="{a[1] if len(a) > 1 else 0:g}"']
+            elif kind == 'scale':
+                attrs += [f'android:scaleX="{a[0]:g}"', f'android:scaleY="{a[1] if len(a) > 1 else a[0]:g}"']
+            else:
+                attrs += [f'android:rotation="{a[0]:g}"']
+                if len(a) == 3:
+                    attrs += [f'android:pivotX="{a[1]:g}"', f'android:pivotY="{a[2]:g}"']
+        out.append(f'{pad}<group {" ".join(attrs)}>')
+        for child in node:
+            convert(child, out, indent + 1)
+        out.append(f'{pad}</group>')
+        return
+    if tag == 'path':
+        d = node.get('d')
+    elif tag == 'rect':
+        d = rect_path(node.get('x', 0), node.get('y', 0), node.get('width'), node.get('height'), node.get('rx', 0))
+    elif tag == 'circle':
+        d = circle_path(node.get('cx'), node.get('cy'), node.get('r'))
+    else:
+        return
+    attrs = [f'android:pathData="{d}"']
+    fill = colour(node.get('fill', '#000000'))
+    if fill:
+        attrs.append(f'android:fillColor="{fill}"')
+    stroke = colour(node.get('stroke'))
+    if stroke:
+        attrs += [f'android:strokeColor="{stroke}"', f'android:strokeWidth="{num(node.get("stroke-width", 1))}"']
+        if node.get('stroke-linecap'):
+            attrs.append(f'android:strokeLineCap="{node.get("stroke-linecap")}"')
+        if node.get('stroke-linejoin'):
+            attrs.append(f'android:strokeLineJoin="{node.get("stroke-linejoin")}"')
+    if node.get('fill-opacity'):
+        attrs.append(f'android:fillAlpha="{node.get("fill-opacity")}"')
+    out.append(f'{pad}<path {" ".join(attrs)} />')
+
+
+def vector(inner_svg, comment):
+    root = ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{inner_svg}</svg>')
+    out = ['<?xml version="1.0" encoding="utf-8"?>', f'<!-- {comment} Written by plenty-fdroid/tools/make_icons.py. -->',
+           f'<vector xmlns:android="{A}"', '    android:width="108dp"', '    android:height="108dp"',
+           '    android:viewportWidth="108"', '    android:viewportHeight="108">',
+           f'    <group android:translateX="{OFFSET:g}" android:translateY="{OFFSET:g}" android:scaleX="{SCALE:g}" '
+           f'android:scaleY="{SCALE:g}">']
+    for child in root:
+        convert(child, out, 2)
+    out += ['    </group>', '</vector>', '']
+    return '\n'.join(out)
+
+
+def split_tile(svg_inner):
+    """The first <rect> of the design is the tile: returns (tile colour, the rest)."""
+    m = re.match(r'<rect width="120" height="120" rx="30" fill="(#[0-9A-Fa-f]{6})"/>', svg_inner)
+    return m.group(1), svg_inner[m.end():]
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write(text)
+
+
+def set_colour(values_file, name, value):
+    """Sets <color name=...> in a values file, creating the file or the entry as needed."""
+    value = '#FF' + value.lstrip('#').upper()
+    if os.path.exists(values_file):
+        text = open(values_file).read()
+        if f'name="{name}"' in text:
+            text = re.sub(rf'(<color name="{name}">)[^<]*(</color>)', rf'\g<1>{value}\g<2>', text)
+        else:
+            text = text.replace('</resources>', f'    <color name="{name}">{value}</color>\n</resources>')
+    else:
+        text = f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="{name}">{value}</color>\n</resources>\n'
+    write(values_file, text)
+
+
+def main():
+    for slug, (res, bg_name) in TARGETS.items():
+        res = os.path.join(BASE, res)
+        if not os.path.isdir(os.path.dirname(os.path.dirname(res))):
+            print('skip', slug)
+            continue
+        tile, rest = split_tile(brand.ICONS[slug]())
+        name = slug.replace('-', ' ').title().replace('To Do', 'To Do')
+        write(os.path.join(res, 'drawable', 'ic_launcher_foreground.xml'), vector(rest, f'Plenty {name} app icon.'))
+        write(os.path.join(res, 'drawable', 'ic_launcher_monochrome.xml'),
+              vector(MONO[slug], f'Plenty {name} themed (one-colour) icon.'))
+        bar, accent = COLOURS[slug]
+        colours = os.path.join(res, 'values', 'plenty_app_colours.xml')
+        set_colour(colours, bg_name, tile)
+        set_colour(colours, 'plenty_default_bar', bar)
+        set_colour(colours, 'plenty_default_accent', accent)
+        print('icon', slug, tile)
+
+
+if __name__ == '__main__':
+    main()

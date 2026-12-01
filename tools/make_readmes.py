@@ -28,21 +28,61 @@ def family_table(skip=None):
     return '| | App | |\n|---|---|---|\n' + '\n'.join(rows)
 
 
-def badges(repo):
-    return (f'<a href="{GH}/{repo}/releases"><img alt="Latest version" src="https://img.shields.io/github/v/release/'
-            f'd-plenty/{repo}?include_prereleases&label=version&color=0B6E4F"></a> '
-            f'<img alt="Licence GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A"> '
-            f'<img alt="Android 8 and newer" src="https://img.shields.io/badge/Android-8%2B-0F1F3A">')
+OBTAINIUM_BADGE = 'https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png'
+
+
+def shields(a):
+    repo = a['repo']
+    return (f'<a href="{GH}/{repo}/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/'
+            f'd-plenty/{repo}?include_prereleases&label=testing&color=ffcd00"></a>\n'
+            '  <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">\n'
+            '  <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">\n'
+            '  <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">')
+
+
+def buttons(a):
+    if a['slug'] == 'connect':
+        return ''
+    return f'''<p align="center">
+  <a href="{GH}/{a["repo"]}/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="{SITE}/{a["slug"]}/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{a["repo"]}"><img alt="Get it on Obtainium" src="{OBTAINIUM_BADGE}" height="62"></a>
+</p>
+'''
+
+
+def nav(a):
+    links = [('Get it', '#install'), ('What it does', '#what-it-does')]
+    if a['slug'] == 'connect':
+        links = [('Run it', '#run-it'), ('What it does', '#what-it-does'), ('Develop', '#develop')]
+    if a.get('default_app'):
+        links.append(('Default app', '#making-it-your-default-app'))
+    if a['slug'] in ('talk', 'phone', 'messages', 'contacts', 'calendar', 'notes', 'to-do', 'maps'):
+        if a['slug'] not in ('phone', 'messages', 'contacts', 'maps'):
+            links.append(('Build it', '#build'))
+    links += [('Privacy', '#privacy'), ('Security', 'SECURITY.md'), ('Website', f'{SITE}/{a["slug"]}/'),
+              ('All Plenty apps', '#part-of-plenty-apps')]
+    return '<p align="center">\n  ' + ' ·\n  '.join(f'<a href="{u}">{t}</a>' for t, u in links) + '\n</p>\n'
 
 
 def header(a, icon_path='docs/icon.svg'):
-    return f'''<p align="center"><img src="{icon_path}" width="112" height="112" alt="{a["name"]} icon"></p>
-<h1 align="center">{a["name"]}</h1>
-<p align="center"><b>{a["tagline"]}</b></p>
-<p align="center">Free · Open source · No ads · No account · No tracking</p>
-<p align="center">{badges(a["repo"])}</p>
+    return f'''<p align="center">
+  <img src="{icon_path}" width="112" alt="{a["name"]} icon">
+</p>
 
----
+<h1 align="center">{a["name"]}</h1>
+
+<p align="center">
+  <strong>{a["tagline"]}</strong><br>
+  Free and open source, for Android. Private by design: no account, no ads, no tracking.
+</p>
+
+<p align="center">
+  {shields(a)}
+</p>
+
+{buttons(a)}
+{nav(a)}
 '''
 
 
@@ -74,14 +114,18 @@ def features(a):
         out += ('\n- **Plenty Connect**: sync and back up with your household\'s own server, joined by scanning its QR '
                 'code, over an encrypted link.'
                 '\n- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.'
-                '\n- **Make it yours** and **Accessibility**: your colours, light, dark or true black, text size, '
-                'contrast and more, the same in every Plenty app.')
+                '\n- **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour '
+                'from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.'
+                '\n- **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.'
+                '\n- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see '
+                'exactly what the app stores.')
     return out + '\n'
 
 
 def status(a, version):
-    return (f'> **Testing.** {a["name"]} is at version {version}. It works, but expect rough edges, and back up anything '
-            'important. Releases marked "(testing)" may not have been tried on a phone yet.\n')
+    return (f'> **Testing.** {a["name"]} is in testing (versions 0.x; the badge above shows the newest). It works, but '
+            'expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on '
+            'a phone yet.\n')
 
 
 def credits_block(a):
@@ -104,18 +148,21 @@ def default_app(a):
 
 
 def footer(skip):
+    icons = ' '.join(f'<a href="{SITE}/{x["slug"]}/"><img src="{ICON_URL}/{x.get("icon_file", x["slug"])}.svg" width="52" '
+                     f'alt="{x["name"]}" title="{x["name"]}"></a>' for x in APPS if x['slug'] != skip)
+    if skip != 'connect':
+        icons += (f' <a href="{SITE}/connect/"><img src="{ICON_URL}/connect.svg" width="52" alt="Plenty Connect" '
+                  'title="Plenty Connect"></a>')
     return f'''## Part of Plenty Apps
 
-<img src="{SITE}/brand/plenty-apps-icon.svg" width="56" align="left" alt="Plenty Apps logo">
+<p align="center"><a href="{SITE}/"><img src="{SITE}/brand/plenty-apps-logo.svg" width="300" alt="Plenty Apps"></a></p>
 
-**[Plenty Apps]({SITE}/)** is a family of free, open-source, local-first Android apps. Private by design, open for
-anyone to check, and built to keep working for years without anyone's cloud.
-<br clear="left">
+<p align="center">A family of free, open-source, local-first Android apps. Private by design, open for anyone to
+check, and built to keep working for years without anyone's cloud.</p>
 
-{family_table(skip)}
+<p align="center">{icons}</p>
 
-All built on [plenty-apps]({GH}/plenty-apps), the shared code that gives them one look, the same settings and
-Plenty Connect sync.
+<p align="center"><a href="{SITE}/">See all the apps</a> · <a href="{GH}/plenty-apps">The shared code</a></p>
 '''
 
 
@@ -130,13 +177,16 @@ def write(repo, text, icon_slug):
             svg = f.read()
         with open(os.path.join(d, 'docs', 'icon.svg'), 'w') as f:
             f.write(svg)
+    import shutil
+    for badge in ('download-apk', 'fdroid'):
+        shutil.copy(os.path.join(BRAND, 'badges', badge + '.svg'), os.path.join(d, 'docs', f'badge-{badge}.svg'))
     with open(os.path.join(d, 'README.md'), 'w') as f:
         f.write(text.strip() + '\n')
     print('wrote', repo)
 
 
-VERSIONS = {'talk': '0.2.0', 'phone': '0.2.0', 'messages': '0.2.0', 'contacts': '0.2.0', 'calendar': '0.2.0',
-            'notes': '0.2.0', 'to-do': '0.2.0', 'maps': '0.2.1', 'connect': '0.2.1'}
+VERSIONS = {'talk': '0.3.0', 'phone': '0.3.0', 'messages': '0.3.0', 'contacts': '0.3.0', 'calendar': '0.3.0',
+            'notes': '0.3.0', 'to-do': '0.3.0', 'maps': '0.2.1', 'connect': '0.3.0'}
 
 BUILD = {
     'plenty-talk': '''## Build
@@ -222,8 +272,13 @@ services:
       - ./data:/data
 ```
 
-Open `http://<your server>:8787`, set up your household and passphrase, then scan the QR code from any Plenty app
+Open `http://<your server>:8787`. The first time, it asks for the **setup code** from the server's log (in Dockge:
+open the container's log and look for "setup code"; or set `PLENTY_SETUP_CODE`), so nobody else can claim your
+server first. Then set up your household and passphrase, and scan the QR code from any Plenty app
 (Settings → Plenty Connect).
+
+Every option is in [docs/configuration.md](docs/configuration.md), with a hardened compose file; every route is in
+[docs/api.md](docs/api.md).
 
 Keep `data/keys.json` safe: without it the data can't be read. To keep the key off the data disk, put it in a file and
 set `PLENTY_DATA_KEY_FILE`. To update, pull the newest image and restart (in Dockge: **Update**).

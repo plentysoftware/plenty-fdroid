@@ -18,22 +18,23 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="../" aria-label="Plenty Apps home"><img src="../brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Apps</span></a>
-  <nav aria-label="Main"><a href="../#apps">Apps</a><a href="../#install">Install</a><a href="../connect/">Plenty Connect</a><a href="../#privacy">Privacy</a><a href="https://github.com/d-plenty">GitHub</a></nav>
+  <nav aria-label="Main"><a href="../#apps">Apps</a><a href="../#install">Install</a><a href="../connect/">Plenty Connect</a><a href="../privacy/">Privacy</a><a href="https://github.com/d-plenty">GitHub</a></nav>
 </div></header>
 <main id="main">
 <section class="app-hero" style="--app:#0F1F3A"><div class="wrap app-hero-in">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Plenty Connect"><title>Plenty Connect</title><rect width="120" height="120" rx="30" fill="#0F1F3A"/><path d="M34 60L60 38l26 22v26a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6z" fill="#FFFFFF"/><rect x="53" y="66" width="14" height="26" rx="3" fill="#0B6E4F"/><path d="M24 52A38 38 0 0 1 92 32M96 68A38 38 0 0 1 28 88" stroke="#3DDC97" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M92 20v13H79M28 100V87h13" stroke="#3DDC97" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
   <div><p class="eyebrow">Plenty Apps · version <span data-v="connect">0.2.1</span> (testing)</p><h1>Plenty Connect</h1><p class="lede">Your household&#x27;s own server.</p>
-  <div class="cta"><a class="btn light" href="#run">Run it</a><a class="btn ghost-light" href="https://github.com/d-plenty/plenty-connect">GitHub</a></div></div>
+  <div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="https://github.com/d-plenty/plenty-connect">GitHub</a></div>
+  <p class="jump"><a href="#features">What it does</a> · <a href="#install">Run it</a> · <a href="#privacy">Privacy</a> · <a href="https://github.com/d-plenty/plenty-connect/releases">What's new</a> · <a href="https://github.com/d-plenty/plenty-connect/issues">Report a problem</a> · <a href="https://github.com/d-plenty/plenty-connect">Source code</a></p></div>
 </div></section>
 <section class="wrap section narrow">
   <p class="intro">Run Plenty Connect at home, on any NAS, mini PC or old laptop with Docker, and every phone in the house syncs and backs up through it. No account, no cloud, no tracking: everything stays on your server.</p>
   
-  <ul class="features"><li><h3>Every app</h3><p>Contacts, call history, texts, calendars, notes, to-do lists and maps.</p></li><li><h3>Join with a QR code</h3><p>Point a Plenty app at the QR code on the server&#x27;s web page. Each phone signs every request with its own key.</p></li><li><h3>Encrypted</h3><p>Data is encrypted on the server&#x27;s disk, and the link between phone and server is encrypted too, even at home.</p></li><li><h3>Home and away</h3><p>Phones try the home address first, then the away address (Cloudflare Tunnel, a reverse proxy or Tailscale).</p></li><li><h3>Share in the household</h3><p>Keep things to yourself, share with everyone, or with picked people.</p></li><li><h3>Home Assistant</h3><p>Household to-do lists in step with Home Assistant.</p></li><li><h3>Your data, your way</h3><p>Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and notes (.md) from the web page.</p></li></ul>
+  <ul class="features" id="features"><li><h3>Every app</h3><p>Contacts, call history, texts, calendars, notes, to-do lists and maps.</p></li><li><h3>Join with a QR code</h3><p>Point a Plenty app at the QR code on the server&#x27;s web page. Each phone signs every request with its own key.</p></li><li><h3>Encrypted</h3><p>Data is encrypted on the server&#x27;s disk, and the link between phone and server is encrypted too, even at home.</p></li><li><h3>Home and away</h3><p>Phones try the home address first, then the away address (Cloudflare Tunnel, a reverse proxy or Tailscale).</p></li><li><h3>Share in the household</h3><p>Keep things to yourself, share with everyone, or with picked people.</p></li><li><h3>Home Assistant</h3><p>Household to-do lists in step with Home Assistant.</p></li><li><h3>Your data, your way</h3><p>Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and notes (.md) from the web page.</p></li></ul>
   
   
   
-  <div id="run"><h2>Run it</h2>
+  <div id="install"><h2>Run it</h2>
 <p>Plenty Connect runs in Docker. Add this to Dockge, Portainer or a <code>compose.yaml</code> and start it:</p>
 <pre><code>services:
   plenty-connect:
@@ -47,7 +48,7 @@
       - ./data:/data</code></pre>
 <p>Open <code>http://your-server:8787</code>, set up your household and passphrase, then scan the QR code from any Plenty app (Settings, Plenty Connect). Keep <code>data/keys.json</code> safe: without it the data can't be read.</p>
 <p>To update, pull the newest image and restart it (in Dockge: Update).</p></div>
-  <h2>Privacy</h2>
+  <h2 id="privacy">Privacy</h2>
   <p>No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own server.</p>
   <h2>Help and source</h2>
   <p><a href="https://github.com/d-plenty/plenty-connect/issues">Report a problem or share an idea</a> · <a href="https://github.com/d-plenty/plenty-connect">Source code</a> · <a href="https://github.com/d-plenty/plenty-connect/releases">What's new</a></p>

@@ -166,7 +166,7 @@ def page(title, desc, body, depth=0, path=''):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="{up}" aria-label="Plenty Apps home"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Apps</span></a>
-  <nav aria-label="Main"><a href="{up}#apps">Apps</a><a href="{up}#install">Install</a><a href="{up}connect/">Plenty Connect</a><a href="{up}#privacy">Privacy</a><a href="{GH}">GitHub</a></nav>
+  <nav aria-label="Main"><a href="{up}#apps">Apps</a><a href="{up}#install">Install</a><a href="{up}connect/">Plenty Connect</a><a href="{up}privacy/">Privacy</a><a href="{GH}">GitHub</a></nav>
 </div></header>
 <main id="main">
 {body}
@@ -201,6 +201,15 @@ def install_block(name='the apps', repo=None):
 <p class="fine">Every Plenty app is signed with the same key, so F-Droid, Obtainium and GitHub give you exactly the same app. App signing certificate (SHA-256): <code class="wrapcode">{APP_FP}</code></p>'''
 
 
+def get_buttons(a):
+    return (f'<div class="badges"><a href="{FDROID_LINK}"><img src="../brand/badges/fdroid.svg" height="54" '
+            'alt="Get it on F-Droid from the Plenty Apps repo"></a>'
+            f'<a href="{GH}/{a["repo"]}/releases/latest"><img src="../brand/badges/download-apk.svg" height="54" '
+            'alt="Download the APK from GitHub"></a>'
+            f'<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{a["repo"]}">'
+            '<img src="../brand/badges/obtainium.png" class="obt" height="70" alt="Get it on Obtainium"></a></div>')
+
+
 def app_card(a):
     return f'''<a class="card" href="{a["slug"]}/">
   {icon_svg(a.get("icon_file", a["slug"]), 64)}
@@ -223,6 +232,7 @@ def make_index():
 </div></section>
 <section id="privacy" class="wrap section">
   <h2>What every Plenty app promises</h2>
+  <p class="note" style="background:transparent;padding:0"><a href="privacy/">Read the privacy policy</a> · every app's SECURITY.md on GitHub says exactly how each promise is kept.</p>
   <ul class="promises">{promises}</ul>
 </section>
 <section id="apps" class="wrap section">
@@ -289,22 +299,23 @@ def make_app_page(a, connect=False):
 <p>Open <code>http://your-server:8787</code>, set up your household and passphrase, then scan the QR code from any Plenty app (Settings, Plenty Connect). Keep <code>data/keys.json</code> safe: without it the data can't be read.</p>
 <p>To update, pull the newest image and restart it (in Dockge: Update).</p>'''
     else:
-        get = '<h2 id="install">Install</h2>' + install_block(a['name'], a['repo'])
+        get = '<h2>Install</h2>' + install_block(a['name'], a['repo'])
     extra = f'<p class="note">{e(a["extra_note"])}</p>' if a.get('extra_note') else ''
     body = f'''<section class="app-hero" style="--app:{a["colour"]}"><div class="wrap app-hero-in">
   {icon_svg(a.get("icon_file", a["slug"]), 132)}
   <div><p class="eyebrow">Plenty Apps · version {ver(key)} (testing)</p><h1>{e(a["name"])}</h1><p class="lede">{e(a["tagline"])}</p>
-  <div class="cta"><a class="btn light" href="{"#install" if not connect else "#run"}">{"Get it" if not connect else "Run it"}</a><a class="btn ghost-light" href="{GH}/{a["repo"]}">GitHub</a></div></div>
+  {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
+  <p class="jump"><a href="#features">What it does</a> · <a href="#install">{"Get it" if not connect else "Run it"}</a> · <a href="#privacy">Privacy</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a> · <a href="{GH}/{a["repo"]}/issues">Report a problem</a> · <a href="{GH}/{a.get("source", a["repo"])}">Source code</a></p></div>
 </div></section>
 <section class="wrap section narrow">
   <p class="intro">{e(a["intro"])}</p>
   {shared}
-  <ul class="features">{feats}</ul>
-  {"" if connect else '<ul class="features also"><li><h3>Plenty Connect</h3><p>Sync and back up with your household server, joined by scanning its QR code, over an encrypted link.</p></li><li><h3>Move your data</h3><p>Back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.</p></li><li><h3>Make it yours</h3><p>Your colours, light, dark or true black, and full Accessibility settings.</p></li></ul>'}
+  <ul class="features" id="features">{feats}</ul>
+  {"" if connect else '<ul class="features also"><li><h3>Plenty Connect</h3><p>Sync and back up with your household server, joined by scanning its QR code, over an encrypted link.</p></li><li><h3>Move your data</h3><p>Back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, dates, light, dark or true black, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, and Hide from screenshots.</p></li><li><h3>For tinkerers</h3><p>Save your settings as a readable file, bring them into another phone, and see exactly what’s stored.</p></li></ul>'}
   {extra}
   {default}
-  <div id="run">{get}</div>
-  <h2>Privacy</h2>
+  <div id="install">{get}</div>
+  <h2 id="privacy">Privacy</h2>
   <p>No ads, no account, no analytics, no tracking. Your data stays on your phone{", and on your own server" if connect else ", and on your own Plenty Connect server if you join one"}.</p>
   <h2>Help and source</h2>
   <p><a href="{GH}/{a["repo"]}/issues">Report a problem or share an idea</a> · <a href="{GH}/{src}">Source code</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a></p>
@@ -361,13 +372,45 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em
 .fine{font-size:14px;color:var(--muted)}details summary{cursor:pointer;font-weight:600}.faq{display:grid;gap:12px}.faq p{color:var(--muted);margin:10px 0 0}
 .app-hero{background:linear-gradient(150deg,var(--app) 0%,var(--app) 55%,#0F1F3A 160%);color:#fff;padding:56px 0}
 .app-hero-in{display:flex;gap:32px;align-items:center}.app-hero svg{flex:none;border-radius:34px;box-shadow:0 0 0 3px rgba(255,255,255,.22),0 14px 34px rgba(0,0,0,.3)}
-.intro{font-size:20px}.features{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.intro{font-size:20px}.badges{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}.badges{align-items:center}.badges img{height:54px;width:auto;display:block}.badges img.obt{height:70px;margin:-8px -6px}.jump{font-size:15px;margin:0}.jump a{color:#fff;opacity:.9}.features{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .features.also li{background:transparent}
 .foot{background:var(--navy);color:#C9D4E0;padding:40px 0;font-size:15px}.foot a{color:#fff}.foot-brand{display:flex;gap:10px;align-items:center;color:#fff;font-size:19px}.foot .small{font-size:13.5px;opacity:.85}
 @media (max-width:960px){.promises,.cards{grid-template-columns:1fr 1fr}.hero-in,.install{grid-template-columns:1fr}.hero-logo{width:180px;height:180px}}
 @media (max-width:600px){.promises,.cards,.features{grid-template-columns:1fr}.app-hero-in,.band-in{flex-direction:column;align-items:flex-start}.top nav{gap:12px}.top nav a{font-size:14px}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 '''
+
+
+def make_privacy():
+    body = f'''<section class="app-hero" style="--app:#0F1F3A"><div class="wrap app-hero-in">
+  <img src="../brand/plenty-apps-icon.svg" width="120" height="120" alt="">
+  <div><p class="eyebrow">Plenty Apps</p><h1>Privacy policy</h1><p class="lede">Short, because there's very little to say: we don't collect anything.</p></div>
+</div></section>
+<section class="wrap section narrow">
+  <h2>What we collect</h2>
+  <p>Nothing. The Plenty apps have no accounts, no ads, no analytics, no crash reporting and no tracking of any kind. They never send anything to Plenty Apps, and we have no servers that could receive it.</p>
+  <h2>Where your data is</h2>
+  <p>On your phone, in each app's private storage, which other apps can't read. Android's cloud backup and phone-to-phone copy are switched off for the apps, so your data doesn't end up in Google's cloud by accident.</p>
+  <h2>When it leaves your phone</h2>
+  <p>Only when you send it, and only to where you choose:</p>
+  <ul>
+    <li><b>Your own Plenty Connect server</b>, if you join one: every request is signed with a key that never leaves your phone, and everything is encrypted to your server's key, which the phone checks against the QR code. The server keeps it encrypted on its disk. Whoever runs the server (your household) can see what's shared with it.</li>
+    <li><b>Accounts you add</b> (DAVx⁵, Google and so on) sync through those apps, under their own policies.</li>
+    <li><b>Another phone</b>, when you use Send once or Move your data: by QR code, or directly over your Wi-Fi with a one-time key, or through an app you pick from the share menu.</li>
+    <li><b>Calendar links</b> you subscribe to are fetched from where they're hosted. <b>Plenty Maps</b> downloads maps from the CoMaps map servers; they see your address on the internet and which map you asked for, nothing else.</li>
+  </ul>
+  <h2>Permissions</h2>
+  <p>Each app asks only for what it needs (contacts for Contacts, the phone for Phone, location for Maps), and explains why when it asks. You can take any permission away in Android's settings.</p>
+  <h2>Children</h2>
+  <p>The apps collect nothing from anyone, children included.</p>
+  <h2>Changes</h2>
+  <p>If this ever changes, it will change here first, and in the open on GitHub, where you can see every change to the apps' code.</p>
+  <h2>Questions</h2>
+  <p>Ask on <a href="{GH}/plenty-fdroid/issues">GitHub</a>. To report a security problem privately, see each app's SECURITY.md.</p>
+  <p class="fine">Last updated 1 December 2026.</p>
+  <p><a href="../">← Plenty Apps</a></p>
+</section>'''
+    write('site/privacy/index.html', page('Privacy policy · Plenty Apps', 'The Plenty Apps privacy policy: we collect nothing.', body, 1, 'privacy/'))
 
 
 def make_site():
@@ -380,6 +423,7 @@ def make_site():
     for a in APPS:
         make_app_page(a)
     make_app_page(CONNECT, connect=True)
+    make_privacy()
     shutil.copytree(os.path.join(ROOT, 'brand'), os.path.join(ROOT, 'site/brand'), dirs_exist_ok=True)
     write('site/.nojekyll', '')
 
