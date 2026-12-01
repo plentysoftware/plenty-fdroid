@@ -122,7 +122,8 @@ def connect():
               f'<path d="M54.5 56.5h6.5M54.5 63.5h6.5" stroke="{NAVY}" stroke-width="2.3" stroke-linecap="round"/>'
               f'<circle cx="65" cy="56.5" r="1.6" fill="{MINT}"/><circle cx="65" cy="63.5" r="1.6" fill="{MINT}"/>')
     inner = arcs + head(318) + head(138) + dots + server
-    return tile(NAVY) + f'<g transform="translate(60 60) scale(0.86) translate(-60 -60)">{inner}</g>'
+    # one translate and one scale (the same as scaling round the middle), so the Android icon converter reads it
+    return tile(NAVY) + f'<g transform="translate({60 - 60 * 0.86:g} {60 - 60 * 0.86:g}) scale(0.86)">{inner}</g>'
 
 
 def breathe(design, scale=0.9):
@@ -130,7 +131,7 @@ def breathe(design, scale=0.9):
     m = __import__('re').match(r'(<rect width="120" height="120" rx="30" fill="#[0-9A-Fa-f]{6}"/>)(.*)', design, __import__('re').S)
     if not m:
         return design
-    return m.group(1) + f'<g transform="translate(60 60) scale({scale}) translate(-60 -60)">{m.group(2)}</g>'
+    return m.group(1) + f'<g transform="translate({60 - 60 * scale:g} {60 - 60 * scale:g}) scale({scale})">{m.group(2)}</g>'
 
 
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
