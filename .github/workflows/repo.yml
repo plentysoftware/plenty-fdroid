@@ -30,12 +30,17 @@ jobs:
             done
           done
           ls -l fdroid/repo
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Build and sign the repo
         env:
           FDROID_B64: ${{ secrets.PLENTY_FDROID_P12_B64 }}
           FDROID_PASSWORD: ${{ secrets.PLENTY_FDROID_PASSWORD }}
         run: |
-          sudo apt-get -o DPkg::Lock::Timeout=180 update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=180 install -y -q --no-install-recommends fdroidserver apksigner
+          # fdroidserver from PyPI (the newest), using the runner's Android SDK for apksigner
+          pip install --break-system-packages -q fdroidserver
           echo "$FDROID_B64" | base64 -d > "$RUNNER_TEMP/fdroid.p12"
           # names, descriptions, icons and banners for every app (written by tools/make_site.py)
           cp -r metadata fdroid/
@@ -55,6 +60,7 @@ jobs:
           keystorepass: $FDROID_PASSWORD
           keypass: $FDROID_PASSWORD
           keydname: CN=Plenty, O=Plenty
+          sdk_path: $ANDROID_HOME
           CONF
           chmod 600 config.yml
           fdroid update --create-metadata --pretty --use-date-from-apk
