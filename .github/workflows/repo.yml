@@ -15,6 +15,7 @@ concurrency:
 jobs:
   repo:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Get the apps' releases
@@ -34,7 +35,7 @@ jobs:
           FDROID_B64: ${{ secrets.PLENTY_FDROID_P12_B64 }}
           FDROID_PASSWORD: ${{ secrets.PLENTY_FDROID_PASSWORD }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fdroidserver
+          sudo apt-get -o DPkg::Lock::Timeout=180 update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=180 install -y -q --no-install-recommends fdroidserver apksigner
           echo "$FDROID_B64" | base64 -d > "$RUNNER_TEMP/fdroid.p12"
           # names, descriptions, icons and banners for every app (written by tools/make_site.py)
           cp -r metadata fdroid/
