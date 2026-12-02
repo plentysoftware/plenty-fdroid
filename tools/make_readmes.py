@@ -57,7 +57,7 @@ def nav(a):
         links = [('Run it', '#run-it'), ('What it does', '#what-it-does'), ('Develop', '#develop')]
     if a.get('default_app'):
         links.append(('Default app', '#making-it-your-default-app'))
-    if a['slug'] in ('talk', 'phone', 'messages', 'contacts', 'calendar', 'notes', 'to-do', 'maps'):
+    if a['slug'] in ('talk', 'phone', 'messages', 'contacts', 'calendar', 'notes', 'to-do', 'maps', 'clock', 'calculator', 'voice-recorder'):
         if a['slug'] not in ('phone', 'messages', 'contacts', 'maps'):
             links.append(('Build it', '#build'))
     links += [('Privacy', '#privacy'), ('Security', 'SECURITY.md'), ('Website', f'{SITE}/{a["slug"]}/'),
@@ -188,8 +188,9 @@ def write(repo, text, icon_slug):
     print('wrote', repo)
 
 
-VERSIONS = {'talk': '0.6.2', 'phone': '0.6.2', 'messages': '0.6.2', 'contacts': '0.6.2', 'calendar': '0.6.2',
-            'notes': '0.6.2', 'to-do': '0.6.2', 'maps': '0.6.0', 'connect': '0.6.0'}
+VERSIONS = {'talk': '0.6.3', 'phone': '0.6.3', 'messages': '0.6.3', 'contacts': '0.6.3', 'calendar': '0.6.3',
+            'notes': '0.6.3', 'to-do': '0.6.3', 'maps': '0.6.0', 'connect': '0.7.0', 'clock': '0.1.0', 'calculator': '0.1.0',
+            'voice-recorder': '0.1.0'}
 
 BUILD = {
     'plenty-talk': '''## Build
@@ -221,6 +222,30 @@ cd plenty-notes
 ./gradlew :app:assembleFossDebug
 ```
 ''',
+    'plenty-clock': '''## Build
+
+```
+git clone --recurse-submodules https://github.com/d-plenty/plenty-clock
+cd plenty-clock
+./gradlew :app:assembleFossDebug
+```
+''',
+    'plenty-calculator': '''## Build
+
+```
+git clone --recurse-submodules https://github.com/d-plenty/plenty-calculator
+cd plenty-calculator
+./gradlew :app:assembleFossDebug
+```
+''',
+    'plenty-voice-recorder': '''## Build
+
+```
+git clone --recurse-submodules https://github.com/d-plenty/plenty-voice-recorder
+cd plenty-voice-recorder
+./gradlew :app:assembleFossDebug
+```
+''',
     'plenty-to-do': '''## Build
 
 ```
@@ -243,8 +268,10 @@ def app_readme(a):
     return '\n'.join(x for x in [
         header(a), a['intro'] + '\n', shared, status(a, v), features(a), note, default_app(a), install(a),
         BUILD.get(a['repo'], ''), credits_block(a),
-        f'## Privacy\n\nNo ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
-        f'Plenty Connect server if you join one.\n',
+        (f'## Privacy\n\nNo ads, no account, no analytics, no tracking, and no internet access at all. Your sums stay on '
+         f'your phone.\n' if a['slug'] == 'calculator' else
+         f'## Privacy\n\nNo ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
+         f'Plenty Connect server if you join one.\n'),
         footer(a['slug']),
         '## Licence\n\nGPL-3.0. See [LICENSE](LICENSE).\n'] if x)
 

@@ -126,6 +126,18 @@ def connect():
     return tile(NAVY) + f'<g transform="translate({60 - 60 * 0.86:g} {60 - 60 * 0.86:g}) scale(0.86)">{inner}</g>'
 
 
+def calculator():
+    return (tile('#B3471D') + '<rect x="26" y="16" width="68" height="88" rx="14" fill="#FFF4E6"/><rect x="34" y="25" width="52" height="20" rx="6" fill="#3A2A1F"/><path d="M71 35h9" stroke="#FFC23D" stroke-width="5" stroke-linecap="round"/><rect x="34" y="52" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="53" y="52" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="72" y="52" width="14" height="12" rx="4" fill="#FF8A4C"/><rect x="34" y="69" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="53" y="69" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="72" y="69" width="14" height="12" rx="4" fill="#FF8A4C"/><rect x="34" y="86" width="33" height="10" rx="4" fill="#F2D3BE"/><rect x="72" y="86" width="14" height="10" rx="4" fill="#3A2A1F"/>')
+
+
+def recorder():
+    return (tile('#8C1D2C') + '<path d="M18 60h6M28 50v20M36 42v36M84 42v36M92 50v20M96 60h6" stroke="#FF9AA6" stroke-width="5" stroke-linecap="round"/><rect x="46" y="18" width="28" height="52" rx="14" fill="#FFF1EC"/><path d="M52 34h16M52 44h16M52 54h16" stroke="#E8C9C3" stroke-width="3" stroke-linecap="round"/><path d="M38 58a22 22 0 0 0 44 0" stroke="#FFF1EC" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M60 80v14M48 98h24" stroke="#FFF1EC" stroke-width="7" stroke-linecap="round"/><circle cx="84" cy="24" r="7" fill="#FF5A4E"/>')
+
+
+def clock():
+    return (tile('#3B4A57') + '<path d="M26 34l14-14M94 34L80 20" stroke="#FFC23D" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="64" r="38" fill="#FFF8EC"/><circle cx="60" cy="64" r="38" fill="none" stroke="#FFC23D" stroke-width="5"/><path d="M60 34v4M60 90v4M30 64h4M86 64h4" stroke="#3B4A57" stroke-width="4" stroke-linecap="round"/><path d="M60 64L82 52" stroke="#3B4A57" stroke-width="6" stroke-linecap="round"/><path d="M60 64L45 55" stroke="#FF6B5B" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="64" r="5" fill="#3B4A57"/><path d="M44 100l-5 8M76 100l5 8" stroke="#FFF8EC" stroke-width="6" stroke-linecap="round"/>')
+
+
 def breathe(design, scale=0.9):
     """An app icon with a little more room round its picture, so nothing touches the tile's edge."""
     m = __import__('re').match(r'(<rect width="120" height="120" rx="30" fill="#[0-9A-Fa-f]{6}"/>)(.*)', design, __import__('re').S)
@@ -135,4 +147,5 @@ def breathe(design, scale=0.9):
 
 
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
-         'notes': notes, 'to-do': todo, 'connect': connect}
+         'notes': notes, 'to-do': todo, 'connect': connect,
+         'calculator': calculator, 'voice-recorder': recorder, 'clock': clock}

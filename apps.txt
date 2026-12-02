@@ -9,3 +9,6 @@ d-plenty/plenty-contacts
 d-plenty/plenty-calendar
 d-plenty/plenty-notes
 d-plenty/plenty-connect
+d-plenty/plenty-clock
+d-plenty/plenty-calculator
+d-plenty/plenty-voice-recorder

@@ -29,6 +29,9 @@ TARGETS = {
     'notes': ('plenty-notes/app/src/main/res', 'notes_icon_background'),
     'to-do': ('plenty-to-do/app/src/main/res', 'todo_icon_background'),
     'connect': ('plenty-connect/android/app/src/main/res', 'connect_icon_background'),
+    'calculator': ('plenty-calculator/app/src/main/res', 'calculator_icon_background'),
+    'voice-recorder': ('plenty-voice-recorder/app/src/main/res', 'recorder_icon_background'),
+    'clock': ('plenty-clock/app/src/main/res', 'clock_icon_background'),
 }
 
 # Default colours for each app (top bar = icon tile, accent = the icon's highlight). See PlentyTheme.
@@ -36,6 +39,7 @@ COLOURS = {
     'talk': ('#13233F', '#17A35B'), 'phone': ('#0E4A4A', '#FFD166'), 'messages': ('#1E4FB3', '#FFB703'),
     'contacts': ('#C0265E', '#FFC23D'), 'calendar': ('#2E2A6B', '#FF6B5B'), 'notes': ('#3D1F5C', '#F2B705'),
     'to-do': ('#2A2823', '#F5C842'), 'connect': ('#0F1F3A', '#3DDC97'),
+    'calculator': ('#B3471D', '#FF8A4C'), 'voice-recorder': ('#8C1D2C', '#FF5A4E'), 'clock': ('#3B4A57', '#FFC23D'),
 }
 
 H = brand.HANDSET
@@ -64,6 +68,15 @@ MONO = {
     'to-do': '<path d="M30 27h56a3 3 0 0 1 3 3v39L67 93H30a3 3 0 0 1-3-3V30a3 3 0 0 1 3-3z" fill="none" stroke="#FFFFFF" '
              'stroke-width="6" stroke-linejoin="round"/><path d="M40 58l11 11 22-22" stroke="#FFFFFF" stroke-width="8" '
              'stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    'calculator': '<rect x="29" y="19" width="62" height="82" rx="12" fill="none" stroke="#FFFFFF" stroke-width="6"/>'
+                  '<rect x="38" y="29" width="44" height="16" rx="4" fill="#FFFFFF"/>'
+                  + ''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="#FFFFFF"/>' for y in (59, 74, 89) for x in (44, 60, 76)),
+    'voice-recorder': '<rect x="46" y="18" width="28" height="52" rx="14" fill="none" stroke="#FFFFFF" stroke-width="6"/>'
+                      '<path d="M36 58a24 24 0 0 0 48 0M60 82v14M48 98h24" stroke="#FFFFFF" stroke-width="6" '
+                      'stroke-linecap="round" fill="none"/><path d="M22 52v16M98 52v16" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>',
+    'clock': '<circle cx="60" cy="64" r="36" fill="none" stroke="#FFFFFF" stroke-width="6"/>'
+             '<path d="M60 64L80 53M60 64L46 56M26 34l14-14M94 34L80 20" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>'
+             '<circle cx="60" cy="64" r="5" fill="#FFFFFF"/>',
     'connect': brand.connect().split('<g transform=', 1)[1].join(['<g transform=', '']).replace(brand.MINT, '#FFFFFF')
                .replace('<rect x="51" y="51" width="18" height="18" rx="3.5" fill="#FFFFFF"/>', '<rect x="52" y="52" width="16" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>')
                .replace(f'stroke="{brand.NAVY}"', 'stroke="#FFFFFF"'),
