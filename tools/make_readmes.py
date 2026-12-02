@@ -189,7 +189,7 @@ def write(repo, text, icon_slug):
 
 
 VERSIONS = {'talk': '0.6.0', 'phone': '0.6.0', 'messages': '0.6.0', 'contacts': '0.6.0', 'calendar': '0.6.0',
-            'notes': '0.6.0', 'to-do': '0.6.0', 'maps': '0.5.0', 'connect': '0.6.0'}
+            'notes': '0.6.0', 'to-do': '0.6.0', 'maps': '0.6.0', 'connect': '0.6.0'}
 
 BUILD = {
     'plenty-talk': '''## Build

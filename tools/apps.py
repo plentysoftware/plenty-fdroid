@@ -145,7 +145,8 @@ APPS = [
              ('Android Auto', 'The map, search, saved places and turn-by-turn on your car\'s screen (beta).'),
              ('Share and move', 'Places as a QR code any phone opens, lists to another Plenty Maps over Wi-Fi, and all your '
                                 'lists in one file, password-protected if you like.'),
-             ('Like the family', 'The same settings, recycle bin and Plenty Connect as the other Plenty apps.'),
+             ('Like the family', 'The same look, settings, recycle bin, Export everything and Plenty Connect as the other '
+                                 'Plenty apps, and the map goes dark with your phone.'),
          ],
          credits=[('the CoMaps map engine', 'https://www.comaps.app/'), ('Organic Maps', 'https://organicmaps.app/'),
                   ('OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright')],
