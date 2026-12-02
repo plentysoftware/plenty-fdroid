@@ -185,8 +185,8 @@ def write(repo, text, icon_slug):
     print('wrote', repo)
 
 
-VERSIONS = {'talk': '0.4.0', 'phone': '0.4.0', 'messages': '0.4.0', 'contacts': '0.4.0', 'calendar': '0.4.0',
-            'notes': '0.4.0', 'to-do': '0.4.0', 'maps': '0.2.1', 'connect': '0.4.0'}
+VERSIONS = {'talk': '0.5.0', 'phone': '0.5.0', 'messages': '0.5.0', 'contacts': '0.5.0', 'calendar': '0.5.0',
+            'notes': '0.5.0', 'to-do': '0.5.0', 'maps': '0.2.1', 'connect': '0.5.0'}
 
 BUILD = {
     'plenty-talk': '''## Build

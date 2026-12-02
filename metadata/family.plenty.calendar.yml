@@ -18,8 +18,9 @@ Description: |-
   * Every calendar: This phone, DAVx⁵ and other accounts, side by side in their own colours.
   * Calendar links: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed.
   * Household calendars: Share calendars with your household through Plenty Connect.
+  * Home Assistant: Home Assistant's calendars through Plenty Connect, two-way where Home Assistant can change them.
   * Reminders: Up to three reminders per event, and repeating events.
-  * Import and export: Standard .ics files, to move calendars in or out.
+  * Import and export: Standard .ics files, to move calendars in or out, password-protected if you like.
 
   Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
 

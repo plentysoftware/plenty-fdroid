@@ -23,6 +23,10 @@ APPS = [
              ('Calls', 'A full dialler, speed dial, call back, text, call details and blocking.'),
              ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock.'),
              ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.'),
+             ('Recycle bin', 'Deleted contacts (with their photos), calls and texts wait 30 days, in one bin shared '
+                             'with Plenty Phone, Messages and Contacts.'),
+             ('Share by QR code', 'Show a contact as a QR code any phone\'s camera can read; bigger things go over '
+                                  'Wi-Fi, encrypted.'),
          ],
          credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
                   ('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
@@ -65,7 +69,9 @@ APPS = [
          features=[
              ('Every account', 'This phone, DAVx⁵, Google and more, in one list, with switches for what syncs where.'),
              ('Pinned people', 'Up to 8 favourites at the top.'),
-             ('Private contacts', 'Kept only in the app, never in an account.'),
+             ('Private contacts', 'Kept only in the app, never in an account, and shared with Plenty Talk, Phone and '
+                                  'Messages on the same phone.'),
+             ('Recycle bin', 'Deleted contacts wait 30 days with their photos, so you can put them back.'),
              ('Groups', 'Make groups and text or email a whole group at once.'),
          ],
          credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')]),
@@ -81,8 +87,10 @@ APPS = [
              ('Calendar links', 'Subscribe to read-only calendar links (school terms, sport, public holidays), '
                                 'built in, no extra app needed.'),
              ('Household calendars', 'Share calendars with your household through Plenty Connect.'),
+             ('Home Assistant', 'Home Assistant\'s calendars through Plenty Connect, two-way where Home Assistant '
+                                'can change them.'),
              ('Reminders', 'Up to three reminders per event, and repeating events.'),
-             ('Import and export', 'Standard .ics files, to move calendars in or out.'),
+             ('Import and export', 'Standard .ics files, to move calendars in or out, password-protected if you like.'),
          ],
          credits=[('Fossify Calendar', 'https://github.com/FossifyOrg/Calendar')]),
     dict(slug='notes', name='Plenty Notes', id='family.plenty.notes', repo='plenty-notes', colour='#3D1F5C',
@@ -159,9 +167,12 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('Everyone their own passphrase', 'Each person has their own. Admins (you pick them) open the web '
                                                      'page; everyone else just syncs.'),
                    ('Home Assistant', 'Household to-do lists in step with Home Assistant, both ways, and Home '
-                                      'Assistant\'s calendars in Plenty Calendar if you like.'),
+                                      'Assistant\'s calendars in Plenty Calendar (two-way where Home Assistant can '
+                                      'change them).'),
                    ('Your data, your way', 'Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and '
-                                           'notes (.md) from the web page.'),
+                                           'notes (.md), everyone\'s or one person\'s.'),
+                   ('Nightly backups', 'A copy of everything every night, kept as long as you choose, and put back '
+                                       'from the web page or the app in a tap.'),
                ])
 
 PROMISES = [
@@ -169,7 +180,8 @@ PROMISES = [
                           'own household server if you choose one.', 'lock'),
     ('Open source', 'Every app is free software under the GPL-3.0. Every line is on GitHub for anyone to read, check '
                     'and improve.', 'code'),
-    ('Secure', 'Signed releases you can verify, an encrypted link to your server, and encryption on its disk.',
+    ('Secure', 'Signed releases you can verify, password-protected exports and backups, an encrypted link to your '
+               'server, and encryption on its disk.',
      'shield'),
     ('Built to last', 'Local-first, so the apps keep working offline and never depend on a company\'s servers. They run '
                       'on phones back to Android 8, so older phones stay useful.', 'leaf'),
