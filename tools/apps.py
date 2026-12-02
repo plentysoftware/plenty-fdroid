@@ -23,6 +23,7 @@ APPS = [
              ('Calls', 'A full dialler, speed dial, call back, text, call details and blocking.'),
              ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock.'),
              ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.'),
+             ('Family contacts', 'The household\'s contacts from Plenty Connect, in a Family group, kept in step both ways.'),
              ('Recycle bin', 'Deleted contacts (with their photos), calls and texts wait 30 days, in one bin shared '
                              'with Plenty Phone, Messages and Contacts.'),
              ('Share by QR code', 'Show a contact as a QR code any phone\'s camera can read; bigger things go over '
@@ -43,6 +44,7 @@ APPS = [
              ('Needs you', 'Missed calls you haven\'t returned yet, first.'),
              ('Calls', 'A full dialler, speed dial, call back, call details and blocking.'),
              ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.'),
+             ('Family contacts', 'The household\'s contacts from Plenty Connect, in a Family group, kept in step both ways.'),
          ],
          credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
                   ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
@@ -73,6 +75,7 @@ APPS = [
                                   'Messages on the same phone.'),
              ('Recycle bin', 'Deleted contacts wait 30 days with their photos, so you can put them back.'),
              ('Groups', 'Make groups and text or email a whole group at once.'),
+             ('Family contacts', 'The household\'s contacts from Plenty Connect, in a Family group, kept in step both ways.'),
          ],
          credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')]),
     dict(slug='calendar', name='Plenty Calendar', id='family.plenty.calendar', repo='plenty-calendar',
@@ -86,7 +89,8 @@ APPS = [
              ('Every calendar', 'This phone, DAVx⁵ and other accounts, side by side in their own colours.'),
              ('Calendar links', 'Subscribe to read-only calendar links (school terms, sport, public holidays), '
                                 'built in, no extra app needed.'),
-             ('Household calendars', 'Share calendars with your household through Plenty Connect.'),
+             ('Household calendars', 'Share calendars with your household through Plenty Connect, and see the household\'s '
+                                     'own calendars in your own colour. Add and change events in the ones you can change.'),
              ('Home Assistant', 'Home Assistant\'s calendars through Plenty Connect, two-way where Home Assistant '
                                 'can change them.'),
              ('Reminders', 'Up to three reminders per event, and repeating events.'),
@@ -107,6 +111,7 @@ APPS = [
              ('Write', 'A formatting row for headings, bold, lists, checkboxes, quotes and links, and a formatted view.'),
              ('Trash', 'Deleted notes wait in the trash, so you can put them back.'),
              ('History', 'With Plenty Connect, old versions of every note are kept for 30 days.'),
+             ('Household notes', 'The household\'s notes from Plenty Connect come into a Household folder, and changes go back.'),
          ],
          credits=[('ideas from Joplin and FUTO Notes (the code is new)', 'https://joplinapp.org/')]),
     dict(slug='to-do', name='Plenty To Do', id='family.plenty.todo', repo='plenty-to-do', colour='#2A2823',
@@ -122,6 +127,8 @@ APPS = [
              ('Due dates and reminders', 'Dates, times, reminders before they\'re due and repeats, with a Done button '
                                          'on the notification.'),
              ('Shopping', 'Shopping lists get their own tab, with ticked items sliding to the bottom.'),
+             ('Household lists', 'The household\'s lists from Plenty Connect, with their colour: everyone they\'re shared '
+                                 'with sees and ticks the same to-dos.'),
              ('Home Assistant', 'Keep lists in step with Home Assistant to-do lists through Plenty Connect.'),
          ],
          credits=[]),
@@ -154,13 +161,21 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                      'server.',
                features=[
                    ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists and maps.'),
-                   ('Join with a QR code', 'Point a Plenty app at the QR code on the server\'s web page. Each phone '
-                                           'signs every request with its own key.'),
+                   ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
+                                                     'on the phone: they all join. An app installed later says '
+                                                     'Welcome back and joins with a tap. Each app signs every request '
+                                                     'with its own key.'),
+                   ('People and devices', 'Each person with each of their phones and tablets once, the Plenty apps on '
+                                          'it, their versions and when each last synced.'),
+                   ('The household\'s things', 'Calendars (with a colour each person can change), notes, to-do lists '
+                                               'and family contacts made on the server: every admin can change them, '
+                                               'and everyone else gets what the share says.'),
                    ('Encrypted', 'Data is encrypted on the server\'s disk, and the link between phone and server is '
                                  'encrypted too, even at home.'),
                    ('Home and away', 'Phones try the home address first, then the away address (Cloudflare Tunnel, '
                                      'a reverse proxy or Tailscale).'),
-                   ('Share in the household', 'Keep things to yourself, share with everyone, or with picked people.'),
+                   ('Share in the household', 'Keep things to yourself, share with everyone (view only or can change), '
+                                              'or with picked people. Taking a share away takes it off their phones.'),
                    ('The Plenty Connect app', 'Join once and every Plenty app on the phone joins with it. Admins run '
                                               'the whole server from their phone, and sign in to the web page by '
                                               'scanning its code.'),

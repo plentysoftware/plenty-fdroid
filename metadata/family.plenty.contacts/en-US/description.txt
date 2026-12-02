@@ -5,6 +5,7 @@ Plenty Contacts gathers the people from every account on your phone into one tid
 * Private contacts: Kept only in the app, never in an account, and shared with Plenty Talk, Phone and Messages on the same phone.
 * Recycle bin: Deleted contacts wait 30 days with their photos, so you can put them back.
 * Groups: Make groups and text or email a whole group at once.
+* Family contacts: The household's contacts from Plenty Connect, in a Family group, kept in step both ways.
 
 Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
 

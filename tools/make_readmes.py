@@ -111,8 +111,11 @@ real thing (SHA-256):
 def features(a):
     out = '## What it does\n\n' + '\n'.join(f'- **{t}**: {d}' for t, d in a['features'])
     if a['slug'] != 'connect':
-        out += ('\n- **Plenty Connect**: sync and back up with your household\'s own server, joined by scanning its QR '
-                'code, over an encrypted link.'
+        out += (('\n- **Plenty Connect**: sync and back up with your household\'s own server, over an encrypted link. '
+                 'Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome '
+                 'back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you '
+                 'change something.') if a['slug'] != 'maps' else ('\n- **Plenty Connect**: sync and back up with your '
+                 'household\'s own server, joined by scanning its QR code, over an encrypted link.')) + (
                 '\n- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.'
                 '\n- **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour '
                 'from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.'
@@ -185,8 +188,8 @@ def write(repo, text, icon_slug):
     print('wrote', repo)
 
 
-VERSIONS = {'talk': '0.5.0', 'phone': '0.5.0', 'messages': '0.5.0', 'contacts': '0.5.0', 'calendar': '0.5.0',
-            'notes': '0.5.0', 'to-do': '0.5.0', 'maps': '0.5.0', 'connect': '0.5.0'}
+VERSIONS = {'talk': '0.6.0', 'phone': '0.6.0', 'messages': '0.6.0', 'contacts': '0.6.0', 'calendar': '0.6.0',
+            'notes': '0.6.0', 'to-do': '0.6.0', 'maps': '0.5.0', 'connect': '0.6.0'}
 
 BUILD = {
     'plenty-talk': '''## Build
