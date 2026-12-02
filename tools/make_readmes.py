@@ -189,7 +189,7 @@ def write(repo, text, icon_slug):
 
 
 VERSIONS = {'talk': '0.6.3', 'phone': '0.6.3', 'messages': '0.6.3', 'contacts': '0.6.3', 'calendar': '0.6.3',
-            'notes': '0.6.3', 'to-do': '0.6.3', 'maps': '0.6.0', 'connect': '0.7.0', 'clock': '0.1.0', 'calculator': '0.1.0',
+            'notes': '0.6.3', 'to-do': '0.6.3', 'maps': '0.6.1', 'connect': '0.7.0', 'clock': '0.1.0', 'calculator': '0.1.0',
             'voice-recorder': '0.1.0'}
 
 BUILD = {

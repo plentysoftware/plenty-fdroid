@@ -150,7 +150,7 @@ ICON_PATHS = {
 
 
 def ver(key):
-    return f'<span data-v="{key}">{VERSIONS[key]}</span>'
+    return f'<span data-v="{key}">{VERSIONS.get(key, '')}</span>'
 
 
 def page(title, desc, body, depth=0, path=''):

@@ -1,6 +1,6 @@
 Plenty Maps is a modern, easy offline maps app, built on CoMaps. Download the area you need once, then search, get directions and navigate with no signal at all. Everything you save stays on your phone.
 
-* Works offline: Search, directions and turn-by-turn voice navigation for driving, walking and cycling.
+* Works offline: Search, directions and turn-by-turn voice navigation for driving, walking and cycling. Downloaded maps can update by themselves on Wi-Fi.
 * Navigation: Lane guidance, speed limits, speed camera alerts, stops along the way and things to avoid.
 * Saved: Big Home and Work buttons, your own lists with colours, and recorded tracks.
 * Android Auto: The map, search, saved places and turn-by-turn on your car's screen (beta).
