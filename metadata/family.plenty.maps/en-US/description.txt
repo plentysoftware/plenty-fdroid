@@ -1,11 +1,11 @@
-Plenty Maps is a modern, easy offline maps app. Download the area you need once, then search, get directions and navigate with no signal at all. Everything you save stays on your phone.
+Plenty Maps is a modern, easy offline maps app, built on CoMaps. Download the area you need once, then search, get directions and navigate with no signal at all. Everything you save stays on your phone.
 
 * Works offline: Search, directions and turn-by-turn voice navigation for driving, walking and cycling.
 * Navigation: Lane guidance, speed limits, speed camera alerts, stops along the way and things to avoid.
-* Saved: Big Home and Work buttons, your own lists with icons and colours, and recorded tracks.
+* Saved: Big Home and Work buttons, your own lists with colours, and recorded tracks.
 * Android Auto: The map, search, saved places and turn-by-turn on your car's screen (beta).
-* Your data: Export exactly what you pick (KML, KMZ, GPX, GeoJSON, CSV or a full backup), and share places by QR code.
-* Fresh maps: New OpenStreetMap data about once a week, downloaded in the background.
+* Share and move: Places as a QR code any phone opens, lists to another Plenty Maps over Wi-Fi, and all your lists in one file, password-protected if you like.
+* Like the family: The same settings, recycle bin and Plenty Connect as the other Plenty apps.
 
 Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
 
