@@ -257,6 +257,27 @@ APPS = [
          ],
          credits=[('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract'), ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android'),
                   ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'), ('Fossify Clock (its timers)', 'https://github.com/FossifyOrg/Clock')]),
+    dict(slug='files', name='Plenty Files', id='family.plenty.files', repo='plenty-files',
+         colour='#8A5A14', category='System', licence='GPL-3.0-only',
+         summary='A private file manager with clouds, a document scanner and PDF editing',
+         tagline='All your files, in one place.',
+         intro='Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, '
+               'your NAS) together in one calm, private file manager. Scan documents, fill in and sign PDFs, edit '
+               'text and Markdown, free up space safely and send files to phones nearby.',
+         features=[
+             ('Browse', 'Categories, favourites, a safe folder, and this phone, SD cards and USB drives with safe eject.'),
+             ('Clouds and your NAS', 'Nextcloud, OpenCloud, ownCloud, Seafile, WebDAV, SMB, SFTP, FTP and S3, with '
+                                     'sign-ins encrypted on the phone. Folders from other apps open too.'),
+             ('Scan', 'Finds the page, straightens it and cleans it up, then saves a PDF or pictures anywhere.'),
+             ('PDFs', 'Read, highlight, draw, add text, fill in forms and sign, then merge, split, reorder, rotate or shrink.'),
+             ('Text and Markdown', 'Open and edit text and Markdown files, and zip files in and out (with passwords).'),
+             ('Clean', 'A storage map and clean-up you check first: nothing goes without you seeing it, and it waits in the '
+                       'recycle bin for 30 days.'),
+             ('Share', 'To phones nearby over Wi-Fi (works with LocalSend), by QR code, or with any app.'),
+         ],
+         credits=[('Fossify File Manager', 'https://github.com/FossifyOrg/File-Manager'), ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'),
+                  ('LocalSend', 'https://localsend.org/'), ('PdfBox-Android', 'https://github.com/TomRoush/PdfBox-Android'),
+                  ('Zip4j', 'https://github.com/srikanth-lingala/zip4j')]),
     dict(slug='maps', name='Plenty Maps', id='family.plenty.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',

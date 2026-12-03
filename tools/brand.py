@@ -172,6 +172,13 @@ def recipes():
             '<rect x="77" y="58" width="5" height="3.5" rx="1.7" fill="#C2401F"/>'
             '<path d="M57 56.5h20v5a7.5 7.5 0 0 1-7.5 7.5h-5a7.5 7.5 0 0 1-7.5-7.5z" fill="#C2401F"/>'
             '</g>')
+def files():
+    return (tile('#8A5A14') + '<path d="M18 34a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="#E7B865"/>'
+            '<g transform="rotate(-8 52 46)"><rect x="30" y="24" width="44" height="44" rx="6" fill="#FFFFFF"/>'
+            '<path d="M38 36h26M38 45h20" stroke="#C9BFAE" stroke-width="4" stroke-linecap="round" fill="none"/></g>'
+            '<g transform="rotate(7 70 44)"><rect x="50" y="22" width="40" height="44" rx="6" fill="#2F7D4A"/>'
+            '<path d="M58 34h22" stroke="#9FD5B3" stroke-width="4" stroke-linecap="round" fill="none"/></g>'
+            '<path d="M14 52a8 8 0 0 1 8-8h76a8 8 0 0 1 8 8l-3 36a8 8 0 0 1-8 8H25a8 8 0 0 1-8-8z" fill="#FCEBC8"/>')
 
 
 def breathe(design, scale=0.9):
@@ -185,4 +192,4 @@ def breathe(design, scale=0.9):
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
-         'recipes': recipes}
+         'recipes': recipes, 'files': files}

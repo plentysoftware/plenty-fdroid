@@ -34,6 +34,7 @@ TARGETS = {
     'clock': ('plenty-clock/app/src/main/res', 'clock_icon_background'),
     'wallet': ('plenty-wallet/app/src/main/res', 'wallet_icon_background'),
     'recipes': ('plenty-recipes/app/src/main/res', 'recipes_icon_background'),
+    'files': ('plenty-files/app/src/main/res', 'files_icon_background'),
 }
 
 # Default colours for each app (top bar = icon tile, accent = the icon's highlight). See PlentyTheme.
@@ -44,6 +45,7 @@ COLOURS = {
     'calculator': ('#B3471D', '#FF8A4C'), 'voice-recorder': ('#8C1D2C', '#FF5A4E'), 'clock': ('#3B4A57', '#FFC23D'),
     'wallet': ('#5C3A21', '#F5B841'),
     'recipes': ('#2E4A2A', '#C2401F'),
+    'files': ('#8A5A14', '#1E6B47'),
 }
 
 H = brand.HANDSET
@@ -89,6 +91,9 @@ MONO = {
                'stroke-width="4" stroke-linejoin="round"/><path d="M61 46c-2.5-2.5 2.5-5 0-8M67 46c-2.5-2.5 2.5-5 0-8M73 46c-2.5-2.5 2.5-5 0-8" '
                'fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><rect x="55" y="51" width="24" height="5" rx="2.5" fill="#FFFFFF"/>'
                '<path d="M57 56.5h20v5a7.5 7.5 0 0 1-7.5 7.5h-5a7.5 7.5 0 0 1-7.5-7.5z" fill="#FFFFFF"/></g>',
+    'files': '<path d="M18 34a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>'
+             '<g transform="rotate(7 70 44)"><rect x="50" y="22" width="40" height="44" rx="6" fill="#FFFFFF"/></g>'
+             '<path d="M14 52a8 8 0 0 1 8-8h76a8 8 0 0 1 8 8l-3 36a8 8 0 0 1-8 8H25a8 8 0 0 1-8-8z" fill="#FFFFFF"/>',
     'connect': brand.connect().split('<g transform=', 1)[1].join(['<g transform=', '']).replace(brand.MINT, '#FFFFFF')
                .replace('<rect x="51" y="51" width="18" height="18" rx="3.5" fill="#FFFFFF"/>', '<rect x="52" y="52" width="16" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>')
                .replace(f'stroke="{brand.NAVY}"', 'stroke="#FFFFFF"'),
