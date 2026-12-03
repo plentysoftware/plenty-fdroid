@@ -237,6 +237,26 @@ APPS = [
                   ('LRCLIB', 'https://lrclib.net/'), ('MusicBrainz', 'https://musicbrainz.org/')],
          extra_note='Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. '
                     'Lyrics come from LRCLIB and new releases from MusicBrainz.'),
+    dict(slug='recipes', name='Plenty Recipes', id='family.plenty.recipes', repo='plenty-recipes',
+         colour='#2E4A2A', category='Science & Education', licence='GPL-3.0-only',
+         summary='Recipes, meal plans and cooking timers, from links, scans or your own',
+         tagline='What\'s for dinner, sorted.',
+         intro='Plenty Recipes keeps the family\'s recipes in one place: saved from a link, scanned from a cookbook, pasted '
+               'from a message or written yourself. Find something by what\'s in the fridge, the time you have or how much '
+               'effort you feel like, plan the week\'s meals, and cook with timers that ring like an alarm. It can share '
+               'everything with your household through your own Plenty Connect server.',
+         features=[
+             ('From a link', 'Share a recipe page from your browser (or paste the link) and it\'s saved with its photo, ingredients and steps.'),
+             ('Scan a cookbook', 'Photograph page after page, or bring in a PDF: every recipe is read on the phone and split out on its own, with its page kept beside it.'),
+             ('A real editor', 'Tidy boxes or one page of plain text, highlighted lines the scan wasn\'t sure of, fractions, °F to °C and cups to grams.'),
+             ('Find', 'By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, and by effort.'),
+             ('Cook', 'Step by step, big and clear, with a timer button on every step that has a time in it. Timers ring through silent and Do Not Disturb.'),
+             ('Meal plan', 'The week at a glance, shared with the household, and the week\'s shopping list added up.'),
+             ('Books', 'Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, Paprika and Tandoor imports.'),
+             ('Household sharing', 'Recipes and the plan on your household server: private, the whole household, or just some people, each able to edit or only view.'),
+         ],
+         credits=[('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract'), ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android'),
+                  ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'), ('Fossify Clock (its timers)', 'https://github.com/FossifyOrg/Clock')]),
     dict(slug='maps', name='Plenty Maps', id='family.plenty.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',

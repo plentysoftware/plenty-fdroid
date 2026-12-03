@@ -159,6 +159,21 @@ def music():
     return tile('#1D4ED8') + f'<g transform="scale({120 / 108:.5f})">{inner}</g>'
 
 
+def recipes():
+    """An open cookbook with a steaming pot on its page (drawn at 100 units, scaled to the 120 tile)."""
+    return (tile('#2E4A2A') + '<g transform="scale(1.2)">'
+            '<path d="M16 32q17-7 34 2v42q-17-8-34-2z" fill="#F3E9D2"/>'
+            '<path d="M84 32q-17-7-34 2v42q17-8 34-2z" fill="#FFFFFF"/>'
+            '<path d="M23 44h20M23 51h20M23 58h14" fill="none" stroke="#B9AF95" stroke-width="3" stroke-linecap="round"/>'
+            '<path d="M61 47c-2.5-2.5 2.5-5 0-8M67 47c-2.5-2.5 2.5-5 0-8M73 47c-2.5-2.5 2.5-5 0-8" fill="none" stroke="#5E9A4E" stroke-width="2.4" stroke-linecap="round"/>'
+            '<rect x="64.5" y="49" width="5" height="3.5" rx="1.5" fill="#9A3016"/>'
+            '<rect x="55" y="52" width="24" height="4.5" rx="2.2" fill="#E8704C"/>'
+            '<rect x="52" y="58" width="5" height="3.5" rx="1.7" fill="#C2401F"/>'
+            '<rect x="77" y="58" width="5" height="3.5" rx="1.7" fill="#C2401F"/>'
+            '<path d="M57 56.5h20v5a7.5 7.5 0 0 1-7.5 7.5h-5a7.5 7.5 0 0 1-7.5-7.5z" fill="#C2401F"/>'
+            '</g>')
+
+
 def breathe(design, scale=0.9):
     """An app icon with a little more room round its picture, so nothing touches the tile's edge."""
     m = __import__('re').match(r'(<rect width="120" height="120" rx="30" fill="#[0-9A-Fa-f]{6}"/>)(.*)', design, __import__('re').S)
@@ -169,4 +184,5 @@ def breathe(design, scale=0.9):
 
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
-         'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music}
+         'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
+         'recipes': recipes}

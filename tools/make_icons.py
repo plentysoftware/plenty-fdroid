@@ -33,6 +33,7 @@ TARGETS = {
     'voice-recorder': ('plenty-voice-recorder/app/src/main/res', 'recorder_icon_background'),
     'clock': ('plenty-clock/app/src/main/res', 'clock_icon_background'),
     'wallet': ('plenty-wallet/app/src/main/res', 'wallet_icon_background'),
+    'recipes': ('plenty-recipes/app/src/main/res', 'recipes_icon_background'),
 }
 
 # Default colours for each app (top bar = icon tile, accent = the icon's highlight). See PlentyTheme.
@@ -42,6 +43,7 @@ COLOURS = {
     'to-do': ('#2A2823', '#F5C842'), 'connect': ('#0F1F3A', '#3DDC97'),
     'calculator': ('#B3471D', '#FF8A4C'), 'voice-recorder': ('#8C1D2C', '#FF5A4E'), 'clock': ('#3B4A57', '#FFC23D'),
     'wallet': ('#5C3A21', '#F5B841'),
+    'recipes': ('#2E4A2A', '#C2401F'),
 }
 
 H = brand.HANDSET
@@ -83,6 +85,10 @@ MONO = {
               '<g transform="rotate(12 72 36)"><rect x="48" y="20" width="48" height="32" rx="7" fill="#FFFFFF"/></g>'
               '<rect x="20" y="42" width="80" height="56" rx="14" fill="none" stroke="#FFFFFF" stroke-width="6"/>'
               '<rect x="68" y="60" width="36" height="22" rx="11" fill="#FFFFFF"/>',
+    'recipes': '<g transform="scale(1.2)"><path d="M16 32q17-7 34 2v42q-17-8-34-2zM84 32q-17-7-34 2v42q17-8 34-2z" fill="none" stroke="#FFFFFF" '
+               'stroke-width="4" stroke-linejoin="round"/><path d="M61 46c-2.5-2.5 2.5-5 0-8M67 46c-2.5-2.5 2.5-5 0-8M73 46c-2.5-2.5 2.5-5 0-8" '
+               'fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><rect x="55" y="51" width="24" height="5" rx="2.5" fill="#FFFFFF"/>'
+               '<path d="M57 56.5h20v5a7.5 7.5 0 0 1-7.5 7.5h-5a7.5 7.5 0 0 1-7.5-7.5z" fill="#FFFFFF"/></g>',
     'connect': brand.connect().split('<g transform=', 1)[1].join(['<g transform=', '']).replace(brand.MINT, '#FFFFFF')
                .replace('<rect x="51" y="51" width="18" height="18" rx="3.5" fill="#FFFFFF"/>', '<rect x="52" y="52" width="16" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>')
                .replace(f'stroke="{brand.NAVY}"', 'stroke="#FFFFFF"'),
