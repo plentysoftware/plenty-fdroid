@@ -12,15 +12,15 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import brand  # noqa: E402
-from apps import APPS, CONNECT, COMMONS, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
+from apps import APPS, CONNECT, COMMONS, obtainium, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPS_ICON = os.path.join(ROOT, 'brand', 'icons', 'maps.svg')   # Declan's original Plenty Maps icon, kept as is
 ADD_LINK = f'{REPO_URL}?fingerprint={REPO_FP}'
 FDROID_LINK = f'fdroidrepos://{REPO_URL.split("://")[1]}?fingerprint={REPO_FP}'
-VERSIONS = {'family.plenty.talk': '0.2.0', 'family.plenty.phone': '0.2.0', 'family.plenty.messages': '0.2.0',
-            'family.plenty.contacts': '0.2.0', 'family.plenty.calendar': '0.2.0', 'family.plenty.notes': '0.2.0',
-            'family.plenty.todo': '0.2.0', 'family.plenty.maps': '0.2.1', 'connect': '0.2.1'}
+VERSIONS = {'org.plentysoftware.talk': '0.2.0', 'org.plentysoftware.phone': '0.2.0', 'org.plentysoftware.messages': '0.2.0',
+            'org.plentysoftware.contacts': '0.2.0', 'org.plentysoftware.calendar': '0.2.0', 'org.plentysoftware.notes': '0.2.0',
+            'org.plentysoftware.todo': '0.2.0', 'org.plentysoftware.maps': '0.2.1', 'connect': '0.2.1'}
 e = html.escape
 
 
@@ -108,7 +108,7 @@ def fdroid_description(a):
 
 
 # The Plenty Connect phone app, in the F-Droid repo like the others (the server itself is a Docker image).
-CONNECT_APP = dict(CONNECT, id='family.plenty.connect', category='Connectivity', licence='GPL-3.0-only', credits=[COMMONS],
+CONNECT_APP = dict(CONNECT, id='org.plentysoftware.connect', category='Connectivity', licence='GPL-3.0-only', credits=[COMMONS],
                    summary='Join every Plenty app to your household server, and run it',
                    intro='The phone side of Plenty Connect, your household\'s own server. Join it once and every '
                          'Plenty app on the phone joins with it. Admins can run the whole server from here, and sign '
@@ -190,8 +190,8 @@ def page(title, desc, body, depth=0, path=''):
 '''
 
 
-def install_block(name='the apps', repo=None):
-    obt = f'https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{repo}' if repo else None
+def install_block(name='the apps', repo=None, app=None):
+    obt = obtainium(app) if app else (f'https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{repo}' if repo else None)
     obt_li = (f'<li><h3>Obtainium</h3><p>Updates straight from GitHub.</p><a class="btn ghost" href="{obt}">Add to Obtainium</a></li>'
               if obt else '<li><h3>Obtainium</h3><p>Add any app\'s GitHub page, for example <code>' + GH +
               '/plenty-talk</code>.</p></li>')
@@ -215,7 +215,7 @@ def get_buttons(a):
             'alt="Get it on F-Droid from the Plenty Apps repo"></a>'
             f'<a href="{GH}/{a["repo"]}/releases/latest"><img src="../brand/badges/download-apk.svg" height="54" '
             'alt="Download the APK from GitHub"></a>'
-            f'<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{a["repo"]}">'
+            f'<a href="{obtainium(a)}">'
             '<img src="../brand/badges/obtainium.png" class="obt" height="70" alt="Get it on Obtainium"></a></div>')
 
 
@@ -297,7 +297,7 @@ def make_app_page(a, connect=False):
 <p>Plenty Connect runs in Docker. Add this to Dockge, Portainer or a <code>compose.yaml</code> and start it:</p>
 <pre><code>services:
   plenty-connect:
-    image: ghcr.io/d-plenty/plenty-connect:latest
+    image: ghcr.io/plentysoftware/plenty-connect:latest
     restart: unless-stopped
     ports:
       - "8787:8787"
@@ -308,7 +308,7 @@ def make_app_page(a, connect=False):
 <p>Open <code>http://your-server:8787</code>, set up your household and passphrase, then scan the QR code from any Plenty app (Settings, Plenty Connect). Keep <code>data/keys.json</code> safe: without it the data can't be read.</p>
 <p>To update, pull the newest image and restart it (in Dockge: Update).</p>'''
     else:
-        get = '<h2>Install</h2>' + install_block(a['name'], a['repo'])
+        get = '<h2>Install</h2>' + install_block(a['name'], a['repo'], a)
     extra = f'<p class="note">{e(a["extra_note"])}</p>' if a.get('extra_note') else ''
     body = f'''<section class="app-hero" style="--app:{a["colour"]}"><div class="wrap app-hero-in">
   {icon_svg(a.get("icon_file", a["slug"]), 132)}

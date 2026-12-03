@@ -1,0 +1,14 @@
+Plenty Calculator is a clean, simple calculator. Tap Scientific, or turn your phone on its side, for the scientific keys. It has no internet access at all.
+
+* Answers as you type: See the answer before you press equals.
+* Scientific: Trig in degrees or radians, powers, roots, logs, factorials, π and e.
+* Sideways: Turn your phone on its side and every key shows at once.
+* History: Your past sums, ready to use again or copy.
+* Percentages done properly: 200 + 10% is 220.
+* Offline for good: No internet permission at all.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/

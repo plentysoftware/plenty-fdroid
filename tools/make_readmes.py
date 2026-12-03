@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from apps import APPS, CONNECT, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
+from apps import APPS, CONNECT, obtainium, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BRAND = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'brand')
@@ -34,7 +34,7 @@ OBTAINIUM_BADGE = 'https://raw.githubusercontent.com/ImranR98/Obtainium/main/ass
 def shields(a):
     repo = a['repo']
     return (f'<a href="{GH}/{repo}/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/'
-            f'd-plenty/{repo}?include_prereleases&label=testing&color=ffcd00"></a>\n'
+            f'plentysoftware/{repo}?include_prereleases&label=testing&color=ffcd00"></a>\n'
             '  <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">\n'
             '  <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">\n'
             '  <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">')
@@ -46,7 +46,7 @@ def buttons(a):
     return f'''<p align="center">
   <a href="{GH}/{a["repo"]}/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
   <a href="{SITE}/{a["slug"]}/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{a["repo"]}"><img alt="Get it on Obtainium" src="{OBTAINIUM_BADGE}" height="62"></a>
+  <a href="{obtainium(a)}"><img alt="Get it on Obtainium" src="{OBTAINIUM_BADGE}" height="62"></a>
 </p>
 '''
 
@@ -87,7 +87,7 @@ def header(a, icon_path='docs/icon.svg'):
 
 
 def install(a):
-    obt = f'https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{a["repo"]}'
+    obt = obtainium(a)
     return f'''## Install
 
 | | |
@@ -195,13 +195,12 @@ VERSIONS = {'talk': '0.7.1', 'phone': '0.7.1', 'messages': '0.7.1', 'contacts': 
 BUILD = {
     'plenty-talk': '''## Build
 
-One codebase makes four apps: Plenty Talk, [Plenty Phone](https://github.com/d-plenty/plenty-phone),
-[Plenty Messages](https://github.com/d-plenty/plenty-messages) and [Plenty Contacts](https://github.com/d-plenty/plenty-contacts)
-(the `talk`, `phone`, `messages` and `contacts` flavours). Raising a version in `gradle.properties` on `main` makes that
-app's release.
+One codebase makes four apps: Plenty Talk, [Plenty Phone](https://apps.plentysoftware.org/phone/), [Plenty Messages](https://apps.plentysoftware.org/messages/) and
+[Plenty Contacts](https://apps.plentysoftware.org/contacts/) (the `talk`, `phone`, `messages` and `contacts` flavours). Every release here carries
+all four APKs. Raising `VERSION_NAME` in `gradle.properties` on `main` makes a release.
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-talk
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-talk
 cd plenty-talk
 ./gradlew :app:assembleFossTalkDebug
 ```
@@ -209,7 +208,7 @@ cd plenty-talk
     'plenty-calendar': '''## Build
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-calendar
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-calendar
 cd plenty-calendar
 ./gradlew :app:assembleFossDebug
 ```
@@ -217,7 +216,7 @@ cd plenty-calendar
     'plenty-notes': '''## Build
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-notes
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-notes
 cd plenty-notes
 ./gradlew :app:assembleFossDebug
 ```
@@ -225,7 +224,7 @@ cd plenty-notes
     'plenty-clock': '''## Build
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-clock
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-clock
 cd plenty-clock
 ./gradlew :app:assembleFossDebug
 ```
@@ -233,7 +232,7 @@ cd plenty-clock
     'plenty-calculator': '''## Build
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-calculator
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-calculator
 cd plenty-calculator
 ./gradlew :app:assembleFossDebug
 ```
@@ -241,7 +240,7 @@ cd plenty-calculator
     'plenty-voice-recorder': '''## Build
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-voice-recorder
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-voice-recorder
 cd plenty-voice-recorder
 ./gradlew :app:assembleFossDebug
 ```
@@ -249,7 +248,7 @@ cd plenty-voice-recorder
     'plenty-recipes': '''## Build
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-recipes
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-recipes
 cd plenty-recipes
 ./gradlew :app:assembleFossDebug
 ```
@@ -257,7 +256,7 @@ cd plenty-recipes
     'plenty-wallet': '''## Build
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-wallet
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-wallet
 cd plenty-wallet
 ./gradlew :app:assembleFossDebug
 ```
@@ -265,7 +264,7 @@ cd plenty-wallet
     'plenty-music': '''## Build
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-music
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-music
 cd plenty-music
 ./gradlew :app:assembleFossDebug
 ```
@@ -273,7 +272,7 @@ cd plenty-music
     'plenty-to-do': '''## Build
 
 ```
-git clone --recurse-submodules https://github.com/d-plenty/plenty-to-do
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-to-do
 cd plenty-to-do
 ./gradlew :app:assembleFossDebug
 ```
@@ -282,7 +281,7 @@ cd plenty-to-do
 
 
 def app_readme(a):
-    v = VERSIONS[a['slug']]
+    v = VERSIONS.get(a['slug'], '')
     shared = ''
     if a.get('source'):
         shared = (f'{a["name"]} is built from the same code as [Plenty Talk]({GH}/plenty-talk) (its '
@@ -302,6 +301,10 @@ def app_readme(a):
 
 def main():
     for a in APPS:
+        if a.get('source'):
+            continue    # Phone, Messages and Contacts are released from plenty-talk; their old repos are archived
+        if a['slug'] == 'files':
+            continue    # Plenty Files keeps its own longer README (every feature and every library it uses)
         if a['slug'] == 'maps':
             continue    # Plenty Maps keeps its own longer README; make_maps() only refreshes its header and install
         write(a['repo'], app_readme(a), a['slug'])
@@ -316,7 +319,7 @@ Plenty Connect runs in Docker. Add this to Dockge, Portainer or a `compose.yaml`
 ```yaml
 services:
   plenty-connect:
-    image: ghcr.io/d-plenty/plenty-connect:latest
+    image: ghcr.io/plentysoftware/plenty-connect:latest
     restart: unless-stopped
     ports:
       - "8787:8787"
@@ -330,8 +333,8 @@ Open `http://<your server>:8787`. The first time, it asks for the **setup code**
 open the container's log and look for "setup code"; or set `PLENTY_SETUP_CODE`), so nobody else can claim your
 server first. Then set up your household and your own passphrase (you're the first admin).
 
-On each phone, install the **Plenty Connect app** (from the [Plenty F-Droid repo](https://d-plenty.github.io/plenty-fdroid/) or the
-[releases](https://github.com/d-plenty/plenty-connect/releases) marked "Android app"), scan the QR code from the web
+On each phone, install the **Plenty Connect app** (from the [Plenty F-Droid repo](https://apps.plentysoftware.org/) or the
+[releases](https://github.com/plentysoftware/plenty-connect/releases) marked "Android app"), scan the QR code from the web
 page's **Add a phone**, then tap **Join all my apps**: every Plenty app on the phone joins as you, no more scanning.
 You can still join one app on its own from its Settings → Plenty Connect.
 
@@ -359,7 +362,7 @@ and paste the line it prints there.
 ```yaml
 services:
   plenty-connect:
-    image: ghcr.io/d-plenty/plenty-connect:latest
+    image: ghcr.io/plentysoftware/plenty-connect:latest
     container_name: plenty-connect
     restart: unless-stopped
     ports:
@@ -433,7 +436,7 @@ The phone app is in [`android/`](android) and builds like the other Plenty apps 
 
 ## Credits
 
-Parts of the sync, address and file handling come from [Restock server](https://github.com/d-plenty/restock-server).
+Parts of the sync, address and file handling come from [Restock server](https://github.com/plentysoftware/restock-server).
 ''',
         footer('connect'), '## Licence\n\nGPL-3.0. See [LICENSE](LICENSE).\n']), 'connect')
     write('plenty-apps', f'''<p align="center"><img src="docs/icon.svg" width="112" height="112" alt="Plenty Apps logo"></p>
@@ -475,7 +478,7 @@ includeBuild("plenty-apps") {{
 ## Credits
 
 Built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0), the shared library of the Fossify apps.
-Fossify's code keeps its own package names (`org.fossify.commons`) and credits; the Plenty parts are in `family.plenty`.
+Fossify's code keeps its own package names (`org.fossify.commons`) and credits; the Plenty parts are in `org.plentysoftware`.
 Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
 
 {footer(None)}

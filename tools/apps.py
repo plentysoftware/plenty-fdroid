@@ -1,16 +1,16 @@
 """Everything the website, the F-Droid repo and the READMEs say about each Plenty app. Change it here once."""
 
-REPO_URL = 'https://d-plenty.github.io/plenty-fdroid/repo'
+REPO_URL = 'https://apps.plentysoftware.org/repo'
 REPO_FP = 'DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87'
 REPO_FP_COLONS = ':'.join(REPO_FP[i:i + 2] for i in range(0, len(REPO_FP), 2))
 APP_FP = '1A:5E:1A:45:D5:A3:11:F2:80:6E:65:D2:73:CE:D9:68:AE:A7:37:F7:D7:0C:9C:5C:8E:B4:BF:E6:2A:45:D8:3B'
-SITE = 'https://d-plenty.github.io/plenty-fdroid'
-GH = 'https://github.com/d-plenty'
+SITE = 'https://apps.plentysoftware.org'
+GH = 'https://github.com/plentysoftware'
 
 FOSSIFY = 'the Fossify team and everyone who worked on Simple Mobile Tools before them'
 
 APPS = [
-    dict(slug='talk', name='Plenty Talk', id='family.plenty.talk', repo='plenty-talk', colour='#13233F',
+    dict(slug='talk', name='Plenty Talk', id='org.plentysoftware.talk', repo='plenty-talk', apk='plenty-talk', colour='#13233F',
          category='Phone & SMS', licence='GPL-3.0-only',
          summary='Calls, texts and contacts in one private app',
          tagline='Calls, texts and contacts in one app.',
@@ -33,7 +33,7 @@ APPS = [
                   ('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
                   ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
          default_app=True),
-    dict(slug='phone', name='Plenty Phone', id='family.plenty.phone', repo='plenty-phone', colour='#0E4A4A',
+    dict(slug='phone', name='Plenty Phone', id='org.plentysoftware.phone', repo='plenty-talk', apk='plenty-phone', colour='#0E4A4A',
          category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
          summary='A private phone app for calls and contacts',
          tagline='Your calls and contacts, simply.',
@@ -49,7 +49,7 @@ APPS = [
          credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
                   ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
          default_app=True),
-    dict(slug='messages', name='Plenty Messages', id='family.plenty.messages', repo='plenty-messages',
+    dict(slug='messages', name='Plenty Messages', id='org.plentysoftware.messages', repo='plenty-talk', apk='plenty-messages',
          colour='#1E4FB3', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
          summary='Private texting for SMS and picture messages',
          tagline='Texts and picture messages, kept private.',
@@ -63,7 +63,7 @@ APPS = [
          credits=[('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
                   ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
          default_app=True),
-    dict(slug='contacts', name='Plenty Contacts', id='family.plenty.contacts', repo='plenty-contacts',
+    dict(slug='contacts', name='Plenty Contacts', id='org.plentysoftware.contacts', repo='plenty-talk', apk='plenty-contacts',
          colour='#C0265E', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
          summary='Every contact from every account in one place',
          tagline='Everyone you know, in one place.',
@@ -79,7 +79,7 @@ APPS = [
              ('Family contacts', 'The household\'s contacts from Plenty Connect, in a Family group, kept in step both ways.'),
          ],
          credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')]),
-    dict(slug='calendar', name='Plenty Calendar', id='family.plenty.calendar', repo='plenty-calendar',
+    dict(slug='calendar', name='Plenty Calendar', id='org.plentysoftware.calendar', repo='plenty-calendar',
          colour='#2E2A6B', category='Time', licence='GPL-3.0-only',
          summary='All your calendars in one place, kept private',
          tagline='All your calendars, in one place.',
@@ -103,7 +103,7 @@ APPS = [
              ('Import and export', 'Standard .ics files, to move calendars in or out, password-protected if you like.'),
          ],
          credits=[('Fossify Calendar', 'https://github.com/FossifyOrg/Calendar')]),
-    dict(slug='notes', name='Plenty Notes', id='family.plenty.notes', repo='plenty-notes', colour='#3D1F5C',
+    dict(slug='notes', name='Plenty Notes', id='org.plentysoftware.notes', repo='plenty-notes', colour='#3D1F5C',
          category='Writing', licence='GPL-3.0-only',
          summary='Notes that are just Markdown files you own',
          tagline='Notes that are just files.',
@@ -121,7 +121,7 @@ APPS = [
                               'change it or only read it) through Plenty Connect, or keep it on this phone only.'),
          ],
          credits=[('ideas from Joplin and FUTO Notes (the code is new)', 'https://joplinapp.org/')]),
-    dict(slug='to-do', name='Plenty To Do', id='family.plenty.todo', repo='plenty-to-do', colour='#2A2823',
+    dict(slug='to-do', name='Plenty To Do', id='org.plentysoftware.todo', repo='plenty-to-do', colour='#2A2823',
          category='Time', licence='GPL-3.0-only',
          summary='To-do and shopping lists that stay on your phone',
          tagline='To-do lists that stay on your phone.',
@@ -139,7 +139,7 @@ APPS = [
              ('Home Assistant', 'Keep lists in step with Home Assistant to-do lists through Plenty Connect.'),
          ],
          credits=[]),
-    dict(slug='clock', name='Plenty Clock', id='family.plenty.clock', repo='plenty-clock', colour='#3B4A57',
+    dict(slug='clock', name='Plenty Clock', id='org.plentysoftware.clock', repo='plenty-clock', colour='#3B4A57',
          category='Time', licence='GPL-3.0-only',
          summary='Alarms, timers, a stopwatch and world clocks',
          tagline='Wake up on time, with no tracking.',
@@ -154,7 +154,7 @@ APPS = [
              ('Plenty Connect', 'Alarms, timers and cities saved to your household server.'),
          ],
          credits=[]),
-    dict(slug='calculator', name='Plenty Calculator', id='family.plenty.calculator', repo='plenty-calculator',
+    dict(slug='calculator', name='Plenty Calculator', id='org.plentysoftware.calculator', repo='plenty-calculator',
          colour='#B3471D', category='Science & Education', licence='GPL-3.0-only',
          summary='A simple calculator, with scientific keys when you need them',
          tagline='Sums, simply.',
@@ -169,7 +169,7 @@ APPS = [
              ('Offline for good', 'No internet permission at all.'),
          ],
          credits=[]),
-    dict(slug='voice-recorder', name='Plenty Voice Recorder', id='family.plenty.recorder', repo='plenty-voice-recorder',
+    dict(slug='voice-recorder', name='Plenty Voice Recorder', id='org.plentysoftware.recorder', repo='plenty-voice-recorder',
          colour='#8C1D2C', category='Multimedia', licence='GPL-3.0-only',
          summary='Record voice notes and keep them on your own server',
          tagline='Say it once, keep it.',
@@ -185,7 +185,7 @@ APPS = [
                                 'some people if you like, or kept on this phone only.'),
          ],
          credits=[]),
-    dict(slug='wallet', name='Plenty Wallet', id='family.plenty.wallet', repo='plenty-wallet',
+    dict(slug='wallet', name='Plenty Wallet', id='org.plentysoftware.wallet', repo='plenty-wallet',
          colour='#5C3A21', category='Money', licence='GPL-3.0-only',
          summary='Loyalty cards, passes, tickets and ID cards in one wallet',
          tagline='Every card, one wallet.',
@@ -203,7 +203,7 @@ APPS = [
          ],
          credits=[('Catima', 'https://catima.app/'), ('FossWallet', 'https://github.com/SeineEloquenz/fosswallet'),
                   ('ZXing', 'https://github.com/zxing/zxing')]),
-    dict(slug='music', name='Plenty Music', id='family.plenty.music', repo='plenty-music',
+    dict(slug='music', name='Plenty Music', id='org.plentysoftware.music', repo='plenty-music',
          colour='#1D4ED8', category='Multimedia', licence='GPL-3.0-only',
          summary='Your own music from Jellyfin, Emby, Navidrome or this phone',
          tagline='Your music, your server.',
@@ -237,7 +237,7 @@ APPS = [
                   ('LRCLIB', 'https://lrclib.net/'), ('MusicBrainz', 'https://musicbrainz.org/')],
          extra_note='Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. '
                     'Lyrics come from LRCLIB and new releases from MusicBrainz.'),
-    dict(slug='recipes', name='Plenty Recipes', id='family.plenty.recipes', repo='plenty-recipes',
+    dict(slug='recipes', name='Plenty Recipes', id='org.plentysoftware.recipes', repo='plenty-recipes',
          colour='#2E4A2A', category='Science & Education', licence='GPL-3.0-only',
          summary='Recipes, meal plans and cooking timers, from links, scans or your own',
          tagline='What\'s for dinner, sorted.',
@@ -257,7 +257,7 @@ APPS = [
          ],
          credits=[('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract'), ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android'),
                   ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'), ('Fossify Clock (its timers)', 'https://github.com/FossifyOrg/Clock')]),
-    dict(slug='files', name='Plenty Files', id='family.plenty.files', repo='plenty-files',
+    dict(slug='files', name='Plenty Files', id='org.plentysoftware.files', repo='plenty-files',
          colour='#8A5A14', category='System', licence='GPL-3.0-only',
          summary='A private file manager with clouds, a document scanner and PDF editing',
          tagline='All your files, in one place.',
@@ -278,7 +278,7 @@ APPS = [
          credits=[('Fossify File Manager', 'https://github.com/FossifyOrg/File-Manager'), ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'),
                   ('LocalSend', 'https://localsend.org/'), ('PdfBox-Android', 'https://github.com/TomRoush/PdfBox-Android'),
                   ('Zip4j', 'https://github.com/srikanth-lingala/zip4j')]),
-    dict(slug='maps', name='Plenty Maps', id='family.plenty.maps', repo='plenty-maps', colour='#37653F',
+    dict(slug='maps', name='Plenty Maps', id='org.plentysoftware.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',
          tagline='Plenty to explore.',
@@ -363,3 +363,15 @@ for _a in APPS:
     _c = list(_a.get('credits') or [])
     if not any('fossify' in u.lower() for _, u in _c):
         _a['credits'] = _c + [COMMONS]
+
+
+def obtainium(a):
+    """An Obtainium link for the app. Talk, Phone, Messages and Contacts share one GitHub repo (each release carries all
+    four), so theirs says which APK to pick."""
+    import json
+    import urllib.parse
+    if not a.get('apk'):
+        return f'https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{a["repo"]}'
+    app = {'id': a['id'], 'url': f'{GH}/{a["repo"]}', 'author': 'Plenty Software', 'name': a['name'],
+           'additionalSettings': json.dumps({'apkFilterRegEx': '^' + a['apk'] + '-'})}
+    return 'https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/' + urllib.parse.quote(json.dumps(app, separators=(',', ':')), safe='')

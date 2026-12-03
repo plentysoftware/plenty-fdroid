@@ -8,7 +8,7 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~')
 REPORT = '''## Reporting a problem
 
 Found a way to get at someone's data, or anything else that weakens the promises below? Please tell us privately
-first: open a [security advisory](https://github.com/d-plenty/{repo}/security/advisories/new) on this repo
+first: open a [security advisory](https://github.com/plentysoftware/{repo}/security/advisories/new) on this repo
 (only the maintainers can see it). Say what you found and how to repeat it. You'll get an answer within a week,
 and credit in the release notes if you'd like it.
 
@@ -93,9 +93,6 @@ See [docs/configuration.md](docs/configuration.md) for a hardened compose file.
 
 APPS = {
     'plenty-talk': ('Plenty Talk', 'Plenty Talk, Phone, Messages and Contacts are built from this one codebase.'),
-    'plenty-phone': ('Plenty Phone', 'Plenty Phone is built from [plenty-talk](https://github.com/d-plenty/plenty-talk).'),
-    'plenty-messages': ('Plenty Messages', 'Plenty Messages is built from [plenty-talk](https://github.com/d-plenty/plenty-talk).'),
-    'plenty-contacts': ('Plenty Contacts', 'Plenty Contacts is built from [plenty-talk](https://github.com/d-plenty/plenty-talk).'),
     'plenty-calendar': ('Plenty Calendar', 'Calendar links (like ICSx⁵) are fetched over https only (or http to your own network), redirects to http are refused, and each calendar is limited to 5 MB.'),
     'plenty-notes': ('Plenty Notes', 'Notes are plain files in the folder you choose: if that folder syncs somewhere (Nextcloud, Syncthing), the notes go there too, as you chose.'),
     'plenty-to-do': ('Plenty To Do', 'Home Assistant tokens are kept only in the app\'s private storage and never go into settings files.'),

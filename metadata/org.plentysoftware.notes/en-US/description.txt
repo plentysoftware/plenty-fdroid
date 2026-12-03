@@ -1,0 +1,15 @@
+Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or computer can open it, today and in twenty years.
+
+* Three tabs: Notes, Folders and Tags, in a coloured bar at the bottom.
+* Your folder: Pick any folder, including a Nextcloud, Syncthing or Dropbox folder, or keep notes inside the app.
+* Organise: Folders, pins and #tags, with search across titles, text and tags.
+* Write: A formatting row for headings, bold, lists, checkboxes, quotes and links, and a formatted view.
+* Trash: Deleted notes wait in the trash, so you can put them back.
+* History: With Plenty Connect, old versions of every note are kept for 30 days.
+* Shared notes: Share a folder or a single note with the household or just some people (each can change it or only read it) through Plenty Connect, or keep it on this phone only.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on ideas from Joplin and FUTO Notes (the code is new) and Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/

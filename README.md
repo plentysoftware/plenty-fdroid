@@ -1,17 +1,17 @@
 <p align="center"><img src="brand/plenty-apps-icon.svg" width="120" height="120" alt="Plenty Apps logo"></p>
 <h1 align="center">Plenty Apps</h1>
 <p align="center"><b>Apps that stay yours.</b></p>
-<p align="center">The website and F-Droid repo for every Plenty app: <a href="https://d-plenty.github.io/plenty-fdroid/">d-plenty.github.io/plenty-fdroid</a></p>
+<p align="center">The website and F-Droid repo for every Plenty app: <a href="https://apps.plentysoftware.org/">apps.plentysoftware.org</a></p>
 
 ---
 
 ## Add the repo to F-Droid
 
-On your phone, open **[d-plenty.github.io/plenty-fdroid](https://d-plenty.github.io/plenty-fdroid/#install)** and tap
+On your phone, open **[apps.plentysoftware.org](https://apps.plentysoftware.org/#install)** and tap
 **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste:
 
 ```
-https://d-plenty.github.io/plenty-fdroid/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
+https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
 ```
 
 Repo signing key (SHA-256): `DA:44:D6:58:27:E4:71:D6:0B:62:37:02:1C:0D:F3:62:D2:08:F9:90:46:6E:1C:71:A3:60:FD:CD:46:9E:2A:87`
@@ -21,15 +21,15 @@ GitHub give you exactly the same app. Restock and the Pilates apps have their ow
 
 | | App | |
 |---|---|---|
-| <img src="brand/icons/talk.svg" width="40" alt=""> | [Plenty Talk](https://d-plenty.github.io/plenty-fdroid/talk/) | Calls, texts and contacts in one app. |
-| <img src="brand/icons/phone.svg" width="40" alt=""> | [Plenty Phone](https://d-plenty.github.io/plenty-fdroid/phone/) | Your calls and contacts, simply. |
-| <img src="brand/icons/messages.svg" width="40" alt=""> | [Plenty Messages](https://d-plenty.github.io/plenty-fdroid/messages/) | Texts and picture messages, kept private. |
-| <img src="brand/icons/contacts.svg" width="40" alt=""> | [Plenty Contacts](https://d-plenty.github.io/plenty-fdroid/contacts/) | Everyone you know, in one place. |
-| <img src="brand/icons/calendar.svg" width="40" alt=""> | [Plenty Calendar](https://d-plenty.github.io/plenty-fdroid/calendar/) | All your calendars, in one place. |
-| <img src="brand/icons/notes.svg" width="40" alt=""> | [Plenty Notes](https://d-plenty.github.io/plenty-fdroid/notes/) | Notes that are just files. |
-| <img src="brand/icons/to-do.svg" width="40" alt=""> | [Plenty To Do](https://d-plenty.github.io/plenty-fdroid/to-do/) | To-do lists that stay on your phone. |
-| <img src="brand/icons/maps.svg" width="40" alt=""> | [Plenty Maps](https://d-plenty.github.io/plenty-fdroid/maps/) | Plenty to explore. |
-| <img src="brand/icons/connect.svg" width="40" alt=""> | [Plenty Connect](https://d-plenty.github.io/plenty-fdroid/connect/) | The household server they can all sync with (optional). |
+| <img src="brand/icons/talk.svg" width="40" alt=""> | [Plenty Talk](https://apps.plentysoftware.org/talk/) | Calls, texts and contacts in one app. |
+| <img src="brand/icons/phone.svg" width="40" alt=""> | [Plenty Phone](https://apps.plentysoftware.org/phone/) | Your calls and contacts, simply. |
+| <img src="brand/icons/messages.svg" width="40" alt=""> | [Plenty Messages](https://apps.plentysoftware.org/messages/) | Texts and picture messages, kept private. |
+| <img src="brand/icons/contacts.svg" width="40" alt=""> | [Plenty Contacts](https://apps.plentysoftware.org/contacts/) | Everyone you know, in one place. |
+| <img src="brand/icons/calendar.svg" width="40" alt=""> | [Plenty Calendar](https://apps.plentysoftware.org/calendar/) | All your calendars, in one place. |
+| <img src="brand/icons/notes.svg" width="40" alt=""> | [Plenty Notes](https://apps.plentysoftware.org/notes/) | Notes that are just files. |
+| <img src="brand/icons/to-do.svg" width="40" alt=""> | [Plenty To Do](https://apps.plentysoftware.org/to-do/) | To-do lists that stay on your phone. |
+| <img src="brand/icons/maps.svg" width="40" alt=""> | [Plenty Maps](https://apps.plentysoftware.org/maps/) | Plenty to explore. |
+| <img src="brand/icons/connect.svg" width="40" alt=""> | [Plenty Connect](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). |
 
 ## How it works
 

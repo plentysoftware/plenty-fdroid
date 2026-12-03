@@ -1,18 +1,15 @@
 # Plenty apps in this F-Droid repo: one GitHub repo per line. Each one's newest releases (.apk files) are
 # picked up every hour. Restock and the Pilates apps have their own repos and aren't here.
-d-plenty/plenty-talk
-d-plenty/plenty-maps
-d-plenty/plenty-to-do
-d-plenty/plenty-phone
-d-plenty/plenty-messages
-d-plenty/plenty-contacts
-d-plenty/plenty-calendar
-d-plenty/plenty-notes
-d-plenty/plenty-connect
-d-plenty/plenty-clock
-d-plenty/plenty-calculator
-d-plenty/plenty-voice-recorder
-d-plenty/plenty-wallet
-d-plenty/plenty-music
-d-plenty/plenty-recipes
-d-plenty/plenty-files
+plentysoftware/plenty-talk
+plentysoftware/plenty-maps
+plentysoftware/plenty-to-do
+plentysoftware/plenty-calendar
+plentysoftware/plenty-notes
+plentysoftware/plenty-connect
+plentysoftware/plenty-clock
+plentysoftware/plenty-calculator
+plentysoftware/plenty-voice-recorder
+plentysoftware/plenty-wallet
+plentysoftware/plenty-music
+plentysoftware/plenty-recipes
+plentysoftware/plenty-files

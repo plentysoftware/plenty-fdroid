@@ -1,6 +1,6 @@
 name: F-Droid repo
 # Every hour (and when run by hand), collects the newest releases of every app in apps.txt from GitHub
-# and publishes one signed F-Droid repo at https://d-plenty.github.io/plenty-fdroid/repo
+# and publishes one signed F-Droid repo at https://apps.plentysoftware.org/repo
 # Needs secrets PLENTY_FDROID_P12_B64 and PLENTY_FDROID_PASSWORD (the F-Droid repo key, alias plenty-fdroid).
 on:
   schedule:
@@ -68,13 +68,13 @@ jobs:
           mkdir -p fdroid/repo/icons && cp repo-icon.png fdroid/repo/icons/icon.png
           cd fdroid
           cat > config.yml <<CONF
-          repo_url: https://d-plenty.github.io/plenty-fdroid/repo
+          repo_url: https://apps.plentysoftware.org/repo
           repo_name: Plenty Apps
           repo_icon: icon.png
           repo_description: >-
-            Free, open-source, local-first Android apps from Plenty Apps: Talk, Phone, Messages, Contacts,
-            Calendar, Notes, To Do and Maps. No ads, no account, no tracking. More at
-            https://d-plenty.github.io/plenty-fdroid/
+            Free, open-source, local-first Android apps from Plenty Software: Talk, Phone, Messages, Contacts,
+            Calendar, Notes, To Do, Clock, Calculator, Voice Recorder, Wallet, Files, Music, Recipes, Maps and
+            Plenty Connect. No ads, no account, no tracking. More at https://apps.plentysoftware.org/
           repo_keyalias: plenty-fdroid
           keystore: $RUNNER_TEMP/fdroid.p12
           keystorepass: $FDROID_PASSWORD
@@ -92,6 +92,8 @@ jobs:
           python3 tools/fill_versions.py fdroid/repo/index-v1.json out
           cd out
           touch .nojekyll
+          # served at apps.plentysoftware.org (GitHub Pages reads this file; without it each publish drops the address)
+          echo apps.plentysoftware.org > CNAME
           git init -q -b gh-pages
           git config user.name "D Plenty"
           git config user.email "d-plenty@users.noreply.github.com"

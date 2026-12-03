@@ -1,0 +1,14 @@
+Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep them on your own Plenty Connect server so a new phone has them straight away.
+
+* Alarms: Repeat on the days you pick, a label, your own sound, snooze, and a gentle rise in volume.
+* Next up: The next alarm and your next Plenty Calendar event at the top of the screen.
+* Timers: As many as you like at once, with presets like eggs or the washing machine.
+* Stopwatch: With laps, still running when you close the app.
+* World clocks: Other cities with how far ahead or behind they are.
+* Plenty Connect: Alarms, timers and cities saved to your household server.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/

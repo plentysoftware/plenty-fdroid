@@ -1,0 +1,30 @@
+# Written by tools/make_site.py from tools/apps.py: change it there.
+Categories:
+  - System
+License: GPL-3.0-only
+AuthorName: Plenty Apps
+WebSite: https://apps.plentysoftware.org/files/
+SourceCode: https://github.com/plentysoftware/plenty-files
+IssueTracker: https://github.com/plentysoftware/plenty-files/issues
+Changelog: https://github.com/plentysoftware/plenty-files/releases
+
+AutoName: Plenty Files
+Name: Plenty Files
+Summary: A private file manager with clouds, a document scanner and PDF editing
+Description: |-
+  Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, your NAS) together in one calm, private file manager. Scan documents, fill in and sign PDFs, edit text and Markdown, free up space safely and send files to phones nearby.
+
+  * Browse: Categories, favourites, a safe folder, and this phone, SD cards and USB drives with safe eject.
+  * Clouds and your NAS: Nextcloud, OpenCloud, ownCloud, Seafile, WebDAV, SMB, SFTP, FTP and S3, with sign-ins encrypted on the phone. Folders from other apps open too.
+  * Scan: Finds the page, straightens it and cleans it up, then saves a PDF or pictures anywhere.
+  * PDFs: Read, highlight, draw, add text, fill in forms and sign, then merge, split, reorder, rotate or shrink.
+  * Text and Markdown: Open and edit text and Markdown files, and zip files in and out (with passwords).
+  * Clean: A storage map and clean-up you check first: nothing goes without you seeing it, and it waits in the recycle bin for 30 days.
+  * Share: To phones nearby over Wi-Fi (works with LocalSend), by QR code, or with any app.
+
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+  Built on Fossify File Manager, Fossify Commons, LocalSend, PdfBox-Android and Zip4j. Thank you to everyone who made them.
+
+  Part of Plenty Apps: https://apps.plentysoftware.org/
+
