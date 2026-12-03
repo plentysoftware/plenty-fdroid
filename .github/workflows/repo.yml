@@ -51,6 +51,8 @@ jobs:
               rm -f "$apk"
             fi
           done
+          # never publish an empty repo: if nothing passed, something is wrong with the check, not every app
+          ls fdroid/repo/*.apk >/dev/null 2>&1 || { echo "::error::No APK passed the signer check; the repo was left as it is."; exit 1; }
       - name: Build and sign the repo
         env:
           FDROID_B64: ${{ secrets.PLENTY_FDROID_P12_B64 }}
