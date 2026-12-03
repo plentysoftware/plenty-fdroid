@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import brand  # noqa: E402
-from apps import APPS, CONNECT, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
+from apps import APPS, CONNECT, COMMONS, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPS_ICON = os.path.join(ROOT, 'brand', 'icons', 'maps.svg')   # Declan's original Plenty Maps icon, kept as is
@@ -108,7 +108,7 @@ def fdroid_description(a):
 
 
 # The Plenty Connect phone app, in the F-Droid repo like the others (the server itself is a Docker image).
-CONNECT_APP = dict(CONNECT, id='family.plenty.connect', category='Connectivity', licence='GPL-3.0-only', credits=[],
+CONNECT_APP = dict(CONNECT, id='family.plenty.connect', category='Connectivity', licence='GPL-3.0-only', credits=[COMMONS],
                    summary='Join every Plenty app to your household server, and run it',
                    intro='The phone side of Plenty Connect, your household\'s own server. Join it once and every '
                          'Plenty app on the phone joins with it. Admins can run the whole server from here, and sign '

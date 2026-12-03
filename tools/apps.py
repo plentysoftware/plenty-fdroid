@@ -74,7 +74,8 @@ APPS = [
              ('Private contacts', 'Kept only in the app, never in an account, and shared with Plenty Talk, Phone and '
                                   'Messages on the same phone.'),
              ('Recycle bin', 'Deleted contacts wait 30 days with their photos, so you can put them back.'),
-             ('Groups', 'Make groups and text or email a whole group at once.'),
+             ('Groups', 'Make groups and text or email a whole group at once, and share a group with the household '
+                        'through Plenty Connect.'),
              ('Family contacts', 'The household\'s contacts from Plenty Connect, in a Family group, kept in step both ways.'),
          ],
          credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')]),
@@ -86,11 +87,16 @@ APPS = [
                'and calendar links you subscribe to, with no account and nothing sent anywhere you didn\'t choose.',
          features=[
              ('Five views', 'Month, Week, Day, Agenda and Year, one tap away at the top.'),
+             ('The whole month', 'Every day of the month with its events, swipe to the next month, or tap the handle '
+                                 'for a smaller month with the day\'s events below.'),
+             ('Calendars panel', 'Every calendar in one place, saying where each is kept (synced, shared or on this '
+                                 'phone only), to show, hide, add or bring in many .ics files at once.'),
              ('Every calendar', 'This phone, DAVx⁵ and other accounts, side by side in their own colours.'),
              ('Calendar links', 'Subscribe to read-only calendar links (school terms, sport, public holidays), '
                                 'built in, no extra app needed.'),
-             ('Household calendars', 'Share calendars with your household through Plenty Connect, and see the household\'s '
-                                     'own calendars in your own colour. Add and change events in the ones you can change.'),
+             ('Household calendars', 'Share each calendar with the household or just some people (each can change it '
+                                     'or only see it) through Plenty Connect, see theirs in your own colour, and give '
+                                     'anyone a view-only link for their own calendar app.'),
              ('Home Assistant', 'Home Assistant\'s calendars through Plenty Connect, two-way where Home Assistant '
                                 'can change them.'),
              ('Reminders', 'Up to three reminders per event, and repeating events.'),
@@ -111,7 +117,8 @@ APPS = [
              ('Write', 'A formatting row for headings, bold, lists, checkboxes, quotes and links, and a formatted view.'),
              ('Trash', 'Deleted notes wait in the trash, so you can put them back.'),
              ('History', 'With Plenty Connect, old versions of every note are kept for 30 days.'),
-             ('Household notes', 'The household\'s notes from Plenty Connect come into a Household folder, and changes go back.'),
+             ('Shared notes', 'Share a folder or a single note with the household or just some people (each can '
+                              'change it or only read it) through Plenty Connect, or keep it on this phone only.'),
          ],
          credits=[('ideas from Joplin and FUTO Notes (the code is new)', 'https://joplinapp.org/')]),
     dict(slug='to-do', name='Plenty To Do', id='family.plenty.todo', repo='plenty-to-do', colour='#2A2823',
@@ -127,8 +134,8 @@ APPS = [
              ('Due dates and reminders', 'Dates, times, reminders before they\'re due and repeats, with a Done button '
                                          'on the notification.'),
              ('Shopping', 'Shopping lists get their own tab, with ticked items sliding to the bottom.'),
-             ('Household lists', 'The household\'s lists from Plenty Connect, with their colour: everyone they\'re shared '
-                                 'with sees and ticks the same to-dos.'),
+             ('Shared lists', 'Share each list with the household or just some people (each can tick it or only see '
+                              'it) through Plenty Connect, or keep it on this phone only.'),
              ('Home Assistant', 'Keep lists in step with Home Assistant to-do lists through Plenty Connect.'),
          ],
          credits=[]),
@@ -174,7 +181,8 @@ APPS = [
              ('Play back', 'Skip back and forward, and change the speed.'),
              ('Quality', 'Standard or high quality, in .m4a files any player opens.'),
              ('Share', 'Send a recording to another app, or by QR code to a phone nearby.'),
-             ('Plenty Connect', 'Every recording saved to your household server.'),
+             ('Plenty Connect', 'Every recording saved to your household server, shared with the household or just '
+                                'some people if you like, or kept on this phone only.'),
          ],
          credits=[]),
     dict(slug='wallet', name='Plenty Wallet', id='family.plenty.wallet', repo='plenty-wallet',
@@ -190,7 +198,8 @@ APPS = [
              ('Passes', 'Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.'),
              ('ID cards', 'A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, and never shared.'),
              ('Move in, move out', 'Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.'),
-             ('Plenty Connect', 'Your cards on your household server, and a switch to share a card with the household.'),
+             ('Plenty Connect', 'Your cards on your household server, each shared with the household or just some '
+                                'people if you like. ID cards are never shared.'),
          ],
          credits=[('Catima', 'https://catima.app/'), ('FossWallet', 'https://github.com/SeineEloquenz/fosswallet'),
                   ('ZXing', 'https://github.com/zxing/zxing')]),
@@ -252,6 +261,13 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                            'notes (.md), everyone\'s or one person\'s.'),
                    ('Nightly backups', 'A copy of everything every night, kept as long as you choose, and put back '
                                        'from the web page or the app in a tap.'),
+                   ('Leaving and removing', 'Leave keeping your data, or have it deleted after 30 days. People an admin '
+                                            'takes off wait in a recycle bin for 30 days, their data kept or deleted.'),
+                   ('Updates in a tap', 'Update the server from its web page or the app, with the small updater '
+                                        'container beside it.'),
+                   ('Careful by default', 'Downloads protected by a password, phone sign-in to the web page only at '
+                                          'home unless you allow it, each person their own space, and calendar link '
+                                          'addresses only shown to admins.'),
                ])
 
 PROMISES = [
@@ -265,3 +281,10 @@ PROMISES = [
     ('Built to last', 'Local-first, so the apps keep working offline and never depend on a company\'s servers. They run '
                       'on phones back to Android 8, so older phones stay useful.', 'leaf'),
 ]
+
+# Every app (and the Connect app) is built on plenty-apps, which carries Fossify Commons: say so on every page.
+COMMONS = ('Fossify Commons', 'https://github.com/FossifyOrg/Commons')
+for _a in APPS:
+    _c = list(_a.get('credits') or [])
+    if not any('fossify' in u.lower() for _, u in _c):
+        _a['credits'] = _c + [COMMONS]

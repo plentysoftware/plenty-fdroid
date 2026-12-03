@@ -26,8 +26,13 @@ Description: |-
   * Home Assistant: Household to-do lists in step with Home Assistant, both ways, and Home Assistant's calendars in Plenty Calendar (two-way where Home Assistant can change them).
   * Your data, your way: Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and notes (.md), everyone's or one person's.
   * Nightly backups: A copy of everything every night, kept as long as you choose, and put back from the web page or the app in a tap.
+  * Leaving and removing: Leave keeping your data, or have it deleted after 30 days. People an admin takes off wait in a recycle bin for 30 days, their data kept or deleted.
+  * Updates in a tap: Update the server from its web page or the app, with the small updater container beside it.
+  * Careful by default: Downloads protected by a password, phone sign-in to the web page only at home unless you allow it, each person their own space, and calendar link addresses only shown to admins.
 
   Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+  Built on Fossify Commons. Thank you to everyone who made them.
 
   Part of Plenty Apps: https://d-plenty.github.io/plenty-fdroid/
 
