@@ -177,6 +177,23 @@ APPS = [
              ('Plenty Connect', 'Every recording saved to your household server.'),
          ],
          credits=[]),
+    dict(slug='wallet', name='Plenty Wallet', id='family.plenty.wallet', repo='plenty-wallet',
+         colour='#5C3A21', category='Money', licence='GPL-3.0-only',
+         summary='Loyalty cards, passes, tickets and ID cards in one wallet',
+         tagline='Every card, one wallet.',
+         intro='Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan at the '
+               'till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards '
+               'locked behind your fingerprint, and can save everything to your own Plenty Connect server.',
+         features=[
+             ('Add anything', 'Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket.'),
+             ('Every barcode', 'QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.'),
+             ('Passes', 'Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.'),
+             ('ID cards', 'A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, and never shared.'),
+             ('Move in, move out', 'Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.'),
+             ('Plenty Connect', 'Your cards on your household server, and a switch to share a card with the household.'),
+         ],
+         credits=[('Catima', 'https://catima.app/'), ('FossWallet', 'https://github.com/SeineEloquenz/fosswallet'),
+                  ('ZXing', 'https://github.com/zxing/zxing')]),
     dict(slug='maps', name='Plenty Maps', id='family.plenty.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',

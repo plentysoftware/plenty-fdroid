@@ -138,6 +138,15 @@ def clock():
     return (tile('#3B4A57') + '<path d="M26 34l14-14M94 34L80 20" stroke="#FFC23D" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="64" r="38" fill="#FFF8EC"/><circle cx="60" cy="64" r="38" fill="none" stroke="#FFC23D" stroke-width="5"/><path d="M60 34v4M60 90v4M30 64h4M86 64h4" stroke="#3B4A57" stroke-width="4" stroke-linecap="round"/><path d="M60 64L82 52" stroke="#3B4A57" stroke-width="6" stroke-linecap="round"/><path d="M60 64L45 55" stroke="#FF6B5B" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="64" r="5" fill="#3B4A57"/><path d="M44 100l-5 8M76 100l5 8" stroke="#FFF8EC" stroke-width="6" stroke-linecap="round"/>')
 
 
+def wallet():
+    return (tile('#5C3A21') + '<g transform="rotate(-14 48 36)"><rect x="24" y="20" width="48" height="32" rx="7" fill="#2F7D4A"/></g>'
+            '<g transform="rotate(-2 60 30)"><rect x="36" y="14" width="48" height="32" rx="7" fill="#1F5FAF"/></g>'
+            '<g transform="rotate(12 72 36)"><rect x="48" y="20" width="48" height="32" rx="7" fill="#E2513B"/></g>'
+            '<rect x="20" y="40" width="80" height="58" rx="14" fill="#F5E6D3"/><path d="M20 54h80" stroke="#E3CDB3" stroke-width="3"/>'
+            '<rect x="66" y="60" width="40" height="24" rx="12" fill="#F5B841"/><circle cx="80" cy="72" r="5" fill="#5C3A21"/>'
+            '<path d="M28 88h26" stroke="#C9AE90" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>')
+
+
 def breathe(design, scale=0.9):
     """An app icon with a little more room round its picture, so nothing touches the tile's edge."""
     m = __import__('re').match(r'(<rect width="120" height="120" rx="30" fill="#[0-9A-Fa-f]{6}"/>)(.*)', design, __import__('re').S)
@@ -148,4 +157,4 @@ def breathe(design, scale=0.9):
 
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
-         'calculator': calculator, 'voice-recorder': recorder, 'clock': clock}
+         'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet}

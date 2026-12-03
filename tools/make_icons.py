@@ -32,6 +32,7 @@ TARGETS = {
     'calculator': ('plenty-calculator/app/src/main/res', 'calculator_icon_background'),
     'voice-recorder': ('plenty-voice-recorder/app/src/main/res', 'recorder_icon_background'),
     'clock': ('plenty-clock/app/src/main/res', 'clock_icon_background'),
+    'wallet': ('plenty-wallet/app/src/main/res', 'wallet_icon_background'),
 }
 
 # Default colours for each app (top bar = icon tile, accent = the icon's highlight). See PlentyTheme.
@@ -40,6 +41,7 @@ COLOURS = {
     'contacts': ('#C0265E', '#FFC23D'), 'calendar': ('#2E2A6B', '#FF6B5B'), 'notes': ('#3D1F5C', '#F2B705'),
     'to-do': ('#2A2823', '#F5C842'), 'connect': ('#0F1F3A', '#3DDC97'),
     'calculator': ('#B3471D', '#FF8A4C'), 'voice-recorder': ('#8C1D2C', '#FF5A4E'), 'clock': ('#3B4A57', '#FFC23D'),
+    'wallet': ('#5C3A21', '#F5B841'),
 }
 
 H = brand.HANDSET
@@ -77,6 +79,10 @@ MONO = {
     'clock': '<circle cx="60" cy="64" r="36" fill="none" stroke="#FFFFFF" stroke-width="6"/>'
              '<path d="M60 64L80 53M60 64L46 56M26 34l14-14M94 34L80 20" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>'
              '<circle cx="60" cy="64" r="5" fill="#FFFFFF"/>',
+    'wallet': '<g transform="rotate(-14 48 36)"><rect x="24" y="20" width="48" height="32" rx="7" fill="#FFFFFF"/></g>'
+              '<g transform="rotate(12 72 36)"><rect x="48" y="20" width="48" height="32" rx="7" fill="#FFFFFF"/></g>'
+              '<rect x="20" y="42" width="80" height="56" rx="14" fill="none" stroke="#FFFFFF" stroke-width="6"/>'
+              '<rect x="68" y="60" width="36" height="22" rx="11" fill="#FFFFFF"/>',
     'connect': brand.connect().split('<g transform=', 1)[1].join(['<g transform=', '']).replace(brand.MINT, '#FFFFFF')
                .replace('<rect x="51" y="51" width="18" height="18" rx="3.5" fill="#FFFFFF"/>', '<rect x="52" y="52" width="16" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>')
                .replace(f'stroke="{brand.NAVY}"', 'stroke="#FFFFFF"'),
