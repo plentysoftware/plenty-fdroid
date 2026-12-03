@@ -54,6 +54,27 @@ jobs:
           done
           # never publish an empty repo: if nothing passed, something is wrong with the check, not every app
           ls fdroid/repo/*.apk >/dev/null 2>&1 || { echo "::error::No APK passed the signer check; the repo was left as it is."; exit 1; }
+      - name: Only the org.plentysoftware app IDs
+        run: |
+          # The apps moved from family.plenty.* to org.plentysoftware.* in December 2026. An old-ID APK is left out
+          # as soon as the same app has a release with its new ID, so nobody is offered both, and no app drops out
+          # of the repo while its first new-ID release is still building.
+          aapt=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt
+          declare -A pkg
+          for apk in fdroid/repo/*.apk; do
+            pkg[$apk]=$("$aapt" dump badging "$apk" 2>/dev/null | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+          done
+          for apk in "${!pkg[@]}"; do
+            p=${pkg[$apk]}
+            case "$p" in
+              family.plenty.*)
+                new=org.plentysoftware.${p#family.plenty.}
+                if printf '%s\n' "${pkg[@]}" | grep -qx "$new"; then
+                  echo "$(basename "$apk"): $p now comes as $new; left out"
+                  rm -f "$apk"
+                fi ;;
+            esac
+          done
       - name: Build and sign the repo
         env:
           FDROID_B64: ${{ secrets.PLENTY_FDROID_P12_B64 }}
