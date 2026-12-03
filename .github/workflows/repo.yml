@@ -1,6 +1,7 @@
 name: F-Droid repo
 # Every hour (and when run by hand), collects the newest releases of every app in apps.txt from GitHub
-# and publishes one signed F-Droid repo at https://apps.plentysoftware.org/repo
+# and publishes one signed F-Droid repo at https://apps.plentysoftware.org/repo. It also runs when this file,
+# apps.txt, metadata, site or tools change on main. Each run's log goes on the ci-results branch (fdroid/latest.md).
 # Needs secrets PLENTY_FDROID_P12_B64 and PLENTY_FDROID_PASSWORD (the F-Droid repo key, alias plenty-fdroid).
 on:
   schedule:
