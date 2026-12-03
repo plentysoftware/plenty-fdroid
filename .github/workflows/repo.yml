@@ -44,9 +44,10 @@ jobs:
           for apk in fdroid/repo/*.apk; do
             [ -e "$apk" ] || continue
             certs=$("$signer" verify --print-certs "$apk" 2>&1) || echo "::warning::apksigner on $(basename "$apk"): $certs"
-            got=$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
-            signers=$(printf '%s\n' "$certs" | grep -o '^Signer #[0-9]*' | sort -u | wc -l)
-            if [ "$got" != "$want" ] || [ "$signers" != "1" ]; then
+            # every certificate digest apksigner names (its wording differs between versions and signing schemes)
+            digests=$(printf '%s\n' "$certs" | grep -oiE 'certificate SHA-256 digest: [0-9a-f]{64}' | awk '{print tolower($NF)}' | sort -u)
+            got=$(printf '%s' "$digests" | tr '\n' ' ' | sed 's/ $//')
+            if [ "$got" != "$want" ]; then
               echo "::error::$(basename "$apk") isn't signed with the Plenty app key (got ${got:-nothing}); left out"
               rm -f "$apk"
             fi
