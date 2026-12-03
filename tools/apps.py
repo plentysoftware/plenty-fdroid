@@ -308,7 +308,9 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                      'house syncs and backs up through it. No account, no cloud, no tracking: everything stays on your '
                      'server.',
                features=[
-                   ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, maps, cards, recordings and music requests.'),
+                   ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
+                                 'and passes, voice recordings, recipes and the meal plan, music finds and requests, and Plenty Files\' '
+                                 'settings and saved clouds (never your files or passwords).'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
                                                      'on the phone: they all join. An app installed later says '
                                                      'Welcome back and joins with a tap. Each app signs every request '

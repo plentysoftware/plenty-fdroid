@@ -183,7 +183,8 @@ def page(title, desc, body, depth=0, path=''):
 <footer class="foot"><div class="wrap">
   <div class="foot-brand"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="32" height="32"><span><b>Plenty</b> Apps</span></div>
   <p>Free, open-source, local-first apps for your household. GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either.</p>
-  <p class="small">Built on the work of the <a href="https://github.com/FossifyOrg">Fossify</a> apps, <a href="https://www.comaps.app/">CoMaps</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Thank you.</p>
+  <p class="small">Built on the work of the <a href="https://github.com/FossifyOrg">Fossify</a> apps, <a href="https://www.comaps.app/">CoMaps</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and every project named on each app's page. Thank you.</p>
+  <p class="small">Plenty Apps is made by <a href="https://plentysoftware.org/">Plenty Software</a> in Australia · <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
 </div></footer>
 </body>
 </html>
@@ -193,8 +194,8 @@ def page(title, desc, body, depth=0, path=''):
 def install_block(name='the apps', repo=None, app=None):
     obt = obtainium(app) if app else (f'https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{repo}' if repo else None)
     obt_li = (f'<li><h3>Obtainium</h3><p>Updates straight from GitHub.</p><a class="btn ghost" href="{obt}">Add to Obtainium</a></li>'
-              if obt else '<li><h3>Obtainium</h3><p>Add any app\'s GitHub page, for example <code>' + GH +
-              '/plenty-talk</code>.</p></li>')
+              if obt else '<li><h3>Obtainium</h3><p>Each app\'s page here has an Add to Obtainium button, set up to pick the right APK '
+              '(Phone, Messages and Contacts come from Plenty Talk\'s releases).</p></li>')
     apk = (f'<li><h3>APK</h3><p>Download it yourself from GitHub.</p><a class="btn ghost" href="{GH}/{repo}/releases/latest">Latest release</a></li>'
            if repo else '<li><h3>APK</h3><p>Every app\'s releases page on GitHub has the APK.</p></li>')
     return f'''<div class="install">
@@ -234,7 +235,7 @@ def make_index():
   <div>
     <p class="eyebrow">Free · Open source · No ads · No account</p>
     <h1>Apps that stay yours.</h1>
-    <p class="lede">Plenty Apps is a family of Android apps for your calls, texts, contacts, calendars, notes, lists and maps. Private by design, open for anyone to check, and built to keep working for years without anyone's cloud.</p>
+    <p class="lede">Plenty Apps is a family of Android apps for your calls, texts and contacts, calendars, notes, to-do lists, alarms, sums, voice notes, cards and passes, files, music, recipes and maps. Private by design, open for anyone to check, and built to keep working for years without anyone's cloud.</p>
     <div class="cta"><a class="btn" href="#install">Get the apps</a><a class="btn ghost" href="#apps">See the apps</a></div>
   </div>
   <img class="hero-logo" src="brand/plenty-apps-icon.svg" alt="The Plenty Apps logo: a branching tree inside a shield" width="280" height="280">
@@ -265,13 +266,15 @@ def make_index():
   <details><summary>Android won't let me make Plenty Talk, Phone or Messages my default app</summary><p>On Android 15 and newer, apps that didn't come from a big app store need one extra step first: open Settings, Apps, the app, the ⋮ menu at the top, then Allow restricted settings. After that, pick it under Settings, Apps, Default apps.</p></details>
   <details><summary>Do I need Plenty Connect?</summary><p>No. Every app works fully without it. Plenty Connect is for households that want their phones to sync and back up to a server at home.</p></details>
   <details><summary>Where is my data?</summary><p>On your phone. If you join a Plenty Connect server, a copy is kept there too, encrypted. Nothing goes to Plenty Apps or anyone else, and you can move your data to a folder or another phone at any time.</p></details>
+  <details><summary>I had the apps before December 2026. Why do they show up twice?</summary><p>The apps moved to Plenty Software, so each one has a new app ID (org.plentysoftware, it was family.plenty) and Android sees it as a new app. Install the new one, move your things across (each app's Export and Import, or join Plenty Connect again), then uninstall the old one. If you used F-Droid, remove the old repo and add this one: the fingerprint is the same.</p></details>
   <details><summary>Which phones does it work on?</summary><p>Android 8 and newer. iPhone versions may come later.</p></details>
   <details><summary>Where do I report a problem or an idea?</summary><p>On the app's GitHub page, under Issues. Each app's page here links to it.</p></details>
   </div>
 </section>'''
     write('site/index.html', page('Plenty Apps: free, private, open-source Android apps',
                                   'A family of free, open-source, local-first Android apps: Talk, Phone, Messages, Contacts, '
-                                  'Calendar, Notes, To Do and Maps. No ads, no account, no tracking.', body))
+                                  'Calendar, Notes, To Do, Clock, Calculator, Voice Recorder, Wallet, Files, Music, '
+                                  'Recipes and Maps. No ads, no account, no tracking.', body))
 
 
 def make_app_page(a, connect=False):
