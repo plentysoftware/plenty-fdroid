@@ -45,7 +45,7 @@ jobs:
             [ -e "$apk" ] || continue
             certs=$("$signer" verify --print-certs "$apk" 2>&1) || echo "::warning::apksigner on $(basename "$apk"): $certs"
             got=$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
-            signers=$(printf '%s\n' "$certs" | grep -c '^Signer #' || true)
+            signers=$(printf '%s\n' "$certs" | grep -o '^Signer #[0-9]*' | sort -u | wc -l)
             if [ "$got" != "$want" ] || [ "$signers" != "1" ]; then
               echo "::error::$(basename "$apk") isn't signed with the Plenty app key (got ${got:-nothing}); left out"
               rm -f "$apk"
