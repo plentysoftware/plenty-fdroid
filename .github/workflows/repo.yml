@@ -31,6 +31,10 @@ jobs:
             done
           done
           ls -l fdroid/repo
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Only APKs signed with the Plenty app key
         run: |
           # Anything on a release page that isn't signed with the Plenty app key (README: SHA-256 1A:5E:...:D8:3B) is
@@ -39,17 +43,14 @@ jobs:
           signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
           for apk in fdroid/repo/*.apk; do
             [ -e "$apk" ] || continue
-            got=$("$signer" verify --print-certs "$apk" 2>/dev/null | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
-            signers=$("$signer" verify --print-certs "$apk" 2>/dev/null | grep -c '^Signer #')
+            certs=$("$signer" verify --print-certs "$apk" 2>&1) || echo "::warning::apksigner on $(basename "$apk"): $certs"
+            got=$(printf '%s\n' "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+            signers=$(printf '%s\n' "$certs" | grep -c '^Signer #' || true)
             if [ "$got" != "$want" ] || [ "$signers" != "1" ]; then
               echo "::error::$(basename "$apk") isn't signed with the Plenty app key (got ${got:-nothing}); left out"
               rm -f "$apk"
             fi
           done
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
-        with:
-          distribution: temurin
-          java-version: '21'
       - name: Build and sign the repo
         env:
           FDROID_B64: ${{ secrets.PLENTY_FDROID_P12_B64 }}
