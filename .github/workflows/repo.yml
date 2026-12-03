@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Get the apps' releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -31,7 +31,22 @@ jobs:
             done
           done
           ls -l fdroid/repo
-      - uses: actions/setup-java@v4
+      - name: Only APKs signed with the Plenty app key
+        run: |
+          # Anything on a release page that isn't signed with the Plenty app key (README: SHA-256 1A:5E:...:D8:3B) is
+          # left out of the repo, so a release someone else managed to publish can't be signed into the index.
+          want=1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          for apk in fdroid/repo/*.apk; do
+            [ -e "$apk" ] || continue
+            got=$("$signer" verify --print-certs "$apk" 2>/dev/null | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+            signers=$("$signer" verify --print-certs "$apk" 2>/dev/null | grep -c '^Signer #')
+            if [ "$got" != "$want" ] || [ "$signers" != "1" ]; then
+              echo "::error::$(basename "$apk") isn't signed with the Plenty app key (got ${got:-nothing}); left out"
+              rm -f "$apk"
+            fi
+          done
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: '21'
@@ -41,7 +56,7 @@ jobs:
           FDROID_PASSWORD: ${{ secrets.PLENTY_FDROID_PASSWORD }}
         run: |
           # fdroidserver from PyPI (the newest), using the runner's Android SDK for apksigner
-          pip install --break-system-packages -q fdroidserver
+          pip install --break-system-packages -q fdroidserver==2.4.6
           echo "$FDROID_B64" | base64 -d > "$RUNNER_TEMP/fdroid.p12"
           # names, descriptions, icons and banners for every app (written by tools/make_site.py)
           cp -r metadata fdroid/
