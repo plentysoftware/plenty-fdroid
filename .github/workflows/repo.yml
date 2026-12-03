@@ -7,6 +7,9 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
   repository_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/repo.yml', 'apps.txt', 'metadata/**', 'site/**', 'tools/**', 'repo-icon.png']
 permissions:
   contents: write
 concurrency:
@@ -16,6 +19,10 @@ jobs:
   repo:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        # every step's output also goes to repo.log, which the last step puts on the ci-results branch
+        shell: bash --noprofile --norc -eo pipefail -c "exec > >(tee -a /tmp/repo.log) 2>&1; echo '## '\"$GITHUB_ACTION\"; . {0}"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Get the apps' releases
@@ -121,3 +128,42 @@ jobs:
           git add -A
           git commit -qm "F-Droid repo"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+      - name: Report to the ci-results branch
+        if: always()
+        shell: bash
+        env:
+          FDROID_B64: ${{ secrets.PLENTY_FDROID_P12_B64 }}
+          FDROID_PASSWORD: ${{ secrets.PLENTY_FDROID_PASSWORD }}
+          STATUS: ${{ job.status }}
+        run: |
+          sleep 2
+          mkdir -p "$RUNNER_TEMP/r" && cd "$RUNNER_TEMP/r"
+          git init -q -b ci-results
+          git config user.name "D Plenty"
+          git config user.email "d-plenty@users.noreply.github.com"
+          remote="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 20 "$remote" ci-results 2>/dev/null && git reset -q --soft FETCH_HEAD || true
+          mkdir -p fdroid
+          {
+            echo "# F-Droid repo: $STATUS"
+            echo
+            echo "- commit: $GITHUB_SHA"
+            echo "- event: $GITHUB_EVENT_NAME"
+            echo "- run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "- time: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo '```'
+            tail -n 400 /tmp/repo.log 2>/dev/null || echo "(no log)"
+            echo '```'
+          } > fdroid/latest.md
+          # the secrets never go on the branch, even if a tool printed one
+          python3 - fdroid/latest.md <<'PY'
+          import os, sys
+          p = sys.argv[1]; t = open(p, errors='replace').read()
+          for k in ('FDROID_B64', 'FDROID_PASSWORD'):
+              v = os.environ.get(k, '')
+              if len(v) >= 4: t = t.replace(v, '***')
+          open(p, 'w').write(t)
+          PY
+          git add fdroid/latest.md
+          git commit -qm "fdroid $STATUS ${GITHUB_SHA:0:9}" && git push -q "$remote" HEAD:ci-results || true
