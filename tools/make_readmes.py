@@ -57,7 +57,7 @@ def nav(a):
         links = [('Run it', '#run-it'), ('What it does', '#what-it-does'), ('Develop', '#develop')]
     if a.get('default_app'):
         links.append(('Default app', '#making-it-your-default-app'))
-    if a['slug'] in ('talk', 'phone', 'messages', 'contacts', 'calendar', 'notes', 'to-do', 'maps', 'clock', 'calculator', 'voice-recorder', 'wallet'):
+    if a['slug'] in ('talk', 'phone', 'messages', 'contacts', 'calendar', 'notes', 'to-do', 'maps', 'clock', 'calculator', 'voice-recorder', 'wallet', 'music'):
         if a['slug'] not in ('phone', 'messages', 'contacts', 'maps'):
             links.append(('Build it', '#build'))
     links += [('Privacy', '#privacy'), ('Security', 'SECURITY.md'), ('Website', f'{SITE}/{a["slug"]}/'),
@@ -190,7 +190,7 @@ def write(repo, text, icon_slug):
 
 VERSIONS = {'talk': '0.7.1', 'phone': '0.7.1', 'messages': '0.7.1', 'contacts': '0.7.1', 'calendar': '0.8.0',
             'notes': '0.7.1', 'to-do': '0.7.1', 'maps': '0.7.1', 'connect': '0.9.2', 'clock': '0.1.1', 'calculator': '0.1.0',
-            'voice-recorder': '0.2.1', 'wallet': '0.2.1'}
+            'voice-recorder': '0.2.1', 'wallet': '0.2.1', 'music': '0.1.0'}
 
 BUILD = {
     'plenty-talk': '''## Build
@@ -251,6 +251,14 @@ cd plenty-voice-recorder
 ```
 git clone --recurse-submodules https://github.com/d-plenty/plenty-wallet
 cd plenty-wallet
+./gradlew :app:assembleFossDebug
+```
+''',
+    'plenty-music': '''## Build
+
+```
+git clone --recurse-submodules https://github.com/d-plenty/plenty-music
+cd plenty-music
 ./gradlew :app:assembleFossDebug
 ```
 ''',

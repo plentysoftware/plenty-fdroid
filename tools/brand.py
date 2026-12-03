@@ -147,6 +147,18 @@ def wallet():
             '<path d="M28 88h26" stroke="#C9AE90" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>')
 
 
+def music():
+    # the "Classic label" icon, drawn on a 108 grid: a square sleeve with equaliser bars in front of a record
+    inner = ('<circle cx="73" cy="54" r="24" fill="#0A0F1F"/>'
+             + ''.join(f'<circle cx="73" cy="54" r="{r}" fill="none" stroke="#FFFFFF" stroke-opacity=".12"/>' for r in (21, 18, 15))
+             + '<path d="M83.2 35.6A21 21 0 0 1 92 45.1" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>'
+             '<circle cx="73" cy="54" r="11" fill="#FACC15"/><circle cx="73" cy="54" r="1.8" fill="#0A0F1F"/>'
+             '<rect x="11" y="30" width="48" height="48" rx="8" fill="#FFFFFF"/>'
+             '<rect x="18" y="56" width="6" height="14" rx="3" fill="#1D4ED8"/><rect x="27" y="46" width="6" height="24" rx="3" fill="#1D4ED8"/>'
+             '<rect x="36" y="38" width="6" height="32" rx="3" fill="#FACC15"/><rect x="45" y="51" width="6" height="19" rx="3" fill="#1D4ED8"/>')
+    return tile('#1D4ED8') + f'<g transform="scale({120 / 108:.5f})">{inner}</g>'
+
+
 def breathe(design, scale=0.9):
     """An app icon with a little more room round its picture, so nothing touches the tile's edge."""
     m = __import__('re').match(r'(<rect width="120" height="120" rx="30" fill="#[0-9A-Fa-f]{6}"/>)(.*)', design, __import__('re').S)
@@ -157,4 +169,4 @@ def breathe(design, scale=0.9):
 
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
-         'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet}
+         'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music}

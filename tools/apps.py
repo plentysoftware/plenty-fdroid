@@ -203,6 +203,40 @@ APPS = [
          ],
          credits=[('Catima', 'https://catima.app/'), ('FossWallet', 'https://github.com/SeineEloquenz/fosswallet'),
                   ('ZXing', 'https://github.com/zxing/zxing')]),
+    dict(slug='music', name='Plenty Music', id='family.plenty.music', repo='plenty-music',
+         colour='#1D4ED8', category='Multimedia', licence='GPL-3.0-only',
+         summary='Your own music from Jellyfin, Emby, Navidrome or this phone',
+         tagline='Your music, your server.',
+         intro='Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, folders '
+               'on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? Listen names it, '
+               'plays it if you already have it, and can ask your server to get it.',
+         features=[
+             ('All your music together', 'Jellyfin, Emby, Navidrome and Subsonic servers, SMB and WebDAV folders, and this '
+                                         'phone, merged into one library with no doubles.'),
+             ('Sounds right', 'Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, volume '
+                              'levelling and a sleep timer.'),
+             ('Listen', 'Names the song playing around you, plays it from your library if you have it, or opens it in '
+                        'Apple Music, Spotify, YouTube Music, Qobuz, Tidal and more.'),
+             ('Request', 'Ask for a song, album or whole artist and Plenty Connect sends it to Lidarr, with approval if '
+                         'the household wants it.'),
+             ('Discover', 'Recently added songs, albums and artists, new releases from artists you have, and your requests.'),
+             ('Smart downloads', 'Keeps your favourites and most-played songs on the phone, within a limit you set.'),
+             ('Your server stays in charge', 'Likes are your server\'s favourites, playlists are its playlists and plays '
+                                             'are reported to it, so the Jellyfin app sees the same. Share playlists with '
+                                             'people on your Jellyfin server.'),
+             ('No lock-in', 'Import playlists from Spotify, Apple Music, M3U, XSPF, JSPF or CSV, with a check screen for '
+                            'near matches, and export any playlist the same ways.'),
+             ('Jam and speakers', 'Friends on the same Wi-Fi add songs to the queue from their phone\'s browser, and '
+                                  'music plays on Music Assistant and DLNA speakers.'),
+             ('Your listening story', 'What you played most, by week, month and year, kept on your phone.'),
+             ('Car mode and alarms', 'Big buttons that open by themselves when the phone connects to your car, and '
+                                     'Plenty Clock can wake you to a playlist.'),
+         ],
+         credits=[('Audile', 'https://github.com/aleksey-saenko/MusicRecognizer'),
+                  ('SongRec', 'https://github.com/marin-m/SongRec'), ('Media3 ExoPlayer', 'https://github.com/androidx/media'),
+                  ('LRCLIB', 'https://lrclib.net/'), ('MusicBrainz', 'https://musicbrainz.org/')],
+         extra_note='Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. '
+                    'Lyrics come from LRCLIB and new releases from MusicBrainz.'),
     dict(slug='maps', name='Plenty Maps', id='family.plenty.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',
@@ -233,7 +267,7 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                      'house syncs and backs up through it. No account, no cloud, no tracking: everything stays on your '
                      'server.',
                features=[
-                   ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists and maps.'),
+                   ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, maps, cards, recordings and music requests.'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
                                                      'on the phone: they all join. An app installed later says '
                                                      'Welcome back and joins with a tap. Each app signs every request '
