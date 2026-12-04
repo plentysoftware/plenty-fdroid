@@ -30,6 +30,8 @@ h2{font-size:30px;letter-spacing:-.01em;margin:0 0 18px}h3{font-size:18px;margin
 .card{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,31,58,.10)}.card svg{flex:none;border-radius:16px}
 .ver{display:inline-block;margin-top:8px;font-size:13px;color:var(--muted);background:var(--bg);border-radius:999px;padding:2px 10px}
+[id]{scroll-margin-top:84px}
+.origins{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0 12px}.origins li a{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:15px}.libs-more .libs{margin:10px 0}
 .qas{margin:8px 0 18px}.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:0 16px}
 .qa summary{cursor:pointer;font-weight:650;padding:13px 0;list-style-position:inside}.qa[open] summary{border-bottom:1px solid var(--line)}
 .qa p{margin:10px 0}.qa code{font-size:.92em}.apps-inline{display:flex;flex-wrap:wrap;gap:8px 16px;padding:0;list-style:none;margin:0 0 8px}

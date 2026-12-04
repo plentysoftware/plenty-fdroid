@@ -227,13 +227,14 @@ def gallery(a, up=''):
 
 
 def credits_html(a):
-    out = ''
+    """The thanks at the bottom of an app's page: the projects it started from, then the libraries it uses."""
+    out = (f'<p>{e(a["name"])} wouldn\'t exist without these open-source projects. Thank you to their teams, and to '
+           f'everyone who worked on them.</p>')
     if a.get('credits'):
-        ps = [f'<a href="{u}">{e(n)}</a>' for n, u in a['credits']]
-        out += ('<p><b>Built on</b> ' + (ps[0] if len(ps) == 1 else ', '.join(ps[:-1]) + ' and ' + ps[-1]) +
-                '. Thank you to everyone who made them.</p>')
+        out += '<ul class="origins">' + ''.join(f'<li><a href="{u}">{e(n)}</a></li>' for n, u in a['credits']) + '</ul>'
     if a.get('built_with'):
-        out += ('<ul class="libs">' + ''.join(f'<li><a href="{u}">{e(n)}</a><span>{e(l)}</span></li>' for n, u, l in a['built_with']) + '</ul>')
+        out += ('<details class="qa libs-more"><summary>Also built with</summary><ul class="libs">' +
+                ''.join(f'<li><a href="{u}">{e(n)}</a><span>{e(l)}</span></li>' for n, u, l in a['built_with']) + '</ul></details>')
     out += ('<p class="fine">And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): '
             '<a href="../credits/">every one, with its licence</a>.</p>')
     return out
@@ -407,7 +408,7 @@ def make_app_page(a, connect=False):
     feats = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in a['features'])
     key = 'connect' if connect else a['id']
     src = a.get('source', a['repo'])
-    credits = '<h2 id="credits">Credits</h2>' + credits_html(a)
+    credits = '<h2 id="credits">Thank you</h2>' + credits_html(a)
     shared = ''
     if a.get('source'):
         shared = (f'<p>{e(a["name"])} is built from the same code as <a href="../talk/">Plenty Talk</a> '
@@ -496,6 +497,8 @@ h2{font-size:30px;letter-spacing:-.01em;margin:0 0 18px}h3{font-size:18px;margin
 .card{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,31,58,.10)}.card svg{flex:none;border-radius:16px}
 .ver{display:inline-block;margin-top:8px;font-size:13px;color:var(--muted);background:var(--bg);border-radius:999px;padding:2px 10px}
+[id]{scroll-margin-top:84px}
+.origins{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0 12px}.origins li a{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:15px}.libs-more .libs{margin:10px 0}
 .qas{margin:8px 0 18px}.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:0 16px}
 .qa summary{cursor:pointer;font-weight:650;padding:13px 0;list-style-position:inside}.qa[open] summary{border-bottom:1px solid var(--line)}
 .qa p{margin:10px 0}.qa code{font-size:.92em}.apps-inline{display:flex;flex-wrap:wrap;gap:8px 16px;padding:0;list-style:none;margin:0 0 8px}
