@@ -13,3 +13,4 @@ plentysoftware/plenty-wallet
 plentysoftware/plenty-music
 plentysoftware/plenty-recipes
 plentysoftware/plenty-files
+plentysoftware/plenty-weather

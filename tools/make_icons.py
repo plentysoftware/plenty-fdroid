@@ -35,6 +35,7 @@ TARGETS = {
     'wallet': ('plenty-wallet/app/src/main/res', 'wallet_icon_background'),
     'recipes': ('plenty-recipes/app/src/main/res', 'recipes_icon_background'),
     'files': ('plenty-files/app/src/main/res', 'files_icon_background'),
+    'weather': ('plenty-weather/app/src/main/res', 'weather_icon_background'),
 }
 
 # Default colours for each app (top bar = icon tile, accent = the icon's highlight). See PlentyTheme.
@@ -46,6 +47,7 @@ COLOURS = {
     'wallet': ('#5C3A21', '#F5B841'),
     'recipes': ('#2E4A2A', '#C2401F'),
     'files': ('#8A5A14', '#1E6B47'),
+    'weather': ('#1D5FA6', '#F5B82E'),
 }
 
 H = brand.HANDSET
@@ -97,6 +99,7 @@ MONO = {
     'connect': brand.connect().split('<g transform=', 1)[1].join(['<g transform=', '']).replace(brand.MINT, '#FFFFFF')
                .replace('<rect x="51" y="51" width="18" height="18" rx="3.5" fill="#FFFFFF"/>', '<rect x="52" y="52" width="16" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>')
                .replace(f'stroke="{brand.NAVY}"', 'stroke="#FFFFFF"'),
+    'weather': '<circle cx="48" cy="50" r="16" fill="#FFFFFF"/><path d="M48 22v6M48 72v6M20 50h6M28.2 30.2l4.2 4.2M63.6 34.4l4.2-4.2M28.2 69.8l4.2-4.2" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M46 88.5h36a12.4 12.4 0 0 0 1.6-24.7a17 17 0 0 0-32.4-3.8a13 13 0 0 0-5.2 28.5z" fill="#FFFFFF"/>'
 }
 
 A = 'http://schemas.android.com/apk/res/android'
