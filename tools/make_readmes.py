@@ -8,6 +8,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+from help import COMMON, FAQ, CONNECT_FAQ, CONNECT_GUIDE  # noqa: E402
 from apps import APPS, CONNECT, SHARED_BUILT_WITH, obtainium, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -61,6 +62,7 @@ def nav(a):
     if a['slug'] in ('talk', 'phone', 'messages', 'contacts', 'calendar', 'notes', 'to-do', 'maps', 'clock', 'calculator', 'voice-recorder', 'wallet', 'music'):
         if a['slug'] not in ('phone', 'messages', 'contacts', 'maps'):
             links.append(('Build it', '#build'))
+    links.append(('Help', '#help') if a['slug'] != 'connect' else ('Guide', 'docs/guide.md'))
     links += [('Privacy', '#privacy'), ('Security', 'SECURITY.md'), ('Website', f'{SITE}/{a["slug"]}/'),
               ('All Plenty apps', '#part-of-plenty-apps')]
     return '<p align="center">\n  ' + ' ·\n  '.join(f'<a href="{u}">{t}</a>' for t, u in links) + '\n</p>\n'
@@ -185,6 +187,57 @@ check, and built to keep working for years without anyone's cloud.</p>
 
 <p align="center"><a href="{SITE}/">See all the apps</a> · <a href="{GH}/plenty-apps">The shared code</a></p>
 '''
+
+
+def qa(q, a):
+    """One question, folded away until it's opened (GitHub shows <details> as a click-to-open row)."""
+    return f'<details>\n<summary><b>{q}</b></summary>\n\n{a}\n\n</details>\n'
+
+
+def help_md(a):
+    """The Help section: this app's own questions, then the ones every Plenty app shares."""
+    slug = a['slug']
+    out = ['## Help\n']
+    if slug == 'connect':
+        out.append(f'The full **[Plenty Connect guide](docs/guide.md)** covers everything step by step: setting it up, '
+                   f'people and admins, passphrases, phones, sharing, backups, updates, Home Assistant, getting to it '
+                   f'away from home and fixing problems. The usual questions:\n')
+        out += [qa(q, x) for q, x in CONNECT_FAQ]
+    else:
+        own = FAQ.get(slug, [])
+        if own:
+            out.append(f'### {a["name"]}\n')
+            out += [qa(q, x) for q, x in own]
+        out.append(f'### Every Plenty app\n\nThe same in every app, so you only learn it once. Also on '
+                   f'[the help page]({SITE}/help/).\n')
+        for group, items in COMMON:
+            out.append(f'**{group}**\n')
+            out += [qa(q, x) for q, x in items]
+    out.append(f'Still stuck? [Open an issue]({GH}/{a.get("source", a["repo"])}/issues/new) or email '
+               f'[support@plentysoftware.org](mailto:support@plentysoftware.org).\n')
+    return '\n'.join(out)
+
+
+def put_help(repo, text):
+    """Hand-written READMEs (Files, Maps): the Help section between markers, or before ## Build / ## Credits."""
+    path = os.path.join(BASE, repo, 'README.md')
+    if not os.path.exists(path):
+        return
+    s = open(path).read()
+    block = '<!-- help:start (made by plenty-fdroid tools/make_readmes.py) -->\n' + text.strip() + '\n<!-- help:end -->\n'
+    if '<!-- help:start' in s:
+        s = re.sub(r'<!-- help:start.*?<!-- help:end -->\n', lambda m: block, s, flags=re.S)
+    else:
+        for anchor in ('\n## How it\'s made', '\n## Build\n', '\n## Credits', '\n## Privacy'):
+            if anchor in s:
+                s = s.replace(anchor, '\n' + block + anchor, 1)
+                break
+        else:
+            s = s.rstrip() + '\n\n' + block
+    if '#help' not in s.split('\n## ')[0]:
+        s = re.sub(r'(<a href="#privacy">Privacy</a>)', r'<a href="#help">Help</a> ·\n  \1', s, count=1)
+    open(path, 'w').write(s)
+    print('help in', repo)
 
 
 def write(repo, text, icon_slug):
@@ -326,7 +379,7 @@ def app_readme(a):
     note = f'\n> {a["extra_note"]}\n' if a.get('extra_note') else ''
     return '\n'.join(x for x in [
         header(a), gallery(a), a['intro'] + '\n', shared, status(a, v), features(a), note, default_app(a), install(a),
-        BUILD.get(a['repo'], ''), credits_block(a),
+        help_md(a), BUILD.get(a['repo'], ''), credits_block(a),
         (f'## Privacy\n\nNo ads, no account, no analytics, no tracking, and no internet access at all. Your sums stay on '
          f'your phone.\n' if a['slug'] == 'calculator' else
          f'## Privacy\n\nNo ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
@@ -405,8 +458,10 @@ def main():
         if a.get('source'):
             continue    # Phone, Messages and Contacts are released from plenty-talk; their old repos are archived
         if a['slug'] == 'files':
+            put_help('plenty-files', help_md(a))
             continue    # Plenty Files keeps its own longer README (every feature and every library it uses)
         if a['slug'] == 'maps':
+            put_help('plenty-maps', help_md(a))
             continue    # Plenty Maps keeps its own longer README; make_maps() only refreshes its header and install
         write(a['repo'], app_readme(a), a['slug'])
     c = CONNECT
@@ -525,6 +580,7 @@ address (Settings on the web page) to one people outside your house can reach, l
 
 Every app works fully without a server; Plenty Connect is optional.
 ''',
+        help_md(c),
         '''## Develop
 
 Node 22.13 or newer, no npm packages. `npm test` runs the tests; [docs/protocol.md](docs/protocol.md) is what the apps
@@ -554,7 +610,12 @@ apps, see **[{SITE.split("//")[1]}]({SITE}/)**.
 
 - **The Plenty look**: the top bar and bottom bar, pinned items, and Make it yours (top bar, accent and app icon
   colours with a colour wheel; light, dark or true black).
-- **Settings the same in every app**: Restock-style pages, Accounts and sync, Backups and About.
+- **Settings the same in every app**: one fixed order (Search, the app's own, Make it yours, Notifications, Plenty
+  Connect, Backups and moving, Privacy and security, Help and About), checked by the screens check.
+- **First-time setup**: the welcome, **Use Plenty Connect?** when the phone is already joined, or bring in a backup.
+- **Your data**: Move your data, Export everything, Send to a phone nearby (any size, a piece at a time), the recycle
+  bin, automatic backups with a password, and the app lock.
+- **A crash note**: after a crash, the next launch offers Copy details. Saved on the phone only, never sent.
 - **Accessibility done properly**: text size, bold text, high contrast, reduced motion, bigger touch targets, no swiping,
   longer messages and labels for screen readers.
 - **Plenty Connect**: joining by QR code, signed requests, and the encrypted link (P-256 key agreement, HKDF-SHA256,

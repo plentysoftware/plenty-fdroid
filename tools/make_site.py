@@ -12,6 +12,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import brand  # noqa: E402
+import re  # noqa: E402
+from help import COMMON, FAQ, CONNECT_FAQ, CONNECT_GUIDE  # noqa: E402
 from apps import APPS, CONNECT, COMMONS, SHARED_BUILT_WITH, obtainium, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -185,7 +187,7 @@ def page(title, desc, body, depth=0, path=''):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="{up}" aria-label="Plenty Apps home"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Apps</span></a>
-  <nav aria-label="Main"><a href="{up}#apps">Apps</a><a href="{up}#install">Install</a><a href="{up}connect/">Plenty Connect</a><a href="{up}privacy/">Privacy</a><a href="{up}credits/">Credits</a><a href="{GH}">GitHub</a></nav>
+  <nav aria-label="Main"><a href="{up}#apps">Apps</a><a href="{up}#install">Install</a><a href="{up}connect/">Plenty Connect</a><a href="{up}help/">Help</a><a href="{up}privacy/">Privacy</a><a href="{up}credits/">Credits</a><a href="{GH}">GitHub</a></nav>
 </div></header>
 <main id="main">
 {body}
@@ -367,6 +369,40 @@ def make_index():
                                   'Recipes and Maps. No ads, no account, no tracking.', body))
 
 
+def md(t):
+    """help.py's answers to HTML: paragraphs, **bold**, `code` and [links](...)."""
+    out = []
+    for para in t.split('\n\n'):
+        x = e(para)
+        x = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x)
+        x = re.sub(r'`(.+?)`', r'<code>\1</code>', x)
+        x = re.sub(r'\[(.+?)\]\((.+?)\)', r'<a href="\2">\1</a>', x)
+        out.append(f'<p>{x}</p>')
+    return ''.join(out)
+
+
+def qa_html(items):
+    return '<div class="qas">' + ''.join(f'<details class="qa"><summary>{e(q)}</summary>{md(a)}</details>' for q, a in items) + '</div>'
+
+
+def make_help():
+    """One page with the questions every Plenty app shares, and links to each app's own."""
+    groups = ''.join(f'<h2 id="{re.sub(r"[^a-z]+", "-", g.lower()).strip("-")}">{e(g)}</h2>{qa_html(items)}' for g, items in COMMON)
+    apps = ''.join(f'<li><a href="../{a["slug"]}/#help">{e(a["name"])}</a></li>' for a in APPS)
+    body = f'''<section class="wrap section narrow">
+  <p class="eyebrow">Help</p><h1>Questions and answers</h1>
+  <p class="intro">Every Plenty app works the same way where it can: the same settings, the same backups, the same sharing. Learn it once here. Each app's page has its own questions too.</p>
+  <ul class="apps-inline">{apps}<li><a href="../connect/#help">Plenty Connect</a></li></ul>
+  {groups}
+  <h2 id="connect">Running Plenty Connect</h2>
+  <p>The <a href="{CONNECT_GUIDE}">Plenty Connect guide</a> covers everything step by step: setting it up, people and admins, passphrases, phones, sharing, backups, updates, Home Assistant, getting to it away from home and fixing problems.</p>
+  {qa_html(CONNECT_FAQ)}
+  <h2>Still stuck?</h2>
+  <p>Open an issue on the app's GitHub page (Issues, New issue): say what you did, what you expected and what happened, with the app and Android versions. Or email <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a>.</p>
+</section>'''
+    write('site/help/index.html', page('Help · Plenty Apps', 'Questions and answers for every Plenty app and Plenty Connect.', body, 1, 'help/'))
+
+
 def make_app_page(a, connect=False):
     feats = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in a['features'])
     key = 'connect' if connect else a['id']
@@ -395,7 +431,7 @@ def make_app_page(a, connect=False):
     volumes:
       - ./data:/data</code></pre>
 <p>Open <code>http://your-server:8787</code>, set up your household and passphrase, then scan the QR code from any Plenty app (Settings, Plenty Connect). Keep <code>data/keys.json</code> safe: without it the data can't be read.</p>
-<p>To update, pull the newest image and restart it (in Dockge: Update).</p>'''
+<p>To update, pull the newest image and restart it (in Dockge: Update), or add the small updater and update in a tap. Everything else, from people and admins to getting to it away from home, is in the <a href="{CONNECT_GUIDE}">Plenty Connect guide</a>.</p>'''
     else:
         get = '<h2>Install</h2>' + install_block(a['name'], a['repo'], a)
     extra = f'<p class="note">{e(a["extra_note"])}</p>' if a.get('extra_note') else ''
@@ -403,7 +439,7 @@ def make_app_page(a, connect=False):
   {icon_svg(a.get("icon_file", a["slug"]), 132)}
   <div><p class="eyebrow">Plenty Apps · version {ver(key)} (testing)</p><h1>{e(a["name"])}</h1><p class="lede">{e(a["tagline"])}</p>
   {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + SITE + '/#install">Get the phone app (F-Droid)</a><a class="btn ghost-light" href="' + obtainium(a) + '">Phone app on Obtainium</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
-  <p class="jump"><a href="#features">What it does</a> · <a href="#install">{"Get it" if not connect else "Run it"}</a> · <a href="#privacy">Privacy</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a> · <a href="{GH}/{a["repo"]}/issues">Report a problem</a> · <a href="{GH}/{a.get("source", a["repo"])}">Source code</a></p></div>
+  <p class="jump"><a href="#features">What it does</a> · <a href="#install">{"Get it" if not connect else "Run it"}</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a> · <a href="{GH}/{a["repo"]}/issues">Report a problem</a> · <a href="{GH}/{a.get("source", a["repo"])}">Source code</a></p></div>
 </div></section>
 {gallery(a)}
 <section class="wrap section narrow">
@@ -416,8 +452,9 @@ def make_app_page(a, connect=False):
   <div id="install">{get}</div>
   <h2 id="privacy">Privacy</h2>
   <p>No ads, no account, no analytics, no tracking. Your data stays on your phone{", and on your own server" if connect else ", and on your own Plenty Connect server if you join one"}.</p>
-  <h2>Help and source</h2>
-  <p><a href="{GH}/{a["repo"]}/issues">Report a problem or share an idea</a> · <a href="{GH}/{src}">Source code</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a></p>
+  <h2 id="help">Help</h2>
+  {('<p>The <a href="' + CONNECT_GUIDE + '">Plenty Connect guide</a> covers everything step by step. The usual questions:</p>' + qa_html(CONNECT_FAQ)) if connect else qa_html(FAQ.get(a['slug'], []))}
+  <p>{'' if connect else 'Settings, backups, moving phones, sharing and Plenty Connect work the same in every app: see <a href="../help/">the help page</a>. '}<a href="{GH}/{a["repo"]}/issues">Report a problem or share an idea</a> · <a href="{GH}/{src}">Source code</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a></p>
   {credits}
   <p class="fine">Free software under the {"GPL-3.0 or later" if a.get("licence") == "GPL-3.0-or-later" else "GPL-3.0"}.</p>
   <p><a href="../#apps">← All Plenty apps</a></p>
@@ -459,6 +496,9 @@ h2{font-size:30px;letter-spacing:-.01em;margin:0 0 18px}h3{font-size:18px;margin
 .card{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,31,58,.10)}.card svg{flex:none;border-radius:16px}
 .ver{display:inline-block;margin-top:8px;font-size:13px;color:var(--muted);background:var(--bg);border-radius:999px;padding:2px 10px}
+.qas{margin:8px 0 18px}.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:0 16px}
+.qa summary{cursor:pointer;font-weight:650;padding:13px 0;list-style-position:inside}.qa[open] summary{border-bottom:1px solid var(--line)}
+.qa p{margin:10px 0}.qa code{font-size:.92em}.apps-inline{display:flex;flex-wrap:wrap;gap:8px 16px;padding:0;list-style:none;margin:0 0 8px}
 .note{background:#FFF7E0;color:#4A3B00;border-radius:14px;padding:12px 16px;font-size:15.5px;margin:0 0 20px}
 @media (prefers-color-scheme:dark){.note{background:#2B2610;color:#F6E7A8}}
 .band{background:var(--navy);color:#fff}.band-in{display:flex;gap:28px;align-items:center;padding:52px 24px}.band p{opacity:.9;max-width:720px}.band svg,.band img{flex:none;border-radius:22px;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
@@ -542,6 +582,7 @@ def make_site():
     make_app_page(CONNECT, connect=True)
     make_privacy()
     make_credits()
+    make_help()
     shutil.copytree(os.path.join(ROOT, 'brand'), os.path.join(ROOT, 'site/brand'), dirs_exist_ok=True)
     write('site/.nojekyll', '')
 
