@@ -179,7 +179,7 @@ def page(title, desc, body, depth=0, path=''):
 <meta name="theme-color" content="#0F1F3A">
 <link rel="icon" href="{up}brand/plenty-apps-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}brand/plenty-apps-icon-512.png">
-<link rel="stylesheet" href="{up}site.css">
+<link rel="stylesheet" href="{up}site.css?v={CSS_V}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -211,11 +211,16 @@ def shots_of(slug):
 
 
 def gallery(a, up=''):
+    """A row of small phone pictures on the app's own page, swiped sideways; tap one for the full size."""
     shots = shots_of(a['slug'])
     if not shots:
         return ''
-    imgs = ''.join(f'<figure><img src="{up}{s["src"]}" width="{s["w"]}" height="{s["h"]}" alt="{e(s["alt"])}" loading="lazy"></figure>' for s in shots)
-    return f'<section class="gallery" aria-label="Pictures of {e(a["name"])}"><div class="wrap"><div class="strip">{imgs}</div></div></section>'
+    # the size is in the tag too, so a phone with an old copy of site.css still shows them small
+    imgs = ''.join(f'<figure><a href="{up}{s["src"]}"><img src="{up}{s["src"]}" width="200" height="{round(s["h"] * 200 / s["w"])}" '
+                   f'alt="{e(s["alt"])}" loading="lazy"></a></figure>' for s in shots)
+    return (f'<section class="gallery" aria-label="Pictures of {e(a["name"])}"><div class="wrap">'
+            f'<div class="strip">{imgs}</div><p class="hint">Swipe for more · tap a picture to see it full size</p></div></section>')
+
 
 
 def credits_html(a):
@@ -330,7 +335,6 @@ def make_index():
   <p class="note">Every app is in testing (versions 0.x). They work, but expect rough edges, and back up anything important.</p>
   <div class="cards">{cards}</div>
 </section>
-{look_inside()}
 <section class="band"><div class="wrap band-in">
   <img src="brand/icons/connect.svg" width="88" height="88" alt="">
   <div><h2>Plenty Connect: your household's own server</h2>
@@ -467,8 +471,8 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em
 .foot{background:var(--navy);color:#C9D4E0;padding:40px 0;font-size:15px}.foot a{color:#fff}.foot-brand{display:flex;gap:10px;align-items:center;color:#fff;font-size:19px}.foot .small{font-size:13.5px;opacity:.85}
 .gallery{background:linear-gradient(180deg,var(--app-soft,#E9EFEC) 0,var(--bg) 100%);padding:28px 0 8px}
 .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:thin}
-.strip figure{margin:0;flex:none;scroll-snap-align:start}
-.strip img,.peek img{width:220px;height:auto;border-radius:26px;border:6px solid #0F1F3A;box-shadow:0 14px 34px rgba(15,31,58,.22);background:#0F1F3A;display:block}
+.strip figure{margin:0;flex:none;scroll-snap-align:start}.hint{margin:0 0 6px;font-size:14px;color:var(--muted,#5B6B66)}
+.strip img,.peek img{width:200px;height:auto;border-radius:26px;border:6px solid #0F1F3A;box-shadow:0 14px 34px rgba(15,31,58,.22);background:#0F1F3A;display:block}
 .strip.wide{max-width:none;padding:6px 24px 26px}.peek{flex:none;text-decoration:none;color:inherit;text-align:center;scroll-snap-align:start}
 .peek span{display:block;margin-top:10px;font-weight:600;font-size:15px}.peek:hover img{transform:translateY(-3px);transition:transform .15s}
 .look h2{margin-bottom:6px}
@@ -477,9 +481,12 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em
 .libs span{color:var(--muted);font-size:13.5px;white-space:nowrap}
 .credits-grid{display:grid;gap:18px}.credit{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.credit .libs li{background:var(--bg)}
 @media (max-width:960px){.promises,.cards{grid-template-columns:1fr 1fr}.hero-in,.install{grid-template-columns:1fr}.hero-logo{width:180px;height:180px}}
-@media (max-width:600px){.promises,.cards,.features,.libs{grid-template-columns:1fr}.strip img,.peek img{width:180px}.app-hero-in,.band-in{flex-direction:column;align-items:flex-start}.top nav{gap:12px}.top nav a{font-size:14px}body{font-size:16px}}
+@media (max-width:600px){.promises,.cards,.features,.libs{grid-template-columns:1fr}.strip img,.peek img{width:150px}.hint{display:block}.app-hero-in,.band-in{flex-direction:column;align-items:flex-start}.top nav{gap:12px}.top nav a{font-size:14px}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 '''
+import hashlib  # noqa: E402
+CSS_V = hashlib.sha256(CSS.encode()).hexdigest()[:8]  # changes the stylesheet's address whenever it changes
+
 
 
 def make_privacy():
