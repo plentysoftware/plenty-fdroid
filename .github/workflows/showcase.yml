@@ -43,12 +43,21 @@ jobs:
           - { slug: files, repo: plenty-files, apk: '*.apk' }
           - { slug: music, repo: plenty-music, apk: '*.apk' }
           - { slug: recipes, repo: plenty-recipes, apk: '*.apk' }
+          - { slug: weather, repo: plenty-weather, apk: '*.apk' }
+          - { slug: warranty, repo: plenty-warranty, apk: '*.apk' }
+          - { slug: gallery, repo: plenty-gallery, apk: '*.apk' }
+          - { slug: mail, repo: plenty-mail, apk: '*.apk' }
     steps:
       - name: Is this app asked for?
         id: want
         run: |
           apps='${{ github.event.inputs.apps || 'all' }}'
           if [ "$apps" = all ] || [[ " $apps " == *" ${{ matrix.slug }} "* ]]; then echo go=1 >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.want.outputs.go
+        with:
+          path: self
+          sparse-checkout: tools
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: steps.want.outputs.go
         with:
@@ -96,7 +105,9 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: python3 plenty-apps/tools/showcase.py app.apk out/${{ matrix.slug }}
+          script: |
+            bash self/tools/showcase_prep.sh ${{ matrix.slug }} app.apk
+            python3 plenty-apps/tools/showcase.py app.apk out/${{ matrix.slug }}
       - uses: actions/upload-artifact@v4
         if: steps.want.outputs.go && always()
         with:
