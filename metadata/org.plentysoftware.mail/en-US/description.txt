@@ -3,7 +3,7 @@ Plenty Mail is Thunderbird for Android with the Plenty look: every Thunderbird f
 * Every account: IMAP and POP3, as many accounts as you like, a unified inbox, folders, push and sync on your schedule. Self-hosted and most other servers are found and set up by themselves.
 * Help where it's needed: Type a Gmail, iCloud, Yahoo, AOL or Fastmail address and setup shows how to make an app password, step by step. Outlook and Hotmail addresses get a guide to forwarding that mail to one that works.
 * Everything Thunderbird does: Threads, search, swipe actions, identities and signatures, OpenPGP encryption with OpenKeychain, and settings import and export.
-* Private: No telemetry, no Thundermail sign-up and no donation prompts. Your mail goes only between your phone and your mail server.
+* Private: No telemetry, no Thundermail sign-up, no donation prompts, and none of Thunderbird's remote settings. Your mail goes only between your phone and your mail server.
 
 Free and open source, with no ads, no account and no tracking.
 

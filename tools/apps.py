@@ -381,8 +381,8 @@ APPS = [
                                          'that mail to one that works.'),
              ('Everything Thunderbird does', 'Threads, search, swipe actions, identities and signatures, OpenPGP encryption '
                                              'with OpenKeychain, and settings import and export.'),
-             ('Private', 'No telemetry, no Thundermail sign-up and no donation prompts. Your mail goes only between your phone '
-                         'and your mail server.'),
+             ('Private', 'No telemetry, no Thundermail sign-up, no donation prompts, and none of Thunderbird\'s remote settings. '
+                         'Your mail goes only between your phone and your mail server.'),
          ],
          credits=[('Thunderbird for Android', 'https://github.com/thunderbird/thunderbird-android'),
                   ('K-9 Mail', 'https://k9mail.app/')],
