@@ -189,7 +189,19 @@ def breathe(design, scale=0.9):
     return m.group(1) + f'<g transform="translate({60 - 60 * scale:g} {60 - 60 * scale:g}) scale({scale})">{m.group(2)}</g>'
 
 
+def weather():
+    """A textured sun behind a layered cloud: Plenty Weather."""
+    rays = ''.join(f'<path d="M{48+20*__import__("math").cos(a):.1f} {50+20*__import__("math").sin(a):.1f}L{48+27*__import__("math").cos(a):.1f} {50+27*__import__("math").sin(a):.1f}" stroke="#F5B82E" stroke-width="5" stroke-linecap="round"/>'
+                   for a in [i * 0.7853981634 for i in (0, 4, 5, 6, 7, 1, 3)])
+    return (tile('#1D5FA6') + rays +
+            '<circle cx="48" cy="50" r="16.5" fill="#E09A12"/><circle cx="48" cy="50" r="14.5" fill="#F5B82E"/>'
+            '<path d="M42 43a7 7 0 1 1 0 9a8 8 0 0 0 0-9z" fill="#FFD978"/>'
+            '<path d="M46 92h36a13.5 13.5 0 0 0 1.7-26.9a18 18 0 0 0-34.4-4a14 14 0 0 0-3.3 30.9z" fill="#B9CADD"/>'
+            '<path d="M46 88.5h36a12.4 12.4 0 0 0 1.6-24.7a17 17 0 0 0-32.4-3.8a13 13 0 0 0-5.2 28.5z" fill="#FFFFFF"/>'
+            '<path d="M53 64.5a13.5 13.5 0 0 1 23.5-4a11.5 11.5 0 0 0-23.5 4z" fill="#E4EEF8"/>')
+
+
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
-         'recipes': recipes, 'files': files}
+         'recipes': recipes, 'files': files, 'weather': weather}

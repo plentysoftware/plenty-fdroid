@@ -283,6 +283,33 @@ APPS = [
          credits=[('Fossify File Manager', 'https://github.com/FossifyOrg/File-Manager'), ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'),
                   ('LocalSend', 'https://localsend.org/'), ('PdfBox-Android', 'https://github.com/TomRoush/PdfBox-Android'),
                   ('Zip4j', 'https://github.com/srikanth-lingala/zip4j')]),
+    dict(slug='weather', name='Plenty Weather', id='org.plentysoftware.weather', repo='plenty-weather',
+         colour='#1D5FA6', category='Science & Education', licence='GPL-3.0-only',
+         summary='Weather from the Bureau of Meteorology, with radar and warnings',
+         tagline='Plenty of weather, nothing else.',
+         intro='Plenty Weather puts the Bureau of Meteorology\'s forecasts, live radar and warnings in one calm, private '
+               'app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No account, no ads '
+               'and no tracking: your places stay on your phone.',
+         features=[
+             ('Today', 'One long page: the next hours, rain in the next two hours, the week ahead, and tiles for wind, '
+                       'rain, air quality, humidity, UV, visibility, pressure, sunrise and sunset, the moon and more.'),
+             ('Hourly and week', 'A chart of the next two days, and every day of the week with its rain, wind, UV and fire danger.'),
+             ('Live radar from BOM', 'The Bureau\'s own radar on a map you can move and zoom, played back over the last hour.'),
+             ('Warnings', 'Storm, cyclone, flood, fire and heat warnings for your places, with a notification when one is issued, '
+                          'and urgent ones able to come through Do Not Disturb.'),
+             ('Your places', 'Where you are, a search, a point on the map, a place from Plenty Maps or a pasted link or coordinates. '
+                             'Swipe between them.'),
+             ('Your choice of source', 'The Bureau first in Australia, then Open-Meteo: the free service, your own key, or your own '
+                                       'Open-Meteo server. Pick the forecast model too.'),
+             ('Like the family', 'The same look, settings, recycle bin and Export everything as the other Plenty apps, plus a '
+                                 'home screen widget.'),
+         ],
+         credits=[('Bureau of Meteorology', 'https://www.bom.gov.au/'), ('Open-Meteo', 'https://open-meteo.com/'),
+                  ('Socket Weather (how the BOM data is read)', 'https://github.com/chris-horner/SocketWeather'),
+                  ('osmdroid', 'https://github.com/osmdroid/osmdroid'), ('OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright')],
+         extra_note='Forecasts, radar and warnings come straight to your phone from the Bureau of Meteorology and Open-Meteo, '
+                    'for your own personal use. Lightning, satellite pictures and pollen outside Europe need paid services, so '
+                    'they aren\'t here.'),
     dict(slug='maps', name='Plenty Maps', id='org.plentysoftware.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',
@@ -408,6 +435,7 @@ BUILT_WITH = {
               ('GestureViews', 'https://github.com/alexvasilkov/GestureViews', APACHE), ('AutoFitTextView', 'https://github.com/grantland/android-autofittextview', APACHE),
               ('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera', APACHE)],
     'maps': [('CoMaps', 'https://www.comaps.app/', APACHE), ('OpenStreetMap data', 'https://www.openstreetmap.org/copyright', 'ODbL')],
+    'weather': [('osmdroid', 'https://github.com/osmdroid/osmdroid', APACHE)],
     'connect': [('Node.js', 'https://nodejs.org/', 'MIT'), ('Watchtower (the optional updater)', 'https://github.com/nicholas-fedor/watchtower', APACHE)],
 }
 for _k in ('phone', 'messages', 'contacts'):
