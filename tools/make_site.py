@@ -312,6 +312,10 @@ def make_credits():
     write('site/credits/index.html', page('Credits · Plenty Apps', 'Every open-source project the Plenty apps are built on and with, and its licence.', body, 1, 'credits/'))
 
 
+NUMBERS = {12: 'twelve', 13: 'thirteen', 14: 'fourteen', 15: 'fifteen', 16: 'sixteen', 17: 'seventeen', 18: 'eighteen', 19: 'nineteen', 20: 'twenty'}
+NUMBER_WORD = NUMBERS.get(len(APPS), str(len(APPS)))
+
+
 def make_index():
     promises = ''.join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICON_PATHS[i]}</svg><h3>{e(t)}</h3><p>{e(d)}</p></li>'
                        for t, d, i in PROMISES)
@@ -320,7 +324,7 @@ def make_index():
   <div>
     <p class="eyebrow">Free · Open source · No ads · No account</p>
     <h1>Apps that stay yours.</h1>
-    <p class="lede">Plenty Apps is a family of Android apps for your calls, texts and contacts, calendars, notes, to-do lists, alarms, sums, voice notes, cards and passes, files, music, recipes and maps. Private by design, open for anyone to check, and built to keep working for years without anyone's cloud.</p>
+    <p class="lede">Plenty Apps is a family of {NUMBER_WORD} everyday Android apps, with one calm look and a household server they can all share. Private by design, open for anyone to check, and built to keep working for years without anyone's cloud.</p>
     <div class="cta"><a class="btn" href="#install">Get the apps</a><a class="btn ghost" href="#apps">See the apps</a></div>
   </div>
   <img class="hero-logo" src="brand/plenty-apps-icon.svg" alt="The Plenty Apps logo: a branching tree inside a shield" width="280" height="280">
