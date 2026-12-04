@@ -42,6 +42,7 @@ F-Droid, Obtainium and GitHub give you exactly the same app. Restock has its own
 | <img src="brand/icons/weather.svg" width="44" alt=""> | [**Plenty Weather**](https://apps.plentysoftware.org/weather/) | Plenty of weather, nothing else. | [GitHub](https://github.com/plentysoftware/plenty-weather) |
 | <img src="brand/icons/warranty.svg" width="44" alt=""> | [**Plenty Warranty**](https://apps.plentysoftware.org/warranty/) | Keep the receipt. Plenty does. | [GitHub](https://github.com/plentysoftware/plenty-warranty) |
 | <img src="brand/icons/gallery.svg" width="44" alt=""> | [**Plenty Gallery**](https://apps.plentysoftware.org/gallery/) | Plenty of memories, all yours. | [GitHub](https://github.com/plentysoftware/plenty-gallery) |
+| <img src="brand/icons/mail.svg" width="44" alt=""> | [**Plenty Mail**](https://apps.plentysoftware.org/mail/) | Plenty of mail, sealed and sent. | [GitHub](https://github.com/plentysoftware/plenty-mail) |
 | <img src="brand/icons/maps.svg" width="44" alt=""> | [**Plenty Maps**](https://apps.plentysoftware.org/maps/) | Plenty to explore. | [GitHub](https://github.com/plentysoftware/plenty-maps) |
 | <img src="brand/icons/connect.svg" width="44" alt=""> | [**Plenty Connect**](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). | [GitHub](https://github.com/plentysoftware/plenty-connect) |
 

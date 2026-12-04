@@ -365,6 +365,29 @@ APPS = [
                   ('Image Toolbox (the editor\'s ideas, written again)', 'https://github.com/T8RIN/ImageToolbox')],
          extra_note='Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to your Plenty '
                     'Connect server, and only until everyone you sent them to has them.'),
+    dict(slug='mail', name='Plenty Mail', id='org.plentysoftware.mail', repo='plenty-mail',
+         standalone=True,  # Thunderbird underneath, not the shared Plenty code: no Plenty Connect or shared settings yet
+         colour='#0B6E99', category='Internet', licence='GPL-3.0-only',
+         summary='Thunderbird for Android with the Plenty look. Your email, not theirs.',
+         tagline='Plenty of mail, sealed and sent.',
+         intro='Plenty Mail is Thunderbird for Android with the Plenty look: every Thunderbird feature, for every email account '
+               'you have. It never signs up with Google or Microsoft, so nothing goes through them that doesn\'t have to, and '
+               'setup shows you step by step what to do for the providers that make it harder.',
+         features=[
+             ('Every account', 'IMAP and POP3, as many accounts as you like, a unified inbox, folders, push and sync on your '
+                               'schedule. Self-hosted and most other servers are found and set up by themselves.'),
+             ('Help where it\'s needed', 'Type a Gmail, iCloud, Yahoo, AOL or Fastmail address and setup shows how to make an '
+                                         'app password, step by step. Outlook and Hotmail addresses get a guide to forwarding '
+                                         'that mail to one that works.'),
+             ('Everything Thunderbird does', 'Threads, search, swipe actions, identities and signatures, OpenPGP encryption '
+                                             'with OpenKeychain, and settings import and export.'),
+             ('Private', 'No telemetry, no Thundermail sign-up and no donation prompts. Your mail goes only between your phone '
+                         'and your mail server.'),
+         ],
+         credits=[('Thunderbird for Android', 'https://github.com/thunderbird/thunderbird-android'),
+                  ('K-9 Mail', 'https://k9mail.app/')],
+         extra_note='Coming in 0.2.0: the Plenty bottom bar (Mail, Folders, Accounts, Settings) and an encrypted backup of your '
+                    'settings to Plenty Connect (only your settings, never your mail, and never a sign-in token).'),
     dict(slug='maps', name='Plenty Maps', id='org.plentysoftware.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',

@@ -428,6 +428,24 @@ FAQ = {
          'The map is OpenStreetMap, which anyone can fix: edit it at [openstreetmap.org](https://www.openstreetmap.org/), '
          'and the change reaches Plenty Maps when CoMaps next makes the maps.'),
     ],
+    'mail': [
+        ('Why does Gmail (or iCloud, Yahoo, AOL, Fastmail) want an app password?',
+         'Plenty Mail doesn\'t sign up with Google or the others, so it signs in the plain way, with a password made just '
+         'for it. Type your address in setup and Plenty Mail shows the steps: turn on two-step sign-in, make an app '
+         'password on their website, and paste it in. Your normal password never goes in.'),
+        ('Can I add an Outlook or Hotmail address?',
+         'Not directly: Microsoft only lets apps it has approved sign in. Forward that mail to another address you add '
+         'here (setup shows how), and add your Outlook address as an identity to reply from it.'),
+        ('Does it work with my own mail server?',
+         'Yes. Most servers are found and set up by themselves; if not, tap Edit configuration and type the IMAP or POP3 '
+         'and SMTP details.'),
+        ('Can I bring my accounts across from Thunderbird or K-9 Mail?',
+         'Yes: in Thunderbird or K-9 Mail, Settings › Export settings, then in Plenty Mail, Settings › Import settings. '
+         'Plenty Mail installs alongside Thunderbird, so you can try it first.'),
+        ('Is it encrypted?',
+         'Connections to your mail server are encrypted (TLS) whenever the server allows it. For end-to-end encrypted '
+         'mail, install OpenKeychain and turn on OpenPGP in the account\'s settings.'),
+    ],
 }
 
 # ---- Plenty Connect: the short version (the long one is docs/guide.md in plenty-connect) ------------------------------

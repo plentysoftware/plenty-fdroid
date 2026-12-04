@@ -224,7 +224,19 @@ def gallery():
             '</g>')
 
 
+def mail():
+    """A white envelope sealed with a gold wax seal, a paper plane pressed into it: Plenty Mail."""
+    return (tile('#0B6E99') + '<g transform="scale(0.75)">'
+            '<rect x="24" y="42" width="112" height="78" rx="14" fill="#FFFFFF"/>'
+            '<path d="M33 54l47 34 47-34" fill="none" stroke="#B7D6E5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<path d="M80 66l7 6 9-1 2 9 7 6-6 7 1 9-9 2-6 7-7-6-9 1-2-9-7-6 6-7-1-9 9-2z" fill="#F5B82E"/>'
+            '<circle cx="80" cy="88" r="15" fill="none" stroke="#D99A14" stroke-width="2"/>'
+            '<path d="M92 78 68 88l9 3 3 9z" fill="#0B6E99"/>'
+            '<path d="M92 78 77 91" stroke="#F5B82E" stroke-width="1.5"/>'
+            '</g>')
+
+
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
-         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery}
+         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery, 'mail': mail}
