@@ -1,30 +1,24 @@
 [
  {
   "src": "shots/1.webp",
-  "alt": "Plenty To Do: main screen",
-  "w": 540,
-  "h": 1200
- },
- {
-  "src": "shots/2.webp",
   "alt": "Plenty To Do: Lists, tab 2 of 3",
   "w": 540,
   "h": 1200
  },
  {
-  "src": "shots/3.webp",
+  "src": "shots/2.webp",
   "alt": "Plenty To Do: Settings, tab 3 of 3",
   "w": 540,
   "h": 1200
  },
  {
-  "src": "shots/4.webp",
+  "src": "shots/3.webp",
   "alt": "Plenty To Do: opened",
   "w": 540,
   "h": 1200
  },
  {
-  "src": "shots/5.webp",
+  "src": "shots/4.webp",
   "alt": "Plenty To Do: main screen, dark",
   "w": 540,
   "h": 1200
