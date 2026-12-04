@@ -14,11 +14,13 @@ Summary: Record voice notes and keep them on your own server
 Description: |-
   Plenty Voice Recorder records voice notes, meetings and ideas in good quality, keeps recording with the screen off, and can save every recording to your own Plenty Connect server.
 
-  * One tap to record: Pause, carry on, then save or throw it away.
+  * One tap to record: Pause, carry on, then save or throw it away. It pauses for a phone call and carries on after.
+  * Never lost: If the phone fills up or the app is closed, what it has so far is saved.
   * Name and find: Give recordings names, star the ones that matter, and search them.
   * Play back: Skip back and forward, and change the speed.
   * Quality: Standard or high quality, in .m4a files any player opens.
-  * Share: Send a recording to another app, or by QR code to a phone nearby.
+  * Share: Send a recording to another app, or by QR code to a phone nearby (same Wi-Fi, encrypted, no server).
+  * Move them all: Save every recording to a folder, or add recordings from one.
   * Plenty Connect: Every recording saved to your household server, shared with the household or just some people if you like, or kept on this phone only.
 
   Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.

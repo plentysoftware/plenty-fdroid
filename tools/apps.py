@@ -147,11 +147,11 @@ APPS = [
                'on your own Plenty Connect server so a new phone has them straight away.',
          features=[
              ('Alarms', 'Repeat on the days you pick, a label, your own sound, snooze, and a gentle rise in volume.'),
-             ('Next up', 'The next alarm and your next Plenty Calendar event at the top of the screen.'),
+             ('Next up', 'Your next alarm at the top of the screen, and a note if an alarm was missed.'),
              ('Timers', 'As many as you like at once, with presets like eggs or the washing machine.'),
              ('Stopwatch', 'With laps, still running when you close the app.'),
              ('World clocks', 'Other cities with how far ahead or behind they are.'),
-             ('Plenty Connect', 'Alarms, timers and cities saved to your household server.'),
+             ('Plenty Connect', 'Alarms, timers and cities saved to your household server, and back on a new phone straight away.'),
          ],
          credits=[]),
     dict(slug='calculator', name='Plenty Calculator', id='org.plentysoftware.calculator', repo='plenty-calculator',
@@ -165,6 +165,7 @@ APPS = [
              ('Scientific', 'Trig in degrees or radians, powers, roots, logs, factorials, π and e.'),
              ('Sideways', 'Turn your phone on its side and every key shows at once.'),
              ('History', 'Your past sums, ready to use again or copy.'),
+             ('Copy and Paste', 'Hold the sum to copy the answer, or paste a number or sum from anywhere.'),
              ('Percentages done properly', '200 + 10% is 220.'),
              ('Offline for good', 'No internet permission at all.'),
          ],
@@ -176,11 +177,13 @@ APPS = [
          intro='Plenty Voice Recorder records voice notes, meetings and ideas in good quality, keeps recording with the '
                'screen off, and can save every recording to your own Plenty Connect server.',
          features=[
-             ('One tap to record', 'Pause, carry on, then save or throw it away.'),
+             ('One tap to record', 'Pause, carry on, then save or throw it away. It pauses for a phone call and carries on after.'),
+             ('Never lost', 'If the phone fills up or the app is closed, what it has so far is saved.'),
              ('Name and find', 'Give recordings names, star the ones that matter, and search them.'),
              ('Play back', 'Skip back and forward, and change the speed.'),
              ('Quality', 'Standard or high quality, in .m4a files any player opens.'),
-             ('Share', 'Send a recording to another app, or by QR code to a phone nearby.'),
+             ('Share', 'Send a recording to another app, or by QR code to a phone nearby (same Wi-Fi, encrypted, no server).'),
+             ('Move them all', 'Save every recording to a folder, or add recordings from one.'),
              ('Plenty Connect', 'Every recording saved to your household server, shared with the household or just '
                                 'some people if you like, or kept on this phone only.'),
          ],
@@ -196,7 +199,7 @@ APPS = [
              ('Add anything', 'Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket.'),
              ('Every barcode', 'QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.'),
              ('Passes', 'Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.'),
-             ('ID cards', 'A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, and never shared.'),
+             ('ID cards', 'A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, and kept out of screenshots.'),
              ('Move in, move out', 'Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.'),
              ('Plenty Connect', 'Your cards on your household server, each shared with the household or just some '
                                 'people if you like. ID cards are never shared.'),
