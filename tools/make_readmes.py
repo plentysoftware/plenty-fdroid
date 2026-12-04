@@ -246,6 +246,23 @@ def put_help(repo, text):
     print('help in', repo)
 
 
+def put_family(repo, slug):
+    """Hand-written READMEs (Files, Maps): keep their table of the other Plenty apps up to date."""
+    path = os.path.join(BASE, repo, 'README.md')
+    if not os.path.exists(path):
+        return
+    s = open(path).read()
+    new = re.sub(r'\| \| App \| \|\n\|---\|---\|---\|\n(?:\|.*\n?)+', lambda m: family_table(slug) + '\n', s, count=1)
+    # or the row of app icons, as in footer()
+    icons = next((l for l in footer(slug).split('\n') if l.startswith(f'<p align="center"><a href="{SITE}/') and 'icons/' in l), None)
+    if icons:
+        new = re.sub(r'^<p align="center"><a href="' + re.escape(SITE) + r'/[a-z-]+/"><img src="' + re.escape(ICON_URL) + r'.*$',
+                     lambda m: icons, new, count=1, flags=re.M)
+    if new != s:
+        open(path, 'w').write(new)
+        print('apps table in', repo)
+
+
 def write(repo, text, icon_slug):
     d = os.path.join(BASE, repo)
     if not os.path.isdir(d):
@@ -480,9 +497,11 @@ def main():
             continue    # Phone, Messages and Contacts are released from plenty-talk; their old repos are archived
         if a['slug'] == 'files':
             put_help('plenty-files', help_md(a))
+            put_family('plenty-files', 'files')
             continue    # Plenty Files keeps its own longer README (every feature and every library it uses)
         if a['slug'] == 'maps':
             put_help('plenty-maps', help_md(a))
+            put_family('plenty-maps', 'maps')
             continue    # Plenty Maps keeps its own longer README; make_maps() only refreshes its header and install
         write(a['repo'], app_readme(a), a['slug'])
     c = CONNECT
