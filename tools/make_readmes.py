@@ -4,10 +4,11 @@
     python3 tools/make_readmes.py /path/with/the/repos/side/by/side
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from apps import APPS, CONNECT, obtainium, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
+from apps import APPS, CONNECT, SHARED_BUILT_WITH, obtainium, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BRAND = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'brand')
@@ -132,14 +133,31 @@ def status(a, version):
 
 
 def credits_block(a):
-    if not a.get('credits'):
+    out = '## Credits\n\n'
+    if a.get('credits'):
+        parts = [f'[{n}]({u})' for n, u in a['credits']]
+        names = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+        if a['credits'][0][1].startswith('https://github.com/FossifyOrg'):
+            out += (f'Built on {names} (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile '
+                    'Tools before them.\n\n')
+        else:
+            out += f'Built on {names}. Thank you to everyone who made them.\n\n'
+    if a.get('built_with'):
+        out += '| Also uses | Licence |\n|---|---|\n' + ''.join(f'| [{n}]({u}) | {l} |\n' for n, u, l in a['built_with']) + '\n'
+    out += (f'And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): '
+            f'[every one, with its licence]({SITE}/credits/).\n')
+    return out
+
+
+def gallery(a):
+    """The app's pictures from the website (the Showcase workflow), in a row."""
+    import json
+    p = os.path.join(os.path.dirname(BRAND), 'site', a['slug'], 'shots', 'shots.json')
+    if not os.path.exists(p):
         return ''
-    parts = [f'[{n}]({u})' for n, u in a['credits']]
-    names = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
-    if a['credits'][0][1].startswith('https://github.com/FossifyOrg'):
-        return (f'## Credits\n\nBuilt on {names} (GPL-3.0). Thank you to the Fossify team and everyone who worked on '
-                'Simple Mobile Tools before them.\n')
-    return f'## Credits\n\nBuilt on {names}. Thank you to everyone who made them.\n'
+    shots = json.load(open(p))[:4]
+    return ('<p align="center">\n' + '\n'.join(f'  <img src="{SITE}/{a["slug"]}/{x["src"]}" width="200" alt="{x["alt"]}">' for x in shots) +
+            '\n</p>\n')
 
 
 def default_app(a):
@@ -186,6 +204,23 @@ def write(repo, text, icon_slug):
     with open(os.path.join(d, 'README.md'), 'w') as f:
         f.write(text.strip() + '\n')
     print('wrote', repo)
+
+
+def live_versions():
+    """Each app's newest release on GitHub (the tag without its v), so nothing here is typed in by hand."""
+    import json
+    import subprocess
+    out = {}
+    for a in APPS + [CONNECT]:
+        try:
+            q = '[.[] | select(.draft | not) | select(any(.assets[]; .name | endswith(".apk")))][0].tag_name'
+            tag = subprocess.run(['gh', 'api', f'repos/plentysoftware/{a["repo"]}/releases?per_page=10', '--jq', q],
+                                 capture_output=True, text=True, timeout=30).stdout.strip()
+            if tag:
+                out[a['slug']] = re.sub(r'^(android-)?v', '', tag)
+        except Exception:
+            pass
+    return out
 
 
 VERSIONS = {'talk': '0.8.2', 'phone': '0.8.2', 'messages': '0.8.2', 'contacts': '0.8.2', 'calendar': '0.10.0',
@@ -281,6 +316,7 @@ cd plenty-to-do
 
 
 def app_readme(a):
+    VERSIONS.update(LIVE)
     v = VERSIONS.get(a['slug'], '')
     shared = ''
     if a.get('source'):
@@ -289,7 +325,7 @@ def app_readme(a):
                   f'problems and ideas for it [here]({GH}/{a["repo"]}/issues).\n')
     note = f'\n> {a["extra_note"]}\n' if a.get('extra_note') else ''
     return '\n'.join(x for x in [
-        header(a), a['intro'] + '\n', shared, status(a, v), features(a), note, default_app(a), install(a),
+        header(a), gallery(a), a['intro'] + '\n', shared, status(a, v), features(a), note, default_app(a), install(a),
         BUILD.get(a['repo'], ''), credits_block(a),
         (f'## Privacy\n\nNo ads, no account, no analytics, no tracking, and no internet access at all. Your sums stay on '
          f'your phone.\n' if a['slug'] == 'calculator' else
@@ -299,7 +335,72 @@ def app_readme(a):
         '## Licence\n\nGPL-3.0. See [LICENSE](LICENSE).\n'] if x)
 
 
+def fdroid_readme():
+    """This repo's own README: every app, how to add the repo, and how the site is made."""
+    rows = ''.join(f'| <img src="brand/icons/{a.get("icon_file", a["slug"])}.svg" width="44" alt=""> | [**{a["name"]}**]({SITE}/{a["slug"]}/) | '
+                   f'{a["tagline"]} | [GitHub]({GH}/{a.get("source", a["repo"])}) |\n' for a in APPS)
+    rows += f'| <img src="brand/icons/connect.svg" width="44" alt=""> | [**Plenty Connect**]({SITE}/connect/) | The household server they can all sync with (optional). | [GitHub]({GH}/plenty-connect) |\n'
+    return f'''<p align="center"><a href="{SITE}/"><img src="brand/plenty-apps-icon.svg" width="120" height="120" alt="Plenty Apps logo"></a></p>
+<h1 align="center">Plenty Apps</h1>
+<p align="center"><b>Apps that stay yours.</b><br>The F-Droid repo and website for every Plenty app: <a href="{SITE}/">apps.plentysoftware.org</a></p>
+
+<p align="center">
+  <a href="{SITE}/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="brand/badges/fdroid.svg" height="54"></a>
+</p>
+
+## Add the repo to F-Droid
+
+On your phone, open **[apps.plentysoftware.org]({SITE}/#install)** and tap **Add the Plenty Apps repo**, or scan
+its QR code in F-Droid. Or in F-Droid go to Settings → Repositories → **+** and paste:
+
+```
+{ADD}
+```
+
+Repo signing key (SHA-256): `{REPO_FP_COLONS}`
+
+The APKs are the same files as on each app's GitHub releases, signed with the same key (SHA-256 `{APP_FP}`), so
+F-Droid, Obtainium and GitHub give you exactly the same app. Restock has its own repo
+([restock.plentysoftware.org](https://plentysoftware.org/restock/)).
+
+## The apps
+
+| | App | | Source |
+|---|---|---|---|
+{rows}
+## How it works
+
+- **Every hour**, the [F-Droid repo workflow](.github/workflows/repo.yml) picks up the newest three releases of each app
+  in [`apps.txt`](apps.txt), adds each release's notes as F-Droid's *What's new*, builds and signs the index, and
+  publishes it with the website on GitHub Pages.
+- **[`tools/apps.py`](tools/apps.py)** is the one place that describes every app: its words, features, credits and
+  the libraries it uses. [`tools/make_site.py`](tools/make_site.py) makes the website (`site/`), the F-Droid listings
+  (`metadata/`) and the brand files (`brand/`); [`tools/make_readmes.py`](tools/make_readmes.py) writes every repo's
+  README, with versions read from the live releases.
+- **Pictures**: the [Showcase workflow](.github/workflows/showcase.yml) photographs each app's newest release on a test
+  phone with made-up data, for the website, the READMEs and F-Droid.
+
+```
+python3 tools/make_site.py
+python3 tools/make_readmes.py ~/path/to/the/repos
+```
+
+## Brand
+
+`brand/` holds the Plenty Apps logo (a branching tree, for open source and growth, inside a shield whose top is the
+evergreen canopy, for privacy, security and sustainability) and every app icon, as SVG and 512 px PNG. Colours: navy
+`#0F1F3A`, evergreen `#0B6E4F`, mint `#3DDC97`, light `#F3F6F4`.
+
+## Licence
+
+GPL-3.0. See [LICENSE](LICENSE). Every open-source project the apps use: [credits]({SITE}/credits/).
+'''
+
+
 def main():
+    with open(os.path.join(os.path.dirname(BRAND), 'README.md'), 'w') as f:
+        f.write(fdroid_readme())
+    print('wrote plenty-fdroid')
     for a in APPS:
         if a.get('source'):
             continue    # Phone, Messages and Contacts are released from plenty-talk; their old repos are archived
@@ -491,5 +592,7 @@ GPL-3.0. See [LICENSE](LICENSE).
         shutil.copy(os.path.join(BRAND, 'plenty-apps-icon.svg'), os.path.join(BASE, 'plenty-apps', 'docs', 'icon.svg'))
 
 
+LIVE = {}
 if __name__ == '__main__':
+    LIVE.update(live_versions())
     main()

@@ -38,6 +38,10 @@ jobs:
             # repo also has server releases with no APK: those are skipped.
             for tag in $(gh api "repos/$app/releases?per_page=30" --jq '[.[] | select(.draft | not) | select(any(.assets[]; .name | endswith(".apk")))] | sort_by(.created_at) | reverse | .[:3][].tag_name' 2>/dev/null); do
               gh release download "$tag" --repo "$app" --pattern '*.apk' -D fdroid/repo --skip-existing 2>/dev/null || true
+              # each release's notes, for F-Droid's "What's new" (tools/changelogs.py matches them to the APKs)
+              mkdir -p notes
+              gh api "repos/$app/releases/tags/$tag" --jq '.body' > "notes/${app#*/}@$tag.md" 2>/dev/null || true
+              gh api "repos/$app/releases/tags/$tag" --jq '.assets[].name' 2>/dev/null | grep '\.apk$' | while read -r f; do echo "$f ${app#*/}@$tag.md"; done >> notes/apks.txt || true
             done
           done
           ls -l fdroid/repo
@@ -95,6 +99,9 @@ jobs:
           echo "$FDROID_B64" | base64 -d > "$RUNNER_TEMP/fdroid.p12"
           # names, descriptions, icons and banners for every app (written by tools/make_site.py)
           cp -r metadata fdroid/
+          # "What's new" in F-Droid, from each release's notes
+          python3 tools/changelogs.py fdroid/repo notes fdroid/metadata || echo "::warning::No changelogs this time"
+
           cp repo-icon.png fdroid/icon.png
           mkdir -p fdroid/repo/icons && cp repo-icon.png fdroid/repo/icons/icon.png
           cd fdroid

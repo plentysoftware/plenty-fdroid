@@ -1,14 +1,15 @@
-<p align="center"><img src="brand/plenty-apps-icon.svg" width="120" height="120" alt="Plenty Apps logo"></p>
+<p align="center"><a href="https://apps.plentysoftware.org/"><img src="brand/plenty-apps-icon.svg" width="120" height="120" alt="Plenty Apps logo"></a></p>
 <h1 align="center">Plenty Apps</h1>
-<p align="center"><b>Apps that stay yours.</b></p>
-<p align="center">The website and F-Droid repo for every Plenty app: <a href="https://apps.plentysoftware.org/">apps.plentysoftware.org</a></p>
+<p align="center"><b>Apps that stay yours.</b><br>The F-Droid repo and website for every Plenty app: <a href="https://apps.plentysoftware.org/">apps.plentysoftware.org</a></p>
 
----
+<p align="center">
+  <a href="https://apps.plentysoftware.org/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="brand/badges/fdroid.svg" height="54"></a>
+</p>
 
 ## Add the repo to F-Droid
 
-On your phone, open **[apps.plentysoftware.org](https://apps.plentysoftware.org/#install)** and tap
-**Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste:
+On your phone, open **[apps.plentysoftware.org](https://apps.plentysoftware.org/#install)** and tap **Add the Plenty Apps repo**, or scan
+its QR code in F-Droid. Or in F-Droid go to Settings → Repositories → **+** and paste:
 
 ```
 https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
@@ -16,29 +17,42 @@ https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF36
 
 Repo signing key (SHA-256): `DA:44:D6:58:27:E4:71:D6:0B:62:37:02:1C:0D:F3:62:D2:08:F9:90:46:6E:1C:71:A3:60:FD:CD:46:9E:2A:87`
 
-The APKs are the same files as on each app's GitHub releases, signed with the same key, so F-Droid, Obtainium and
-GitHub give you exactly the same app. Restock and the Pilates apps have their own repos and aren't here.
+The APKs are the same files as on each app's GitHub releases, signed with the same key (SHA-256 `1A:5E:1A:45:D5:A3:11:F2:80:6E:65:D2:73:CE:D9:68:AE:A7:37:F7:D7:0C:9C:5C:8E:B4:BF:E6:2A:45:D8:3B`), so
+F-Droid, Obtainium and GitHub give you exactly the same app. Restock has its own repo
+([restock.plentysoftware.org](https://plentysoftware.org/restock/)).
 
-| | App | |
-|---|---|---|
-| <img src="brand/icons/talk.svg" width="40" alt=""> | [Plenty Talk](https://apps.plentysoftware.org/talk/) | Calls, texts and contacts in one app. |
-| <img src="brand/icons/phone.svg" width="40" alt=""> | [Plenty Phone](https://apps.plentysoftware.org/phone/) | Your calls and contacts, simply. |
-| <img src="brand/icons/messages.svg" width="40" alt=""> | [Plenty Messages](https://apps.plentysoftware.org/messages/) | Texts and picture messages, kept private. |
-| <img src="brand/icons/contacts.svg" width="40" alt=""> | [Plenty Contacts](https://apps.plentysoftware.org/contacts/) | Everyone you know, in one place. |
-| <img src="brand/icons/calendar.svg" width="40" alt=""> | [Plenty Calendar](https://apps.plentysoftware.org/calendar/) | All your calendars, in one place. |
-| <img src="brand/icons/notes.svg" width="40" alt=""> | [Plenty Notes](https://apps.plentysoftware.org/notes/) | Notes that are just files. |
-| <img src="brand/icons/to-do.svg" width="40" alt=""> | [Plenty To Do](https://apps.plentysoftware.org/to-do/) | To-do lists that stay on your phone. |
-| <img src="brand/icons/maps.svg" width="40" alt=""> | [Plenty Maps](https://apps.plentysoftware.org/maps/) | Plenty to explore. |
-| <img src="brand/icons/connect.svg" width="40" alt=""> | [Plenty Connect](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). |
+## The apps
+
+| | App | | Source |
+|---|---|---|---|
+| <img src="brand/icons/talk.svg" width="44" alt=""> | [**Plenty Talk**](https://apps.plentysoftware.org/talk/) | Calls, texts and contacts in one app. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
+| <img src="brand/icons/phone.svg" width="44" alt=""> | [**Plenty Phone**](https://apps.plentysoftware.org/phone/) | Your calls and contacts, simply. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
+| <img src="brand/icons/messages.svg" width="44" alt=""> | [**Plenty Messages**](https://apps.plentysoftware.org/messages/) | Texts and picture messages, kept private. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
+| <img src="brand/icons/contacts.svg" width="44" alt=""> | [**Plenty Contacts**](https://apps.plentysoftware.org/contacts/) | Everyone you know, in one place. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
+| <img src="brand/icons/calendar.svg" width="44" alt=""> | [**Plenty Calendar**](https://apps.plentysoftware.org/calendar/) | All your calendars, in one place. | [GitHub](https://github.com/plentysoftware/plenty-calendar) |
+| <img src="brand/icons/notes.svg" width="44" alt=""> | [**Plenty Notes**](https://apps.plentysoftware.org/notes/) | Notes that are just files. | [GitHub](https://github.com/plentysoftware/plenty-notes) |
+| <img src="brand/icons/to-do.svg" width="44" alt=""> | [**Plenty To Do**](https://apps.plentysoftware.org/to-do/) | To-do lists that stay on your phone. | [GitHub](https://github.com/plentysoftware/plenty-to-do) |
+| <img src="brand/icons/clock.svg" width="44" alt=""> | [**Plenty Clock**](https://apps.plentysoftware.org/clock/) | Wake up on time, with no tracking. | [GitHub](https://github.com/plentysoftware/plenty-clock) |
+| <img src="brand/icons/calculator.svg" width="44" alt=""> | [**Plenty Calculator**](https://apps.plentysoftware.org/calculator/) | Sums, simply. | [GitHub](https://github.com/plentysoftware/plenty-calculator) |
+| <img src="brand/icons/voice-recorder.svg" width="44" alt=""> | [**Plenty Voice Recorder**](https://apps.plentysoftware.org/voice-recorder/) | Say it once, keep it. | [GitHub](https://github.com/plentysoftware/plenty-voice-recorder) |
+| <img src="brand/icons/wallet.svg" width="44" alt=""> | [**Plenty Wallet**](https://apps.plentysoftware.org/wallet/) | Every card, one wallet. | [GitHub](https://github.com/plentysoftware/plenty-wallet) |
+| <img src="brand/icons/music.svg" width="44" alt=""> | [**Plenty Music**](https://apps.plentysoftware.org/music/) | Your music, your server. | [GitHub](https://github.com/plentysoftware/plenty-music) |
+| <img src="brand/icons/recipes.svg" width="44" alt=""> | [**Plenty Recipes**](https://apps.plentysoftware.org/recipes/) | What's for dinner, sorted. | [GitHub](https://github.com/plentysoftware/plenty-recipes) |
+| <img src="brand/icons/files.svg" width="44" alt=""> | [**Plenty Files**](https://apps.plentysoftware.org/files/) | All your files, in one place. | [GitHub](https://github.com/plentysoftware/plenty-files) |
+| <img src="brand/icons/maps.svg" width="44" alt=""> | [**Plenty Maps**](https://apps.plentysoftware.org/maps/) | Plenty to explore. | [GitHub](https://github.com/plentysoftware/plenty-maps) |
+| <img src="brand/icons/connect.svg" width="44" alt=""> | [**Plenty Connect**](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). | [GitHub](https://github.com/plentysoftware/plenty-connect) |
 
 ## How it works
 
-- **Every hour** the workflow picks up the newest three releases of each app listed in `apps.txt`, builds and signs the
-  F-Droid index, and publishes it with the website to GitHub Pages. Each app's version on the website comes from that
-  index, so it's always current.
-- **`tools/apps.py`** is the one place that describes every app. `tools/make_site.py` turns it into the website
-  (`site/`), the F-Droid names, descriptions, icons and banners (`metadata/`) and the brand files (`brand/`);
-  `tools/make_readmes.py` writes every repo's README from it. Change the words there, then run:
+- **Every hour**, the [F-Droid repo workflow](.github/workflows/repo.yml) picks up the newest three releases of each app
+  in [`apps.txt`](apps.txt), adds each release's notes as F-Droid's *What's new*, builds and signs the index, and
+  publishes it with the website on GitHub Pages.
+- **[`tools/apps.py`](tools/apps.py)** is the one place that describes every app: its words, features, credits and
+  the libraries it uses. [`tools/make_site.py`](tools/make_site.py) makes the website (`site/`), the F-Droid listings
+  (`metadata/`) and the brand files (`brand/`); [`tools/make_readmes.py`](tools/make_readmes.py) writes every repo's
+  README, with versions read from the live releases.
+- **Pictures**: the [Showcase workflow](.github/workflows/showcase.yml) photographs each app's newest release on a test
+  phone with made-up data, for the website, the READMEs and F-Droid.
 
 ```
 python3 tools/make_site.py
@@ -53,4 +67,4 @@ evergreen canopy, for privacy, security and sustainability) and every app icon, 
 
 ## Licence
 
-GPL-3.0. See [LICENSE](LICENSE).
+GPL-3.0. See [LICENSE](LICENSE). Every open-source project the apps use: [credits](https://apps.plentysoftware.org/credits/).
