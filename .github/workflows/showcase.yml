@@ -1,0 +1,126 @@
+name: Showcase pictures
+# Takes the pictures on each app's website page, its README and its F-Droid listing: the newest release of every app,
+# joined to a lived-in test household (plenty-apps tools/household.mjs, PLENTY_SHOWCASE=1) on an emulator, each main
+# screen in light and dark (plenty-apps tools/showcase.py). Then tools/place_shots.py puts them in metadata/ and site/,
+# and the push runs the F-Droid repo workflow. Run it by hand after big look changes; it also runs on the 1st of the month.
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: 'Which apps (space-separated slugs), or all'
+        default: 'all'
+  schedule:
+    - cron: '41 3 1 * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: showcase
+  cancel-in-progress: false
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { slug: talk, repo: plenty-talk, apk: 'plenty-talk-*.apk' }
+          - { slug: phone, repo: plenty-talk, apk: 'plenty-phone-*.apk' }
+          - { slug: messages, repo: plenty-talk, apk: 'plenty-messages-*.apk' }
+          - { slug: contacts, repo: plenty-talk, apk: 'plenty-contacts-*.apk' }
+          - { slug: calendar, repo: plenty-calendar, apk: '*.apk' }
+          - { slug: notes, repo: plenty-notes, apk: '*.apk' }
+          - { slug: to-do, repo: plenty-to-do, apk: '*.apk' }
+          - { slug: clock, repo: plenty-clock, apk: '*.apk' }
+          - { slug: calculator, repo: plenty-calculator, apk: '*.apk' }
+          - { slug: voice-recorder, repo: plenty-voice-recorder, apk: '*.apk' }
+          - { slug: wallet, repo: plenty-wallet, apk: '*.apk' }
+          - { slug: files, repo: plenty-files, apk: '*.apk' }
+          - { slug: music, repo: plenty-music, apk: '*.apk' }
+          - { slug: recipes, repo: plenty-recipes, apk: '*.apk' }
+    steps:
+      - name: Is this app asked for?
+        id: want
+        run: |
+          apps='${{ github.event.inputs.apps || 'all' }}'
+          if [ "$apps" = all ] || [[ " $apps " == *" ${{ matrix.slug }} "* ]]; then echo go=1 >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.want.outputs.go
+        with:
+          repository: plentysoftware/plenty-apps
+          path: plenty-apps
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.want.outputs.go
+        with:
+          repository: plentysoftware/plenty-connect
+          path: plenty-connect
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: steps.want.outputs.go
+        with:
+          node-version: 22
+      - name: The newest release of the app, and of the Plenty Connect app
+        if: steps.want.outputs.go
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api "repos/plentysoftware/${{ matrix.repo }}/releases?per_page=10" --jq '[.[] | select(.draft | not) | select(any(.assets[]; .name | endswith(".apk")))][0].tag_name')
+          gh release download "$tag" -R plentysoftware/${{ matrix.repo }} --pattern '${{ matrix.apk }}' -D apk
+          ctag=$(gh api "repos/plentysoftware/plenty-connect/releases?per_page=20" --jq '[.[] | select(.tag_name | startswith("android-v"))][0].tag_name')
+          gh release download "$ctag" -R plentysoftware/plenty-connect --pattern '*.apk' -D connect
+          mv "$(ls apk/*.apk | head -1)" app.apk
+          mv "$(ls connect/*.apk | head -1)" connect.apk
+      - name: The showcase household
+        if: steps.want.outputs.go
+        run: |
+          PLENTY_SHOWCASE=1 node plenty-apps/tools/household.mjs plenty-connect hh
+          echo "PLENTY_HOUSEHOLD=$(cat hh/join.txt)" >> "$GITHUB_ENV"
+          echo "PLENTY_CONNECT_APK=$GITHUB_WORKSPACE/connect.apk" >> "$GITHUB_ENV"
+      - name: Let the emulator use KVM
+        if: steps.want.outputs.go
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Take the pictures
+        if: steps.want.outputs.go
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: python3 plenty-apps/tools/showcase.py app.apk out/${{ matrix.slug }}
+      - uses: actions/upload-artifact@v4
+        if: steps.want.outputs.go && always()
+        with:
+          name: shots-${{ matrix.slug }}
+          path: out/${{ matrix.slug }}
+          retention-days: 7
+  place:
+    needs: shots
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shots-*
+          path: out
+      - name: Into metadata/ and site/, then the website
+        run: |
+          pip install --break-system-packages -q pillow qrcode cairosvg
+          for d in out/shots-*; do [ -d "$d" ] && python3 tools/place_shots.py "${d#out/shots-}" "$d"; done
+          python3 tools/make_site.py
+      - name: Save
+        run: |
+          git add -A metadata site
+          git diff --cached --quiet && { echo "No new pictures."; exit 0; }
+          git -c user.name="D Plenty" -c user.email="d-plenty@users.noreply.github.com" commit -q -m "New pictures of the apps"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          # a push from here doesn't start other workflows: the F-Droid repo and website are started by hand
+          gh workflow run repo.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -25,5 +25,7 @@ Description: |-
 
   Built on Catima, FossWallet, ZXing and Fossify Commons. Thank you to everyone who made them.
 
+  Also uses Zip4j. Every library and its licence: https://apps.plentysoftware.org/credits/
+
   Part of Plenty Apps: https://apps.plentysoftware.org/
 

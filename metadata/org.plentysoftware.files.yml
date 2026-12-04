@@ -26,5 +26,7 @@ Description: |-
 
   Built on Fossify File Manager, Fossify Commons, LocalSend, PdfBox-Android and Zip4j. Thank you to everyone who made them.
 
+  Also uses PdfBox-Android, Zip4j, OkHttp, smbj, sshj, Apache Commons Net, Bouncy Castle, RootTools and RootShell, GestureViews, AutoFitTextView, CameraX. Every library and its licence: https://apps.plentysoftware.org/credits/
+
   Part of Plenty Apps: https://apps.plentysoftware.org/
 

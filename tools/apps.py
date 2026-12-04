@@ -372,6 +372,51 @@ for _a in APPS:
         _a['credits'] = _c + [COMMONS]
 
 
+# ---- what every app is built with: the libraries in the shared code (plenty-apps), in every Plenty app, and each app's
+# own (from its Gradle files). Name, link, licence. "credits" (above) is the code each app started from.
+APACHE = 'Apache-2.0'
+SHARED_BUILT_WITH = [
+    ('Fossify Commons', 'https://github.com/FossifyOrg/Commons', 'GPL-3.0'),
+    ('Android Jetpack (AndroidX)', 'https://developer.android.com/jetpack', APACHE),
+    ('Material Components for Android', 'https://github.com/material-components/material-components-android', APACHE),
+    ('Kotlin and kotlinx.serialization', 'https://kotlinlang.org/', APACHE),
+    ('Glide', 'https://github.com/bumptech/glide', 'BSD, MIT and Apache-2.0'),
+    ('Gson', 'https://github.com/google/gson', APACHE),
+    ('Joda-Time', 'https://www.joda.org/joda-time/', APACHE),
+    ('ez-vcard', 'https://github.com/mangstadt/ez-vcard', 'BSD-2-Clause'),
+    ('ZXing and ZXing Android Embedded', 'https://github.com/zxing/zxing', APACHE),
+    ('Reprint', 'https://github.com/ajalt/reprint', APACHE),
+    ('PatternLockView', 'https://github.com/aritraroy/PatternLockView', APACHE),
+    ('RtlViewPager', 'https://github.com/duolingo/rtl-viewpager', APACHE),
+]
+BUILT_WITH = {
+    'talk': [('libphonenumber', 'https://github.com/google/libphonenumber', APACHE), ('EventBus', 'https://github.com/greenrobot/EventBus', APACHE),
+             ('Fossify MMS library', 'https://github.com/FossifyOrg/mmslib', APACHE), ('IndicatorFastScroll', 'https://github.com/FossifyOrg/IndicatorFastScroll', APACHE),
+             ('AutoFitTextView', 'https://github.com/grantland/android-autofittextview', APACHE)],
+    'notes': [('Markwon', 'https://github.com/noties/Markwon', APACHE)],
+    'wallet': [('Zip4j', 'https://github.com/srikanth-lingala/zip4j', APACHE)],
+    'music': [('Media3 ExoPlayer', 'https://github.com/androidx/media', APACHE), ('OkHttp', 'https://github.com/square/okhttp', APACHE),
+              ('smbj', 'https://github.com/hierynomus/smbj', APACHE)],
+    'recipes': [('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract', APACHE), ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android', APACHE)],
+    'files': [('PdfBox-Android', 'https://github.com/TomRoush/PdfBox-Android', APACHE), ('Zip4j', 'https://github.com/srikanth-lingala/zip4j', APACHE),
+              ('OkHttp', 'https://github.com/square/okhttp', APACHE), ('smbj', 'https://github.com/hierynomus/smbj', APACHE),
+              ('sshj', 'https://github.com/hierynomus/sshj', APACHE), ('Apache Commons Net', 'https://commons.apache.org/proper/commons-net/', APACHE),
+              ('Bouncy Castle', 'https://www.bouncycastle.org/', 'MIT'), ('RootTools and RootShell', 'https://github.com/Stericson/RootTools', APACHE),
+              ('GestureViews', 'https://github.com/alexvasilkov/GestureViews', APACHE), ('AutoFitTextView', 'https://github.com/grantland/android-autofittextview', APACHE),
+              ('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera', APACHE)],
+    'maps': [('CoMaps', 'https://www.comaps.app/', APACHE), ('OpenStreetMap data', 'https://www.openstreetmap.org/copyright', 'ODbL')],
+    'connect': [('Node.js', 'https://nodejs.org/', 'MIT'), ('Watchtower (the optional updater)', 'https://github.com/nicholas-fedor/watchtower', APACHE)],
+}
+for _k in ('phone', 'messages', 'contacts'):
+    BUILT_WITH[_k] = BUILT_WITH['talk']
+for _a in APPS + [CONNECT]:
+    _a['built_with'] = BUILT_WITH.get(_a['slug'], [])
+# Plenty Connect: the server is its own code (no outside libraries but Node.js); its phone app uses the shared code
+CONNECT['credits'] = [COMMONS]
+CONNECT['apk'] = 'plenty-connect'
+CONNECT['id'] = 'org.plentysoftware.connect'
+
+
 def obtainium(a):
     """An Obtainium link for the app. Talk, Phone, Messages and Contacts share one GitHub repo (each release carries all
     four), so theirs says which APK to pick."""
@@ -379,6 +424,10 @@ def obtainium(a):
     import urllib.parse
     if not a.get('apk'):
         return f'https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{a["repo"]}'
+    settings = {'apkFilterRegEx': '^' + a['apk'] + '-'}
+    if a['slug'] == 'connect':
+        # the repo's newest release is often the server (no APK): only the Android app's releases, by their title
+        settings.update({'filterReleaseTitlesByRegEx': 'Android app', 'fallbackToOlderReleases': True})
     app = {'id': a['id'], 'url': f'{GH}/{a["repo"]}', 'author': 'Plenty Software', 'name': a['name'],
-           'additionalSettings': json.dumps({'apkFilterRegEx': '^' + a['apk'] + '-'})}
+           'additionalSettings': json.dumps(settings)}
     return 'https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/' + urllib.parse.quote(json.dumps(app, separators=(',', ':')), safe='')

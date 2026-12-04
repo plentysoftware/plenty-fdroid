@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import brand  # noqa: E402
-from apps import APPS, CONNECT, COMMONS, obtainium, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
+from apps import APPS, CONNECT, COMMONS, SHARED_BUILT_WITH, obtainium, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPS_ICON = os.path.join(ROOT, 'brand', 'icons', 'maps.svg')   # Declan's original Plenty Maps icon, kept as is
@@ -103,6 +103,8 @@ def fdroid_description(a):
     if a['credits']:
         ns = [n for n, _ in a['credits']]
         lines += ['', 'Built on ' + (ns[0] if len(ns) == 1 else ', '.join(ns[:-1]) + ' and ' + ns[-1]) + '. Thank you to everyone who made them.']
+    if a.get('built_with'):
+        lines += ['', 'Also uses ' + ', '.join(n for n, _, _ in a['built_with']) + '. Every library and its licence: ' + SITE + '/credits/']
     lines += ['', 'Part of Plenty Apps: ' + SITE + '/']
     return '\n'.join('  ' + l if l else '' for l in lines)
 
@@ -175,7 +177,7 @@ def page(title, desc, body, depth=0, path=''):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="{up}" aria-label="Plenty Apps home"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Apps</span></a>
-  <nav aria-label="Main"><a href="{up}#apps">Apps</a><a href="{up}#install">Install</a><a href="{up}connect/">Plenty Connect</a><a href="{up}privacy/">Privacy</a><a href="{GH}">GitHub</a></nav>
+  <nav aria-label="Main"><a href="{up}#apps">Apps</a><a href="{up}#install">Install</a><a href="{up}connect/">Plenty Connect</a><a href="{up}privacy/">Privacy</a><a href="{up}credits/">Credits</a><a href="{GH}">GitHub</a></nav>
 </div></header>
 <main id="main">
 {body}
@@ -183,12 +185,42 @@ def page(title, desc, body, depth=0, path=''):
 <footer class="foot"><div class="wrap">
   <div class="foot-brand"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="32" height="32"><span><b>Plenty</b> Apps</span></div>
   <p>Free, open-source, local-first apps for your household. GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either.</p>
-  <p class="small">Built on the work of the <a href="https://github.com/FossifyOrg">Fossify</a> apps, <a href="https://www.comaps.app/">CoMaps</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and every project named on each app's page. Thank you.</p>
+  <p class="small">Built on the work of many open-source projects, from the <a href="https://github.com/FossifyOrg">Fossify</a> apps on. Every one is named, with its licence, on the <a href="{up}credits/">credits page</a>. Thank you.</p>
   <p class="small">Plenty Apps is made by <a href="https://plentysoftware.org/">Plenty Software</a> in Australia · <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
 </div></footer>
 </body>
 </html>
 '''
+
+
+def shots_of(slug):
+    """An app's showcase pictures (site/<slug>/shots/shots.json, from the Showcase workflow), or []."""
+    p = os.path.join(ROOT, 'site', slug, 'shots', 'shots.json')
+    if not os.path.exists(p):
+        return []
+    import json
+    return json.load(open(p))
+
+
+def gallery(a, up=''):
+    shots = shots_of(a['slug'])
+    if not shots:
+        return ''
+    imgs = ''.join(f'<figure><img src="{up}{s["src"]}" width="{s["w"]}" height="{s["h"]}" alt="{e(s["alt"])}" loading="lazy"></figure>' for s in shots)
+    return f'<section class="gallery" aria-label="Pictures of {e(a["name"])}"><div class="wrap"><div class="strip">{imgs}</div></div></section>'
+
+
+def credits_html(a):
+    out = ''
+    if a.get('credits'):
+        ps = [f'<a href="{u}">{e(n)}</a>' for n, u in a['credits']]
+        out += ('<p><b>Built on</b> ' + (ps[0] if len(ps) == 1 else ', '.join(ps[:-1]) + ' and ' + ps[-1]) +
+                '. Thank you to everyone who made them.</p>')
+    if a.get('built_with'):
+        out += ('<ul class="libs">' + ''.join(f'<li><a href="{u}">{e(n)}</a><span>{e(l)}</span></li>' for n, u, l in a['built_with']) + '</ul>')
+    out += ('<p class="fine">And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): '
+            '<a href="../credits/">every one, with its licence</a>.</p>')
+    return out
 
 
 def install_block(name='the apps', repo=None, app=None):
@@ -227,6 +259,46 @@ def app_card(a):
 </a>'''
 
 
+def look_inside():
+    tiles = []
+    for a in APPS:
+        sh = shots_of(a['slug'])
+        if sh:
+            tiles.append(f'<a class="peek" href="{a["slug"]}/"><img src="{a["slug"]}/{sh[0]["src"]}" width="{sh[0]["w"]}" height="{sh[0]["h"]}" alt="{e(sh[0]["alt"])}" loading="lazy"><span>{e(a["name"])}</span></a>')
+    if len(tiles) < 3:
+        return ''
+    return ('<section class="section look"><div class="wrap"><h2>A look inside</h2><p class="note" style="background:transparent;padding:0">'
+            'Every picture is the real app, taken on a test phone with made-up data.</p></div>'
+            f'<div class="strip wide">{"".join(tiles)}</div></section>')
+
+
+def make_credits():
+    def libs(items):
+        return '<ul class="libs">' + ''.join(f'<li><a href="{u}">{e(n)}</a><span>{e(l)}</span></li>' for n, u, l in items) + '</ul>'
+    per = ''
+    for a in APPS + [CONNECT]:
+        if a.get('source'):
+            continue
+        ps = [f'<a href="{u}">{e(n)}</a>' for n, u in a.get('credits', [])]
+        built_on = ('<p>Built on ' + ', '.join(ps) + '.</p>') if ps else ''
+        names = a['name'] + (' (and Plenty Phone, Messages and Contacts)' if a['slug'] == 'talk' else '')
+        per += f'<div class="credit"><h3><a href="../{a["slug"]}/">{e(names)}</a></h3>{built_on}{libs(a["built_with"]) if a.get("built_with") else "<p class=\"fine\">Only the libraries every Plenty app uses.</p>"}</div>'
+    body = f'''<section class="app-hero" style="--app:#0B6E4F"><div class="wrap app-hero-in">
+  <img src="../brand/plenty-apps-icon.svg" width="120" height="120" alt="">
+  <div><p class="eyebrow">Plenty Apps</p><h1>Credits</h1><p class="lede">Plenty Apps stand on the shoulders of a lot of generous people. Here is every project the apps are built on and with, and its licence.</p></div>
+</div></section>
+<section class="wrap section narrow">
+  <h2>In every Plenty app</h2>
+  <p>The shared code, <a href="{GH}/plenty-apps">plenty-apps</a>, started as a fork of Fossify Commons. Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.</p>
+  {libs(SHARED_BUILT_WITH)}
+  <h2>App by app</h2>
+  <div class="credits-grid">{per}</div>
+  <p class="fine">Each app's full list of libraries and versions is in its source code on GitHub (gradle/libs.versions.toml). Spotted something missing? <a href="{GH}/plenty-fdroid/issues">Tell us</a>.</p>
+  <p><a href="../">← Plenty Apps</a></p>
+</section>'''
+    write('site/credits/index.html', page('Credits · Plenty Apps', 'Every open-source project the Plenty apps are built on and with, and its licence.', body, 1, 'credits/'))
+
+
 def make_index():
     promises = ''.join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICON_PATHS[i]}</svg><h3>{e(t)}</h3><p>{e(d)}</p></li>'
                        for t, d, i in PROMISES)
@@ -250,6 +322,7 @@ def make_index():
   <p class="note">Every app is in testing (versions 0.x). They work, but expect rough edges, and back up anything important.</p>
   <div class="cards">{cards}</div>
 </section>
+{look_inside()}
 <section class="band"><div class="wrap band-in">
   <img src="brand/icons/connect.svg" width="88" height="88" alt="">
   <div><h2>Plenty Connect: your household's own server</h2>
@@ -281,11 +354,7 @@ def make_app_page(a, connect=False):
     feats = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in a['features'])
     key = 'connect' if connect else a['id']
     src = a.get('source', a['repo'])
-    credits = ''
-    if a.get('credits'):
-        ps = [f'<a href="{u}">{e(n)}</a>' for n, u in a['credits']]
-        credits = ('<p>Built on ' + (ps[0] if len(ps) == 1 else ', '.join(ps[:-1]) + ' and ' + ps[-1]) +
-                   '. Thank you to everyone who made them.</p>')
+    credits = '<h2 id="credits">Credits</h2>' + credits_html(a)
     shared = ''
     if a.get('source'):
         shared = (f'<p>{e(a["name"])} is built from the same code as <a href="../talk/">Plenty Talk</a> '
@@ -316,9 +385,10 @@ def make_app_page(a, connect=False):
     body = f'''<section class="app-hero" style="--app:{a["colour"]}"><div class="wrap app-hero-in">
   {icon_svg(a.get("icon_file", a["slug"]), 132)}
   <div><p class="eyebrow">Plenty Apps · version {ver(key)} (testing)</p><h1>{e(a["name"])}</h1><p class="lede">{e(a["tagline"])}</p>
-  {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + SITE + '/#install">Get the phone app</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
+  {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + SITE + '/#install">Get the phone app (F-Droid)</a><a class="btn ghost-light" href="' + obtainium(a) + '">Phone app on Obtainium</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
   <p class="jump"><a href="#features">What it does</a> · <a href="#install">{"Get it" if not connect else "Run it"}</a> · <a href="#privacy">Privacy</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a> · <a href="{GH}/{a["repo"]}/issues">Report a problem</a> · <a href="{GH}/{a.get("source", a["repo"])}">Source code</a></p></div>
 </div></section>
+{gallery(a)}
 <section class="wrap section narrow">
   <p class="intro">{e(a["intro"])}</p>
   {shared}
@@ -387,8 +457,19 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em
 .intro{font-size:20px}.badges{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}.badges{align-items:center}.badges img{height:54px;width:auto;display:block}.badges img.obt{height:70px;margin:-8px -6px}.jump{font-size:15px;margin:0}.jump a{color:#fff;opacity:.9}.features{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .features.also li{background:transparent}
 .foot{background:var(--navy);color:#C9D4E0;padding:40px 0;font-size:15px}.foot a{color:#fff}.foot-brand{display:flex;gap:10px;align-items:center;color:#fff;font-size:19px}.foot .small{font-size:13.5px;opacity:.85}
+.gallery{background:linear-gradient(180deg,var(--app-soft,#E9EFEC) 0,var(--bg) 100%);padding:28px 0 8px}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:thin}
+.strip figure{margin:0;flex:none;scroll-snap-align:start}
+.strip img,.peek img{width:220px;height:auto;border-radius:26px;border:6px solid #0F1F3A;box-shadow:0 14px 34px rgba(15,31,58,.22);background:#0F1F3A;display:block}
+.strip.wide{max-width:none;padding:6px 24px 26px}.peek{flex:none;text-decoration:none;color:inherit;text-align:center;scroll-snap-align:start}
+.peek span{display:block;margin-top:10px;font-weight:600;font-size:15px}.peek:hover img{transform:translateY(-3px);transition:transform .15s}
+.look h2{margin-bottom:6px}
+.libs{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.libs li{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:15px}
+.libs span{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.credits-grid{display:grid;gap:18px}.credit{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.credit .libs li{background:var(--bg)}
 @media (max-width:960px){.promises,.cards{grid-template-columns:1fr 1fr}.hero-in,.install{grid-template-columns:1fr}.hero-logo{width:180px;height:180px}}
-@media (max-width:600px){.promises,.cards,.features{grid-template-columns:1fr}.app-hero-in,.band-in{flex-direction:column;align-items:flex-start}.top nav{gap:12px}.top nav a{font-size:14px}body{font-size:16px}}
+@media (max-width:600px){.promises,.cards,.features,.libs{grid-template-columns:1fr}.strip img,.peek img{width:180px}.app-hero-in,.band-in{flex-direction:column;align-items:flex-start}.top nav{gap:12px}.top nav a{font-size:14px}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 '''
 
@@ -436,6 +517,7 @@ def make_site():
         make_app_page(a)
     make_app_page(CONNECT, connect=True)
     make_privacy()
+    make_credits()
     shutil.copytree(os.path.join(ROOT, 'brand'), os.path.join(ROOT, 'site/brand'), dirs_exist_ok=True)
     write('site/.nojekyll', '')
 

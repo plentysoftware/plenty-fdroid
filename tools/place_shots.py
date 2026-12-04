@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Puts one app's showcase pictures (from the Showcase workflow, plenty-apps tools/showcase.py) where they're used:
+metadata/<app id>/en-US/phoneScreenshots/ for F-Droid (full size), and site/<slug>/shots/ for the website and the
+READMEs (smaller WebP, with shots.json saying what each shows).
+
+    python3 tools/place_shots.py <slug> <folder with shots.json and shots/>
+"""
+import json
+import os
+import shutil
+import sys
+
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(__file__))
+from apps import APPS  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+slug, src = sys.argv[1], sys.argv[2]
+app = next((a for a in APPS if a['slug'] == slug), None)
+info_path = os.path.join(src, 'shots.json')
+if app is None or not os.path.exists(info_path):
+    print(f'{slug}: no pictures')
+    sys.exit(0)
+info = json.load(open(info_path))
+shots = [s for s in info['shots'] if os.path.exists(os.path.join(src, 'shots', s['file']))]
+# the light screens (up to five), then the main screen in dark
+light = [s for s in shots if s['mode'] == 'light'][:5]
+dark = [s for s in shots if s['mode'] == 'dark'][:1]
+pick = light + dark
+if len(pick) < 2:
+    print(f'{slug}: only {len(pick)} pictures, left as it was')
+    sys.exit(0)
+meta = os.path.join(ROOT, 'metadata', app['id'], 'en-US', 'phoneScreenshots')
+site = os.path.join(ROOT, 'site', slug, 'shots')
+for d in (meta, site):
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+listed = []
+for i, s in enumerate(pick, 1):
+    img = Image.open(os.path.join(src, 'shots', s['file'])).convert('RGB')
+    img.save(os.path.join(meta, f'{i}.png'), optimize=True)
+    small = img.resize((540, round(img.height * 540 / img.width)), Image.LANCZOS)
+    small.save(os.path.join(site, f'{i}.webp'), 'WEBP', quality=82, method=6)
+    what = 'main screen' if s['what'] == 'main screen' else s['what']
+    listed.append({'src': f'shots/{i}.webp', 'alt': f"{app['name']}: {what}{', dark' if s['mode'] == 'dark' else ''}",
+                   'w': small.width, 'h': small.height})
+json.dump(listed, open(os.path.join(site, 'shots.json'), 'w'), indent=1)
+print(f'{slug}: {len(listed)} pictures')

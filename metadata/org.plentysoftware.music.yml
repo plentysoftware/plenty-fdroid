@@ -32,5 +32,7 @@ Description: |-
 
   Built on Audile, SongRec, Media3 ExoPlayer, LRCLIB, MusicBrainz and Fossify Commons. Thank you to everyone who made them.
 
+  Also uses Media3 ExoPlayer, OkHttp, smbj. Every library and its licence: https://apps.plentysoftware.org/credits/
+
   Part of Plenty Apps: https://apps.plentysoftware.org/
 

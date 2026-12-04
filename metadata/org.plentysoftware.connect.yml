@@ -34,5 +34,7 @@ Description: |-
 
   Built on Fossify Commons. Thank you to everyone who made them.
 
+  Also uses Node.js, Watchtower (the optional updater). Every library and its licence: https://apps.plentysoftware.org/credits/
+
   Part of Plenty Apps: https://apps.plentysoftware.org/
 
