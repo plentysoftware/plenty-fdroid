@@ -196,6 +196,7 @@ def page(title, desc, body, depth=0, path=''):
   <p class="small">Built on the work of many open-source projects, from the <a href="https://github.com/FossifyOrg">Fossify</a> apps on. Every one is named, with its licence, on the <a href="{up}credits/">credits page</a>. Thank you.</p>
   <p class="small">Plenty Apps is made by <a href="https://plentysoftware.org/">Plenty Software</a> in Australia · <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
 </div></footer>
+<script src="{up}fdroid.js" defer></script>
 </body>
 </html>
 '''
@@ -247,7 +248,7 @@ def install_block(name='the apps', repo=None, app=None):
   <div class="fdroid">
     <h3>F-Droid <span class="tag">recommended</span></h3>
     <p>One repo for every Plenty app, with automatic updates. On your phone, tap the button, or in F-Droid go to Settings, Repositories, + and add the link.</p>
-    <a class="btn" href="{FDROID_LINK}">Add the Plenty Apps repo</a>
+    <a class="btn" href="#install" data-fdroid="{FDROID_LINK}">Add the Plenty Apps repo</a>
     <div class="qr"><img src="{'../' if repo else ''}fdroid-qr.svg" width="132" height="132" alt="QR code that adds the Plenty Apps repo to F-Droid"><p>Or scan this with F-Droid on your phone.</p></div>
     <details><summary>Repo link and fingerprint</summary><p><code class="wrapcode">{ADD_LINK}</code></p><p>Repo key (SHA-256): <code class="wrapcode">{REPO_FP_COLONS}</code></p></details>
   </div>
@@ -257,7 +258,7 @@ def install_block(name='the apps', repo=None, app=None):
 
 
 def get_buttons(a):
-    return (f'<div class="badges"><a href="{FDROID_LINK}"><img src="../brand/badges/fdroid.svg" height="54" '
+    return (f'<div class="badges"><a href="#install" data-fdroid="{FDROID_LINK}"><img src="../brand/badges/fdroid.svg" height="54" '
             'alt="Get it on F-Droid from the Plenty Apps repo"></a>'
             f'<a href="{GH}/{a["repo"]}/releases/latest"><img src="../brand/badges/download-apk.svg" height="54" '
             'alt="Download the APK from GitHub"></a>'
@@ -488,6 +489,9 @@ code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em
 @media (max-width:600px){.promises,.cards,.features,.libs{grid-template-columns:1fr}.strip img,.peek img{width:150px}.hint{display:block}.app-hero-in,.band-in{flex-direction:column;align-items:flex-start}.top nav{gap:12px}.top nav a{font-size:14px}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 '''
+FDROID_JS = """// Android phones get the link that opens F-Droid; anywhere else the button goes to the QR code to scan with a phone.
+if (/Android/i.test(navigator.userAgent)) for (const a of document.querySelectorAll("a[data-fdroid]")) a.href = a.dataset.fdroid;
+"""
 import hashlib  # noqa: E402
 CSS_V = hashlib.sha256(CSS.encode()).hexdigest()[:8]  # changes the stylesheet's address whenever it changes
 
@@ -531,6 +535,7 @@ def make_site():
     img = qrcode.make(f'fdroidrepos://{REPO_URL.split("://")[1]}?fingerprint={REPO_FP}', image_factory=qrcode.image.svg.SvgPathFillImage, box_size=10, border=2)
     img.save(os.path.join(ROOT, 'site/fdroid-qr.svg'))
     write('site/site.css', CSS.strip() + '\n')
+    write('site/fdroid.js', FDROID_JS)
     make_index()
     for a in APPS:
         make_app_page(a)
