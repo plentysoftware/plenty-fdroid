@@ -558,16 +558,17 @@ def make_privacy():
     <li><b>Accounts you add</b> (DAVx⁵, Google and so on) sync through those apps, under their own policies.</li>
     <li><b>Another phone</b>, when you use Send once or Move your data: by QR code, or directly over your Wi-Fi with a one-time key, or through an app you pick from the share menu.</li>
     <li><b>Calendar links</b> you subscribe to are fetched from where they're hosted. <b>Plenty Maps</b> downloads maps from the CoMaps map servers; they see your address on the internet and which map you asked for, nothing else.</li>
+    <li><b>Services an app is for.</b> <b>Plenty Weather</b> asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the forecast of the places you look at. <b>Plenty Mail</b> talks to your own mail servers, and when you add an account, looks up the part after the @ in Thunderbird's public list of mail providers. <b>Plenty Music</b> talks to your own music server, <b>Plenty Recipes</b> to a recipe page you import from, and <b>Plenty Warranty</b> to your Warracker server if you bring warranties across from it. They see your address on the internet and what was asked for, nothing else.</li>
   </ul>
   <h2>Permissions</h2>
-  <p>Each app asks only for what it needs (contacts for Contacts, the phone for Phone, location for Maps), and explains why when it asks. You can take any permission away in Android's settings.</p>
+  <p>Each app asks only for what it needs (contacts for Contacts, the phone for Phone, location for Maps and Weather, photos for Gallery), and explains why when it asks. You can take any permission away in Android's settings.</p>
   <h2>Children</h2>
   <p>The apps collect nothing from anyone, children included.</p>
   <h2>Changes</h2>
   <p>If this ever changes, it will change here first, and in the open on GitHub, where you can see every change to the apps' code.</p>
   <h2>Questions</h2>
   <p>Ask on <a href="{GH}/plenty-fdroid/issues">GitHub</a>. To report a security problem privately, see each app's SECURITY.md.</p>
-  <p class="fine">Last updated 1 December 2026.</p>
+  <p class="fine">Last updated 5 December 2026.</p>
   <p><a href="../">← Plenty Apps</a></p>
 </section>'''
     write('site/privacy/index.html', page('Privacy policy · Plenty Apps', 'The Plenty Apps privacy policy: we collect nothing.', body, 1, 'privacy/'))
