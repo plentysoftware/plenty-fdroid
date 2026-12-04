@@ -336,6 +336,9 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                               'scanning its code.'),
                    ('Everyone their own passphrase', 'Each person has their own. Admins (you pick them) open the web '
                                                      'page; everyone else just syncs.'),
+                   ('Two-step sign-in', 'Signing in to the web page can also need a yes in the Plenty Connect app: tap '
+                                        'the number the page shows. Off until you turn it on; then away from home, and '
+                                        'at home too if you like. Locked out? A one-time recovery code from the server.'),
                    ('Home Assistant', 'Household to-do lists in step with Home Assistant, both ways, and Home '
                                       'Assistant\'s calendars in Plenty Calendar (two-way where Home Assistant can '
                                       'change them).'),

@@ -445,11 +445,17 @@ CONNECT_FAQ = [
      'Open them under **Users** and turn on **Admin**. Admins can open the web page and change everything; someone '
      'always has to be an admin. Give them a passphrase there too, or they can sign in by scanning the web page\'s code '
      'with the Plenty Connect app.'),
-    ('Someone forgot their passphrase',
-     'Any admin can set a new one: **Users ›** the person **› Passphrase for the web page** (it signs them out of every '
-     'browser). If you\'re an admin and forgot your own, set a new one in the Plenty Connect app (**Run the server › '
-     'Your passphrase**): your phone proves it\'s you, so the old one isn\'t needed. People who aren\'t admins don\'t need a passphrase at all: '
-     'their phones sync with their own keys.'),
+    ('Someone forgot their passphrase, or nobody can sign in',
+     'Any admin can set a new one: **Users ›** the person **› Passphrase** (it signs them out of every browser). An admin '
+     'who forgot their own can set a new one in the Plenty Connect app (**Run the server › Your passphrase**): the phone '
+     'proves it\'s them. **Nobody can sign in?** On the server, run `docker exec plenty-connect touch /data/reset-passphrase`. '
+     'Within a minute the log shows a one-time **RECOVERY CODE**: on the sign-in page, tap **Forgot your passphrase?** and '
+     'use it to set a new passphrase (and turn two-step sign-in off, if you\'ve lost your phone).'),
+    ('What is two-step sign-in?',
+     'A yes on your phone when you sign in to the web page, like GitHub: the page shows a number, and you tap the same '
+     'one in the Plenty Connect app. Turn it on under **Settings › Sign-in and security**. It\'s off until you do, and '
+     'then asks away from home (https) but not at home (http) unless you tick that too. Only the web page uses it: '
+     'phones keep syncing as they are.'),
     ('I lost a phone',
      'On the web page, **Users ›** the person **›** that phone **› Remove from the server**. Every Plenty app on it stops '
      'syncing straight away. What it already synced stays on the server, ready for the new phone.'),

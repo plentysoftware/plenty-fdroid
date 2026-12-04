@@ -9,6 +9,7 @@ The phone side of Plenty Connect, your household's own server. Join it once and 
 * Share in the household: Keep things to yourself, share with everyone (view only or can change), or with picked people. Taking a share away takes it off their phones.
 * The Plenty Connect app: Join once and every Plenty app on the phone joins with it. Admins run the whole server from their phone, and sign in to the web page by scanning its code.
 * Everyone their own passphrase: Each person has their own. Admins (you pick them) open the web page; everyone else just syncs.
+* Two-step sign-in: Signing in to the web page can also need a yes in the Plenty Connect app: tap the number the page shows. Off until you turn it on; then away from home, and at home too if you like. Locked out? A one-time recovery code from the server.
 * Home Assistant: Household to-do lists in step with Home Assistant, both ways, and Home Assistant's calendars in Plenty Calendar (two-way where Home Assistant can change them).
 * Your data, your way: Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and notes (.md), everyone's or one person's.
 * Nightly backups: A copy of everything every night, kept as long as you choose, and put back from the web page or the app in a tap.
