@@ -15,6 +15,12 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 from apps import APPS  # noqa: E402
 
+# pictures that came out badly in the last run, by mode and number (1 = the first of that mode), left out until the
+# showcase is fixed for that app (plenty-apps docs/next-round.md): Calendar's later swipes land on empty January days,
+# Messages isn't the texting app in the run so its list is empty, Talk's dark picture has the default-app tip over it,
+# and To Do's Today is empty
+DROP = {'calendar': {'light': [3, 4, 5]}, 'messages': {'light': [1], 'dark': [1]}, 'talk': {'dark': [1]},
+        'to-do': {'light': [1]}}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 slug, src = sys.argv[1], sys.argv[2]
 app = next((a for a in APPS if a['slug'] == slug), None)
@@ -25,8 +31,12 @@ if app is None or not os.path.exists(info_path):
 info = json.load(open(info_path))
 shots = [s for s in info['shots'] if os.path.exists(os.path.join(src, 'shots', s['file']))]
 # the light screens (up to five), then the main screen in dark
-light = [s for s in shots if s['mode'] == 'light'][:5]
-dark = [s for s in shots if s['mode'] == 'dark'][:1]
+def kept(mode):
+    return [x for n, x in enumerate((x for x in shots if x['mode'] == mode), 1) if n not in DROP.get(slug, {}).get(mode, [])]
+
+
+light = kept('light')[:5]
+dark = kept('dark')[:1]
 pick = light + dark
 if len(pick) < 2:
     print(f'{slug}: only {len(pick)} pictures, left as it was')
