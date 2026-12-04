@@ -9,6 +9,9 @@ on:
       apps:
         description: 'Which apps (space-separated slugs), or all'
         default: 'all'
+      place_from:
+        description: 'Only place the pictures from an earlier run (its run number), without taking new ones'
+        default: ''
   schedule:
     - cron: '41 3 1 * *'
 permissions:
@@ -19,6 +22,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   shots:
+    if: ${{ !inputs.place_from }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -109,8 +113,11 @@ jobs:
         with:
           pattern: shots-*
           path: out
+          run-id: ${{ inputs.place_from || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Into metadata/ and site/, then the website
         run: |
+          sudo apt-get install -y -qq librsvg2-bin >/dev/null
           pip install --break-system-packages -q pillow qrcode cairosvg
           for d in out/shots-*; do [ -d "$d" ] && python3 tools/place_shots.py "${d#out/shots-}" "$d"; done
           python3 tools/make_site.py

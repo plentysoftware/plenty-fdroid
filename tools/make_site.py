@@ -33,6 +33,11 @@ def write(path, text, mode='w'):
 
 def png(svg_path, out, size, w=None, h=None):
     os.makedirs(os.path.dirname(os.path.join(ROOT, out)), exist_ok=True)
+    if not shutil.which('rsvg-convert'):  # e.g. a fresh runner: cairosvg draws the same
+        import cairosvg
+        cairosvg.svg2png(url=os.path.join(ROOT, svg_path), write_to=os.path.join(ROOT, out), output_width=w or size,
+                         output_height=h or size)
+        return
     subprocess.run(['rsvg-convert', '-w', str(w or size), '-h', str(h or size), '-o', os.path.join(ROOT, out),
                     os.path.join(ROOT, svg_path)], check=True)
 
