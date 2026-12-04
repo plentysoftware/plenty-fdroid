@@ -211,7 +211,20 @@ def warranty():
             '</g>')
 
 
+def gallery():
+    """A stack of photos (a landscape on top, with hills and a gold sun) on charcoal: Plenty Gallery."""
+    return (tile('#2A2F36') + '<g transform="scale(0.75)">'
+            '<rect x="30" y="34" width="86" height="74" rx="12" fill="#E0603F" transform="rotate(-12 73 71)"/>'
+            '<rect x="36" y="38" width="86" height="74" rx="12" fill="#7FA3B8" transform="rotate(-5 79 75)"/>'
+            '<rect x="42" y="46" width="88" height="76" rx="12" fill="#F5F4F2"/>'
+            '<rect x="48" y="52" width="76" height="64" rx="8" fill="#A6C2D6"/>'
+            '<circle cx="106" cy="68" r="8" fill="#F5B82E"/>'
+            '<path d="M48 104l20-22 14 14 10-10 32 28v2H56a8 8 0 0 1-8-8z" fill="#5E7D5A"/>'
+            '<path d="M68 82l14 14-18 20H48v-12z" fill="#7FA36F"/>'
+            '</g>')
+
+
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
-         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty}
+         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery}

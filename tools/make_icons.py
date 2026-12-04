@@ -37,6 +37,7 @@ TARGETS = {
     'files': ('plenty-files/app/src/main/res', 'files_icon_background'),
     'weather': ('plenty-weather/app/src/main/res', 'weather_icon_background'),
     'warranty': ('plenty-warranty/app/src/main/res', 'warranty_icon_background'),
+    'gallery': ('plenty-gallery/app/src/main/res', 'gallery_icon_background'),
 }
 
 # Default colours for each app (top bar = icon tile, accent = the icon's highlight). See PlentyTheme.
@@ -50,6 +51,7 @@ COLOURS = {
     'files': ('#8A5A14', '#1E6B47'),
     'weather': ('#1D5FA6', '#F5B82E'),
     'warranty': ('#A9481F', '#2F5D50'),
+    'gallery': ('#2A2F36', '#E0603F'),
 }
 
 H = brand.HANDSET
@@ -105,6 +107,8 @@ MONO = {
     'warranty': '<g transform="scale(0.75)"><path d="M44 28h64v104l-10-7-11 7-10-7-11 7-11-7-11 7z" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>'
                 '<path d="M56 48h40M56 62h28" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>'
                 '<path d="M104 78l26 9v18c0 16-11 25-26 30-15-5-26-14-26-30V87z" fill="#FFFFFF"/></g>',
+    'gallery': '<g transform="scale(0.75)"><rect x="30" y="34" width="86" height="74" rx="12" fill="none" stroke="#FFFFFF" stroke-width="6" transform="rotate(-10 73 71)"/>'
+               '<rect x="42" y="46" width="88" height="76" rx="12" fill="#FFFFFF"/></g>',
 }
 
 A = 'http://schemas.android.com/apk/res/android'
