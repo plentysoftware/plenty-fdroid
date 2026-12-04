@@ -103,8 +103,9 @@ def feature_graphic(a):
 def fdroid_description(a):
     lines = [a['intro'], '']
     lines += [f'* {t}: {d}' for t, d in a['features']]
-    lines += ['', 'Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, '
-              'your household\'s own server, and moves your data to a folder or another phone whenever you like.']
+    lines += ['', 'Free and open source, with no ads, no account and no tracking.' + ('' if a.get('standalone') else
+              ' It can sync with Plenty Connect, your household\'s own server, and moves your data to a folder or another '
+              'phone whenever you like.')]
     if a.get('default_app'):
         lines += ['', 'On Android 15 and newer, to make it your default app: Settings, Apps, ' + a['name'] +
                   ', the ⋮ menu, Allow restricted settings. Then choose it under Default apps.']
@@ -447,15 +448,15 @@ def make_app_page(a, connect=False):
   <p class="intro">{e(a["intro"])}</p>
   {shared}
   <ul class="features" id="features">{feats}</ul>
-  {"" if connect else '<ul class="features also"><li><h3>Plenty Connect</h3><p>Sync and back up with your household server, joined by scanning its QR code, over an encrypted link.</p></li><li><h3>Move your data</h3><p>Back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, dates, light, dark or true black, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, and Hide from screenshots.</p></li><li><h3>For tinkerers</h3><p>Save your settings as a readable file, bring them into another phone, and see exactly what’s stored.</p></li></ul>'}
+  {"" if connect or a.get("standalone") else '<ul class="features also"><li><h3>Plenty Connect</h3><p>Sync and back up with your household server, joined by scanning its QR code, over an encrypted link.</p></li><li><h3>Move your data</h3><p>Back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, dates, light, dark or true black, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, and Hide from screenshots.</p></li><li><h3>For tinkerers</h3><p>Save your settings as a readable file, bring them into another phone, and see exactly what’s stored.</p></li></ul>'}
   {extra}
   {default}
   <div id="install">{get}</div>
   <h2 id="privacy">Privacy</h2>
-  <p>No ads, no account, no analytics, no tracking. Your data stays on your phone{", and on your own server" if connect else ", and on your own Plenty Connect server if you join one"}.</p>
+  <p>No ads, no account, no analytics, no tracking. Your data stays on your phone{", and on your own server" if connect else ("" if a.get("standalone") else ", and on your own Plenty Connect server if you join one")}.</p>
   <h2 id="help">Help</h2>
   {('<p>The <a href="' + CONNECT_GUIDE + '">Plenty Connect guide</a> covers everything step by step. The usual questions:</p>' + qa_html(CONNECT_FAQ)) if connect else qa_html(FAQ.get(a['slug'], []))}
-  <p>{'' if connect else 'Settings, backups, moving phones, sharing and Plenty Connect work the same in every app: see <a href="../help/">the help page</a>. '}<a href="{GH}/{a["repo"]}/issues">Report a problem or share an idea</a> · <a href="{GH}/{src}">Source code</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a></p>
+  <p>{'' if connect or a.get('standalone') else 'Settings, backups, moving phones, sharing and Plenty Connect work the same in every app: see <a href="../help/">the help page</a>. '}<a href="{GH}/{a["repo"]}/issues">Report a problem or share an idea</a> · <a href="{GH}/{src}">Source code</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a></p>
   {credits}
   <p class="fine">Free software under the {"GPL-3.0 or later" if a.get("licence") == "GPL-3.0-or-later" else "GPL-3.0"}.</p>
   <p><a href="../#apps">← All Plenty apps</a></p>

@@ -59,7 +59,7 @@ def nav(a):
         links = [('Run it', '#run-it'), ('What it does', '#what-it-does'), ('Develop', '#develop')]
     if a.get('default_app'):
         links.append(('Default app', '#making-it-your-default-app'))
-    if a['slug'] in ('talk', 'phone', 'messages', 'contacts', 'calendar', 'notes', 'to-do', 'maps', 'clock', 'calculator', 'voice-recorder', 'wallet', 'music'):
+    if a['slug'] in ('talk', 'phone', 'messages', 'contacts', 'calendar', 'notes', 'to-do', 'maps', 'clock', 'calculator', 'voice-recorder', 'wallet', 'music', 'mail'):
         if a['slug'] not in ('phone', 'messages', 'contacts', 'maps'):
             links.append(('Build it', '#build'))
     links.append(('Help', '#help') if a['slug'] != 'connect' else ('Guide', 'docs/guide.md'))
@@ -113,7 +113,7 @@ real thing (SHA-256):
 
 def features(a):
     out = '## What it does\n\n' + '\n'.join(f'- **{t}**: {d}' for t, d in a['features'])
-    if a['slug'] != 'connect':
+    if a['slug'] != 'connect' and not a.get('standalone'):
         out += (('\n- **Plenty Connect**: sync and back up with your household\'s own server, over an encrypted link. '
                  'Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome '
                  'back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you '
@@ -209,8 +209,14 @@ def help_md(a):
             out.append(f'### {a["name"]}\n')
             out += [qa(q, x) for q, x in own]
         out.append(f'### Every Plenty app\n\nThe same in every app, so you only learn it once. Also on '
-                   f'[the help page]({SITE}/help/).\n')
+                   f'[the help page]({SITE}/help/).\n' if not a.get('standalone') else '### Getting it\n')
         for group, items in COMMON:
+            if a.get('standalone'):
+                # not built on the shared Plenty code: only the questions that are true for it too
+                if group not in ('Getting started', 'Problems and ideas'):
+                    continue
+                items = [(q, x) for q, x in items if not q.startswith(('Do I need a server', 'I had the apps before',
+                                                                        'The app closed unexpectedly'))]
             out.append(f'**{group}**\n')
             out += [qa(q, x) for q, x in items]
     out.append(f'Still stuck? [Open an issue]({GH}/{a.get("source", a["repo"])}/issues/new) or email '
@@ -278,9 +284,20 @@ def live_versions():
 
 VERSIONS = {'talk': '0.8.4', 'phone': '0.8.4', 'messages': '0.8.4', 'contacts': '0.8.4', 'calendar': '0.10.1',
             'notes': '0.8.1', 'to-do': '0.9.0', 'maps': '0.9.0', 'connect': '0.15.0', 'clock': '0.4.0', 'calculator': '0.3.0',
-            'voice-recorder': '0.4.0', 'wallet': '0.5.0', 'music': '0.3.0', 'recipes': '0.3.1', 'files': '0.3.0', 'weather': '0.1.0', 'warranty': '0.1.0', 'gallery': '0.1.0'}
+            'voice-recorder': '0.4.0', 'wallet': '0.5.0', 'music': '0.3.0', 'recipes': '0.3.1', 'files': '0.3.0', 'weather': '0.1.0', 'warranty': '0.1.0', 'gallery': '0.1.0', 'mail': '0.1.0'}
 
 BUILD = {
+    'plenty-mail': '''## Build
+
+Plenty Mail is built from Thunderbird for Android's own code, with Java 21. Raising `PLENTY_VERSION_NAME` in
+`gradle.properties` on `main` makes a release.
+
+```
+git clone https://github.com/plentysoftware/plenty-mail
+cd plenty-mail
+./gradlew :app-thunderbird:assembleFossDebug
+```
+''',
     'plenty-talk': '''## Build
 
 One codebase makes four apps: Plenty Talk, [Plenty Phone](https://apps.plentysoftware.org/phone/), [Plenty Messages](https://apps.plentysoftware.org/messages/) and
@@ -382,6 +399,8 @@ def app_readme(a):
         help_md(a), BUILD.get(a['repo'], ''), credits_block(a),
         (f'## Privacy\n\nNo ads, no account, no analytics, no tracking, and no internet access at all. Your sums stay on '
          f'your phone.\n' if a['slug'] == 'calculator' else
+         ('## Privacy\n\nNo ads, no analytics, no tracking. Your mail goes only between your phone and your own mail '
+          'servers, and your passwords stay on your phone.\n') if a.get('standalone') else
          f'## Privacy\n\nNo ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
          f'Plenty Connect server if you join one.\n'),
         footer(a['slug']),
