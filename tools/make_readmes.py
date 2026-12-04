@@ -400,7 +400,9 @@ def app_readme(a):
         (f'## Privacy\n\nNo ads, no account, no analytics, no tracking, and no internet access at all. Your sums stay on '
          f'your phone.\n' if a['slug'] == 'calculator' else
          ('## Privacy\n\nNo ads, no analytics, no tracking. Your mail goes only between your phone and your own mail '
-          'servers, and your passwords stay on your phone.\n') if a.get('standalone') else
+          'servers, and your passwords stay on your phone. When you add an account, setup looks up the settings for the '
+          'part after the @ (like `example.com`) in Thunderbird\'s public list of mail providers, and asks that domain '
+          'itself; nothing else about you goes with it.\n') if a.get('standalone') else
          f'## Privacy\n\nNo ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
          f'Plenty Connect server if you join one.\n'),
         footer(a['slug']),
