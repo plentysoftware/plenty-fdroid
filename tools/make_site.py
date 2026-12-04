@@ -134,7 +134,7 @@ def make_metadata():
                     'default. A different map server can be set in the app.\n')
         write(f'metadata/{a["id"]}.yml',
               f'# Written by tools/make_site.py from tools/apps.py: change it there.\n'
-              f'Categories:\n  - {a["category"]}\nLicense: {a["licence"]}\nAuthorName: Plenty Apps\n'
+              f'Categories:\n  - {a["category"]}\nLicense: {a["licence"]}\nAuthorName: Plenty Software\n'
               f'WebSite: {SITE}/{a["slug"]}/\nSourceCode: {GH}/{src}\nIssueTracker: {GH}/{a["repo"]}/issues\n'
               f'Changelog: {GH}/{a["repo"]}/releases\n\nAutoName: {a["name"]}\nName: {a["name"]}\n'
               f'Summary: {a["summary"]}\nDescription: |-\n{fdroid_description(a)}\n\n{anti}')
