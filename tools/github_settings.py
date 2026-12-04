@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Writes tools/github_settings.sh: every Plenty Software repo's GitHub description, website, topics and features
+(Wiki and Projects off, Issues on), from apps.py, so they all match. GitHub only lets the owner change these, so the
+owner runs the script (it uses their gh login):
+
+    python3 tools/github_settings.py && bash tools/github_settings.sh
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from apps import APPS, CONNECT, SITE  # noqa: E402
+
+BASE = ['plenty-apps', 'android', 'open-source', 'privacy', 'local-first', 'fdroid', 'kotlin']
+TOPICS = {
+    'talk': ['dialer', 'sms', 'contacts', 'phone', 'messaging'], 'calendar': ['calendar', 'ics', 'caldav', 'events'],
+    'notes': ['notes', 'markdown', 'note-taking'], 'to-do': ['todo', 'shopping-list', 'home-assistant', 'tasks'],
+    'clock': ['alarm', 'alarm-clock', 'timer', 'stopwatch', 'world-clock'], 'calculator': ['calculator', 'scientific-calculator'],
+    'voice-recorder': ['voice-recorder', 'audio-recorder', 'recording'], 'wallet': ['wallet', 'loyalty-cards', 'pkpass', 'barcode', 'tickets'],
+    'files': ['file-manager', 'document-scanner', 'pdf', 'webdav', 'smb'], 'music': ['music-player', 'jellyfin', 'navidrome', 'music-recognition'],
+    'recipes': ['recipes', 'meal-planner', 'cooking', 'ocr'], 'maps': ['maps', 'offline-maps', 'navigation', 'openstreetmap', 'comaps'],
+}
+TAIL = ' Free, open source, no ads, no tracking. Android.'
+repos = []
+for a in APPS:
+    if a.get('source'):
+        continue
+    repos.append((a['repo'], f'{a["name"]}: {a["summary"][0].lower() + a["summary"][1:]}.{TAIL}', f'{SITE}/{a["slug"]}/', BASE + TOPICS.get(a['slug'], [])))
+repos += [
+    ('plenty-connect', 'Plenty Connect: your household\'s own server for the Plenty apps. Docker, encrypted, no cloud.', f'{SITE}/connect/',
+     ['plenty-apps', 'self-hosted', 'docker', 'nodejs', 'sync-server', 'homelab', 'privacy', 'local-first', 'android']),
+    ('plenty-fdroid', 'The Plenty Apps F-Droid repo and website: every app, one repo.', f'{SITE}/', ['plenty-apps', 'fdroid', 'fdroid-repo', 'android', 'open-source', 'website']),
+    ('plenty-apps', 'The shared code of every Plenty app (a Fossify Commons fork).', f'{SITE}/', ['plenty-apps', 'android', 'kotlin', 'android-library', 'fossify', 'open-source']),
+    ('plentysoftware.org', 'The Plenty Software website: Plenty Apps and Restock.', 'https://plentysoftware.org/', ['plenty-apps', 'restock', 'website', 'static-site', 'cloudflare-workers']),
+    ('Restock', 'Restock: a free, open-source grocery price tracker for Coles, Woolworths and Aldi. Android, iPhone and iPad.', 'https://plentysoftware.org/restock/',
+     ['restock', 'grocery', 'price-tracker', 'australia', 'coles', 'woolworths', 'aldi', 'android', 'ios', 'open-source', 'privacy', 'local-first']),
+    ('restock-server', 'Restock server: your household\'s own sync server for Restock. Docker or a Home Assistant app.', 'https://plentysoftware.org/restock/',
+     ['restock', 'self-hosted', 'docker', 'home-assistant-addon', 'sync-server', 'homelab']),
+    ('restock-prices', 'Shared Australian supermarket prices for Restock: Coles, Woolworths, Aldi and Costco. Free open data.', 'https://plentysoftware.org/restock/',
+     ['restock', 'grocery-prices', 'australia', 'coles', 'woolworths', 'aldi', 'open-data']),
+]
+lines = ['#!/usr/bin/env bash',
+         '# Every Plenty Software repo\'s description, website, topics and features, made by tools/github_settings.py.',
+         '# Run it on your computer, logged in to gh as the owner: bash github_settings.sh', 'set -u', 'ok=0; bad=0']
+for repo, desc, home, topics in repos:
+    d = desc.replace('"', '\\"')
+    t = ' '.join(f'-f "names[]={x}"' for x in topics[:20])
+    lines += [f'echo "== {repo}"',
+              f'if gh api -X PATCH repos/plentysoftware/{repo} -f description="{d}" -f homepage="{home}" -F has_wiki=false -F has_projects=false -F has_issues=true >/dev/null '
+              f'&& gh api -X PUT repos/plentysoftware/{repo}/topics {t} >/dev/null; then ok=$((ok+1)); echo "   done"; else bad=$((bad+1)); echo "   FAILED"; fi']
+lines += ['echo', 'echo "$ok repos set, $bad failed."']
+out = os.path.join(os.path.dirname(__file__), 'github_settings.sh')
+open(out, 'w').write('\n'.join(lines) + '\n')
+print(f'wrote {out}: {len(repos)} repos')
