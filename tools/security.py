@@ -99,7 +99,6 @@ APPS = {
     'plenty-weather': ('Plenty Weather', 'Plenty Weather never joins Plenty Connect: it only asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the weather, straight from the phone. Your own Open-Meteo key stays in the app\'s private storage and never goes into settings files.'),
     'plenty-warranty': ('Plenty Warranty', 'Receipts and other files are kept in the app\'s private storage; opening or sending one hands another app a copy from the cache, never the original. A Warracker password is used once to bring warranties across and never kept, and nothing on the Warracker server is changed.'),
     'plenty-gallery': ('Plenty Gallery', 'Plenty Gallery never uploads your photos by itself. Photos you send to family go to your own Plenty Connect server (encrypted on the way and on its disk) and are taken off it once everyone has them; photos sent phone to phone go over the Wi-Fi with a one-time key in the QR code. Where photos were taken is taken out before sending unless you turn that off (for photos that can hold it: JPEG and similar).'),
-    'plenty-mail': ('Plenty Mail', 'Plenty Mail talks only to your own mail servers. It has no telemetry and doesn\'t sign in through Google or Microsoft; passwords and app passwords are kept on the phone, never sent anywhere else. It is Thunderbird for Android underneath, so Thunderbird\'s own security fixes are brought in as they come.'),
     'plenty-apps': ('Every Plenty app', 'This is the shared code: the encrypted link, signing, the app lock, Move your data and the network rules live here.'),
 }
 
@@ -111,3 +110,45 @@ d = os.path.join(BASE, 'plenty-connect')
 if os.path.isdir(d):
     open(os.path.join(d, 'SECURITY.md'), 'w').write(CONNECT.format(report=REPORT.format(repo='plenty-connect')).strip() + '\n')
 print('ok')
+
+# Plenty Mail is Thunderbird for Android underneath, not the shared Plenty code, so it gets its own page.
+MAIL = """# Security and privacy
+
+Plenty Mail is Thunderbird for Android with the Plenty look. This page says exactly what it does with your mail and
+passwords, so you (or anyone) can check it against the code.
+
+## What it promises
+
+- **No ads, no analytics, no tracking, no account.** Thunderbird's telemetry is replaced with a version that does
+  nothing, its donation prompts are left out, and it never downloads Thunderbird's remote feature flags.
+- **Your mail goes only between your phone and your mail servers**, over TLS whenever the server offers it (you
+  choose, per account, and certificates you haven't seen before are shown to you to accept or refuse).
+- **No sign-in through Google or Microsoft.** Plenty Mail isn't registered with either, so there's no OAuth token
+  anywhere. Providers that need it get an app password, made on their website and kept on the phone.
+- **Passwords stay on the phone**, in the app's private storage, which other apps can't read.
+- **No accidental cloud copies.** Android's cloud backup is switched off (`allowBackup="false"`). You move accounts
+  yourself with Settings, Export settings.
+- **End-to-end encryption** with OpenPGP, through OpenKeychain, if you turn it on for an account.
+- **What setup looks up.** When you add an account, setup asks Thunderbird's public list of mail providers, and the
+  domain itself, for the server settings of the part after the @. Nothing else about you goes with it.
+
+## Permissions
+
+Internet and network state (to fetch and send mail), notifications, start at boot, exact alarms and a foreground
+service (to check for mail on time and keep push connections open), contacts (only to suggest addresses while you
+type, if you allow it) and camera (only to scan a QR code to bring settings across, if you choose to).
+
+## Security fixes from Thunderbird
+
+Plenty Mail is kept up to date with Thunderbird for Android, so security fixes found there come here too.
+Thunderbird's own audits (OSTIF and 7ASecurity, 2023; CASA tier 2) covered the code this is built on.
+
+## Release signing
+
+Plenty Mail is signed with the Plenty Apps release key, like every Plenty app (fingerprint in the README). It
+installs alongside Thunderbird and K-9 Mail; it doesn't replace them.
+
+{report}"""
+d = os.path.join(BASE, 'plenty-mail')
+if os.path.isdir(d):
+    open(os.path.join(d, 'SECURITY.md'), 'w').write(MAIL.format(report=REPORT.format(repo='plenty-mail')).strip() + '\n')
