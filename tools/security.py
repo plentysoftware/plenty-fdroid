@@ -98,6 +98,7 @@ APPS = {
     'plenty-to-do': ('Plenty To Do', 'Home Assistant tokens are kept only in the app\'s private storage and never go into settings files.'),
     'plenty-weather': ('Plenty Weather', 'Plenty Weather never joins Plenty Connect: it only asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the weather, straight from the phone. Your own Open-Meteo key stays in the app\'s private storage and never goes into settings files.'),
     'plenty-warranty': ('Plenty Warranty', 'Receipts and other files are kept in the app\'s private storage; opening or sending one hands another app a copy from the cache, never the original. A Warracker password is used once to bring warranties across and never kept, and nothing on the Warracker server is changed.'),
+    'plenty-gallery': ('Plenty Gallery', 'Plenty Gallery never uploads your photos by itself. Photos you send to family go to your own Plenty Connect server (encrypted on the way and on its disk) and are taken off it once everyone has them; photos sent phone to phone go over the Wi-Fi with a one-time key in the QR code. Where photos were taken is taken out before sending unless you turn that off (for photos that can hold it: JPEG and similar).'),
     'plenty-apps': ('Every Plenty app', 'This is the shared code: the encrypted link, signing, the app lock, Move your data and the network rules live here.'),
 }
 

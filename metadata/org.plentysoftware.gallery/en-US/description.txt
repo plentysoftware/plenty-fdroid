@@ -1,0 +1,19 @@
+Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in earlier years. Edit with crop, light and colour, filters and markup, and share at full quality with your family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded by itself.
+
+* Photos: Everything by day, newest first, with memories at the top. Photos or videos only, search, and pick several to share, favourite or delete.
+* Albums and Favourites: Every folder as an album, Favourites, and a recycle bin that keeps deleted photos for 30 days.
+* A proper editor: Crop and turn, light and colour (exposure, contrast, highlights, shadows, warmth and more), filters, and markup: pen, highlighter, arrows, shapes, text, and blur to hide a number plate or a face. Saves a copy unless you say otherwise.
+* Share with family: Full quality through your own Plenty Connect server, to everyone or just some people. They're taken off the server once everyone has them.
+* Phone to phone: A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, no internet.
+* Your location stays private: Take out where photos were taken before you send them (on unless you turn it off).
+* Everything Fossify Gallery does: The viewer, videos, slideshows, hidden and left-out folders, wallpapers and widgets.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to your Plenty Connect server, and only until everyone you sent them to has them.
+
+Built on Fossify Gallery, Fossify Commons, Android Image Cropper and Image Toolbox (the editor's ideas, written again). Thank you to everyone who made them.
+
+Also uses Glide, Media3 ExoPlayer, Android Image Cropper, AndroidPhotoFilters, Subsampling Scale Image View, Room. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/

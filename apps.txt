@@ -15,3 +15,4 @@ plentysoftware/plenty-recipes
 plentysoftware/plenty-files
 plentysoftware/plenty-weather
 plentysoftware/plenty-warranty
+plentysoftware/plenty-gallery

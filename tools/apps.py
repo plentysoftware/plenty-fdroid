@@ -335,6 +335,36 @@ APPS = [
          credits=[('Warracker (what it does, written again)', 'https://github.com/sassanix/Warracker'),
                   ('Fossify Commons', 'https://github.com/FossifyOrg/Commons')],
          extra_note='Paperless-ngx, for keeping receipts and manuals in your own Paperless-ngx, is coming in a later version.'),
+    dict(slug='gallery', name='Plenty Gallery', id='org.plentysoftware.gallery', repo='plenty-gallery',
+         colour='#2A2F36', category='Multimedia', licence='GPL-3.0-only',
+         summary='Your photos and videos, on your phone, with a proper editor',
+         tagline='Plenty of memories, all yours.',
+         intro='Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in '
+               'earlier years. Edit with crop, light and colour, filters and markup, and share at full quality with your '
+               'family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded '
+               'by itself.',
+         features=[
+             ('Photos', 'Everything by day, newest first, with memories at the top. Photos or videos only, search, and '
+                        'pick several to share, favourite or delete.'),
+             ('Albums and Favourites', 'Every folder as an album, Favourites, and a recycle bin that keeps deleted photos '
+                                       'for 30 days.'),
+             ('A proper editor', 'Crop and turn, light and colour (exposure, contrast, highlights, shadows, warmth and more), '
+                                 'filters, and markup: pen, highlighter, arrows, shapes, text, and blur to hide a number plate '
+                                 'or a face. Saves a copy unless you say otherwise.'),
+             ('Share with family', 'Full quality through your own Plenty Connect server, to everyone or just some people. '
+                                   'They\'re taken off the server once everyone has them.'),
+             ('Phone to phone', 'A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, no '
+                                'internet.'),
+             ('Your location stays private', 'Take out where photos were taken before you send them (on unless you turn it '
+                                             'off).'),
+             ('Everything Fossify Gallery does', 'The viewer, videos, slideshows, hidden and left-out folders, '
+                                                 'wallpapers and widgets.'),
+         ],
+         credits=[('Fossify Gallery', 'https://github.com/FossifyOrg/Gallery'), ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'),
+                  ('Android Image Cropper', 'https://github.com/CanHub/Android-Image-Cropper'),
+                  ('Image Toolbox (the editor\'s ideas, written again)', 'https://github.com/T8RIN/ImageToolbox')],
+         extra_note='Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to your Plenty '
+                    'Connect server, and only until everyone you sent them to has them.'),
     dict(slug='maps', name='Plenty Maps', id='org.plentysoftware.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',
@@ -366,8 +396,8 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                      'server.',
                features=[
                    ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
-                                 'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, music '
-                                 'finds and requests, and Plenty Files\' '
+                                 'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, photos '
+                                 'you send your family (only until they have them), music finds and requests, and Plenty Files\' '
                                  'settings and saved clouds (never your files or passwords).'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
                                                      'on the phone: they all join. An app installed later says '
@@ -462,6 +492,9 @@ BUILT_WITH = {
               ('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera', APACHE)],
     'maps': [('CoMaps', 'https://www.comaps.app/', APACHE), ('OpenStreetMap data', 'https://www.openstreetmap.org/copyright', 'ODbL')],
     'weather': [('osmdroid', 'https://github.com/osmdroid/osmdroid', APACHE)],
+    'gallery': [('Glide', 'https://github.com/bumptech/glide', 'BSD, MIT and Apache-2.0'), ('Media3 ExoPlayer', 'https://github.com/androidx/media', APACHE),
+                ('Android Image Cropper', 'https://github.com/CanHub/Android-Image-Cropper', APACHE), ('AndroidPhotoFilters', 'https://github.com/Zomato/AndroidPhotoFilters', APACHE),
+                ('Subsampling Scale Image View', 'https://github.com/davemorrissey/subsampling-scale-image-view', APACHE), ('Room', 'https://developer.android.com/jetpack/androidx/releases/room', APACHE)],
     'connect': [('Node.js', 'https://nodejs.org/', 'MIT'), ('Watchtower (the optional updater)', 'https://github.com/nicholas-fedor/watchtower', APACHE)],
 }
 for _k in ('phone', 'messages', 'contacts'):
