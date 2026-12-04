@@ -147,7 +147,8 @@ APPS = [
                'on your own Plenty Connect server so a new phone has them straight away.',
          features=[
              ('Alarms', 'Repeat on the days you pick, a label, your own sound, snooze, and a gentle rise in volume.'),
-             ('Next up', 'Your next alarm at the top of the screen, and a note if an alarm was missed.'),
+             ('Next up', 'Your next alarm at the top of the screen, a note if an alarm was missed, and (if you turn it on) your next calendar event.'),
+             ('Rings after a restart', 'Alarms ring even if the phone restarted overnight and hasn't been unlocked yet.'),
              ('Timers', 'As many as you like at once, with presets like eggs or the washing machine.'),
              ('Stopwatch', 'With laps, still running when you close the app.'),
              ('World clocks', 'Other cities with how far ahead or behind they are.'),
@@ -199,7 +200,7 @@ APPS = [
              ('Add anything', 'Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket.'),
              ('Every barcode', 'QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.'),
              ('Passes', 'Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.'),
-             ('ID cards', 'A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, and kept out of screenshots.'),
+             ('ID cards', 'A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, kept out of screenshots, and kept on this phone only if you like.'),
              ('Move in, move out', 'Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.'),
              ('Plenty Connect', 'Your cards on your household server, each shared with the household or just some '
                                 'people if you like. ID cards are never shared.'),
@@ -250,11 +251,12 @@ APPS = [
                'everything with your household through your own Plenty Connect server.',
          features=[
              ('From a link', 'Share a recipe page from your browser (or paste the link) and it\'s saved with its photo, ingredients and steps.'),
-             ('Scan a cookbook', 'Photograph page after page, or bring in a PDF: every recipe is read on the phone and split out on its own, with its page kept beside it.'),
+             ('Scan a cookbook', 'Photograph page after page, or bring in a PDF: every recipe is read on the phone and split out on its own, with its page kept beside it. A long scan carries on in the background and can be kept for later.'),
              ('A real editor', 'Tidy boxes or one page of plain text, highlighted lines the scan wasn\'t sure of, fractions, °F to °C and cups to grams.'),
              ('Find', 'By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, and by effort.'),
              ('Cook', 'Step by step, big and clear, with a timer button on every step that has a time in it. Timers ring through silent and Do Not Disturb.'),
              ('Meal plan', 'The week at a glance, shared with the household, and the week\'s shopping list added up.'),
+             ('Tablets and sideways', 'Recipes, plan days and books as tiles, and a recipe\'s ingredients beside its method.'),
              ('Books', 'Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, Paprika and Tandoor imports.'),
              ('Household sharing', 'Recipes and the plan on your household server: private, the whole household, or just some people, each able to edit or only view.'),
          ],
