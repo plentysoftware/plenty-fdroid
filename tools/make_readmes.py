@@ -276,8 +276,8 @@ def live_versions():
     return out
 
 
-VERSIONS = {'talk': '0.8.2', 'phone': '0.8.2', 'messages': '0.8.2', 'contacts': '0.8.2', 'calendar': '0.10.0',
-            'notes': '0.8.1', 'to-do': '0.9.0', 'maps': '0.9.0', 'connect': '0.12.0', 'clock': '0.4.0', 'calculator': '0.3.0',
+VERSIONS = {'talk': '0.8.3', 'phone': '0.8.3', 'messages': '0.8.3', 'contacts': '0.8.3', 'calendar': '0.10.0',
+            'notes': '0.8.1', 'to-do': '0.9.0', 'maps': '0.9.0', 'connect': '0.13.0', 'clock': '0.4.0', 'calculator': '0.3.0',
             'voice-recorder': '0.4.0', 'wallet': '0.5.0', 'music': '0.3.0', 'recipes': '0.3.1', 'files': '0.3.0'}
 
 BUILD = {
