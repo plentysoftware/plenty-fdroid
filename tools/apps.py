@@ -368,7 +368,7 @@ APPS = [
     dict(slug='mail', name='Plenty Mail', id='org.plentysoftware.mail', repo='plenty-mail',
          standalone=True,  # Thunderbird underneath, not the shared Plenty code: no Plenty Connect or shared settings yet
          colour='#0B6E99', category='Internet', licence='GPL-3.0-only',
-         summary='Thunderbird for Android with the Plenty look. Your email, not theirs.',
+         summary='Every email account in one private app, built on Thunderbird for Android',
          tagline='Plenty of mail, sealed and sent.',
          intro='Plenty Mail is Thunderbird for Android with the Plenty look: every Thunderbird feature, for every email account '
                'you have. It never signs up with Google or Microsoft, so nothing goes through them that doesn\'t have to, and '

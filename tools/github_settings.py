@@ -29,7 +29,7 @@ repos = []
 for a in APPS:
     if a.get('source'):
         continue
-    repos.append((a['repo'], f'{a["name"]}: {a["summary"][0].lower() + a["summary"][1:]}.{TAIL}', f'{SITE}/{a["slug"]}/', BASE + TOPICS.get(a['slug'], [])))
+    repos.append((a['repo'], f'{a["name"]}: {a["summary"][0].lower() + a["summary"][1:].rstrip(".")}.{TAIL}', f'{SITE}/{a["slug"]}/', BASE + TOPICS.get(a['slug'], [])))
 repos += [
     ('plenty-connect', 'Plenty Connect: your household\'s own server for the Plenty apps. Docker, encrypted, no cloud.', f'{SITE}/connect/',
      ['plenty-apps', 'self-hosted', 'docker', 'nodejs', 'sync-server', 'homelab', 'privacy', 'local-first', 'android']),
