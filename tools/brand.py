@@ -201,7 +201,17 @@ def weather():
             '<path d="M53 64.5a13.5 13.5 0 0 1 23.5-4a11.5 11.5 0 0 0-23.5 4z" fill="#E4EEF8"/>')
 
 
+def warranty():
+    """A receipt with a green shield and a tick on rust: Plenty Warranty."""
+    return (tile('#A9481F') + '<g transform="scale(0.75)">'
+            '<path d="M44 28h64v104l-10-7-11 7-10-7-11 7-11-7-11 7z" fill="#FFF6EE"/>'
+            '<g stroke="#D9B8A4" stroke-width="5" stroke-linecap="round"><path d="M56 48h40M56 62h40M56 76h22"/></g>'
+            '<path d="M104 78l26 9v18c0 16-11 25-26 30-15-5-26-14-26-30V87z" fill="#2F5D50" stroke="#A9481F" stroke-width="4"/>'
+            '<path d="M93 106l8 8 15-16" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+            '</g>')
+
+
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
-         'recipes': recipes, 'files': files, 'weather': weather}
+         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty}

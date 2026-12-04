@@ -96,6 +96,8 @@ APPS = {
     'plenty-calendar': ('Plenty Calendar', 'Calendar links (like ICSx⁵) are fetched over https only (or http to your own network), redirects to http are refused, and each calendar is limited to 5 MB.'),
     'plenty-notes': ('Plenty Notes', 'Notes are plain files in the folder you choose: if that folder syncs somewhere (Nextcloud, Syncthing), the notes go there too, as you chose.'),
     'plenty-to-do': ('Plenty To Do', 'Home Assistant tokens are kept only in the app\'s private storage and never go into settings files.'),
+    'plenty-weather': ('Plenty Weather', 'Plenty Weather never joins Plenty Connect: it only asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the weather, straight from the phone. Your own Open-Meteo key stays in the app\'s private storage and never goes into settings files.'),
+    'plenty-warranty': ('Plenty Warranty', 'Receipts and other files are kept in the app\'s private storage; opening or sending one hands another app a copy from the cache, never the original. A Warracker password is used once to bring warranties across and never kept, and nothing on the Warracker server is changed.'),
     'plenty-apps': ('Every Plenty app', 'This is the shared code: the encrypted link, signing, the app lock, Move your data and the network rules live here.'),
 }
 

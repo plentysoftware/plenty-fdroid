@@ -310,6 +310,31 @@ APPS = [
          extra_note='Forecasts, radar and warnings come straight to your phone from the Bureau of Meteorology and Open-Meteo, '
                     'for your own personal use. Lightning, satellite pictures and pollen outside Europe need paid services, so '
                     'they aren\'t here.'),
+    dict(slug='warranty', name='Plenty Warranty', id='org.plentysoftware.warranty', repo='plenty-warranty',
+         colour='#A9481F', category='Money', licence='GPL-3.0-only',
+         summary='Every warranty and receipt in one place, with reminders before they end',
+         tagline='Keep the receipt. Plenty does.',
+         intro='Plenty Warranty keeps what you\'ve bought, when, where from and how long it\'s covered, with the receipt, a '
+               'photo and the manual, and reminds you before each warranty ends. Share them with the household through '
+               'Plenty Connect, keep track of claims, and bring everything across from Warracker.',
+         features=[
+             ('Warranties', 'What it is, brand, model and serial numbers, where and when you bought it, the price, and how long '
+                            'it\'s covered (or for life). Ending soon, covered and ended, at a glance.'),
+             ('Receipts and files', 'Take a photo of the receipt or add the PDF from the email, with photos, manuals and other '
+                                    'documents. Share a receipt to Plenty Warranty from any app.'),
+             ('Reminders', '30 and 7 days before a warranty ends, and on the day, or whenever you like. Each warranty can have its '
+                           'own. The household\'s admins set everyone\'s starting point.'),
+             ('Claims', 'When, the case number, how it\'s going and what happened, with its documents, and a nudge when one '
+                        'has been open a while.'),
+             ('Stats', 'What\'s covered and what it\'s worth, what ends in the next 12 months, and by category, shop and whose.'),
+             ('Household sharing', 'Keep one to yourself, share it with everyone, or with some people, each able to change it '
+                                   'or only see it. Receipts come too.'),
+             ('Moves both ways', 'From a Warracker server (with every file), Warracker\'s spreadsheet or any other, and out as a '
+                                 'spreadsheet Warracker reads, a backup, or a list on paper (PDF).'),
+         ],
+         credits=[('Warracker (what it does, written again)', 'https://github.com/sassanix/Warracker'),
+                  ('Fossify Commons', 'https://github.com/FossifyOrg/Commons')],
+         extra_note='Paperless-ngx, for keeping receipts and manuals in your own Paperless-ngx, is coming in a later version.'),
     dict(slug='maps', name='Plenty Maps', id='org.plentysoftware.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',
@@ -341,7 +366,8 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                      'server.',
                features=[
                    ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
-                                 'and passes, voice recordings, recipes and the meal plan, music finds and requests, and Plenty Files\' '
+                                 'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, music '
+                                 'finds and requests, and Plenty Files\' '
                                  'settings and saved clouds (never your files or passwords).'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
                                                      'on the phone: they all join. An app installed later says '
