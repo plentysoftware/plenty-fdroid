@@ -17,7 +17,10 @@ from apps import APPS, CONNECT, COMMONS, SHARED_BUILT_WITH, obtainium, PROMISES,
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPS_ICON = os.path.join(ROOT, 'brand', 'icons', 'maps.svg')   # Declan's original Plenty Maps icon, kept as is
 ADD_LINK = f'{REPO_URL}?fingerprint={REPO_FP}'
-FDROID_LINK = f'fdroidrepos://{REPO_URL.split("://")[1]}?fingerprint={REPO_FP}'
+# Android's own link format: Chrome, Brave and Firefox hand it to F-Droid (or Droid-ify), and open the install
+# section if no F-Droid is installed. A bare fdroidrepos:// link is often ignored by phone browsers.
+FDROID_LINK = (f'intent://{REPO_URL.split("://")[1]}?fingerprint={REPO_FP}#Intent;scheme=fdroidrepos;'
+               f'S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end')
 VERSIONS = {'org.plentysoftware.talk': '0.2.0', 'org.plentysoftware.phone': '0.2.0', 'org.plentysoftware.messages': '0.2.0',
             'org.plentysoftware.contacts': '0.2.0', 'org.plentysoftware.calendar': '0.2.0', 'org.plentysoftware.notes': '0.2.0',
             'org.plentysoftware.todo': '0.2.0', 'org.plentysoftware.maps': '0.2.1', 'connect': '0.2.1'}
@@ -514,7 +517,7 @@ def make_privacy():
 def make_site():
     import qrcode
     import qrcode.image.svg
-    img = qrcode.make(FDROID_LINK, image_factory=qrcode.image.svg.SvgPathFillImage, box_size=10, border=2)
+    img = qrcode.make(f'fdroidrepos://{REPO_URL.split("://")[1]}?fingerprint={REPO_FP}', image_factory=qrcode.image.svg.SvgPathFillImage, box_size=10, border=2)
     img.save(os.path.join(ROOT, 'site/fdroid-qr.svg'))
     write('site/site.css', CSS.strip() + '\n')
     make_index()
