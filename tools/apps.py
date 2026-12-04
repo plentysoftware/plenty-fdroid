@@ -148,7 +148,7 @@ APPS = [
          features=[
              ('Alarms', 'Repeat on the days you pick, a label, your own sound, snooze, and a gentle rise in volume.'),
              ('Next up', 'Your next alarm at the top of the screen, a note if an alarm was missed, and (if you turn it on) your next calendar event.'),
-             ('Rings after a restart', 'Alarms ring even if the phone restarted overnight and hasn't been unlocked yet.'),
+             ('Rings after a restart', 'Alarms ring even if the phone restarted overnight and hasn\'t been unlocked yet.'),
              ('Timers', 'As many as you like at once, with presets like eggs or the washing machine.'),
              ('Stopwatch', 'With laps, still running when you close the app.'),
              ('World clocks', 'Other cities with how far ahead or behind they are.'),
