@@ -1,0 +1,31 @@
+# Written by tools/make_site.py from tools/apps.py: change it there.
+Categories:
+  - Science & Education
+License: GPL-3.0-only
+AuthorName: Plenty Software
+WebSite: https://apps.plentysoftware.org/plants/
+SourceCode: https://github.com/plentysoftware/plenty-plants
+IssueTracker: https://github.com/plentysoftware/plenty-plants/issues
+Changelog: https://github.com/plentysoftware/plenty-plants/releases
+
+AutoName: Plenty Plants
+Name: Plenty Plants
+Summary: Identify plants, fix sick ones and keep up with their care
+Description: |-
+  Plenty Plants identifies plants from a photo, works out what is wrong with a sick one, and reminds you what needs water and care, home by home, following each home's own weather and seasons. A free, private alternative to PictureThis: no subscription, no account, and it works offline.
+
+  * Identify: Up to five photos of a leaf, a flower or the whole plant. The built-in identifier knows about 1,500 common plants and works offline; add a free Pl@ntNet key for over 50,000. Toxic plants and Queensland weeds are flagged.
+  * Diagnose: A photo of the whole plant and a few close-ups, a few questions, and the likely causes with natural fixes first, and a reminder to check again in a week.
+  * Today: What needs water, feeding, misting or turning across your homes. Outdoor plants skip a watering when it rains and get it early on hot days.
+  * More than one home: Your place, family's, a holiday house or your desk, each with its own town, weather and climate, and spots inside with their light.
+  * Tools: A light meter, water calculator, repot checker, pet and kid safety, Queensland weeds, a pest guide, Home Assistant soil sensors, away mode, QR pot labels, propagation and a veggie calendar.
+  * Household sharing: Homes, plants and their care journal on your own Plenty Connect server: everyone sees what needs doing and who did it. AI is off unless you bring your own.
+
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+  Built on the Iris plant identifier (Bruno Paiva), Pl@ntNet, Open-Meteo, Wikipedia, GBIF and Fossify Commons. Thank you to everyone who made them.
+
+  Also uses Iris plant identifier (Bruno Paiva), TensorFlow Lite. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+  Part of Plenty Apps: https://apps.plentysoftware.org/
+

@@ -52,6 +52,7 @@ COLOURS = {
     'weather': ('#1D5FA6', '#F5B82E'),
     'warranty': ('#A9481F', '#2F5D50'),
     'gallery': ('#2A2F36', '#E0603F'),
+    'plants': ('#2D6A45', '#DCEDE1'),
     'mail': ('#0B6E99', '#F5B82E'),
 }
 
