@@ -43,10 +43,10 @@ jobs:
           - { slug: files, repo: plenty-files, apk: '*.apk' }
           - { slug: music, repo: plenty-music, apk: '*.apk' }
           - { slug: recipes, repo: plenty-recipes, apk: '*.apk' }
-          - { slug: weather, repo: plenty-weather, apk: '*.apk' }
+          - { slug: weather, repo: plenty-weather, apk: '*.apk', before: 'tap:Use my location;wait:3;tap:While using the app;wait:15' }
           - { slug: warranty, repo: plenty-warranty, apk: '*.apk' }
           - { slug: gallery, repo: plenty-gallery, apk: '*.apk' }
-          - { slug: mail, repo: plenty-mail, apk: '*.apk' }
+          - { slug: mail, repo: plenty-mail, apk: '*.apk', after: 'tap:Get started;wait:4;tap:Email address;type:you@gmail.com;back;wait:2;shot:Setting up a Gmail account' }
     steps:
       - name: Is this app asked for?
         id: want
@@ -97,6 +97,10 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Take the pictures
         if: steps.want.outputs.go
+        env:
+          # scripted steps for apps that need them (plenty-apps tools/showcase.py, steps())
+          PLENTY_SHOWCASE_BEFORE: ${{ matrix.before }}
+          PLENTY_SHOWCASE_AFTER: ${{ matrix.after }}
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: 34
