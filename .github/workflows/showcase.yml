@@ -134,9 +134,12 @@ jobs:
           python3 tools/make_site.py
       - name: Save
         run: |
+          # the pull --rebase below makes commits too, so the name goes in the repo's settings
+          git config user.name "Plenty Software"
+          git config user.email "support@plentysoftware.org"
           git add -A metadata site
           git diff --cached --quiet && { echo "No new pictures."; exit 0; }
-          git -c user.name="D Plenty" -c user.email="d-plenty@users.noreply.github.com" commit -q -m "New pictures of the apps"
+          git commit -q -m "New pictures of the apps"
           git checkout -q -- . && git clean -qfd   # anything else make_site.py touched (brand files) isn't part of this
           ok=
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep 5; done
