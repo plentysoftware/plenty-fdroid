@@ -1,0 +1,38 @@
+[
+ {
+  "src": "shots/1.webp",
+  "alt": "Plenty Plants: main screen",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/2.webp",
+  "alt": "Plenty Plants: Plants, tab 2 of 4",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/3.webp",
+  "alt": "Plenty Plants: Scan, tab 3 of 4",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/4.webp",
+  "alt": "Plenty Plants: Tools, tab 4 of 4",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/5.webp",
+  "alt": "Plenty Plants: opened",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/6.webp",
+  "alt": "Plenty Plants: main screen, dark",
+  "w": 540,
+  "h": 1200
+ }
+]

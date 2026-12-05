@@ -1,0 +1,103 @@
+{
+  "/etc/issue.net": "Ubuntu 26.04.1 LTS",
+  "antiFeatures": {
+    "TetheredNet": {
+      "apps": [
+        "org.plentysoftware.maps"
+      ]
+    }
+  },
+  "apksigner": "/usr/local/lib/android/sdk/build-tools/37.0.0/apksigner",
+  "archivePolicy0": [],
+  "commandLine": [
+    "/home/runner/.local/bin/fdroid update",
+    "--create-metadata",
+    "--pretty",
+    "--use-date-from-apk"
+  ],
+  "disabled": [],
+  "endTimestamp": 1796491289126,
+  "failedBuilds": {},
+  "jarsigner": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64/bin/jarsigner",
+  "keytool": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64/bin/keytool",
+  "needsUpdate": [
+    "org.plentysoftware.calculator",
+    "org.plentysoftware.calendar",
+    "org.plentysoftware.clock",
+    "org.plentysoftware.connect",
+    "org.plentysoftware.contacts",
+    "org.plentysoftware.files",
+    "org.plentysoftware.gallery",
+    "org.plentysoftware.mail",
+    "org.plentysoftware.maps",
+    "org.plentysoftware.messages",
+    "org.plentysoftware.music",
+    "org.plentysoftware.notes",
+    "org.plentysoftware.phone",
+    "org.plentysoftware.plants",
+    "org.plentysoftware.recipes",
+    "org.plentysoftware.recorder",
+    "org.plentysoftware.talk",
+    "org.plentysoftware.todo",
+    "org.plentysoftware.wallet",
+    "org.plentysoftware.warranty",
+    "org.plentysoftware.weather"
+  ],
+  "noPackages": [
+    "org.plentysoftware.calculator",
+    "org.plentysoftware.calendar",
+    "org.plentysoftware.clock",
+    "org.plentysoftware.connect",
+    "org.plentysoftware.contacts",
+    "org.plentysoftware.files",
+    "org.plentysoftware.gallery",
+    "org.plentysoftware.mail",
+    "org.plentysoftware.maps",
+    "org.plentysoftware.messages",
+    "org.plentysoftware.music",
+    "org.plentysoftware.notes",
+    "org.plentysoftware.phone",
+    "org.plentysoftware.plants",
+    "org.plentysoftware.recipes",
+    "org.plentysoftware.recorder",
+    "org.plentysoftware.talk",
+    "org.plentysoftware.todo",
+    "org.plentysoftware.wallet",
+    "org.plentysoftware.warranty",
+    "org.plentysoftware.weather"
+  ],
+  "noUpdateCheck": [
+    "org.plentysoftware.calculator",
+    "org.plentysoftware.calendar",
+    "org.plentysoftware.clock",
+    "org.plentysoftware.connect",
+    "org.plentysoftware.contacts",
+    "org.plentysoftware.files",
+    "org.plentysoftware.gallery",
+    "org.plentysoftware.mail",
+    "org.plentysoftware.maps",
+    "org.plentysoftware.messages",
+    "org.plentysoftware.music",
+    "org.plentysoftware.notes",
+    "org.plentysoftware.phone",
+    "org.plentysoftware.plants",
+    "org.plentysoftware.recipes",
+    "org.plentysoftware.recorder",
+    "org.plentysoftware.talk",
+    "org.plentysoftware.todo",
+    "org.plentysoftware.wallet",
+    "org.plentysoftware.warranty",
+    "org.plentysoftware.weather"
+  ],
+  "stages": {
+    "delete_disabled_builds": 1796491215523,
+    "index.make repo": 1796491284717,
+    "prepare_apps repo": 1796491261383,
+    "process_apks": 1796491215524,
+    "read_added_date_from_all_apks": 1796491261382,
+    "remove_apks": 1796491261378,
+    "scan_repo_files": 1796491261378
+  },
+  "startTimestamp": 1796491215000,
+  "subcommand": "update"
+}

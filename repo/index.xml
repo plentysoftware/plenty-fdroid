@@ -1,0 +1,1542 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fdroid>
+	<repo icon="icon.png" name="Plenty Apps" pubkey="30820507308202efa0030201020208183b702122bf9593300d06092a864886f70d01010c05003031311c301a060355040a1313506c656e7479204d61707320462d44726f69643111300f060355040313084420506c656e74793020170d3236313132383131353133345a180f32313236313130343131353133345a3031311c301a060355040a1313506c656e7479204d61707320462d44726f69643111300f060355040313084420506c656e747930820222300d06092a864886f70d01010105000382020f003082020a0282020100d71b9d954e43a70e49fb2c6d7f2f1eeee25a3d549aa11aeb9740dfb2a75d7d2638019ec4ce1dbac7841c0e0b0d6685d5f88a2d27d254cd7086a38c24bfb4a9e00ca062839211ac0d7ea6b1bff764f7585fc8f8fe356897d3dd3ff709530ca384657ca612a7f05efbbcc3eedb64037dcd2c40d5d746fbb97622f70b436a139dbc1487ad8548303a23dcc749539e0f62b90db56bef178c528ef8fd670378056988e96182f0ae6afcdf2dbebf55b65f7d2d812df78c82b2b6fe9091ed6093d5029820cb782f791bdcb5205e3f3f8af06126b3ceb1a1f52fda8c78f2500c87f010d765cb538dabc180978125165800df010d9c2442220e46459a14f924c96a0254884228e79c366b07bdd28c031f772203174f96c95e60e0b83f41bf8d0a52a5da431010f4b81d786f1435d2d10c960db237de63239a97735477015e0019caa6bcd6ae09e4615419cfda803daf50bdd668d8030e28817ced7403353f605a581e3e29ec8280942503919953d8e07455e0198d85bf12571d39bd9c352179f7d0b1f047723bf5604621655665b5c7f6828245a7a65c39275d349c53d961757b5ce964078dc075b04c401bcca5340e54fc85b70d794de571b5ec3fcae339431c5a0d914974f32fe872a7f4e57c268e123192655ea9fb662656c52c32cc9fb9e4f4da561ec1bada6a4bd007b9bcf4a7a125be362cf4fc88e79e790c2312ecd3408896e2590203010001a321301f301d0603551d0e041604144e672b4f2bcc81a078c8e53f1ad4ef036b5c1332300d06092a864886f70d01010c050003820201005e6d5f9a25f6272ab70fd2bd0373c742f322782a8a7a20446aa4f9407bfa22d78ad05f1548d0a19ba41f60bc0227fbfaed52c878e33e564f2043b05ef374a46553aaa774ee607aef87ebe74a9e4ad389056d4f37898ee152a0fadb0bcd668fbdcff59b0d82735824b8b38b0b1d34e99eb46699dec9e852ed830fbcea3201682a84459238e78c262d270b762ab3510bfaa0f96c7f8feca6e6122173fe4ae366ce92332a8391d80caee49363c0be4cce7ea92f297f26b657d3ce7d00290623dba26df1e7e301bc474bc6e2e3defef402bb753960a0ceacd8ca1f398bbef7d6feb96923a6965b99cbf48bd2fea5eaedfa2e76a36e7bf12cc048ae7ade6ec98987c6fa11978975c79a4925990c1c66ac3e1ae05fc18bfe64e188f9ef459cc4ee124a52768647f3d995134465aae3ba2a2af64bfd4927a6d5268e665fbcf4df228b958c571b53b22a3af2a40d6fdcccac19d2deb8069365733089f98da1ab65e4061ace69fdf695fe5d829495d0fe00d91589c158e56bf9d683c19327c367999f358176990b23208cc4fa6cc42effc85b8d4d3b206e4aab35bfccc57ef9ba882447ae7f64dcad8166abee2a0b6313b3e360172ae5b54995e271d77673b800e067d280b8d57be57dd93b4e12164a03c7f3c7c2073955c46a5d38d13d1907813e51f060006f33a8c9f8eb959aff8d4bdea61b33f21e602e07a6cbacec78917f115302ae" timestamp="1796491284" url="https://apps.plentysoftware.org/repo" version="20002">
+		<description>Free, open-source, local-first Android apps from Plenty Software: Talk, Phone, Messages, Contacts, Calendar, Notes, To Do, Clock, Calculator, Voice Recorder, Wallet, Files, Music, Recipes, Maps and Plenty Connect. No ads, no account, no tracking. More at https://apps.plentysoftware.org/</description>
+	</repo>
+	<application id="org.plentysoftware.calculator">
+		<id>org.plentysoftware.calculator</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Calculator</name>
+		<summary>A simple calculator, with scientific keys when you need them</summary>
+		<desc>Plenty Calculator is a clean, simple calculator. Tap Scientific, or turn your phone on its side, for the scientific keys. It has no internet access at all.
+
+* Answers as you type: See the answer before you press equals.
+* Scientific: Trig in degrees or radians, powers, roots, logs, factorials, π and e.
+* Sideways: Turn your phone on its side and every key shows at once.
+* History: Your past sums, ready to use again or copy.
+* Copy and Paste: Hold the sum to copy the answer, or paste a number or sum from anywhere.
+* Percentages done properly: 200 + 10% is 220.
+* Offline for good: No internet permission at all.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Science &amp; Education</categories>
+		<category>Science &amp; Education</category>
+		<web>https://apps.plentysoftware.org/calculator/</web>
+		<source>https://github.com/plentysoftware/plenty-calculator</source>
+		<tracker>https://github.com/plentysoftware/plenty-calculator/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-calculator/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>6</marketvercode>
+		<package>
+			<version>0.4.0</version>
+			<versioncode>6</versioncode>
+			<apkname>plenty-calculator-0.4.0.apk</apkname>
+			<hash type="sha256">e6f18fddebf68b970abe32705e2342ed28951c12f041f78d13e0d162351e6836</hash>
+			<size>6414918</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,RECEIVE_BOOT_COMPLETED,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.3.0</version>
+			<versioncode>5</versioncode>
+			<apkname>plenty-calculator-0.3.0.apk</apkname>
+			<hash type="sha256">d60e349f2ace66e49812f8b07445ad81ba717d3e15498ad72e4b7bad3012f72c</hash>
+			<size>6206062</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,RECEIVE_BOOT_COMPLETED,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.2.0</version>
+			<versioncode>4</versioncode>
+			<apkname>plenty-calculator-0.2.0.apk</apkname>
+			<hash type="sha256">ef406f6b943b93923cd3c6d15f0bb838fab5c333da477cb031e377f9fdb1c670</hash>
+			<size>6176758</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,RECEIVE_BOOT_COMPLETED,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.calendar">
+		<id>org.plentysoftware.calendar</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Calendar</name>
+		<summary>All your calendars in one place, kept private</summary>
+		<desc>Plenty Calendar brings together the calendars on your phone, the ones you share with your household and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.
+
+* Five views: Month, Week, Day, Agenda and Year, one tap away at the top.
+* The whole month: Every day of the month with its events, swipe to the next month, or tap the handle for a smaller month with the day's events below.
+* Calendars panel: Every calendar in one place, saying where each is kept (synced, shared or on this phone only), to show, hide, add or bring in many .ics files at once.
+* Every calendar: This phone, DAVx⁵ and other accounts, side by side in their own colours.
+* Calendar links: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed.
+* Household calendars: Share each calendar with the household or just some people (each can change it or only see it) through Plenty Connect, see theirs in your own colour, and give anyone a view-only link for their own calendar app.
+* Home Assistant: Home Assistant's calendars through Plenty Connect, two-way where Home Assistant can change them.
+* Reminders: Up to three reminders per event, and repeating events.
+* Import and export: Standard .ics files, to move calendars in or out, password-protected if you like.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Calendar. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Time</categories>
+		<category>Time</category>
+		<web>https://apps.plentysoftware.org/calendar/</web>
+		<source>https://github.com/plentysoftware/plenty-calendar</source>
+		<tracker>https://github.com/plentysoftware/plenty-calendar/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-calendar/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>21</marketvercode>
+		<package>
+			<version>0.11.1</version>
+			<versioncode>21</versioncode>
+			<apkname>plenty-calendar-0.11.1.apk</apkname>
+			<hash type="sha256">b72f5df0a81547d1e780b27ff4e6293725561324e303253776c09d3abe96b47f</hash>
+			<size>8097707</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,READ_CALENDAR,READ_CONTACTS,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_BIOMETRIC,USE_EXACT_ALARM,VIBRATE,WAKE_LOCK,WRITE_CALENDAR,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.FOREGROUND_SERVICE"/>
+			<uses-permission maxSdkVersion="28" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="32" name="android.permission.SCHEDULE_EXACT_ALARM"/>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.11.0</version>
+			<versioncode>20</versioncode>
+			<apkname>plenty-calendar-0.11.0.apk</apkname>
+			<hash type="sha256">280206ac30e9f4cd1eed3568e47144b172e6eed56d806cd8db8a523c390d8d8f</hash>
+			<size>8097687</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,READ_CALENDAR,READ_CONTACTS,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_EXACT_ALARM,VIBRATE,WAKE_LOCK,WRITE_CALENDAR,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.FOREGROUND_SERVICE"/>
+			<uses-permission maxSdkVersion="28" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="32" name="android.permission.SCHEDULE_EXACT_ALARM"/>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.10.1</version>
+			<versioncode>19</versioncode>
+			<apkname>plenty-calendar-0.10.1.apk</apkname>
+			<hash type="sha256">88ce24f8264c74debcc111d3aa56d60f1ca982a9d295335cedb5dd0f8ddb7258</hash>
+			<size>8060636</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,READ_CALENDAR,READ_CONTACTS,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_EXACT_ALARM,VIBRATE,WAKE_LOCK,WRITE_CALENDAR,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.FOREGROUND_SERVICE"/>
+			<uses-permission maxSdkVersion="28" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="32" name="android.permission.SCHEDULE_EXACT_ALARM"/>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.clock">
+		<id>org.plentysoftware.clock</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Clock</name>
+		<summary>Alarms, timers, a stopwatch and world clocks</summary>
+		<desc>Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep them on your own Plenty Connect server so a new phone has them straight away.
+
+* Alarms: Repeat on the days you pick, a label, your own sound, snooze, and a gentle rise in volume.
+* Next up: Your next alarm at the top of the screen, a note if an alarm was missed, and (if you turn it on) your next calendar event.
+* Rings after a restart: Alarms ring even if the phone restarted overnight and hasn't been unlocked yet.
+* Timers: As many as you like at once, with presets like eggs or the washing machine.
+* Stopwatch: With laps, still running when you close the app.
+* World clocks: Other cities with how far ahead or behind they are.
+* Plenty Connect: Alarms, timers and cities saved to your household server, and back on a new phone straight away.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Time</categories>
+		<category>Time</category>
+		<web>https://apps.plentysoftware.org/clock/</web>
+		<source>https://github.com/plentysoftware/plenty-clock</source>
+		<tracker>https://github.com/plentysoftware/plenty-clock/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-clock/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>9</marketvercode>
+		<package>
+			<version>0.5.0</version>
+			<versioncode>9</versioncode>
+			<apkname>plenty-clock-0.5.0.apk</apkname>
+			<hash type="sha256">2e009d08ca4e063272211df6e7b4ba4c60937d2b1b04418e29fa9b88ea0f31ac</hash>
+			<size>6609060</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,FOREGROUND_SERVICE_SYSTEM_EXEMPTED,INTERNET,POST_NOTIFICATIONS,READ_CALENDAR,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_EXACT_ALARM,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY,org.plentysoftware.permission.SHARE_TODAY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.SCHEDULE_EXACT_ALARM"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.4.0</version>
+			<versioncode>8</versioncode>
+			<apkname>plenty-clock-0.4.0.apk</apkname>
+			<hash type="sha256">4c0daa66413cd5820476d79da88c0b96c23f9b4ef3bdfaba9fea9fefa5928baf</hash>
+			<size>6305674</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_SYSTEM_EXEMPTED,INTERNET,POST_NOTIFICATIONS,READ_CALENDAR,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_EXACT_ALARM,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.SCHEDULE_EXACT_ALARM"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.3.0</version>
+			<versioncode>7</versioncode>
+			<apkname>plenty-clock-0.3.0.apk</apkname>
+			<hash type="sha256">4c51c2638ab0de1b92d4724ff1e7935fcaf8b79b9af478d42889cdf25a44da0d</hash>
+			<size>6299990</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_SYSTEM_EXEMPTED,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_EXACT_ALARM,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.SCHEDULE_EXACT_ALARM"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.connect">
+		<id>org.plentysoftware.connect</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Connect</name>
+		<summary>Join every Plenty app to your household server, and run it</summary>
+		<desc>The phone side of Plenty Connect, your household's own server. Join it once and every Plenty app on the phone joins with it. Admins can run the whole server from here, and sign in to its web page by scanning a code.
+
+* Every app: Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, plants with their care journals, photos you send your family (only until they have them), music finds and requests, and Plenty Files' settings and saved clouds (never your files or passwords).
+* Join once for the whole phone: Scan the QR code in any Plenty app and tick the other Plenty apps on the phone: they all join. An app installed later says Welcome back and joins with a tap. Each app signs every request with its own key.
+* People and devices: Each person with each of their phones and tablets once, the Plenty apps on it, their versions and when each last synced.
+* The household's things: Calendars (with a colour each person can change), notes, to-do lists and family contacts made on the server: every admin can change them, and everyone else gets what the share says.
+* Encrypted: Data is encrypted on the server's disk, and the link between phone and server is encrypted too, even at home.
+* Home and away: Phones try the home address first, then the away address (Cloudflare Tunnel, a reverse proxy or Tailscale).
+* Share in the household: Keep things to yourself, share with everyone (view only or can change), or with picked people. Taking a share away takes it off their phones.
+* The Plenty Connect app: Join once and every Plenty app on the phone joins with it. Admins run the whole server from their phone, and sign in to the web page by scanning its code.
+* Everyone their own passphrase: Each person has their own. Admins (you pick them) open the web page; everyone else just syncs.
+* Two-step sign-in: Signing in to the web page can also need a yes in the Plenty Connect app: tap the number the page shows. Off until you turn it on; then away from home, and at home too if you like. Locked out? A one-time recovery code from the server.
+* Home Assistant: Household to-do lists in step with Home Assistant, both ways, and Home Assistant's calendars in Plenty Calendar (two-way where Home Assistant can change them).
+* Your data, your way: Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and notes (.md), everyone's or one person's.
+* Nightly backups: A copy of everything every night, kept as long as you choose, and put back from the web page or the app in a tap.
+* Leaving and removing: Leave keeping your data, or have it deleted after 30 days. People an admin takes off wait in a recycle bin for 30 days, their data kept or deleted.
+* Updates in a tap: Update the server from its web page or the app, with the small updater container beside it.
+* Careful by default: Downloads protected by a password, phone sign-in to the web page only at home unless you allow it, each person their own space, and calendar link addresses only shown to admins.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Commons. Thank you to everyone who made them.
+
+Also uses Node.js, Watchtower (the optional updater). Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Connectivity</categories>
+		<category>Connectivity</category>
+		<web>https://apps.plentysoftware.org/connect/</web>
+		<source>https://github.com/plentysoftware/plenty-connect</source>
+		<tracker>https://github.com/plentysoftware/plenty-connect/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-connect/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>21</marketvercode>
+		<package>
+			<version>0.16.0</version>
+			<versioncode>21</versioncode>
+			<apkname>plenty-connect-0.16.0.apk</apkname>
+			<hash type="sha256">c96d4e233b3bbd44489de42a19e7db63845ed9e647b086484822e7707af13228</hash>
+			<size>6321354</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.15.0</version>
+			<versioncode>20</versioncode>
+			<apkname>plenty-connect-0.15.0.apk</apkname>
+			<hash type="sha256">bda9551a52061b0473bde55282ff6b945339ef1b555266ddba324074d85ab461</hash>
+			<size>6320690</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.14.0</version>
+			<versioncode>19</versioncode>
+			<apkname>plenty-connect-0.14.0.apk</apkname>
+			<hash type="sha256">1209f999c6fd7eca6e8073f6942364895e3302d36099472748ab89b8442bbfe2</hash>
+			<size>6320010</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.contacts">
+		<id>org.plentysoftware.contacts</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Contacts</name>
+		<summary>Every contact from every account in one place</summary>
+		<desc>Plenty Contacts gathers the people from every account on your phone into one tidy list.
+
+* Every account: This phone, DAVx⁵, Google and more, in one list, with switches for what syncs where.
+* Pinned people: Up to 8 favourites at the top.
+* Private contacts: Kept only in the app, never in an account, and shared with Plenty Talk, Phone and Messages on the same phone.
+* Recycle bin: Deleted contacts wait 30 days with their photos, so you can put them back.
+* Groups: Make groups and text or email a whole group at once, and share a group with the household through Plenty Connect.
+* Family contacts: The household's contacts from Plenty Connect, in a Family group, kept in step both ways.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Contacts. Thank you to everyone who made them.
+
+Also uses libphonenumber, EventBus, Fossify MMS library, IndicatorFastScroll, AutoFitTextView. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Phone &amp; SMS</categories>
+		<category>Phone &amp; SMS</category>
+		<web>https://apps.plentysoftware.org/contacts/</web>
+		<source>https://github.com/plentysoftware/plenty-talk</source>
+		<tracker>https://github.com/plentysoftware/plenty-talk/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-talk/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>18</marketvercode>
+		<package>
+			<version>0.8.4</version>
+			<versioncode>18</versioncode>
+			<apkname>plenty-contacts-0.8.4.apk</apkname>
+			<hash type="sha256">c7b1fe998d4462ba131491bdb30f10cd033c2dc143c51ee4232663e6ad140018</hash>
+			<size>9137661</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,GET_ACCOUNTS,INTERNET,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,READ_CONTACTS,READ_EXTERNAL_STORAGE,READ_PHONE_STATE,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,VIBRATE,WAKE_LOCK,WRITE_CONTACTS,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.8.2</version>
+			<versioncode>17</versioncode>
+			<apkname>plenty-contacts-0.8.2.apk</apkname>
+			<hash type="sha256">6d67a60a67960779b934c411e836f4c00c20d125f7ac620d7efd15c7cae761a3</hash>
+			<size>9174089</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,GET_ACCOUNTS,INTERNET,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,READ_CONTACTS,READ_EXTERNAL_STORAGE,READ_PHONE_STATE,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,VIBRATE,WAKE_LOCK,WRITE_CONTACTS,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.files">
+		<id>org.plentysoftware.files</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Files</name>
+		<summary>A private file manager with clouds, a document scanner and PDF editing</summary>
+		<desc>Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, your NAS) together in one calm, private file manager. Scan documents, fill in and sign PDFs, edit text and Markdown, free up space safely and send files to phones nearby.
+
+* Browse: Categories, favourites, a safe folder, and this phone, SD cards and USB drives with safe eject.
+* Clouds and your NAS: Nextcloud, OpenCloud, ownCloud, Seafile, WebDAV, SMB, SFTP, FTP and S3, with sign-ins encrypted on the phone. Folders from other apps open too.
+* Scan: Finds the page, straightens it and cleans it up, then saves a PDF or pictures anywhere.
+* PDFs: Read, highlight, draw, add text, fill in forms and sign, then merge, split, reorder, rotate or shrink.
+* Text and Markdown: Open and edit text and Markdown files, and zip files in and out (with passwords).
+* Clean: A storage map and clean-up you check first: nothing goes without you seeing it, and it waits in the recycle bin for 30 days.
+* Share: To phones nearby over Wi-Fi (works with LocalSend), by QR code, or with any app.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify File Manager, Fossify Commons, LocalSend, PdfBox-Android and Zip4j. Thank you to everyone who made them.
+
+Also uses PdfBox-Android, Zip4j, OkHttp, smbj, sshj, Apache Commons Net, Bouncy Castle, RootTools and RootShell, GestureViews, AutoFitTextView, CameraX. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>System</categories>
+		<category>System</category>
+		<web>https://apps.plentysoftware.org/files/</web>
+		<source>https://github.com/plentysoftware/plenty-files</source>
+		<tracker>https://github.com/plentysoftware/plenty-files/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-files/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>4</marketvercode>
+		<package>
+			<version>0.4.0</version>
+			<versioncode>4</versioncode>
+			<apkname>plenty-files-0.4.0.apk</apkname>
+			<hash type="sha256">45edf7d5587f0197c7635ddecbec8b942b6f55e25d152725c3e3c2eb76542f00</hash>
+			<size>42837857</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,INTERNET,MANAGE_EXTERNAL_STORAGE,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,REQUEST_INSTALL_PACKAGES,USE_BIOMETRIC,WAKE_LOCK,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="29" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.3.0</version>
+			<versioncode>3</versioncode>
+			<apkname>plenty-files-0.3.0.apk</apkname>
+			<hash type="sha256">5ae78a43fa199d2b9ba05aad636d6d2f71c167b639da0094841dd3b0575caa4c</hash>
+			<size>14127167</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,INTERNET,MANAGE_EXTERNAL_STORAGE,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,REQUEST_INSTALL_PACKAGES,USE_BIOMETRIC,WAKE_LOCK,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="29" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.2.0</version>
+			<versioncode>2</versioncode>
+			<apkname>plenty-files-0.2.0.apk</apkname>
+			<hash type="sha256">a42f54eea812cc5b0ffb7c19a9ab838e1958a3a981347e57906acaa4d5479377</hash>
+			<size>14115815</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,INTERNET,MANAGE_EXTERNAL_STORAGE,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,REQUEST_INSTALL_PACKAGES,USE_BIOMETRIC,WAKE_LOCK,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="29" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.gallery">
+		<id>org.plentysoftware.gallery</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Gallery</name>
+		<summary>Your photos and videos, on your phone, with a proper editor</summary>
+		<desc>Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in earlier years. Edit with crop, light and colour, filters and markup, and share at full quality with your family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded by itself.
+
+* Photos: Everything by day, newest first, with memories at the top. Photos or videos only, search, and pick several to share, favourite or delete.
+* Albums and Favourites: Every folder as an album, Favourites, and a recycle bin that keeps deleted photos for 30 days.
+* A proper editor: Crop and turn, light and colour (exposure, contrast, highlights, shadows, warmth and more), filters, and markup: pen, highlighter, arrows, shapes, text, and blur to hide a number plate or a face. Saves a copy unless you say otherwise.
+* Share with family: Full quality through your own Plenty Connect server, to everyone or just some people. They're taken off the server once everyone has them.
+* Phone to phone: A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, no internet.
+* Your location stays private: Take out where photos were taken before you send them (on unless you turn it off).
+* Everything Fossify Gallery does: The viewer, videos, slideshows, hidden and left-out folders, wallpapers and widgets.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to your Plenty Connect server, and only until everyone you sent them to has them.
+
+Built on Fossify Gallery, Fossify Commons, Android Image Cropper and Image Toolbox (the editor's ideas, written again). Thank you to everyone who made them.
+
+Also uses Glide, Media3 ExoPlayer, Android Image Cropper, AndroidPhotoFilters, Subsampling Scale Image View, Room. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Multimedia</categories>
+		<category>Multimedia</category>
+		<web>https://apps.plentysoftware.org/gallery/</web>
+		<source>https://github.com/plentysoftware/plenty-gallery</source>
+		<tracker>https://github.com/plentysoftware/plenty-gallery/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-gallery/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>2</marketvercode>
+		<package>
+			<version>0.2.0</version>
+			<versioncode>2</versioncode>
+			<apkname>plenty-gallery-0.2.0.apk</apkname>
+			<hash type="sha256">19eff64d9db00f300b7dca37d5bbccff7bc80bdf7d25bad3f3feba43cee1d2c1</hash>
+			<size>62232687</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_MEDIA_LOCATION,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,MANAGE_EXTERNAL_STORAGE,MANAGE_MEDIA,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,READ_MEDIA_IMAGES,READ_MEDIA_VIDEO,READ_MEDIA_VISUAL_USER_SELECTED,RECEIVE_BOOT_COMPLETED,SET_WALLPAPER,WAKE_LOCK,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="40" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="40" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.0</version>
+			<versioncode>1</versioncode>
+			<apkname>plenty-gallery-0.1.0.apk</apkname>
+			<hash type="sha256">6c259639c975eb81d4af3f0c95229d0963210b6ea953bdee423c25e8a2bf9530</hash>
+			<size>38010269</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_MEDIA_LOCATION,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,MANAGE_EXTERNAL_STORAGE,MANAGE_MEDIA,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,READ_MEDIA_IMAGES,READ_MEDIA_VIDEO,READ_MEDIA_VISUAL_USER_SELECTED,RECEIVE_BOOT_COMPLETED,SET_WALLPAPER,WAKE_LOCK,WRITE_EXTERNAL_STORAGE,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="40" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<uses-permission maxSdkVersion="40" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.mail">
+		<id>org.plentysoftware.mail</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Mail</name>
+		<summary>Every email account in one private app, built on Thunderbird for Android</summary>
+		<desc>Plenty Mail is Thunderbird for Android with the Plenty look: every Thunderbird feature, for every email account you have. It never signs up with Google or Microsoft, so nothing goes through them that doesn't have to, and setup shows you step by step what to do for the providers that make it harder.
+
+* Every account: IMAP and POP3, as many accounts as you like, a unified inbox, folders, push and sync on your schedule. Self-hosted and most other servers are found and set up by themselves.
+* Help where it's needed: Type a Gmail, iCloud, Yahoo, AOL or Fastmail address and setup shows how to make an app password, step by step. Outlook and Hotmail addresses get a guide to forwarding that mail to one that works.
+* Everything Thunderbird does: Threads, search, swipe actions, identities and signatures, OpenPGP encryption with OpenKeychain, and settings import and export.
+* Private: No telemetry, no Thundermail sign-up, no donation prompts, and none of Thunderbird's remote settings. Your mail goes only between your phone and your mail server.
+
+Free and open source, with no ads, no account and no tracking.
+
+Coming in 0.2.0: the Plenty bottom bar (Mail, Folders, Accounts, Settings) and an encrypted backup of your settings to Plenty Connect (only your settings, never your mail, and never a sign-in token).
+
+Built on Thunderbird for Android, K-9 Mail and Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Internet</categories>
+		<category>Internet</category>
+		<web>https://apps.plentysoftware.org/mail/</web>
+		<source>https://github.com/plentysoftware/plenty-mail</source>
+		<tracker>https://github.com/plentysoftware/plenty-mail/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-mail/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>5</marketvercode>
+		<package>
+			<version>0.2.0</version>
+			<versioncode>5</versioncode>
+			<apkname>plenty-mail-0.2.0.apk</apkname>
+			<hash type="sha256">db397a68376aff8a5b60bcc538a8f6984febab4a60cc9b9f77307b39228f097b</hash>
+			<size>9639146</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,FOREGROUND_SERVICE_SPECIAL_USE,INTERNET,POST_NOTIFICATIONS,READ_CONTACTS,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_BIOMETRIC,USE_FINGERPRINT,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="33" name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.3</version>
+			<versioncode>4</versioncode>
+			<apkname>plenty-mail-0.1.3.apk</apkname>
+			<hash type="sha256">43788b3b38f0accd4882ed7939369a5499bce9199e52f5c4ff04936c953a3fdc</hash>
+			<size>11510398</size>
+			<sdkver>24</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,FOREGROUND_SERVICE_SPECIAL_USE,INTERNET,POST_NOTIFICATIONS,READ_CONTACTS,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_BIOMETRIC,USE_FINGERPRINT,VIBRATE,WAKE_LOCK,org.plentysoftware.mail.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<uses-permission maxSdkVersion="33" name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.2</version>
+			<versioncode>3</versioncode>
+			<apkname>plenty-mail-0.1.2.apk</apkname>
+			<hash type="sha256">fc4520affc1b56e210383d460ee6774ff165db532881ac3a401f5ea702a26efc</hash>
+			<size>11510394</size>
+			<sdkver>24</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,FOREGROUND_SERVICE_SPECIAL_USE,INTERNET,POST_NOTIFICATIONS,READ_CONTACTS,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_BIOMETRIC,USE_FINGERPRINT,VIBRATE,WAKE_LOCK,org.plentysoftware.mail.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
+			<uses-permission maxSdkVersion="33" name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.maps">
+		<id>org.plentysoftware.maps</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Maps</name>
+		<summary>Plenty to explore. Free offline maps with no tracking.</summary>
+		<desc>Plenty Maps is a modern, easy offline maps app, built on CoMaps. Download the area you need once, then search, get directions and navigate with no signal at all. Everything you save stays on your phone.
+
+* Works offline: Search, directions and turn-by-turn voice navigation for driving, walking and cycling. Downloaded maps can update by themselves on Wi-Fi.
+* Navigation: Lane guidance, speed limits, speed camera alerts, stops along the way and things to avoid.
+* Saved: Big Home and Work buttons, your own lists with colours, and recorded tracks.
+* Android Auto: The map, search, saved places and turn-by-turn on your car's screen (beta).
+* Share and move: Places as a QR code any phone opens, lists to another Plenty Maps over Wi-Fi, and all your lists in one file, password-protected if you like.
+* Like the family: The same look, settings, recycle bin, Export everything and Plenty Connect as the other Plenty apps, and the map goes dark with your phone.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Maps download from the CoMaps map servers, which turn OpenStreetMap into offline maps every week. Live traffic, satellite imagery and Street View need paid online services, so they aren't here.
+
+Built on the CoMaps map engine, Organic Maps, OpenStreetMap contributors and Fossify Commons. Thank you to everyone who made them.
+
+Also uses CoMaps, OpenStreetMap data. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-or-later</license>
+		<categories>Navigation</categories>
+		<category>Navigation</category>
+		<web>https://apps.plentysoftware.org/maps/</web>
+		<source>https://github.com/plentysoftware/plenty-maps</source>
+		<tracker>https://github.com/plentysoftware/plenty-maps/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-maps/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>1900</marketvercode>
+		<antifeatures>TetheredNet</antifeatures>
+		<package>
+			<version>0.9.0</version>
+			<versioncode>1900</versioncode>
+			<apkname>PlentyMaps-0.9.0-arm64.apk</apkname>
+			<hash type="sha256">478fec7294dfb0c9653ecb415225b6bc843f9005ad2d74248f031652ed89c88a</hash>
+			<size>66370670</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION,ACCESS_LOCATION_EXTRA_COMMANDS,ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,FOREGROUND_SERVICE_LOCATION,INTERNET,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,USE_FINGERPRINT,WAKE_LOCK,androidx.car.app.ACCESS_SURFACE,androidx.car.app.NAVIGATION_TEMPLATES,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="22" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.8.1</version>
+			<versioncode>1801</versioncode>
+			<apkname>PlentyMaps-0.8.1-arm64.apk</apkname>
+			<hash type="sha256">69ec7f893b7795719a8f1dfd099a760f3f82cb52b921e728a4a1561aec44b871</hash>
+			<size>66351126</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION,ACCESS_LOCATION_EXTRA_COMMANDS,ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,FOREGROUND_SERVICE_LOCATION,INTERNET,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,USE_FINGERPRINT,WAKE_LOCK,androidx.car.app.ACCESS_SURFACE,androidx.car.app.NAVIGATION_TEMPLATES,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="22" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.8.0</version>
+			<versioncode>1800</versioncode>
+			<apkname>PlentyMaps-0.8.0-arm64.apk</apkname>
+			<hash type="sha256">b157d723eb3dae89bc613b728e9c385ddf72e88dd387ed23ca7cdf06e3c575b7</hash>
+			<size>66352106</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION,ACCESS_LOCATION_EXTRA_COMMANDS,ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,FOREGROUND_SERVICE_LOCATION,INTERNET,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,RECEIVE_BOOT_COMPLETED,USE_FINGERPRINT,WAKE_LOCK,androidx.car.app.ACCESS_SURFACE,androidx.car.app.NAVIGATION_TEMPLATES,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="22" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.messages">
+		<id>org.plentysoftware.messages</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Messages</name>
+		<summary>Private texting for SMS and picture messages</summary>
+		<desc>Plenty Messages is a private texting app for SMS and picture messages (MMS).
+
+* Two tabs: Messages and Contacts, in a coloured bar at the bottom.
+* Pinned people: Up to 8 favourites at the top of your conversations.
+* Messages: Texts and picture messages, archive, recycle bin, scheduled messages and an app lock.
+* Contacts: Every account in one list, to start a conversation in a tap.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+On Android 15 and newer, to make it your default app: Settings, Apps, Plenty Messages, the ⋮ menu, Allow restricted settings. Then choose it under Default apps.
+
+Built on Fossify Messages and Fossify Contacts. Thank you to everyone who made them.
+
+Also uses libphonenumber, EventBus, Fossify MMS library, IndicatorFastScroll, AutoFitTextView. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Phone &amp; SMS</categories>
+		<category>Phone &amp; SMS</category>
+		<web>https://apps.plentysoftware.org/messages/</web>
+		<source>https://github.com/plentysoftware/plenty-talk</source>
+		<tracker>https://github.com/plentysoftware/plenty-talk/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-talk/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>18</marketvercode>
+		<package>
+			<version>0.8.4</version>
+			<versioncode>18</versioncode>
+			<apkname>plenty-messages-0.8.4.apk</apkname>
+			<hash type="sha256">98908ab68ccba0b579586fa9bd0030175476c99afc04400cd56df250998db7b9</hash>
+			<size>10010278</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,GET_ACCOUNTS,INTERNET,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,READ_CONTACTS,READ_EXTERNAL_STORAGE,READ_PHONE_STATE,READ_SMS,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,RECEIVE_MMS,RECEIVE_SMS,SCHEDULE_EXACT_ALARM,SEND_SMS,VIBRATE,WAKE_LOCK,WRITE_CONTACTS,WRITE_EXTERNAL_STORAGE,WRITE_SMS,android.provider.Telephony.SMS_RECEIVED,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+			<features>android.hardware.telephony</features>
+		</package>
+		<package>
+			<version>0.8.2</version>
+			<versioncode>17</versioncode>
+			<apkname>plenty-messages-0.8.2.apk</apkname>
+			<hash type="sha256">9dabc412a3a94c07b5983aad9eb09474e39ebd40a60b5908582bee9ccb03c9d4</hash>
+			<size>10030326</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,GET_ACCOUNTS,INTERNET,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,READ_CONTACTS,READ_EXTERNAL_STORAGE,READ_PHONE_STATE,READ_SMS,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,RECEIVE_MMS,RECEIVE_SMS,SCHEDULE_EXACT_ALARM,SEND_SMS,VIBRATE,WAKE_LOCK,WRITE_CONTACTS,WRITE_EXTERNAL_STORAGE,WRITE_SMS,android.provider.Telephony.SMS_RECEIVED,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+			<features>android.hardware.telephony</features>
+		</package>
+	</application>
+	<application id="org.plentysoftware.music">
+		<id>org.plentysoftware.music</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Music</name>
+		<summary>Your own music from Jellyfin, Emby, Navidrome or this phone</summary>
+		<desc>Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? Listen names it, plays it if you already have it, and can ask your server to get it.
+
+* All your music together: Jellyfin, Emby, Navidrome and Subsonic servers, SMB and WebDAV folders, and this phone, merged into one library with no doubles.
+* Sounds right: Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, volume levelling and a sleep timer.
+* Listen: Names the song playing around you, plays it from your library if you have it, or opens it in Apple Music, Spotify, YouTube Music, Qobuz, Tidal and more.
+* Request: Ask for a song, album or whole artist and Plenty Connect sends it to Lidarr, with approval if the household wants it.
+* Discover: Recently added songs, albums and artists, new releases from artists you have, and your requests.
+* Smart downloads: Keeps your favourites and most-played songs on the phone, within a limit you set.
+* Your server stays in charge: Likes are your server's favourites, playlists are its playlists and plays are reported to it, so the Jellyfin app sees the same. Share playlists with people on your Jellyfin server.
+* No lock-in: Import playlists from Spotify, Apple Music, M3U, XSPF, JSPF or CSV, with a check screen for near matches, and export any playlist the same ways.
+* Jam and speakers: Friends on the same Wi-Fi add songs to the queue from their phone's browser, and music plays on Music Assistant and DLNA speakers.
+* Your listening story: What you played most, by week, month and year, kept on your phone.
+* Car mode and alarms: Big buttons that open by themselves when the phone connects to your car, and Plenty Clock can wake you to a playlist.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. Lyrics come from LRCLIB and new releases from MusicBrainz.
+
+Built on Audile, SongRec, Media3 ExoPlayer, LRCLIB, MusicBrainz and Fossify Commons. Thank you to everyone who made them.
+
+Also uses Media3 ExoPlayer, OkHttp, smbj. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Multimedia</categories>
+		<category>Multimedia</category>
+		<web>https://apps.plentysoftware.org/music/</web>
+		<source>https://github.com/plentysoftware/plenty-music</source>
+		<tracker>https://github.com/plentysoftware/plenty-music/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-music/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>5</marketvercode>
+		<package>
+			<version>0.4.0</version>
+			<versioncode>5</versioncode>
+			<apkname>plenty-music-0.4.0.apk</apkname>
+			<hash type="sha256">6e041f8c9c5468f460a111af592a74d444d0aa19386de09adab41db0f9675b6a</hash>
+			<size>14688649</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,BLUETOOTH,BLUETOOTH_CONNECT,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,INTERNET,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,READ_MEDIA_AUDIO,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="30" name="android.permission.BLUETOOTH"/>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.3.0</version>
+			<versioncode>4</versioncode>
+			<apkname>plenty-music-0.3.0.apk</apkname>
+			<hash type="sha256">a15ed392bda5de1cc9b72582d512f3b1e851dd7bcf57fd64cd86fffd0c38e051</hash>
+			<size>8700168</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,BLUETOOTH,BLUETOOTH_CONNECT,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,INTERNET,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,READ_MEDIA_AUDIO,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="30" name="android.permission.BLUETOOTH"/>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.2.0</version>
+			<versioncode>3</versioncode>
+			<apkname>plenty-music-0.2.0.apk</apkname>
+			<hash type="sha256">abad12aa22be9921e90906ced52675da43618f3acdfe63e6c1a1e65430ad4f16</hash>
+			<size>8550205</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE,BLUETOOTH,BLUETOOTH_CONNECT,CAMERA,CHANGE_WIFI_MULTICAST_STATE,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PLAYBACK,INTERNET,POST_NOTIFICATIONS,READ_EXTERNAL_STORAGE,READ_MEDIA_AUDIO,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="30" name="android.permission.BLUETOOTH"/>
+			<uses-permission maxSdkVersion="32" name="android.permission.READ_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.notes">
+		<id>org.plentysoftware.notes</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Notes</name>
+		<summary>Notes that are just Markdown files you own</summary>
+		<desc>Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or computer can open it, today and in twenty years.
+
+* Three tabs: Notes, Folders and Tags, in a coloured bar at the bottom.
+* Your folder: Pick any folder, including a Nextcloud, Syncthing or Dropbox folder, or keep notes inside the app.
+* Organise: Folders, pins and #tags, with search across titles, text and tags.
+* Write: A formatting row for headings, bold, lists, checkboxes, quotes and links, and a formatted view.
+* Trash: Deleted notes wait in the trash, so you can put them back.
+* History: With Plenty Connect, old versions of every note are kept for 30 days.
+* Shared notes: Share a folder or a single note with the household or just some people (each can change it or only read it) through Plenty Connect, or keep it on this phone only.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on ideas from Joplin and FUTO Notes (the code is new) and Fossify Commons. Thank you to everyone who made them.
+
+Also uses Markwon. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Writing</categories>
+		<category>Writing</category>
+		<web>https://apps.plentysoftware.org/notes/</web>
+		<source>https://github.com/plentysoftware/plenty-notes</source>
+		<tracker>https://github.com/plentysoftware/plenty-notes/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-notes/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>17</marketvercode>
+		<package>
+			<version>0.9.0</version>
+			<versioncode>17</versioncode>
+			<apkname>plenty-notes-0.9.0.apk</apkname>
+			<hash type="sha256">bcbf3a36bf105d11331026eafa6a8ce560fa96973dc37a9764923043c843f52c</hash>
+			<size>5887878</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.8.1</version>
+			<versioncode>16</versioncode>
+			<apkname>plenty-notes-0.8.1.apk</apkname>
+			<hash type="sha256">13b1a42693d82676e4acca296a9c64b26e3c28307a115282cf0a5212051866ac</hash>
+			<size>5693821</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.8.0</version>
+			<versioncode>15</versioncode>
+			<apkname>plenty-notes-0.8.0.apk</apkname>
+			<hash type="sha256">149ca99a4821fed493be7aff1327d9509051652f1697aa68a71d110fc2720931</hash>
+			<size>5668341</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.phone">
+		<id>org.plentysoftware.phone</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Phone</name>
+		<summary>A private phone app for calls and contacts</summary>
+		<desc>Plenty Phone is Plenty Talk without the texting: a private phone app for your calls and contacts.
+
+* Two tabs: Calls and Contacts, in a coloured bar at the bottom.
+* Pinned people: Up to 8 favourites at the top, one tap to call.
+* Needs you: Missed calls you haven't returned yet, first.
+* Calls: A full dialler, speed dial, call back, call details and blocking.
+* Contacts: Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.
+* Family contacts: The household's contacts from Plenty Connect, in a Family group, kept in step both ways.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+On Android 15 and newer, to make it your default app: Settings, Apps, Plenty Phone, the ⋮ menu, Allow restricted settings. Then choose it under Default apps.
+
+Built on Fossify Phone and Fossify Contacts. Thank you to everyone who made them.
+
+Also uses libphonenumber, EventBus, Fossify MMS library, IndicatorFastScroll, AutoFitTextView. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Phone &amp; SMS</categories>
+		<category>Phone &amp; SMS</category>
+		<web>https://apps.plentysoftware.org/phone/</web>
+		<source>https://github.com/plentysoftware/plenty-talk</source>
+		<tracker>https://github.com/plentysoftware/plenty-talk/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-talk/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>18</marketvercode>
+		<package>
+			<version>0.8.4</version>
+			<versioncode>18</versioncode>
+			<apkname>plenty-phone-0.8.4.apk</apkname>
+			<hash type="sha256">8e8ff529f5c845d53d57d0e1f8945f7f49d0d00380f7cefb5fcecf75f0b7b255</hash>
+			<size>9280414</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ANSWER_PHONE_CALLS,CALL_PHONE,CALL_PRIVILEGED,CAMERA,FOREGROUND_SERVICE,GET_ACCOUNTS,INTERNET,MANAGE_OWN_CALLS,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,READ_CALL_LOG,READ_CONTACTS,READ_EXTERNAL_STORAGE,READ_PHONE_STATE,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,SYSTEM_ALERT_WINDOW,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,WRITE_CALL_LOG,WRITE_CONTACTS,WRITE_EXTERNAL_STORAGE,android.telecom.action.CONFIGURE_PHONE_ACCOUNT,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.8.2</version>
+			<versioncode>17</versioncode>
+			<apkname>plenty-phone-0.8.2.apk</apkname>
+			<hash type="sha256">20e42baedc123718aed95046669057034bea62656682e7bcbbaac7b3ecce8cab</hash>
+			<size>9300466</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ANSWER_PHONE_CALLS,CALL_PHONE,CALL_PRIVILEGED,CAMERA,FOREGROUND_SERVICE,GET_ACCOUNTS,INTERNET,MANAGE_OWN_CALLS,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,READ_CALL_LOG,READ_CONTACTS,READ_EXTERNAL_STORAGE,READ_PHONE_STATE,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,SYSTEM_ALERT_WINDOW,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,WRITE_CALL_LOG,WRITE_CONTACTS,WRITE_EXTERNAL_STORAGE,android.telecom.action.CONFIGURE_PHONE_ACCOUNT,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.plants">
+		<id>org.plentysoftware.plants</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Plants</name>
+		<summary>Identify plants, fix sick ones and keep up with their care</summary>
+		<desc>Plenty Plants identifies plants from a photo, works out what is wrong with a sick one, and reminds you what needs water and care, home by home, following each home's own weather and seasons. A free, private alternative to PictureThis: no subscription, no account, and it works offline.
+
+* Identify: Up to five photos of a leaf, a flower or the whole plant. The built-in identifier knows about 1,500 common plants and works offline; add a free Pl@ntNet key for over 50,000. Toxic plants and Queensland weeds are flagged.
+* Diagnose: A photo of the whole plant and a few close-ups, a few questions, and the likely causes with natural fixes first, and a reminder to check again in a week.
+* Today: What needs water, feeding, misting or turning across your homes. Outdoor plants skip a watering when it rains and get it early on hot days.
+* More than one home: Your place, family's, a holiday house or your desk, each with its own town, weather and climate, and spots inside with their light.
+* Tools: A light meter, water calculator, repot checker, pet and kid safety, Queensland weeds, a pest guide, Home Assistant soil sensors, away mode, QR pot labels, propagation and a veggie calendar.
+* Household sharing: Homes, plants and their care journal on your own Plenty Connect server: everyone sees what needs doing and who did it. AI is off unless you bring your own.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on the Iris plant identifier (Bruno Paiva), Pl@ntNet, Open-Meteo, Wikipedia, GBIF and Fossify Commons. Thank you to everyone who made them.
+
+Also uses Iris plant identifier (Bruno Paiva), TensorFlow Lite. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Science &amp; Education</categories>
+		<category>Science &amp; Education</category>
+		<web>https://apps.plentysoftware.org/plants/</web>
+		<source>https://github.com/plentysoftware/plenty-plants</source>
+		<tracker>https://github.com/plentysoftware/plenty-plants/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-plants/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>3</marketvercode>
+		<package>
+			<version>0.2.0</version>
+			<versioncode>3</versioncode>
+			<apkname>plenty-plants-0.2.0.apk</apkname>
+			<hash type="sha256">4f51e17f85ccbd4520d191530816567278424fd0a020c8eddf3374d1aec532b7</hash>
+			<size>29991656</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.1</version>
+			<versioncode>2</versioncode>
+			<apkname>plenty-plants-0.1.1.apk</apkname>
+			<hash type="sha256">7e184fa4fd4ae51e8b04b128aaccd6292fbecbd1a82bd6638f1ab2258bdcd66f</hash>
+			<size>29989351</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.0</version>
+			<versioncode>1</versioncode>
+			<apkname>plenty-plants-0.1.0.apk</apkname>
+			<hash type="sha256">f77cd2baff22f3d60b52bbc30e3bfc7b9fa5ed3988b2d3dd838a14285af53113</hash>
+			<size>29988699</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.recipes">
+		<id>org.plentysoftware.recipes</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Recipes</name>
+		<summary>Recipes, meal plans and cooking timers, from links, scans or your own</summary>
+		<desc>Plenty Recipes keeps the family's recipes in one place: saved from a link, scanned from a cookbook, pasted from a message or written yourself. Find something by what's in the fridge, the time you have or how much effort you feel like, plan the week's meals, and cook with timers that ring like an alarm. It can share everything with your household through your own Plenty Connect server.
+
+* From a link: Share a recipe page from your browser (or paste the link) and it's saved with its photo, ingredients and steps.
+* Scan a cookbook: Photograph page after page, or bring in a PDF: every recipe is read on the phone and split out on its own, with its page kept beside it. A long scan carries on in the background and can be kept for later.
+* A real editor: Tidy boxes or one page of plain text, highlighted lines the scan wasn't sure of, fractions, °F to °C and cups to grams.
+* Find: By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, and by effort.
+* Cook: Step by step, big and clear, with a timer button on every step that has a time in it. Timers ring through silent and Do Not Disturb.
+* Meal plan: The week at a glance, shared with the household, and the week's shopping list added up.
+* Tablets and sideways: Recipes, plan days and books as tiles, and a recipe's ingredients beside its method.
+* Books: Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, Paprika and Tandoor imports.
+* Household sharing: Recipes and the plan on your household server: private, the whole household, or just some people, each able to edit or only view.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Tesseract OCR, Tesseract4Android, Fossify Commons and Fossify Clock (its timers). Thank you to everyone who made them.
+
+Also uses Tesseract OCR, Tesseract4Android. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Science &amp; Education</categories>
+		<category>Science &amp; Education</category>
+		<web>https://apps.plentysoftware.org/recipes/</web>
+		<source>https://github.com/plentysoftware/plenty-recipes</source>
+		<tracker>https://github.com/plentysoftware/plenty-recipes/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-recipes/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>5</marketvercode>
+		<package>
+			<version>0.4.0</version>
+			<versioncode>5</versioncode>
+			<apkname>plenty-recipes-0.4.0.apk</apkname>
+			<hash type="sha256">c9469fcbea4dc56be8a418a1291148aeba81d967568e2c7b6051b27e3083dca7</hash>
+			<size>42321891</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_NOTIFICATION_POLICY,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_SPECIAL_USE,FOREGROUND_SERVICE_SYSTEM_EXEMPTED,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_EXACT_ALARM,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.SCHEDULE_EXACT_ALARM"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.3.1</version>
+			<versioncode>4</versioncode>
+			<apkname>plenty-recipes-0.3.1.apk</apkname>
+			<hash type="sha256">b95b010e352dc9ce1d787376a5c08678c4af35bf04fc3e691aacb76ae5f086db</hash>
+			<size>42181707</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_NOTIFICATION_POLICY,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_SPECIAL_USE,FOREGROUND_SERVICE_SYSTEM_EXEMPTED,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_EXACT_ALARM,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.SCHEDULE_EXACT_ALARM"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.3.0</version>
+			<versioncode>3</versioncode>
+			<apkname>plenty-recipes-0.3.0.apk</apkname>
+			<hash type="sha256">0d5515f26449a41a3c74e93d5192f7d626cd156c9c123de2cdbaaa1161fd0572</hash>
+			<size>42157803</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ACCESS_NOTIFICATION_POLICY,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_SYSTEM_EXEMPTED,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,USE_EXACT_ALARM,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="32" name="android.permission.SCHEDULE_EXACT_ALARM"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.talk">
+		<id>org.plentysoftware.talk</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Talk</name>
+		<summary>Calls, texts and contacts in one private app</summary>
+		<desc>Plenty Talk puts your calls, texts and contacts together in one calm, private app. Everything stays on your phone, and it can sync with your household's own Plenty Connect server.
+
+* Three tabs: Calls, Messages and Contacts, in a coloured bar at the bottom.
+* Pinned people: Up to 8 favourites at the top, one tap to call or text.
+* Needs you: Missed calls and unread texts you haven't got back to yet, first.
+* Calls: A full dialler, speed dial, call back, text, call details and blocking.
+* Messages: Texts and picture messages, archive, recycle bin, scheduled messages and an app lock.
+* Contacts: Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.
+* Family contacts: The household's contacts from Plenty Connect, in a Family group, kept in step both ways.
+* Recycle bin: Deleted contacts (with their photos), calls and texts wait 30 days, in one bin shared with Plenty Phone, Messages and Contacts.
+* Share by QR code: Show a contact as a QR code any phone's camera can read; bigger things go over Wi-Fi, encrypted.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+On Android 15 and newer, to make it your default app: Settings, Apps, Plenty Talk, the ⋮ menu, Allow restricted settings. Then choose it under Default apps.
+
+Built on Fossify Phone, Fossify Messages and Fossify Contacts. Thank you to everyone who made them.
+
+Also uses libphonenumber, EventBus, Fossify MMS library, IndicatorFastScroll, AutoFitTextView. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Phone &amp; SMS</categories>
+		<category>Phone &amp; SMS</category>
+		<web>https://apps.plentysoftware.org/talk/</web>
+		<source>https://github.com/plentysoftware/plenty-talk</source>
+		<tracker>https://github.com/plentysoftware/plenty-talk/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-talk/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>20</marketvercode>
+		<package>
+			<version>0.8.4</version>
+			<versioncode>20</versioncode>
+			<apkname>plenty-talk-0.8.4.apk</apkname>
+			<hash type="sha256">813021db643e6c65a3f12f08f96bf163209bb492152653bc337944ca762ab42d</hash>
+			<size>10112788</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ANSWER_PHONE_CALLS,CALL_PHONE,CALL_PRIVILEGED,CAMERA,FOREGROUND_SERVICE,GET_ACCOUNTS,INTERNET,MANAGE_OWN_CALLS,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,READ_CALL_LOG,READ_CONTACTS,READ_EXTERNAL_STORAGE,READ_PHONE_STATE,READ_SMS,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,RECEIVE_MMS,RECEIVE_SMS,RECORD_AUDIO,SCHEDULE_EXACT_ALARM,SEND_SMS,SYSTEM_ALERT_WINDOW,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,WRITE_CALL_LOG,WRITE_CONTACTS,WRITE_EXTERNAL_STORAGE,WRITE_SMS,android.provider.Telephony.SMS_RECEIVED,android.telecom.action.CONFIGURE_PHONE_ACCOUNT,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+			<features>android.hardware.telephony</features>
+		</package>
+		<package>
+			<version>0.8.3</version>
+			<versioncode>19</versioncode>
+			<apkname>plenty-talk-0.8.3.apk</apkname>
+			<hash type="sha256">b2ebb1a15c5b3f40428d08c555f34b9147db628fc71519a95368c55883aae8a6</hash>
+			<size>10112792</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ANSWER_PHONE_CALLS,CALL_PHONE,CALL_PRIVILEGED,CAMERA,FOREGROUND_SERVICE,GET_ACCOUNTS,INTERNET,MANAGE_OWN_CALLS,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,READ_CALL_LOG,READ_CONTACTS,READ_EXTERNAL_STORAGE,READ_PHONE_STATE,READ_SMS,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,RECEIVE_MMS,RECEIVE_SMS,RECORD_AUDIO,SCHEDULE_EXACT_ALARM,SEND_SMS,SYSTEM_ALERT_WINDOW,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,WRITE_CALL_LOG,WRITE_CONTACTS,WRITE_EXTERNAL_STORAGE,WRITE_SMS,android.provider.Telephony.SMS_RECEIVED,android.telecom.action.CONFIGURE_PHONE_ACCOUNT,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+			<features>android.hardware.telephony</features>
+		</package>
+		<package>
+			<version>0.8.2</version>
+			<versioncode>18</versioncode>
+			<apkname>plenty-talk-0.8.2.apk</apkname>
+			<hash type="sha256">c8ca63d297f9870c3706958643fac8236aed2d63e589e33f3c28d3572201f7e9</hash>
+			<size>10132832</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,ANSWER_PHONE_CALLS,CALL_PHONE,CALL_PRIVILEGED,CAMERA,FOREGROUND_SERVICE,GET_ACCOUNTS,INTERNET,MANAGE_OWN_CALLS,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,READ_CALL_LOG,READ_CONTACTS,READ_EXTERNAL_STORAGE,READ_PHONE_STATE,READ_SMS,READ_SYNC_SETTINGS,RECEIVE_BOOT_COMPLETED,RECEIVE_MMS,RECEIVE_SMS,RECORD_AUDIO,SCHEDULE_EXACT_ALARM,SEND_SMS,SYSTEM_ALERT_WINDOW,USE_FULL_SCREEN_INTENT,VIBRATE,WAKE_LOCK,WRITE_CALL_LOG,WRITE_CONTACTS,WRITE_EXTERNAL_STORAGE,WRITE_SMS,android.provider.Telephony.SMS_RECEIVED,android.telecom.action.CONFIGURE_PHONE_ACCOUNT,org.plentysoftware.permission.FAMILY</permissions>
+			<uses-permission maxSdkVersion="28" name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+			<features>android.hardware.telephony</features>
+		</package>
+	</application>
+	<application id="org.plentysoftware.todo">
+		<id>org.plentysoftware.todo</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty To Do</name>
+		<summary>To-do and shopping lists that stay on your phone</summary>
+		<desc>Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in step with your household and Home Assistant.
+
+* Three tabs: Today, Lists and Shopping, in a coloured bar at the bottom.
+* Two looks: Sticky notes or the calmer Planner, picked when you start and changeable any time.
+* Lists as notes: A grid of colourful lists you can pin, archive and arrange by dragging.
+* Due dates and reminders: Dates, times, reminders before they're due and repeats, with a Done button on the notification.
+* Shopping: Shopping lists get their own tab, with ticked items sliding to the bottom.
+* Shared lists: Share each list with the household or just some people (each can tick it or only see it) through Plenty Connect, or keep it on this phone only.
+* Home Assistant: Keep lists in step with Home Assistant to-do lists through Plenty Connect.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Time</categories>
+		<category>Time</category>
+		<web>https://apps.plentysoftware.org/to-do/</web>
+		<source>https://github.com/plentysoftware/plenty-to-do</source>
+		<tracker>https://github.com/plentysoftware/plenty-to-do/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-to-do/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>26</marketvercode>
+		<package>
+			<version>0.10.0</version>
+			<versioncode>26</versioncode>
+			<apkname>plenty-to-do-0.10.0.apk</apkname>
+			<hash type="sha256">e88a1a0b1a43c87a33f83845c4bb3e6b704d5f394f59d0dcaf9c11938b3a8b4b</hash>
+			<size>6442151</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.9.0</version>
+			<versioncode>25</versioncode>
+			<apkname>plenty-to-do-0.9.0.apk</apkname>
+			<hash type="sha256">efc399c4c6873998317de006195c3b332dc270783b4b68133597461c3c052ad8</hash>
+			<size>6417379</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.8.0</version>
+			<versioncode>24</versioncode>
+			<apkname>plenty-to-do-0.8.0.apk</apkname>
+			<hash type="sha256">3512773c4de56032ce7a48b18d563535fdebc183eb158d58fbf0524f5e8df148</hash>
+			<size>6388207</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,SCHEDULE_EXACT_ALARM,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.recorder">
+		<id>org.plentysoftware.recorder</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Voice Recorder</name>
+		<summary>Record voice notes and keep them on your own server</summary>
+		<desc>Plenty Voice Recorder records voice notes, meetings and ideas in good quality, keeps recording with the screen off, and can save every recording to your own Plenty Connect server.
+
+* One tap to record: Pause, carry on, then save or throw it away. It pauses for a phone call and carries on after.
+* Never lost: If the phone fills up or the app is closed, what it has so far is saved.
+* Name and find: Give recordings names, star the ones that matter, and search them.
+* Play back: Skip back and forward, and change the speed.
+* Quality: Standard or high quality, in .m4a files any player opens.
+* Share: Send a recording to another app, or by QR code to a phone nearby (same Wi-Fi, encrypted, no server).
+* Move them all: Save every recording to a folder, or add recordings from one.
+* Plenty Connect: Every recording saved to your household server, shared with the household or just some people if you like, or kept on this phone only.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Multimedia</categories>
+		<category>Multimedia</category>
+		<web>https://apps.plentysoftware.org/voice-recorder/</web>
+		<source>https://github.com/plentysoftware/plenty-voice-recorder</source>
+		<tracker>https://github.com/plentysoftware/plenty-voice-recorder/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-voice-recorder/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>9</marketvercode>
+		<package>
+			<version>0.5.0</version>
+			<versioncode>9</versioncode>
+			<apkname>plenty-voice-recorder-0.5.0.apk</apkname>
+			<hash type="sha256">b3f39440e7412ede08f26771e647d50e710601aacd75e3362d13f612146273b1</hash>
+			<size>13301426</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION,ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,FOREGROUND_SERVICE_MEDIA_PROCESSING,FOREGROUND_SERVICE_MICROPHONE,INTERNET,MODIFY_AUDIO_SETTINGS,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.4.0</version>
+			<versioncode>8</versioncode>
+			<apkname>plenty-voice-recorder-0.4.0.apk</apkname>
+			<hash type="sha256">09766c8c7362b3e3c1df540bbdae41d8828f8cc8abe51dc53d89aad02e68a4b6</hash>
+			<size>6268607</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MICROPHONE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.3.0</version>
+			<versioncode>7</versioncode>
+			<apkname>plenty-voice-recorder-0.3.0.apk</apkname>
+			<hash type="sha256">62db44b7f788e166152a9bfbf20be58c5b04ed791dbc0c3c72aab1d9a49ca7a1</hash>
+			<size>6211039</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MICROPHONE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,RECORD_AUDIO,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.wallet">
+		<id>org.plentysoftware.wallet</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Wallet</name>
+		<summary>Loyalty cards, passes, tickets and ID cards in one wallet</summary>
+		<desc>Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.
+
+* Add anything: Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket.
+* Every barcode: QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.
+* Passes: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.
+* ID cards: A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, kept out of screenshots, and kept on this phone only if you like.
+* Move in, move out: Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.
+* Plenty Connect: Your cards on your household server, each shared with the household or just some people if you like. ID cards are never shared.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Built on Catima, FossWallet, ZXing and Fossify Commons. Thank you to everyone who made them.
+
+Also uses Zip4j. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Money</categories>
+		<category>Money</category>
+		<web>https://apps.plentysoftware.org/wallet/</web>
+		<source>https://github.com/plentysoftware/plenty-wallet</source>
+		<tracker>https://github.com/plentysoftware/plenty-wallet/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-wallet/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>10</marketvercode>
+		<package>
+			<version>0.5.0</version>
+			<versioncode>10</versioncode>
+			<apkname>plenty-wallet-0.5.0.apk</apkname>
+			<hash type="sha256">19a79b2f523776e9cc1b9277d4b06ca9d957a93dd15715e455299f2fa124aa11</hash>
+			<size>6489388</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,USE_BIOMETRIC,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.4.1</version>
+			<versioncode>9</versioncode>
+			<apkname>plenty-wallet-0.4.1.apk</apkname>
+			<hash type="sha256">cec09a8f5cd364d9bc7018ebe4a30947f2e8de80f30813c700ad749fb070f4ea</hash>
+			<size>6485988</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,USE_BIOMETRIC,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.4.0</version>
+			<versioncode>8</versioncode>
+			<apkname>plenty-wallet-0.4.0.apk</apkname>
+			<hash type="sha256">64181253da3e9e90b575125a54be80ef0ad7c1120b3682b91de0cc31a6fbfc8b</hash>
+			<size>6485992</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,USE_BIOMETRIC,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.warranty">
+		<id>org.plentysoftware.warranty</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Warranty</name>
+		<summary>Every warranty and receipt in one place, with reminders before they end</summary>
+		<desc>Plenty Warranty keeps what you've bought, when, where from and how long it's covered, with the receipt, a photo and the manual, and reminds you before each warranty ends. Share them with the household through Plenty Connect, keep track of claims, and bring everything across from Warracker.
+
+* Warranties: What it is, brand, model and serial numbers, where and when you bought it, the price, and how long it's covered (or for life). Ending soon, covered and ended, at a glance.
+* Receipts and files: Take a photo of the receipt or add the PDF from the email, with photos, manuals and other documents. Share a receipt to Plenty Warranty from any app.
+* Reminders: 30 and 7 days before a warranty ends, and on the day, or whenever you like. Each warranty can have its own. The household's admins set everyone's starting point.
+* Claims: When, the case number, how it's going and what happened, with its documents, and a nudge when one has been open a while.
+* Stats: What's covered and what it's worth, what ends in the next 12 months, and by category, shop and whose.
+* Household sharing: Keep one to yourself, share it with everyone, or with some people, each able to change it or only see it. Receipts come too.
+* Moves both ways: From a Warracker server (with every file), Warracker's spreadsheet or any other, and out as a spreadsheet Warracker reads, a backup, or a list on paper (PDF).
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Paperless-ngx, for keeping receipts and manuals in your own Paperless-ngx, is coming in a later version.
+
+Built on Warracker (what it does, written again) and Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Money</categories>
+		<category>Money</category>
+		<web>https://apps.plentysoftware.org/warranty/</web>
+		<source>https://github.com/plentysoftware/plenty-warranty</source>
+		<tracker>https://github.com/plentysoftware/plenty-warranty/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-warranty/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>3</marketvercode>
+		<package>
+			<version>0.2.0</version>
+			<versioncode>3</versioncode>
+			<apkname>plenty-warranty-0.2.0.apk</apkname>
+			<hash type="sha256">4a8c17636e19d4d605ed638bd1956fab7789e7e62168dbf9c5f3566f5b508008</hash>
+			<size>6509506</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.1</version>
+			<versioncode>2</versioncode>
+			<apkname>plenty-warranty-0.1.1.apk</apkname>
+			<hash type="sha256">f957a143f7c6e7df3a11bc1a9efcefce8df1e0900be2b1eaaf432d767175fd59</hash>
+			<size>6464674</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.0</version>
+			<versioncode>1</versioncode>
+			<apkname>plenty-warranty-0.1.0.apk</apkname>
+			<hash type="sha256">c402d026612df2becd1748a1a6e618a32a3569a0174c3b6cc782fb2c4e137d9c</hash>
+			<size>6464674</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+	<application id="org.plentysoftware.weather">
+		<id>org.plentysoftware.weather</id>
+		<added>2026-12-05</added>
+		<lastupdated>2026-12-05</lastupdated>
+		<name>Plenty Weather</name>
+		<summary>Weather from the Bureau of Meteorology, with radar and warnings</summary>
+		<desc>Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one calm, private app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No account, no ads and no tracking: your places stay on your phone.
+
+* Today: One long page: the next hours, rain in the next two hours, the week ahead, and tiles for wind, rain, air quality, humidity, UV, visibility, pressure, sunrise and sunset, the moon and more.
+* Hourly and week: A chart of the next two days, and every day of the week with its rain, wind, UV and fire danger.
+* Live radar from BOM: The Bureau's own radar on a map you can move and zoom, played back over the last hour.
+* Warnings: Storm, cyclone, flood, fire and heat warnings for your places, with a notification when one is issued, and urgent ones able to come through Do Not Disturb.
+* Your places: Where you are, a search, a point on the map, a place from Plenty Maps or a pasted link or coordinates. Swipe between them.
+* Your choice of source: The Bureau first in Australia, then Open-Meteo: the free service, your own key, or your own Open-Meteo server. Pick the forecast model too.
+* Like the family: The same look, settings, recycle bin and Export everything as the other Plenty apps, plus a home screen widget.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+
+Forecasts, radar and warnings come straight to your phone from the Bureau of Meteorology and Open-Meteo, for your own personal use. Lightning, satellite pictures and pollen outside Europe need paid services, so they aren't here.
+
+Built on Bureau of Meteorology, Open-Meteo, Socket Weather (how the BOM data is read), osmdroid, OpenStreetMap contributors and Fossify Commons. Thank you to everyone who made them.
+
+Also uses osmdroid. Every library and its licence: https://apps.plentysoftware.org/credits/
+
+Part of Plenty Apps: https://apps.plentysoftware.org/</desc>
+		<license>GPL-3.0-only</license>
+		<categories>Science &amp; Education</categories>
+		<category>Science &amp; Education</category>
+		<web>https://apps.plentysoftware.org/weather/</web>
+		<source>https://github.com/plentysoftware/plenty-weather</source>
+		<tracker>https://github.com/plentysoftware/plenty-weather/issues</tracker>
+		<changelog>https://github.com/plentysoftware/plenty-weather/releases</changelog>
+		<author>Plenty Software</author>
+		<marketversion></marketversion>
+		<marketvercode>2</marketvercode>
+		<package>
+			<version>0.2.0</version>
+			<versioncode>2</versioncode>
+			<apkname>plenty-weather-0.2.0.apk</apkname>
+			<hash type="sha256">fa8dbfb88d760be42d21764104a906561e840eb1cfacee50afce413cacd10ed8</hash>
+			<size>6945794</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_COARSE_LOCATION,ACCESS_NETWORK_STATE,ACCESS_NOTIFICATION_POLICY,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+		<package>
+			<version>0.1.0</version>
+			<versioncode>1</versioncode>
+			<apkname>plenty-weather-0.1.0.apk</apkname>
+			<hash type="sha256">22ce27699f0088fb667f008a7d034fb1530dc5d0d9237d14416a85fe59484f57</hash>
+			<size>6637459</size>
+			<sdkver>26</sdkver>
+			<targetSdkVersion>36</targetSdkVersion>
+			<added>2026-12-05</added>
+			<sig>262be132883f91f6ddf99bb289f8749f</sig>
+			<permissions>ACCESS_COARSE_LOCATION,ACCESS_NETWORK_STATE,ACCESS_NOTIFICATION_POLICY,CAMERA,FOREGROUND_SERVICE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.plentysoftware.permission.FAMILY</permissions>
+			<nativecode>arm64-v8a,armeabi-v7a,x86,x86_64</nativecode>
+		</package>
+	</application>
+</fdroid>
