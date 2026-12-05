@@ -46,7 +46,7 @@ jobs:
           - { slug: weather, repo: plenty-weather, apk: '*.apk', before: 'tap:Search for a place;wait:2;tap:Search a town, suburb or postcode;type:Townsville;wait:8;tap:QLD 4810;wait:20' }
           - { slug: warranty, repo: plenty-warranty, apk: '*.apk' }
           - { slug: gallery, repo: plenty-gallery, apk: '*.apk' }
-          - { slug: mail, repo: plenty-mail, apk: '*.apk', after: 'tap:Get started;wait:4;tap:Email address;type:you@gmail.com;back;wait:2;shot:Setting up a Gmail account' }
+          - { slug: mail, repo: plenty-mail, apk: '*.apk', after: 'tap:Get started;wait:8;tap:Email address;wait:2;type:you@gmail.com;wait:2;hidekeys;wait:3;shot:Setting up a Gmail account' }
     steps:
       - name: Is this app asked for?
         id: want
