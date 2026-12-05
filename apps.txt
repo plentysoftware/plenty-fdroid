@@ -17,3 +17,4 @@ plentysoftware/plenty-weather
 plentysoftware/plenty-warranty
 plentysoftware/plenty-gallery
 plentysoftware/plenty-mail
+plentysoftware/plenty-plants

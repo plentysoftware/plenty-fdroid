@@ -409,6 +409,31 @@ APPS = [
                   ('OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright')],
          extra_note='Maps download from the CoMaps map servers, which turn OpenStreetMap into offline maps every week. '
                     'Live traffic, satellite imagery and Street View need paid online services, so they aren\'t here.'),
+    dict(slug='plants', name='Plenty Plants', id='org.plentysoftware.plants', repo='plenty-plants',
+         colour='#2D6A45', category='Science & Education', licence='GPL-3.0-only',
+         summary='Identify plants, fix sick ones and keep up with their care',
+         tagline='Know your plants. Keep them happy.',
+         intro='Plenty Plants identifies plants from a photo, works out what is wrong with a sick one, and reminds you what '
+               'needs water and care, home by home, following each home\'s own weather and seasons. A free, private '
+               'alternative to PictureThis: no subscription, no account, and it works offline.',
+         features=[
+             ('Identify', 'Up to five photos of a leaf, a flower or the whole plant. The built-in identifier knows about '
+                          '1,500 common plants and works offline; add a free Pl@ntNet key for over 50,000. Toxic plants and '
+                          'Queensland weeds are flagged.'),
+             ('Diagnose', 'A photo of the whole plant and a few close-ups, a few questions, and the likely causes with '
+                          'natural fixes first, and a reminder to check again in a week.'),
+             ('Today', 'What needs water, feeding, misting or turning across your homes. Outdoor plants skip a watering '
+                       'when it rains and get it early on hot days.'),
+             ('More than one home', 'Your place, family\'s, a holiday house or your desk, each with its own town, weather '
+                                    'and climate, and spots inside with their light.'),
+             ('Tools', 'A light meter, water calculator, repot checker, pet and kid safety, Queensland weeds, a pest guide, '
+                       'Home Assistant soil sensors, away mode, QR pot labels, propagation and a veggie calendar.'),
+             ('Household sharing', 'Homes, plants and their care journal on your own Plenty Connect server: everyone sees '
+                                   'what needs doing and who did it. AI is off unless you bring your own.'),
+         ],
+         credits=[('the Iris plant identifier (Bruno Paiva)', 'https://huggingface.co/brunopaiva15/iris'),
+                  ('Pl@ntNet', 'https://my.plantnet.org/'), ('Open-Meteo', 'https://open-meteo.com/'),
+                  ('Wikipedia', 'https://www.wikipedia.org/'), ('GBIF', 'https://www.gbif.org/')]),
 ]
 
 CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',
@@ -515,6 +540,7 @@ BUILT_WITH = {
               ('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera', APACHE)],
     'maps': [('CoMaps', 'https://www.comaps.app/', APACHE), ('OpenStreetMap data', 'https://www.openstreetmap.org/copyright', 'ODbL')],
     'weather': [('osmdroid', 'https://github.com/osmdroid/osmdroid', APACHE)],
+    'plants': [('Iris plant identifier (Bruno Paiva)', 'https://huggingface.co/brunopaiva15/iris', 'CC BY 4.0'), ('TensorFlow Lite', 'https://github.com/tensorflow/tensorflow', APACHE)],
     'gallery': [('Glide', 'https://github.com/bumptech/glide', 'BSD, MIT and Apache-2.0'), ('Media3 ExoPlayer', 'https://github.com/androidx/media', APACHE),
                 ('Android Image Cropper', 'https://github.com/CanHub/Android-Image-Cropper', APACHE), ('AndroidPhotoFilters', 'https://github.com/Zomato/AndroidPhotoFilters', APACHE),
                 ('Subsampling Scale Image View', 'https://github.com/davemorrissey/subsampling-scale-image-view', APACHE), ('Room', 'https://developer.android.com/jetpack/androidx/releases/room', APACHE)],
