@@ -444,8 +444,8 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                      'server.',
                features=[
                    ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
-                                 'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, photos '
-                                 'you send your family (only until they have them), music finds and requests, and Plenty Files\' '
+                                 'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, plants '
+                                 'with their care journals, photos you send your family (only until they have them), music finds and requests, and Plenty Files\' '
                                  'settings and saved clouds (never your files or passwords).'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
                                                      'on the phone: they all join. An app installed later says '
