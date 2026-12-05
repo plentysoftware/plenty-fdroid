@@ -301,7 +301,7 @@ def live_versions():
 
 VERSIONS = {'talk': '0.8.4', 'phone': '0.8.4', 'messages': '0.8.4', 'contacts': '0.8.4', 'calendar': '0.10.1',
             'notes': '0.8.1', 'to-do': '0.9.0', 'maps': '0.9.0', 'connect': '0.15.0', 'clock': '0.4.0', 'calculator': '0.3.0',
-            'voice-recorder': '0.4.0', 'wallet': '0.5.0', 'music': '0.3.0', 'recipes': '0.3.1', 'files': '0.3.0', 'weather': '0.1.0', 'warranty': '0.1.0', 'gallery': '0.1.0', 'mail': '0.1.3', 'plants': '0.1.0'}
+            'voice-recorder': '0.4.0', 'wallet': '0.5.0', 'music': '0.3.0', 'recipes': '0.3.1', 'files': '0.3.0', 'weather': '0.1.0', 'warranty': '0.1.1', 'gallery': '0.1.0', 'mail': '0.1.3', 'plants': '0.1.1'}
 
 BUILD = {
     'plenty-mail': '''## Build
