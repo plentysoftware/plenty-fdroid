@@ -2,17 +2,22 @@ Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnin
 
 * Today: One long page: the next hours, rain in the next two hours, the week ahead, and tiles for wind, rain, air quality, humidity, UV, visibility, pressure, sunrise and sunset, the moon and more.
 * Hourly and week: A chart of the next two days, and every day of the week with its rain, wind, UV and fire danger.
-* Live radar from BOM: The Bureau's own radar on a map you can move and zoom, played back over the last hour.
+* Live radar from BOM: The Bureau's own radar pictures from the radar nearest you (or any radar you pick), at 64, 128, 256 or 512 km, on BOM's own map with towns and range rings, played back over the last hour. Pinch to zoom.
 * Warnings: Storm, cyclone, flood, fire and heat warnings for your places, with a notification when one is issued, and urgent ones able to come through Do Not Disturb.
-* Your places: Where you are, a search, a point on the map, a place from Plenty Maps or a pasted link or coordinates. Swipe between them.
+* Your places: Where you are, a search, a point on the map, a place shared from Plenty Maps or any map app (Google Maps, Apple Maps, OpenStreetMap, Waze, HERE, Bing, OsmAnd, Organic Maps, CoMaps), or coordinates. Swipe between them.
+* Share a place: Give one of your places to anyone, as a QR code their camera reads, or by Bluetooth, a message or another app. Nothing goes through a server.
 * Your choice of source: The Bureau first in Australia, then Open-Meteo: the free service, your own key, or your own Open-Meteo server. Pick the forecast model too.
-* Like the family: The same look, settings, recycle bin and Export everything as the other Plenty apps, plus a home screen widget.
+* Widgets: Each widget shows the place you pick, now only or with the next five days, on the app colour, dark, light or see-through, and keeps itself up to date.
+* Today's forecast for your other Plenty apps: Plenty Clock can read today's forecast for your first place aloud when you stop a morning alarm. Only Plenty apps can read it, and you can turn it off.
+* Like the family: The same look, settings (in the same order), recycle bin and Export everything as the other Plenty apps, a Permissions page that shows what Weather may use, and a connection check that shows which weather service is slow or out. Temperature, rain and distance units come from Format, like every Plenty app.
+* Plenty Connect: Your places and settings (never the weather itself) synced and backed up with your household's own server, over an encrypted link, so a new phone gets them back. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
+* Sync with your other phone: No server needed. Pair two phones once with a QR code, and your places and settings stay in step over your Wi-Fi, encrypted. Or sync through a folder you pick (a USB stick, Syncthing, a cloud folder), locked with a password.
 
-Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
 Forecasts, radar and warnings come straight to your phone from the Bureau of Meteorology and Open-Meteo, for your own personal use. Lightning, satellite pictures and pollen outside Europe need paid services, so they aren't here.
 
-Built on Bureau of Meteorology, Open-Meteo, Socket Weather (how the BOM data is read), osmdroid, OpenStreetMap contributors and Fossify Commons. Thank you to everyone who made them.
+Built on Bureau of Meteorology, Open-Meteo, Socket Weather (how the BOM data is read), osmdroid, OkHttp, OpenStreetMap contributors and Fossify Commons. Thank you to everyone who made them.
 
 Also uses osmdroid. Every library and its licence: https://apps.plentysoftware.org/credits/
 

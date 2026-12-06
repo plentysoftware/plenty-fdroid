@@ -16,7 +16,7 @@ TOPICS = {
     'talk': ['dialer', 'sms', 'contacts', 'phone', 'messaging'], 'calendar': ['calendar', 'ics', 'caldav', 'events'],
     'notes': ['notes', 'markdown', 'note-taking'], 'to-do': ['todo', 'shopping-list', 'home-assistant', 'tasks'],
     'clock': ['alarm', 'alarm-clock', 'timer', 'stopwatch', 'world-clock'], 'calculator': ['calculator', 'scientific-calculator'],
-    'voice-recorder': ['voice-recorder', 'audio-recorder', 'recording'], 'wallet': ['wallet', 'loyalty-cards', 'pkpass', 'barcode', 'tickets'],
+    'voice-recorder': ['voice-recorder', 'audio-recorder', 'recording', 'transcription', 'whisper'], 'wallet': ['wallet', 'loyalty-cards', 'pkpass', 'barcode', 'tickets'],
     'files': ['file-manager', 'document-scanner', 'pdf', 'webdav', 'smb'], 'music': ['music-player', 'jellyfin', 'navidrome', 'music-recognition'],
     'recipes': ['recipes', 'meal-planner', 'cooking', 'ocr'], 'maps': ['maps', 'offline-maps', 'navigation', 'openstreetmap', 'comaps'],
     'gallery': ['gallery', 'photos', 'photo-editor', 'image-viewer', 'fossify'],

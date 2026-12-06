@@ -22,7 +22,7 @@ for line in open(os.path.join(notes, 'apks.txt')):
 
 def plain(md):
     md = re.sub(r'(?s)<!--.*?-->', '', md)
-    md = re.sub(r'^\s*Testing release:[^\n]*\n', '', md)          # the line every testing release starts with
+    md = re.sub(r'^\s*(Testing|Beta) release:[^\n]*\n', '', md)     # the line a testing or beta release may start with
     md = re.sub(r'^#+\s*', '', md, flags=re.M)                       # headings
     md = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', md)                 # links: just the words
     md = re.sub(r'[*_`]', '', md)

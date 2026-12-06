@@ -12,16 +12,23 @@ AutoName: Plenty Maps
 Name: Plenty Maps
 Summary: Plenty to explore. Free offline maps with no tracking.
 Description: |-
-  Plenty Maps is a modern, easy offline maps app, built on CoMaps. Download the area you need once, then search, get directions and navigate with no signal at all. Everything you save stays on your phone.
+  Plenty Maps is a modern, easy offline maps app. Download the area you need once, then search, get directions and navigate with no signal at all. Everything you save stays on your phone, and you decide exactly what to export, share or sync.
 
-  * Works offline: Search, directions and turn-by-turn voice navigation for driving, walking and cycling. Downloaded maps can update by themselves on Wi-Fi.
-  * Navigation: Lane guidance, speed limits, speed camera alerts, stops along the way and things to avoid.
-  * Saved: Big Home and Work buttons, your own lists with colours, and recorded tracks.
-  * Android Auto: The map, search, saved places and turn-by-turn on your car's screen (beta).
-  * Share and move: Places as a QR code any phone opens, lists to another Plenty Maps over Wi-Fi, and all your lists in one file, password-protected if you like.
-  * Like the family: The same look, settings, recycle bin, Export everything and Plenty Connect as the other Plenty apps, and the map goes dark with your phone.
+  * Works offline: Search, directions and turn-by-turn voice navigation for driving, walking and cycling, plus public transport routes where the data exists. Download a country, state or region once and you need no signal at all.
+  * A familiar layout: A search card across the top, and Explore, Saved and Menu along the bottom. The menu has Offline maps, Record track, Add a place to OpenStreetMap, Share my location and Settings.
+  * Easy start: A short welcome with our privacy promise, then either restore your maps and saved places from a backup folder (no downloading again) or download the world map and pick your areas.
+  * Navigation: Lane guidance, speed limits, speed camera alerts, stops along the way, things to avoid (tolls, motorways, ferries, unpaved roads), and a dark map at night.
+  * Saved: Big Home and Work buttons (tap for directions, hold to change), your lists with their own colours, notes on places, recorded tracks with stats and an elevation graph.
+  * Android Auto (beta): The map, search, saved places and turn-by-turn on your car's screen.
+  * Record tracks: Walks, rides and drives, saved into your lists.
+  * Share like the other Plenty apps: A place as a QR code any phone's camera opens in a maps app; a list or track as a QR code another Plenty Maps scans to fetch it over Wi-Fi (encrypted, once); or Bluetooth or another app.
+  * Your data, your way: Settings › Your data puts all your lists in one file (password-protected if you like) or moves them to a new phone; import KML, KMZ, GPX and GeoJSON. Deleted lists, places and tracks wait 30 days in the recycle bin.
+  * Plenty Connect: Your saved places back up to your household's own server, your phones show each other's places, and you can share lists with the household (each person can edit or only view).
+  * Sync with your other phone: Your lists, places, tracks, and Home and Work kept the same on two of your phones, straight from phone to phone over Wi-Fi (encrypted, no server needed), or through a folder you pick. Map regions stay on each phone.
+  * Settings like every Plenty app: The same pages, look and accent colour as the rest of the family, with the map's own detailed settings one tap away.
+  * Map layers: Hiking, contour lines, public transport, 3D buildings, and a light or dark map.
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
   Maps download from the CoMaps map servers, which turn OpenStreetMap into offline maps every week. Live traffic, satellite imagery and Street View need paid online services, so they aren't here.
 

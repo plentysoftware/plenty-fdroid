@@ -18,12 +18,10 @@ from apps import APPS  # noqa: E402
 # pictures that came out badly in the last run, by mode and number (1 = the first of that mode), left out until the
 # showcase is fixed for that app (plenty-apps docs/next-round.md): Calendar's later swipes land on empty January days,
 # Messages isn't the texting app in the run so its list is empty, Talk's dark picture has the default-app tip over it,
-# To Do's Today is empty, and Weather's forecast can't load there
+# and To Do's Today is empty. (Weather's pictures come from its Tour check, which answers for BOM with a saved reply,
+# because BOM turns GitHub's computers away.)
 DROP = {'calendar': {'light': [3, 4, 5]}, 'messages': {'light': [1], 'dark': [1]}, 'talk': {'dark': [1]},
-        'to-do': {'light': [1]},
-        # the forecast doesn't load on GitHub's servers (the weather services turn them away): only the radar is kept,
-        # by hand, until the showcase can reach them
-        'weather': {'light': [1, 2, 3, 4, 5], 'dark': [1]}}
+        'to-do': {'light': [1]}}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 slug, src = sys.argv[1], sys.argv[2]
 app = next((a for a in APPS if a['slug'] == slug), None)

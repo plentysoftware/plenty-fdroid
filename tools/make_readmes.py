@@ -8,8 +8,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from help import COMMON, FAQ, CONNECT_FAQ, CONNECT_GUIDE  # noqa: E402
-from apps import APPS, CONNECT, SHARED_BUILT_WITH, obtainium, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
+from help import COMMON, FAQ, FAQ_AS_LIST, CONNECT_FAQ, CONNECT_GUIDE  # noqa: E402
+from apps import APPS, CONNECT, FAMILY, FAMILY_CONNECT, FAMILY_SYNC, FAMILY_DATA, FAMILY_LOOK, FAMILY_PRIVACY, FAMILY_FEEDBACK, FAMILY_TINKER, SHARED_BUILT_WITH, obtainium, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BRAND = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'brand')
@@ -35,8 +35,8 @@ OBTAINIUM_BADGE = 'https://raw.githubusercontent.com/ImranR98/Obtainium/main/ass
 
 def shields(a):
     repo = a['repo']
-    return (f'<a href="{GH}/{repo}/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/'
-            f'plentysoftware/{repo}?include_prereleases&label=testing&color=ffcd00"></a>\n'
+    return (f'<a href="{GH}/{repo}/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/'
+            f'plentysoftware/{repo}?include_prereleases&label=beta&color=ffcd00"></a>\n'
             '  <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">\n'
             '  <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">\n'
             '  <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">')
@@ -111,27 +111,60 @@ real thing (SHA-256):
 '''
 
 
+# What every Plenty app shares, in the words every README uses (apps.py's FAMILY_* lines say where each goes)
+FAMILY_TEXT = {
+    FAMILY_CONNECT: ('**Plenty Connect**: sync and back up with your household\'s own server, over an encrypted link. '
+                     'Scan its QR code once and every Plenty app on the phone can join; an app installed later says '
+                     'Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few '
+                     'seconds after you change something.'),
+    FAMILY_SYNC: ('**Sync with your other phone**: no server needed. Pair two phones once with a QR code and they stay '
+                  'in step over your Wi-Fi, encrypted, or through a folder you pick (**Settings › Plenty Connect › '
+                  'Other ways to sync**).'),
+    FAMILY_DATA: ('**Your data**: choose what to export or import, with a tick box for each part (your settings too), '
+                  'or move everything to a new phone by QR code over Wi-Fi.'),
+    FAMILY_LOOK: ('**Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any '
+                  'colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast '
+                  'and more.'),
+    FAMILY_PRIVACY: '**Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.',
+    FAMILY_FEEDBACK: ('**Send feedback**: email Plenty Software (no account needed) or report it on GitHub; the app and '
+                      'phone details go in only if you tick them.'),
+    FAMILY_TINKER: ('**For tinkerers**: export just your settings as a readable JSON file (**Settings › Your data › '
+                    'Choose what to export**), bring them into another phone, and see exactly what the app stores '
+                    '(**Your data › What\'s stored**).'),
+}
+FAMILY_DEFAULT = [FAMILY_CONNECT, FAMILY_SYNC, FAMILY_DATA, FAMILY_LOOK, FAMILY_PRIVACY, FAMILY_FEEDBACK, FAMILY_TINKER]
+
+
+def feature_md(f):
+    if f in FAMILY_TEXT:
+        return FAMILY_TEXT[f]
+    if isinstance(f, tuple):
+        return f'**{f[0]}**: {f[1]}'
+    return f    # written with its own bold words
+
+
 def features(a):
-    out = '## What it does\n\n' + '\n'.join(f'- **{t}**: {d}' for t, d in a['features'])
+    fs = list(a['features'])
     if a['slug'] != 'connect' and not a.get('standalone'):
-        out += (('\n- **Plenty Connect**: sync and back up with your household\'s own server, over an encrypted link. '
-                 'Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome '
-                 'back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you '
-                 'change something.') if a['slug'] != 'maps' else ('\n- **Plenty Connect**: sync and back up with your '
-                 'household\'s own server, joined by scanning its QR code, over an encrypted link.')) + (
-                '\n- **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.'
-                '\n- **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour '
-                'from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.'
-                '\n- **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.'
-                '\n- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see '
-                'exactly what the app stores.')
-    return out + '\n'
+        if not any(f in FAMILY for f in fs):
+            # an app that doesn't say where the family's lines go: all of them, after its own
+            fs += FAMILY_DEFAULT
+        elif FAMILY_FEEDBACK not in fs and not any(isinstance(f, tuple) and f[0].startswith('Send feedback') for f in fs) \
+                and not any(isinstance(f, str) and 'Send feedback' in f for f in fs):
+            # every app has Send feedback (email or GitHub) from 0.20.0
+            at = fs.index(FAMILY_TINKER) if FAMILY_TINKER in fs else len(fs)
+            fs.insert(at, FAMILY_FEEDBACK)
+    return '## What it does\n\n' + '\n'.join('- ' + feature_md(f) for f in fs) + '\n'
 
 
 def status(a, version):
-    return (f'> **Testing.** {a["name"]} is in testing (versions 0.x; the badge above shows the newest). It works, but '
-            'expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on '
-            'a phone yet.\n')
+    if a['slug'] == 'connect':
+        return ('> **Beta.** Plenty Connect is in beta (versions 0.x; the badge above shows the newest). It\'s well '
+                'tested and in daily use, but back up anything important. Update the server and the Plenty apps '
+                'together.\n')
+    return (f'> **Beta.** {a["name"]} is in beta (versions 0.x; the badge above shows the newest). It works and people '
+            'use it every day, but expect the odd rough edge, and back up anything important. Releases are marked '
+            '"(beta)".' + (' ' + a['status_note'] if a.get('status_note') else '') + '\n')
 
 
 def credits_block(a):
@@ -144,8 +177,11 @@ def credits_block(a):
                     'Tools before them.\n\n')
         else:
             out += f'Built on {names}. Thank you to everyone who made them.\n\n'
-    if a.get('built_with'):
-        out += '| Also uses | Licence |\n|---|---|\n' + ''.join(f'| [{n}]({u}) | {l} |\n' for n, u, l in a['built_with']) + '\n'
+    if a.get('credits_note'):
+        out += a['credits_note'] + '\n\n'
+    elif a.get('built_with'):
+        out += '| Also uses | Licence |\n|---|---|\n' + ''.join(f'| [{x[0]}]({x[1]}){x[3] if len(x) > 3 else ""} | {x[2]} |\n'
+                                                            for x in a['built_with']) + '\n'
     out += (f'And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): '
             f'[every one, with its licence]({SITE}/credits/).\n')
     return out
@@ -207,7 +243,10 @@ def help_md(a):
         own = FAQ.get(slug, [])
         if own:
             out.append(f'### {a["name"]}\n')
-            out += [qa(q, x) for q, x in own]
+            if slug in FAQ_AS_LIST:   # a short list of tips rather than questions
+                out.append('\n'.join(f'- **{q}**{"" if q.endswith("?") else ":"} {x}' for q, x in own) + '\n')
+            else:
+                out += [qa(q, x) for q, x in own]
         out.append(f'### Every Plenty app\n\nThe same in every app, so you only learn it once. Also on '
                    f'[the help page]({SITE}/help/).\n' if not a.get('standalone') else '### Getting it\n')
         for group, items in COMMON:
@@ -299,9 +338,7 @@ def live_versions():
     return out
 
 
-VERSIONS = {'talk': '0.8.4', 'phone': '0.8.4', 'messages': '0.8.4', 'contacts': '0.8.4', 'calendar': '0.10.1',
-            'notes': '0.8.1', 'to-do': '0.9.0', 'maps': '0.9.0', 'connect': '0.15.0', 'clock': '0.4.0', 'calculator': '0.3.0',
-            'voice-recorder': '0.4.0', 'wallet': '0.5.0', 'music': '0.3.0', 'recipes': '0.3.1', 'files': '0.3.0', 'weather': '0.1.0', 'warranty': '0.1.1', 'gallery': '0.1.0', 'mail': '0.1.3', 'plants': '0.1.1'}
+VERSIONS = {**{a['slug']: '0.20.0' for a in APPS}, 'connect': '0.20.1'}   # read from the live releases when run
 
 BUILD = {
     'plenty-mail': '''## Build
@@ -366,6 +403,8 @@ git clone --recurse-submodules https://github.com/plentysoftware/plenty-voice-re
 cd plenty-voice-recorder
 ./gradlew :app:assembleFossDebug
 ```
+
+The native code (whisper.cpp for transcription, LAME for MP3, in `app/src/main/cpp`) builds with the Android NDK and CMake, which Android Studio installs for you. The **Native** check builds it on a computer and transcribes a test recording with each of FUTO's models.
 ''',
     'plenty-recipes': '''## Build
 
@@ -414,12 +453,7 @@ def app_readme(a):
     return '\n'.join(x for x in [
         header(a), gallery(a), a['intro'] + '\n', shared, status(a, v), features(a), note, default_app(a), install(a),
         help_md(a), BUILD.get(a['repo'], ''), credits_block(a),
-        (f'## Privacy\n\nNo ads, no account, no analytics, no tracking, and no internet access at all. Your sums stay on '
-         f'your phone.\n' if a['slug'] == 'calculator' else
-         ('## Privacy\n\nNo ads, no analytics, no tracking. Your mail goes only between your phone and your own mail '
-          'servers, and your passwords stay on your phone. When you add an account, setup looks up the settings for the '
-          'part after the @ (like `example.com`) in Thunderbird\'s public list of mail providers, and asks that domain '
-          'itself; nothing else about you goes with it.\n') if a.get('standalone') else
+        ('## Privacy\n\n' + a['privacy'] + '\n' if a.get('privacy') else
          f'## Privacy\n\nNo ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
          f'Plenty Connect server if you join one.\n'),
         footer(a['slug']),
@@ -653,18 +687,21 @@ apps, see **[{SITE.split("//")[1]}]({SITE}/)**.
 
 - **The Plenty look**: the top bar and bottom bar, pinned items, and Make it yours (top bar, accent and app icon
   colours with a colour wheel; light, dark or true black).
-- **Settings the same in every app**: one fixed order (Search, the app's own, Make it yours, Notifications, Plenty
-  Connect, Backups and moving, Privacy and security, Help and About), checked by the screens check.
+- **Settings the same in every app**: one fixed order (Plenty Connect with Other ways to sync, Your data, Backups,
+  Recycle bin, the app's own, Notifications, Permissions, Make it yours, Accessibility, Language and region, Format,
+  Privacy and security, Help, Send feedback and About), built once in `SharedPages.main` and checked by the screens
+  check.
 - **First-time setup**: the welcome, **Use Plenty Connect?** when the phone is already joined, or bring in a backup.
-- **Your data**: Move your data, Export everything, Send to a phone nearby (any size, a piece at a time), the recycle
-  bin, automatic backups with a password, and the app lock.
+- **Your data**: Choose what to export and Choose what to import with a tick box for each part, Move to a new phone
+  (any size, a piece at a time), the recycle bin, automatic backups with a password, and the app lock.
+- **Sync with your other phone**: two phones paired once by QR code stay in step over Wi-Fi, encrypted, or through a
+  folder, with no server; and Share with someone, once, by QR code or any app.
+- **Send feedback**: email Plenty Software (the app and phone details only if ticked) or report on GitHub.
 - **A crash note**: after a crash, the next launch offers Copy details. Saved on the phone only, never sent.
 - **Accessibility done properly**: text size, bold text, high contrast, reduced motion, bigger touch targets, no swiping,
   longer messages and labels for screen readers.
 - **Plenty Connect**: joining by QR code, signed requests, and the encrypted link (P-256 key agreement, HKDF-SHA256,
   AES-256-GCM) to the household server. See plenty-connect's `docs/protocol.md`.
-- **Move your data**: export and import for every app, to a folder, a share button, or another phone by QR code over
-  encrypted local Wi-Fi.
 - **Default app guide**: walks people through Android's restricted settings when it won't make an app the phone or
   texting app.
 

@@ -4,10 +4,12 @@ Plenty Contacts gathers the people from every account on your phone into one tid
 * Pinned people: Up to 8 favourites at the top.
 * Private contacts: Kept only in the app, never in an account, and shared with Plenty Talk, Phone and Messages on the same phone.
 * Recycle bin: Deleted contacts wait 30 days with their photos, so you can put them back.
+* Tidy and safe: Emergency contacts with a red ✱, Find duplicates (merge into one, the rest go to the bin), every call and text with someone in one timeline, and birthdays in Plenty Calendar.
 * Groups: Make groups and text or email a whole group at once, and share a group with the household through Plenty Connect.
 * Family contacts: The household's contacts from Plenty Connect, in a Family group, kept in step both ways.
+* Sync with your other phone: Pair two phones by QR code and your contacts and groups stay the same on both, over your own Wi-Fi, encrypted. Or sync through a folder. No server needed.
 
-Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
 Built on Fossify Contacts. Thank you to everyone who made them.
 

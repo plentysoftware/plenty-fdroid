@@ -14,14 +14,19 @@ Summary: Loyalty cards, passes, tickets and ID cards in one wallet
 Description: |-
   Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.
 
-  * Add anything: Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket.
+  * Add anything: Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket. A PDF with several tickets gives one pass per ticket, each with its page.
   * Every barcode: QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.
-  * Passes: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.
+  * Passes: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them (on any connection), and a reminder on the day: 3 hours before a flight, 2 hours before anything else.
+  * Gift cards: Say how much is on it when you add it. Update balance takes what's left or what you spent, and works out the other. Reminders when it's low or about to run out with money on it, if you turn them on.
+  * Add to calendar: A pass's day and time, or the day a card runs out. With Plenty Connect it goes straight onto your own calendar on your server (a card running out gets a reminder two weeks before); without it, into any calendar app on your phone. Never a card's number or barcode.
+  * Quick Settings tile: Swipe down, tap Wallet, and the card you need opens: a pass on the day, otherwise your starred card.
   * ID cards: A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, kept out of screenshots, and kept on this phone only if you like.
-  * Move in, move out: Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.
+  * Move in, move out: Imports Catima, FossWallet and PassAndroid backups, spreadsheets, PDF tickets and pictures of barcodes; Choose what to export lets you tick exactly which cards go to Plenty Wallet's own file, Catima, .pkpass or .csv.
   * Plenty Connect: Your cards on your household server, each shared with the household or just some people if you like. ID cards are never shared.
+  * Share with someone: Send a card or pass to a phone nearby with a QR code (photos and pass included, straight from phone to phone), or through any app. Never an ID card.
+  * Sync with your other phone: No server needed. Pair two phones once with a QR code and your cards and passes (with their photos) stay in step over your Wi-Fi, encrypted, or through a folder you pick (Settings › Plenty Connect › Other ways to sync). ID cards kept on this phone only stay out of it.
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
   Built on Catima, FossWallet, ZXing and Fossify Commons. Thank you to everyone who made them.
 
