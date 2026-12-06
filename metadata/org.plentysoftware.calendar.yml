@@ -14,17 +14,19 @@ Summary: All your calendars in one place, kept private
 Description: |-
   Plenty Calendar brings together the calendars on your phone, the ones you share with your household and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.
 
-  * Five views: Month, Week, Day, Agenda and Year, one tap away at the top.
+  * The bottom bar: Calendars, the view you're on (tap to switch between Day, Week, Month, Agenda and Year), a + for a new event, task, calendar, linked calendar or files, Today, and Menu (go to a date, sync now, print, holidays, contact birthdays and anniversaries).
   * The whole month: Every day of the month with its events, swipe to the next month, or tap the handle for a smaller month with the day's events below.
-  * Calendars panel: Every calendar in one place, saying where each is kept (synced, shared or on this phone only), to show, hide, add or bring in many .ics files at once.
-  * Every calendar: This phone, DAVx⁵ and other accounts, side by side in their own colours.
-  * Calendar links: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed.
-  * Household calendars: Share each calendar with the household or just some people (each can change it or only see it) through Plenty Connect, see theirs in your own colour, and give anyone a view-only link for their own calendar app.
+  * Calendars panel: Every calendar in one place, in account, shared, linked (read only) and local (this phone only) calendars, each saying where it's kept. Tick to show or hide; tap ⋮ beside one to edit it, share it, send a copy or delete it (deleted calendars go to the recycle bin for 30 days).
+  * Every calendar: Your server, this phone, DAVx⁵ and other phone accounts, side by side in their own colours.
+  * Linked calendars: Subscribe to read-only calendar links (school terms, sport, public holidays), built in, no extra app needed. With Plenty Connect, Share with family hands a link to your server, which fetches it for everyone.
+  * Household calendars: Share each calendar with the household or just some people (each can change it or only see it) through Plenty Connect, see theirs in your own colour, and give anyone a view-only link for their own calendar app (for a day, a week, a month, three months, a year, or until you turn it off).
   * Home Assistant: Home Assistant's calendars through Plenty Connect, two-way where Home Assistant can change them.
   * Reminders: Up to three reminders per event, and repeating events.
   * Import and export: Standard .ics files, to move calendars in or out, password-protected if you like.
+  * Sync with your other phone: Pair two phones once with a QR code and your calendars stay in step over your Wi-Fi, encrypted, with no server. Or sync through a folder you pick (Settings › Plenty Connect › Other ways to sync).
+  * Show in other apps: A read-only copy of every calendar (holidays as all-day events too) in your phone's own calendar store, so Plenty Clock, widgets and other apps can see them. Off until you turn it on.
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
   Built on Fossify Calendar. Thank you to everyone who made them.
 

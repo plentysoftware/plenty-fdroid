@@ -17,11 +17,13 @@ Description: |-
   * Two tabs: Calls and Contacts, in a coloured bar at the bottom.
   * Pinned people: Up to 8 favourites at the top, one tap to call.
   * Needs you: Missed calls you haven't returned yet, first.
-  * Calls: A full dialler, speed dial, call back, call details and blocking.
-  * Contacts: Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.
+  * Calls: A full dialler, speed dial, call back, call details and blocking, a note on any call, and Silence unknown callers (they still reach voicemail and your history).
+  * Voicemail: Call it, open its settings, and (where your carrier sends visual voicemail) play each message, or turn it into words on the phone itself.
+  * Contacts: Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups. Emergency contacts with a red ✱, Find duplicates (merge into one, the rest go to the bin), every call and text with someone in one timeline, and birthdays in Plenty Calendar.
   * Family contacts: The household's contacts from Plenty Connect, in a Family group, kept in step both ways.
+  * Sync with your other phone: Pair two phones by QR code and your contacts, contact groups and call history (with call notes) stay the same on both, over your own Wi-Fi, encrypted. Or sync through a folder. No server needed.
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
   On Android 15 and newer, to make it your default app: Settings, Apps, Plenty Phone, the ⋮ menu, Allow restricted settings. Then choose it under Default apps.
 

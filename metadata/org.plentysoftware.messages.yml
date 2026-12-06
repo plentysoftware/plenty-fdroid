@@ -16,10 +16,11 @@ Description: |-
 
   * Two tabs: Messages and Contacts, in a coloured bar at the bottom.
   * Pinned people: Up to 8 favourites at the top of your conversations.
-  * Messages: Texts and picture messages, archive, recycle bin, scheduled messages and an app lock.
+  * Messages: Texts and picture messages, archive, recycle bin, scheduled messages and an app lock. Mute a conversation for 1 to 24 hours or until you unmute it, quick replies (in the conversation and on the notification), a Copy button for one-time codes (and an option to tidy them away after a day), a sound of its own for a person or a whole contact group, reactions from iPhones and Google Messages shown on the right message, and picture messages as big as your carrier allows.
   * Contacts: Every account in one list, to start a conversation in a tap.
+  * Sync with your other phone: Pair two phones by QR code and your texts and contacts stay the same on both, over your own Wi-Fi, encrypted. Or sync through a folder. No server needed.
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
   On Android 15 and newer, to make it your default app: Settings, Apps, Plenty Messages, the ⋮ menu, Allow restricted settings. Then choose it under Default apps.
 

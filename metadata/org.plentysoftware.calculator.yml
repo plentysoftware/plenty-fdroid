@@ -12,17 +12,22 @@ AutoName: Plenty Calculator
 Name: Plenty Calculator
 Summary: A simple calculator, with scientific keys when you need them
 Description: |-
-  Plenty Calculator is a clean, simple calculator. Tap Scientific, or turn your phone on its side, for the scientific keys. It has no internet access at all.
+  Plenty Calculator is a clean calculator that grows into a full toolkit: Basic and Scientific, a converter with 18 kinds of units (currency included), and everyday tools like GST, tip and split, date maths, loans and unit prices. Everything works offline; only currency goes online, and only once you turn it on.
 
+  * One menu for everything: Tap the name in the top bar to switch between Basic, Scientific, the Converter and the tools.
   * Answers as you type: See the answer before you press equals.
-  * Scientific: Trig in degrees or radians, powers, roots, logs, factorials, π and e.
-  * Sideways: Turn your phone on its side and every key shows at once.
-  * History: Your past sums, ready to use again or copy.
-  * Copy and Paste: Hold the sum to copy the answer, or paste a number or sum from anywhere.
+  * Scientific: Trig in degrees or radians, powers, roots, logs, factorials, π and e, plus memory keys (MC, MR, M+, M−). Turn your phone on its side and every key shows at once.
+  * Answers as fractions: 0.75 as 3/4, 1.5 as 1 1/2, with the a/b key or in settings.
+  * Converter: Currency, length, weight, temperature, volume (Australian cups and 20 mL tablespoons), area (squares and acres), speed, time, data, internet speed, fuel use, power, energy, pressure, angle, force, torque and frequency. Type in either box, swap, save the ones you use, and send an answer to the calculator.
+  * Tools: GST (rate changeable in settings), percent and discount, tip and split, date maths (days between dates, working days, add or take away), loan repayments and savings, unit price (which pack is cheaper), trip fuel cost, and number bases (decimal, hex, binary, octal).
+  * History: Your past sums, searchable, with pins for the ones you keep coming back to. Deleted sums go to the recycle bin for 30 days.
+  * Copy and Paste: Hold the sum to copy the answer, paste a number or sum from anywhere, or convert it.
+  * Widget, tile and shortcuts: A working calculator on your home screen, a Quick Settings tile, and icon shortcuts to the converter, GST and tip and split.
   * Percentages done properly: 200 + 10% is 220.
-  * Offline for good: No internet permission at all.
+  * Offline: Only currency goes online, only once you turn it on, and only for public exchange rates. Plenty Calculator doesn't sync and never joins Plenty Connect: there's nothing to sync.
+  * Numbers the way your region writes them: 1,284.5 in Australia, 1.284,5 in Germany, 1 284,5 in France (Settings › Language and region). Money in the tools uses the currency in Settings › Format.
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. Your data moves to a file or a new phone whenever you like.
 
   Built on Fossify Commons. Thank you to everyone who made them.
 

@@ -12,23 +12,29 @@ AutoName: Plenty Gallery
 Name: Plenty Gallery
 Summary: Your photos and videos, on your phone, with a proper editor
 Description: |-
-  Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in earlier years. Edit with crop, light and colour, filters and markup, and share at full quality with your family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded by itself.
+  Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in earlier years. It plays nearly anything (GIFs, live photos from Pixel, Samsung and iPhone, and videos in almost every format), edits photos and videos, and shares at full quality with your family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded by itself.
 
   * Photos: Everything by day, newest first, with memories at the top. Photos or videos only, search, and pick several to share, favourite or delete.
   * Albums and Favourites: Every folder as an album, Favourites, and a recycle bin that keeps deleted photos for 30 days.
-  * A proper editor: Crop and turn, light and colour (exposure, contrast, highlights, shadows, warmth and more), filters, and markup: pen, highlighter, arrows, shapes, text, and blur to hide a number plate or a face. Saves a copy unless you say otherwise.
+  * Plays nearly anything: JPEG, PNG, HEIC, WebP, AVIF, JPEG XL, SVG and camera RAW; GIFs and animated WebP and PNG; MP4, MOV, MKV, WebM, AVI, camcorder MTS, FLV and Ogg videos with H.264, HEVC, VP8, VP9, AV1 and MPEG-4 and nearly any sound (AC-3, E-AC-3, DTS, Opus, FLAC and more). When the phone can't decode something, FFmpeg's decoders do. (Old MPEG-2 videos play only where the phone can decode them.)
+  * GIFs and live photos: Short videos with no sound (most "GIFs") play by themselves and loop. Live photos from Pixel, Samsung and iPhone play when they open; tap Live to play one again with sound.
+  * A proper photo editor: Crop (turn, flip, straighten, any shape), Adjust (Auto, then light, colour, detail and effects: brightness, exposure, contrast, highlights, shadows, saturation, vibrance, warmth, tint, sharpen, clarity, fade, vignette, grain), Filters with a strength, Draw (pen, highlighter, arrow, line, box, circle, blur for faces and number plates, and an eraser you rub over), and Text (fonts, colours, shadow, outline or a box behind it; drag to move, pinch to size). Saves a copy unless you say otherwise.
+  * Video editing: Trim, turn, mute, put text on it, and save any moment as a photo. Saved as a new video; the original is never changed.
   * Share with family: Full quality through your own Plenty Connect server, to everyone or just some people. They're taken off the server once everyone has them.
   * Phone to phone: A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, no internet.
   * Your location stays private: Take out where photos were taken before you send them (on unless you turn it off).
   * Everything Fossify Gallery does: The viewer, videos, slideshows, hidden and left-out folders, wallpapers and widgets.
+  * Plenty Connect: Your household's own server, for two things only: sending photos and videos to your family, and keeping your look and settings so a new phone gets the same Plenty Gallery. It never backs up your photos. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap.
+  * Your other phone: Settings › Plenty Connect › Other ways to sync keeps your favourites and settings the same on your other phone (paired with a QR code, encrypted, over your Wi-Fi) or through a folder, without a server. Never the photos themselves.
+  * Help in the app, and Send feedback by email or on GitHub, whichever you prefer.: 
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
   Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to your Plenty Connect server, and only until everyone you sent them to has them.
 
   Built on Fossify Gallery, Fossify Commons, Android Image Cropper and Image Toolbox (the editor's ideas, written again). Thank you to everyone who made them.
 
-  Also uses Glide, Media3 ExoPlayer, Android Image Cropper, AndroidPhotoFilters, Subsampling Scale Image View, Room. Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses Glide, Media3 ExoPlayer, Transformer and Effect, NextLib (FFmpeg's decoders for Media3), FFmpeg and dav1d (in NextLib), Android Image Cropper, AndroidPhotoFilters, Subsampling Scale Image View, Room. Every library and its licence: https://apps.plentysoftware.org/credits/
 
   Part of Plenty Apps: https://apps.plentysoftware.org/
 

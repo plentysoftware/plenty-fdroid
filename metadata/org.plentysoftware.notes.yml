@@ -16,17 +16,27 @@ Description: |-
 
   * Three tabs: Notes, Folders and Tags, in a coloured bar at the bottom.
   * Your folder: Pick any folder, including a Nextcloud, Syncthing or Dropbox folder, or keep notes inside the app.
-  * Organise: Folders, pins and #tags, with search across titles, text and tags.
-  * Write: A formatting row for headings, bold, lists, checkboxes, quotes and links, and a formatted view.
-  * Trash: Deleted notes wait in the trash, so you can put them back.
-  * History: With Plenty Connect, old versions of every note are kept for 30 days.
+  * Organise: Folders, pins and #tags. Search looks through every word of every note.
+  * Sort and view: By when it was changed or made, or by title; as a list, a compact list of titles, or a grid of cards.
+  * Write: A formatting row for headings, bold, strikethrough, lists, checkboxes, tables, quotes, code and links, and a formatted view.
+  * Photos and files: Take a photo or add photos and files to a note. They sit next to it (in `.attachments`), so the note still shows them in any Markdown app. Photos are made smaller and lose where they were taken.
+  * Locked notes: Give any note a password of its own (AES-256). Not another app, not your server, not us can read it without the password, and someone you share it with needs it too.
+  * Find in note, and details: Words, characters, lines, reading time, when it was made and changed.
+  * Old versions: Your phone keeps a copy as you write, and Plenty Connect keeps every version it's sent, both for 30 days. Look at one and put it back.
+  * Templates: Start a note from a shopping list, meeting notes, a journal page or your own. `{{date}}`, `{{time}}` and `{{weekday}}` are filled in.
+  * Export and print: A note as Markdown (with its photos, a .zip), plain text or a PDF, or printed.
+  * Open .md and .txt files from any file app: Read them, or add them to your notes. Share text, photos or PDFs to Plenty Notes to make a note.
+  * Widgets: New note, one note you pick, and your pinned notes. A New note tile for Quick Settings, and shortcuts on the app's icon.
+  * Recycle bin: Deleted notes (with their photos) wait 30 days, and go back to the folder they were in.
   * Shared notes: Share a folder or a single note with the household or just some people (each can change it or only read it) through Plenty Connect, or keep it on this phone only.
+  * Plenty Connect: Sync and back up with your household's own server, over an encrypted link, photos and files included (up to 50 MB each). Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something. Old versions say who changed the note and on which phone.
+  * Sync with your other phone, no server needed: Pair two phones once with a QR code, and your notes, folders and templates (photos and files too) stay the same on both, encrypted, over your Wi-Fi. Or sync through a folder, locked with a password. Locked notes stay locked all the way.
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
   Built on ideas from Joplin and FUTO Notes (the code is new) and Fossify Commons. Thank you to everyone who made them.
 
-  Also uses Markwon. Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses Markwon (with its image plugin), commonmark-java. Every library and its licence: https://apps.plentysoftware.org/credits/
 
   Part of Plenty Apps: https://apps.plentysoftware.org/
 

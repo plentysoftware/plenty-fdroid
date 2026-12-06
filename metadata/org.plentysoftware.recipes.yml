@@ -20,11 +20,19 @@ Description: |-
   * Find: By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, and by effort.
   * Cook: Step by step, big and clear, with a timer button on every step that has a time in it. Timers ring through silent and Do Not Disturb.
   * Meal plan: The week at a glance, shared with the household, and the week's shopping list added up.
+  * Shopping list: Send a recipe's ingredients (or the whole week's) to your shopping list, changing each name first so it matches what you buy. It goes to Home Assistant's shopping list (through your Plenty Connect server, or straight from the app), where Restock picks it up too, or to a list in the app on its own Shop tab.
+  * Cooking history: "We cooked this" (or finishing a recipe step by step) keeps a log; each recipe shows when it was last made, and you can sort by what you haven't cooked lately.
+  * Nutrition per serve: Filled in from recipe pages that give it, or typed in yourself.
+  * Print or share: A clean A4 card of a recipe, the week's plan with its shopping list, or a whole book, as a PDF.
+  * Today widget: Today's meals on your home screen; tap one to open the recipe.
+  * Amounts your way: As written, or converted to your units from Settings › Format: metric (g, ml, °C) or US (cups, oz, °F), without changing the recipe.
   * Tablets and sideways: Recipes, plan days and books as tiles, and a recipe's ingredients beside its method.
   * Books: Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, Paprika and Tandoor imports.
-  * Household sharing: Recipes and the plan on your household server: private, the whole household, or just some people, each able to edit or only view.
+  * Household sharing: Recipes, whole books and the plan on your household server: private, the whole household, or just some people, each able to edit or only view. A recipe added to a shared book is shared with it.
+  * Share with someone, once: Send a recipe or a whole book to a phone nearby with a QR code (over Wi-Fi), or through another app, no server needed.
+  * Your other phone: Keep your recipes (with their photos), books, meal plan and shopping list in step with your other phone without a server (paired once with a QR code, encrypted, over Wi-Fi), or through a folder you both sync (Settings › Plenty Connect › Other ways to sync).
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
   Built on Tesseract OCR, Tesseract4Android, Fossify Commons and Fossify Clock (its timers). Thank you to everyone who made them.
 

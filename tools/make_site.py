@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import brand  # noqa: E402
 import re  # noqa: E402
 from help import COMMON, FAQ, CONNECT_FAQ, CONNECT_GUIDE  # noqa: E402
-from apps import APPS, CONNECT, COMMONS, SHARED_BUILT_WITH, obtainium, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
+from apps import APPS, CONNECT, COMMONS, FAMILY, SHARED_BUILT_WITH, obtainium, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPS_ICON = os.path.join(ROOT, 'brand', 'icons', 'maps.svg')   # Declan's original Plenty Maps icon, kept as is
@@ -101,22 +101,46 @@ def feature_graphic(a):
             '<tspan font-weight="700">Plenty</tspan> Apps</text></svg>')
 
 
+# lines of an app's features that the "every Plenty app" row already says (the README keeps them)
+FAMILY_TITLES = {'Move your data', 'Your data', 'Make it yours', 'Privacy and security', 'For tinkerers', 'Send feedback'}
+
+
+def own_features(a):
+    """The app's own features as (title, words): without the family's lines, bold marks taken out."""
+    out = []
+    for f in a['features']:
+        if f in FAMILY:
+            continue
+        if isinstance(f, str):   # written with its own bold words: '**Find in note**, and **details**: ...'
+            t, _, d = f.replace('**', '').partition(': ')
+            f = (t, d)
+        t, d = f[0].replace('**', ''), f[1].replace('**', '')
+        if t in FAMILY_TITLES or t.split(' and ')[0] in FAMILY_TITLES:
+            continue
+        out.append((t, d[:1].upper() + d[1:]))
+    return out
+
+
 def fdroid_description(a):
     lines = [a['intro'], '']
-    lines += [f'* {t}: {d}' for t, d in a['features']]
-    lines += ['', 'Free and open source, with no ads, no account and no tracking.' + ('' if a.get('standalone') else
-              ' It can sync with Plenty Connect, your household\'s own server, and moves your data to a folder or another '
-              'phone whenever you like.')]
+    lines += [f'* {t}: {d}' for t, d in own_features(a)]
+    lines += ['', 'Free and open source, with no ads, no account and no tracking.' + (
+        ' Your data moves to a file or a new phone whenever you like.' if a.get('no_connect') else
+        '' if a.get('standalone') else
+        ' It can sync with Plenty Connect, your household\'s own server, or straight with your other phone, and moves '
+        'your data to a file or a new phone whenever you like.')]
     if a.get('default_app'):
         lines += ['', 'On Android 15 and newer, to make it your default app: Settings, Apps, ' + a['name'] +
                   ', the ⋮ menu, Allow restricted settings. Then choose it under Default apps.']
     if a.get('extra_note'):
         lines += ['', a['extra_note']]
+    if a.get('fdroid_note'):
+        lines += ['', a['fdroid_note']]
     if a['credits']:
         ns = [n for n, _ in a['credits']]
         lines += ['', 'Built on ' + (ns[0] if len(ns) == 1 else ', '.join(ns[:-1]) + ' and ' + ns[-1]) + '. Thank you to everyone who made them.']
     if a.get('built_with'):
-        lines += ['', 'Also uses ' + ', '.join(n for n, _, _ in a['built_with']) + '. Every library and its licence: ' + SITE + '/credits/']
+        lines += ['', 'Also uses ' + ', '.join(x[0] + re.sub(r'\[(.+?)\]\(.+?\)', r'\1', x[3] if len(x) > 3 else '') for x in a['built_with']) + '. Every library and its licence: ' + SITE + '/credits/']
     lines += ['', 'Part of Plenty Apps: ' + SITE + '/']
     return '\n'.join('  ' + l if l else '' for l in lines)
 
@@ -228,6 +252,13 @@ def gallery(a, up=''):
 
 
 
+def lib_li(x):
+    """One library: (name, link, licence) or (name, link, licence, words after it, with [links](...))."""
+    after = re.sub(r'\[(.+?)\]\((.+?)\)', r'<a href="\2">\1</a>', e(x[3])) if len(x) > 3 else ''
+    name = f'<a href="{x[1]}">{e(x[0])}</a>'
+    return f'<li>{"<div>" + name + after + "</div>" if after else name}<span>{e(x[2])}</span></li>'
+
+
 def credits_html(a):
     """The thanks at the bottom of an app's page: the projects it started from, then the libraries it uses."""
     out = (f'<p>{e(a["name"])} wouldn\'t exist without these open-source projects. Thank you to their teams, and to '
@@ -236,7 +267,7 @@ def credits_html(a):
         out += '<ul class="origins">' + ''.join(f'<li><a href="{u}">{e(n)}</a></li>' for n, u in a['credits']) + '</ul>'
     if a.get('built_with'):
         out += ('<details class="qa libs-more"><summary>Also built with</summary><ul class="libs">' +
-                ''.join(f'<li><a href="{u}">{e(n)}</a><span>{e(l)}</span></li>' for n, u, l in a['built_with']) + '</ul></details>')
+                ''.join(lib_li(x) for x in a['built_with']) + '</ul></details>')
     out += ('<p class="fine">And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): '
             '<a href="../credits/">every one, with its licence</a>.</p>')
     return out
@@ -293,7 +324,7 @@ def look_inside():
 
 def make_credits():
     def libs(items):
-        return '<ul class="libs">' + ''.join(f'<li><a href="{u}">{e(n)}</a><span>{e(l)}</span></li>' for n, u, l in items) + '</ul>'
+        return '<ul class="libs">' + ''.join(lib_li(x) for x in items) + '</ul>'
     per = ''
     for a in APPS + [CONNECT]:
         if a.get('source'):
@@ -342,7 +373,7 @@ def make_index():
 </section>
 <section id="apps" class="wrap section">
   <h2>The apps</h2>
-  <p class="note">Every app is in testing (versions 0.x). They work, but expect rough edges, and back up anything important.</p>
+  <p class="note">Every app is in beta (versions 0.x). They work and people use them every day, but expect the odd rough edge, and back up anything important.</p>
   <div class="cards">{cards}</div>
 </section>
 <section class="band"><div class="wrap band-in">
@@ -359,33 +390,38 @@ def make_index():
   <h2>Good to know</h2>
   <div class="faq">
   <details><summary>Android won't let me make Plenty Talk, Phone or Messages my default app</summary><p>On Android 15 and newer, apps that didn't come from a big app store need one extra step first: open Settings, Apps, the app, the ⋮ menu at the top, then Allow restricted settings. After that, pick it under Settings, Apps, Default apps.</p></details>
-  <details><summary>Do I need Plenty Connect?</summary><p>No. Every app works fully without it. Plenty Connect is for households that want their phones to sync and back up to a server at home.</p></details>
+  <details><summary>Do I need Plenty Connect?</summary><p>No. Every app works fully without it. Plenty Connect is for households that want their phones to sync and back up to a server at home. Two phones of your own can also stay in step with no server at all: Settings, Plenty Connect, Other ways to sync.</p></details>
   <details><summary>Where is my data?</summary><p>On your phone. If you join a Plenty Connect server, a copy is kept there too, encrypted. Nothing goes to Plenty Apps or anyone else, and you can move your data to a folder or another phone at any time.</p></details>
-  <details><summary>I had the apps before December 2026. Why do they show up twice?</summary><p>The apps moved to Plenty Software, so each one has a new app ID (org.plentysoftware, it was family.plenty) and Android sees it as a new app. Install the new one, move your things across (each app's Export and Import, or join Plenty Connect again), then uninstall the old one. If you used F-Droid, remove the old repo and add this one: the fingerprint is the same.</p></details>
+  <details><summary>I had the apps before December 2026. Why do they show up twice?</summary><p>The apps moved to Plenty Software, so each one has a new app ID (org.plentysoftware, it was family.plenty) and Android sees it as a new app. Install the new one, move your things across (each app's Settings, Your data, or join Plenty Connect again), then uninstall the old one. If you used F-Droid, remove the old repo and add this one: the fingerprint is the same.</p></details>
   <details><summary>Which phones does it work on?</summary><p>Android 8 and newer. iPhone versions may come later.</p></details>
-  <details><summary>Where do I report a problem or an idea?</summary><p>On the app's GitHub page, under Issues. Each app's page here links to it.</p></details>
+  <details><summary>Where do I report a problem or an idea?</summary><p>In any app: Settings, Send feedback, then email Plenty Software (no account needed) or report it on GitHub. Each app's page here links to its GitHub issues too.</p></details>
   </div>
 </section>'''
     write('site/index.html', page('Plenty Apps: free, private, open-source Android apps',
-                                  'A family of free, open-source, local-first Android apps: Talk, Phone, Messages, Contacts, '
-                                  'Calendar, Notes, To Do, Clock, Calculator, Voice Recorder, Wallet, Files, Music, '
-                                  'Recipes and Maps. No ads, no account, no tracking.', body))
+                                  'A family of free, open-source, local-first Android apps: ' +
+                                  ', '.join(x['name'].replace('Plenty ', '') for x in APPS[:-1]) + ' and ' +
+                                  APPS[-1]['name'].replace('Plenty ', '') + '. No ads, no account, no tracking.', body))
 
 
 def md(t):
     """help.py's answers to HTML: paragraphs, **bold**, `code` and [links](...)."""
-    out = []
-    for para in t.split('\n\n'):
-        x = e(para)
+    def inline(x):
+        x = e(x)
         x = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x)
         x = re.sub(r'`(.+?)`', r'<code>\1</code>', x)
-        x = re.sub(r'\[(.+?)\]\((.+?)\)', r'<a href="\2">\1</a>', x)
-        out.append(f'<p>{x}</p>')
+        return re.sub(r'\[(.+?)\]\((.+?)\)', r'<a href="\2">\1</a>', x)
+    out = []
+    for para in t.split('\n\n'):
+        if para.startswith('- '):   # a list
+            out.append('<ul>' + ''.join(f'<li>{inline(x[2:])}</li>' for x in para.split('\n')) + '</ul>')
+        else:
+            out.append(f'<p>{inline(para)}</p>')
     return ''.join(out)
 
 
 def qa_html(items):
-    return '<div class="qas">' + ''.join(f'<details class="qa"><summary>{e(q)}</summary>{md(a)}</details>' for q, a in items) + '</div>'
+    return '<div class="qas">' + ''.join(f'<details class="qa"><summary>{e(q)}</summary>{md(a[:1].upper() + a[1:])}</details>'
+                                         for q, a in items) + '</div>'
 
 
 def make_help():
@@ -406,8 +442,25 @@ def make_help():
     write('site/help/index.html', page('Help · Plenty Apps', 'Questions and answers for every Plenty app and Plenty Connect.', body, 1, 'help/'))
 
 
+def family_row(a):
+    """What every Plenty app has, under the app's own features."""
+    items = [] if a.get('no_connect') else [
+        ('Plenty Connect', 'Sync and back up with your household server, joined by scanning its QR code, over an encrypted link.'),
+        ('Sync with your other phone', 'Two phones paired once by QR code stay in step over Wi-Fi, encrypted, or through a folder. No server needed.')]
+    items += [
+        ('Your data', 'Choose what to export or import, with a tick box for each part, or move everything to a new phone by QR code.'),
+        ('Make it yours', 'Its own colours or the family’s, any colour from a wheel, corners, spacing, light, dark or true black, '
+                          'Format for units and dates, and full Accessibility settings.'),
+        ('Privacy and security', 'App lock with your fingerprint, a PIN or a pattern, Hide from screenshots, and a Permissions page '
+                                 'that says what each permission is for.'),
+        ('Send feedback', 'Email Plenty Software (no account needed) or report it on GitHub, from Settings.')]
+    own = {t for t, _ in own_features(a)}
+    items = [x for x in items if x[0] not in own]   # the app already says it in its own words
+    return '<ul class="features also">' + ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in items) + '</ul>'
+
+
 def make_app_page(a, connect=False):
-    feats = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in a['features'])
+    feats = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in own_features(a))
     key = 'connect' if connect else a['id']
     src = a.get('source', a['repo'])
     credits = '<h2 id="credits">Thank you</h2>' + credits_html(a)
@@ -440,7 +493,7 @@ def make_app_page(a, connect=False):
     extra = f'<p class="note">{e(a["extra_note"])}</p>' if a.get('extra_note') else ''
     body = f'''<section class="app-hero" style="--app:{a["colour"]}"><div class="wrap app-hero-in">
   {icon_svg(a.get("icon_file", a["slug"]), 132)}
-  <div><p class="eyebrow">Plenty Apps · version {ver(key)} (testing)</p><h1>{e(a["name"])}</h1><p class="lede">{e(a["tagline"])}</p>
+  <div><p class="eyebrow">Plenty Apps · version {ver(key)} (beta)</p><h1>{e(a["name"])}</h1><p class="lede">{e(a["tagline"])}</p>
   {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + SITE + '/#install">Get the phone app (F-Droid)</a><a class="btn ghost-light" href="' + obtainium(a) + '">Phone app on Obtainium</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
   <p class="jump"><a href="#features">What it does</a> · <a href="#install">{"Get it" if not connect else "Run it"}</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a> · <a href="{GH}/{a["repo"]}/issues">Report a problem</a> · <a href="{GH}/{a.get("source", a["repo"])}">Source code</a></p></div>
 </div></section>
@@ -449,12 +502,12 @@ def make_app_page(a, connect=False):
   <p class="intro">{e(a["intro"])}</p>
   {shared}
   <ul class="features" id="features">{feats}</ul>
-  {"" if connect or a.get("standalone") else '<ul class="features also"><li><h3>Plenty Connect</h3><p>Sync and back up with your household server, joined by scanning its QR code, over an encrypted link.</p></li><li><h3>Move your data</h3><p>Back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, dates, light, dark or true black, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, and Hide from screenshots.</p></li><li><h3>For tinkerers</h3><p>Save your settings as a readable file, bring them into another phone, and see exactly what’s stored.</p></li></ul>'}
+  {"" if connect or a.get("standalone") else family_row(a)}
   {extra}
   {default}
   <div id="install">{get}</div>
   <h2 id="privacy">Privacy</h2>
-  <p>No ads, no account, no analytics, no tracking. Your data stays on your phone{", and on your own server" if connect else ("" if a.get("standalone") else ", and on your own Plenty Connect server if you join one")}.</p>
+  {md(a['privacy']) if a.get('privacy') else '<p>No ads, no account, no analytics, no tracking. Your data stays on your phone' + (", and on your own server" if connect else ("" if a.get("standalone") else ", and on your own Plenty Connect server if you join one")) + '.</p>'}
   <h2 id="help">Help</h2>
   {('<p>The <a href="' + CONNECT_GUIDE + '">Plenty Connect guide</a> covers everything step by step. The usual questions:</p>' + qa_html(CONNECT_FAQ)) if connect else qa_html(FAQ.get(a['slug'], []))}
   <p>{'' if connect or a.get('standalone') else 'Settings, backups, moving phones, sharing and Plenty Connect work the same in every app: see <a href="../help/">the help page</a>. '}<a href="{GH}/{a["repo"]}/issues">Report a problem or share an idea</a> · <a href="{GH}/{src}">Source code</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a></p>
@@ -557,19 +610,20 @@ def make_privacy():
   <ul>
     <li><b>Your own Plenty Connect server</b>, if you join one: every request is signed with a key that never leaves your phone, and everything is encrypted to your server's key, which the phone checks against the QR code. The server keeps it encrypted on its disk. Whoever runs the server (your household) can see what's shared with it.</li>
     <li><b>Accounts you add</b> (DAVx⁵, Google and so on) sync through those apps, under their own policies.</li>
-    <li><b>Another phone</b>, when you use Send once or Move your data: by QR code, or directly over your Wi-Fi with a one-time key, or through an app you pick from the share menu.</li>
+    <li><b>Another phone</b>, when you use Share with someone or Move to a new phone: by QR code, or directly over your Wi-Fi with a one-time key, or through an app you pick from the share menu.</li>
+    <li><b>Your other phone</b>, if you pair two of your phones (Settings, Plenty Connect, Other ways to sync): straight from phone to phone over your Wi-Fi, encrypted with keys only those two phones have, or through a folder you pick, locked with a password. Plenty Mail only ever sends its locked settings backup this way, never your mail or passwords.</li>
     <li><b>Calendar links</b> you subscribe to are fetched from where they're hosted. <b>Plenty Maps</b> downloads maps from the CoMaps map servers; they see your address on the internet and which map you asked for, nothing else.</li>
-    <li><b>Services an app is for.</b> <b>Plenty Weather</b> asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the forecast of the places you look at. <b>Plenty Mail</b> talks to your own mail servers, and when you add an account, looks up the part after the @ in Thunderbird's public list of mail providers. <b>Plenty Music</b> talks to your own music server, <b>Plenty Recipes</b> to a recipe page you import from, <b>Plenty Warranty</b> to your Warracker server if you bring warranties across from it, and <b>Plenty Plants</b> to the sources you leave on (Pl@ntNet with your own key, Open-Meteo for each home's weather, Wikipedia and GBIF for plant names and care notes), each of which you can switch off. They see your address on the internet and what was asked for, nothing else.</li>
+    <li><b>Services an app is for.</b> <b>Plenty Weather</b> asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the forecast of the places you look at. <b>Plenty Mail</b> talks to your own mail servers, and when you add an account, looks up the part after the @ in Thunderbird's public list of mail providers; if the phone has joined Plenty Connect, it keeps a backup of its settings there, locked with your passphrase on the phone (never your mail or passwords). <b>Plenty Music</b> talks to your own music server, <b>Plenty Recipes</b> to a recipe page you import from, <b>Plenty Warranty</b> to your Warracker server if you bring warranties across from it, and to a shop's page you give Find my product (and its picture), the way a browser would, and <b>Plenty Plants</b> to the sources you leave on (Pl@ntNet with your own key, Open-Meteo for each home's weather, Wikipedia and GBIF for plant names and care notes), each of which stays off until you switch it on. <b>Plenty Voice Recorder</b> downloads a transcription model from FUTO only when you tap one (transcription itself happens on the phone). <b>Plenty Calculator</b> fetches public currency rates from Frankfurter, only once you turn currency on. <b>Plenty Clock</b> asks Open-Meteo for the morning read-out's weather (only the place you chose), and talks to your Home Assistant if you connect it. They see your address on the internet and what was asked for, nothing else.</li>
   </ul>
   <h2>Permissions</h2>
-  <p>Each app asks only for what it needs (contacts for Contacts, the phone for Phone, location for Maps and Weather, photos for Gallery, the camera for Plants), and explains why when it asks. You can take any permission away in Android's settings.</p>
+  <p>Each app asks only for what it needs (contacts for Contacts, the phone for Phone, location for Maps and Weather, photos for Gallery, the camera for Plants, the microphone for Voice Recorder), and explains why when it asks. Every app's Settings, Permissions page lists each one, what it's for and whether it's allowed. You can take any permission away in Android's settings.</p>
   <h2>Children</h2>
   <p>The apps collect nothing from anyone, children included.</p>
   <h2>Changes</h2>
   <p>If this ever changes, it will change here first, and in the open on GitHub, where you can see every change to the apps' code.</p>
   <h2>Questions</h2>
   <p>Ask on <a href="{GH}/plenty-fdroid/issues">GitHub</a>. To report a security problem privately, see each app's SECURITY.md.</p>
-  <p class="fine">Last updated 5 December 2026.</p>
+  <p class="fine">Last updated 6 December 2026.</p>
   <p><a href="../">← Plenty Apps</a></p>
 </section>'''
     write('site/privacy/index.html', page('Privacy policy · Plenty Apps', 'The Plenty Apps privacy policy: we collect nothing.', body, 1, 'privacy/'))

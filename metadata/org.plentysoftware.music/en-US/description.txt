@@ -1,7 +1,15 @@
 Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? Listen names it, plays it if you already have it, and can ask your server to get it.
 
 * All your music together: Jellyfin, Emby, Navidrome and Subsonic servers, SMB and WebDAV folders, and this phone, merged into one library with no doubles.
+* Plays nearly everything: MP3, AAC, ALAC, FLAC, Ogg, Opus, WAV, WebM, AMR, AC-3, E-AC-3, DTS and TrueHD on the phone. WMA, APE, WavPack, AIFF, DSD, TTA and Musepack play from Jellyfin, Emby and Navidrome, which convert them as they play.
 * Sounds right: Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, volume levelling and a sleep timer.
+* Android Auto: Your pins, Liked songs, playlists, albums, artists and downloads on the car's screen, and "Hey Google, play … on Plenty Music".
+* Home your way: Pin albums, artists and playlists; choose which sections Home shows and in what order, and which tab it opens on. Recently played and pinned items sit at the top of Library too.
+* Offline mode: One switch shows only downloaded songs and music on the phone, and nothing is fetched.
+* Carry on elsewhere: Start a song on your phone and pick it up at the same spot on your tablet (through Plenty Connect 0.20.0 or newer).
+* Share with someone: Send a song, album or playlist as a link, by QR code or any app.
+* Sync with your other phone: Your sources, pins and settings, end to end encrypted between your own two phones on the same Wi-Fi (Settings › Plenty Connect › Other ways to sync). Never the music itself.
+* Widgets: Now playing on your home screen, and a one-tap Listen button.
 * Listen: Names the song playing around you, plays it from your library if you have it, or opens it in Apple Music, Spotify, YouTube Music, Qobuz, Tidal and more.
 * Request: Ask for a song, album or whole artist and Plenty Connect sends it to Lidarr, with approval if the household wants it.
 * Discover: Recently added songs, albums and artists, new releases from artists you have, and your requests.
@@ -12,12 +20,12 @@ Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any 
 * Your listening story: What you played most, by week, month and year, kept on your phone.
 * Car mode and alarms: Big buttons that open by themselves when the phone connects to your car, and Plenty Clock can wake you to a playlist.
 
-Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
 Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. Lyrics come from LRCLIB and new releases from MusicBrainz.
 
 Built on Audile, SongRec, Media3 ExoPlayer, LRCLIB, MusicBrainz and Fossify Commons. Thank you to everyone who made them.
 
-Also uses Media3 ExoPlayer, OkHttp, smbj. Every library and its licence: https://apps.plentysoftware.org/credits/
+Also uses Media3 ExoPlayer, Jellyfin's Media3 FFmpeg decoder and FFmpeg, OkHttp, smbj. Every library and its licence: https://apps.plentysoftware.org/credits/
 
 Part of Plenty Apps: https://apps.plentysoftware.org/

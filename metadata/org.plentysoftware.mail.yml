@@ -12,16 +12,16 @@ AutoName: Plenty Mail
 Name: Plenty Mail
 Summary: Every email account in one private app, built on Thunderbird for Android
 Description: |-
-  Plenty Mail is Thunderbird for Android with the Plenty look: every Thunderbird feature, for every email account you have. It never signs up with Google or Microsoft, so nothing goes through them that doesn't have to, and setup shows you step by step what to do for the providers that make it harder.
+  Plenty Mail is Thunderbird for Android made to look and work like the rest of Plenty Apps: every Thunderbird feature and setting, for every email account you have, in Plenty's screens and menus. It never signs up with Google or Microsoft, so nothing goes through them that doesn't have to, and setup shows you step by step what to do for the providers that make it harder.
 
-  * Every account: IMAP and POP3, as many accounts as you like, a unified inbox, folders, push and sync on your schedule. Self-hosted and most other servers are found and set up by themselves.
+  * Every account: IMAP and POP3, as many accounts as you like, all inboxes together or one account at a time, folders, push and sync on your schedule. Self-hosted and most other servers are found and set up by themselves.
+  * The Plenty look: The Plenty top and bottom bars (Mail, Folders, Accounts, Settings), Filter and Sort at the top, messages on cards, an account sheet to switch accounts, and Make it yours for the colours.
   * Help where it's needed: Type a Gmail, iCloud, Yahoo, AOL or Fastmail address and setup shows how to make an app password, step by step. Outlook and Hotmail addresses get a guide to forwarding that mail to one that works.
-  * Everything Thunderbird does: Threads, search, swipe actions, identities and signatures, OpenPGP encryption with OpenKeychain, and settings import and export.
-  * Private: No telemetry, no Thundermail sign-up, no donation prompts, and none of Thunderbird's remote settings. Your mail goes only between your phone and your mail server.
+  * Everything Thunderbird does: Threads, search, swipe actions, identities and signatures, OpenPGP encryption with OpenKeychain, and Import from K-9 Mail or Thunderbird.
+  * Locked settings backup: Your accounts and settings (never your email, never passwords), locked with your passphrase before they leave the phone, on your Plenty Connect server or your other phone (Other ways to sync), so a new phone is set up in a minute.
+  * Private: No telemetry, no Thundermail sign-up, no donation prompts, and none of Thunderbird's remote settings. App lock and Hide from screenshots, like every Plenty app. Your mail goes only between your phone and your mail server.
 
   Free and open source, with no ads, no account and no tracking.
-
-  Coming in 0.2.0: the Plenty bottom bar (Mail, Folders, Accounts, Settings) and an encrypted backup of your settings to Plenty Connect (only your settings, never your mail, and never a sign-in token).
 
   Built on Thunderbird for Android, K-9 Mail and Fossify Commons. Thank you to everyone who made them.
 

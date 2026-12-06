@@ -7,6 +7,13 @@ APP_FP = '1A:5E:1A:45:D5:A3:11:F2:80:6E:65:D2:73:CE:D9:68:AE:A7:37:F7:D7:0C:9C:5
 SITE = 'https://apps.plentysoftware.org'
 GH = 'https://github.com/plentysoftware'
 
+# The lines about what every Plenty app shares (Plenty Connect, Your data, the look, privacy, feedback, settings files).
+# Put one in an app's features where its README lists it; make_readmes.py writes the family's words for it, and the
+# website and F-Droid leave it out (the app page has its own "every Plenty app" row).
+FAMILY_CONNECT, FAMILY_SYNC, FAMILY_DATA, FAMILY_LOOK, FAMILY_PRIVACY, FAMILY_FEEDBACK, FAMILY_TINKER = (
+    'family:connect', 'family:sync', 'family:data', 'family:look', 'family:privacy', 'family:feedback', 'family:tinker')
+FAMILY = (FAMILY_CONNECT, FAMILY_SYNC, FAMILY_DATA, FAMILY_LOOK, FAMILY_PRIVACY, FAMILY_FEEDBACK, FAMILY_TINKER)
+
 FOSSIFY = 'the Fossify team and everyone who worked on Simple Mobile Tools before them'
 
 APPS = [
@@ -15,19 +22,45 @@ APPS = [
          summary='Calls, texts and contacts in one private app',
          tagline='Calls, texts and contacts in one app.',
          intro='Plenty Talk puts your calls, texts and contacts together in one calm, private app. Everything stays '
-               'on your phone, and it can sync with your household\'s own Plenty Connect server.',
+               "on your phone, and it can sync with your household's own Plenty Connect server.",
          features=[
              ('Three tabs', 'Calls, Messages and Contacts, in a coloured bar at the bottom.'),
              ('Pinned people', 'Up to 8 favourites at the top, one tap to call or text.'),
-             ('Needs you', 'Missed calls and unread texts you haven\'t got back to yet, first.'),
-             ('Calls', 'A full dialler, speed dial, call back, text, call details and blocking.'),
-             ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock.'),
-             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.'),
-             ('Family contacts', 'The household\'s contacts from Plenty Connect, in a Family group, kept in step both ways.'),
+             ('Needs you', "Missed calls and unread texts you haven't got back to yet, first."),
+             ('Calls', 'A full dialler, speed dial, call back, text, call details and blocking, a note on any call, '
+                       'and Silence unknown callers (they still reach voicemail and your history).'),
+             ('Voicemail', 'call it, open its settings, and (where your carrier sends visual voicemail) play each '
+                           'message, or turn it into words on the phone itself.'),
+             ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock. '
+                          'Mute a conversation for 1 to 24 hours or until you unmute it, quick replies (in the '
+                          'conversation and on the notification), a Copy button for one-time codes (and an option to '
+                          'tidy them away after a day), a sound of its own for a person or a whole contact group, '
+                          'reactions from iPhones and Google Messages shown on the right message, and picture '
+                          'messages as big as your carrier allows.'),
+             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and '
+                          'groups. Emergency contacts with a red ✱, Find duplicates (merge into one, the rest go to '
+                          'the bin), every call and text with someone in one timeline, and birthdays in Plenty '
+                          'Calendar.'),
+             ('Family contacts', "The household's contacts from Plenty Connect, in a Family group, kept in step both "
+                                 'ways.'),
              ('Recycle bin', 'Deleted contacts (with their photos), calls and texts wait 30 days, in one bin shared '
                              'with Plenty Phone, Messages and Contacts.'),
-             ('Share by QR code', 'Show a contact as a QR code any phone\'s camera can read; bigger things go over '
+             ('Share by QR code', "Show a contact as a QR code any phone's camera can read; bigger things go over "
                                   'Wi-Fi, encrypted.'),
+             FAMILY_CONNECT,
+             ('Sync with your other phone', 'pair two phones by QR code and your contacts, contact groups, call '
+                                            'history (with call notes) and texts stay the same on both, over your '
+                                            'own Wi-Fi, encrypted. Or sync through a folder. No server needed '
+                                            '(Settings, Plenty Connect, Other ways to sync).'),
+             ('Your data', 'Choose what to export or import with a tick box each for call history, texts, contacts '
+                           'and settings. **Move your data** is a full copy of everything for a new phone: save it '
+                           'to a folder, or send it to another phone by QR code over Wi-Fi.'),
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             ('Send feedback', 'email Plenty Software (no account needed) or report it on GitHub; the app and phone '
+                               'details go in only if you tick them.'),
+             ('For tinkerers', 'export just your settings (a readable JSON file inside), bring them into another '
+                               'phone, and see exactly what the app stores.'),
          ],
          credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
                   ('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
@@ -41,10 +74,20 @@ APPS = [
          features=[
              ('Two tabs', 'Calls and Contacts, in a coloured bar at the bottom.'),
              ('Pinned people', 'Up to 8 favourites at the top, one tap to call.'),
-             ('Needs you', 'Missed calls you haven\'t returned yet, first.'),
-             ('Calls', 'A full dialler, speed dial, call back, call details and blocking.'),
-             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and groups.'),
-             ('Family contacts', 'The household\'s contacts from Plenty Connect, in a Family group, kept in step both ways.'),
+             ('Needs you', "Missed calls you haven't returned yet, first."),
+             ('Calls', 'A full dialler, speed dial, call back, call details and blocking, a note on any call, and '
+                       'Silence unknown callers (they still reach voicemail and your history).'),
+             ('Voicemail', 'Call it, open its settings, and (where your carrier sends visual voicemail) play each '
+                           'message, or turn it into words on the phone itself.'),
+             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and '
+                          'groups. Emergency contacts with a red ✱, Find duplicates (merge into one, the rest go to '
+                          'the bin), every call and text with someone in one timeline, and birthdays in Plenty '
+                          'Calendar.'),
+             ('Family contacts', "The household's contacts from Plenty Connect, in a Family group, kept in step both "
+                                 'ways.'),
+             ('Sync with your other phone', 'Pair two phones by QR code and your contacts, contact groups and call '
+                                            'history (with call notes) stay the same on both, over your own Wi-Fi, '
+                                            'encrypted. Or sync through a folder. No server needed.'),
          ],
          credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
                   ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
@@ -57,8 +100,16 @@ APPS = [
          features=[
              ('Two tabs', 'Messages and Contacts, in a coloured bar at the bottom.'),
              ('Pinned people', 'Up to 8 favourites at the top of your conversations.'),
-             ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock.'),
+             ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock. '
+                          'Mute a conversation for 1 to 24 hours or until you unmute it, quick replies (in the '
+                          'conversation and on the notification), a Copy button for one-time codes (and an option to '
+                          'tidy them away after a day), a sound of its own for a person or a whole contact group, '
+                          'reactions from iPhones and Google Messages shown on the right message, and picture '
+                          'messages as big as your carrier allows.'),
              ('Contacts', 'Every account in one list, to start a conversation in a tap.'),
+             ('Sync with your other phone', 'Pair two phones by QR code and your texts and contacts stay the same on '
+                                            'both, over your own Wi-Fi, encrypted. Or sync through a folder. No '
+                                            'server needed.'),
          ],
          credits=[('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
                   ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
@@ -74,9 +125,16 @@ APPS = [
              ('Private contacts', 'Kept only in the app, never in an account, and shared with Plenty Talk, Phone and '
                                   'Messages on the same phone.'),
              ('Recycle bin', 'Deleted contacts wait 30 days with their photos, so you can put them back.'),
+             ('Tidy and safe', 'Emergency contacts with a red ✱, Find duplicates (merge into one, the rest go to the '
+                               'bin), every call and text with someone in one timeline, and birthdays in Plenty '
+                               'Calendar.'),
              ('Groups', 'Make groups and text or email a whole group at once, and share a group with the household '
                         'through Plenty Connect.'),
-             ('Family contacts', 'The household\'s contacts from Plenty Connect, in a Family group, kept in step both ways.'),
+             ('Family contacts', "The household's contacts from Plenty Connect, in a Family group, kept in step both "
+                                 'ways.'),
+             ('Sync with your other phone', 'Pair two phones by QR code and your contacts and groups stay the same '
+                                            'on both, over your own Wi-Fi, encrypted. Or sync through a folder. No '
+                                            'server needed.'),
          ],
          credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')]),
     dict(slug='calendar', name='Plenty Calendar', id='org.plentysoftware.calendar', repo='plenty-calendar',
@@ -84,23 +142,41 @@ APPS = [
          summary='All your calendars in one place, kept private',
          tagline='All your calendars, in one place.',
          intro='Plenty Calendar brings together the calendars on your phone, the ones you share with your household '
-               'and calendar links you subscribe to, with no account and nothing sent anywhere you didn\'t choose.',
+               "and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.",
          features=[
-             ('Five views', 'Month, Week, Day, Agenda and Year, one tap away at the top.'),
+             ('The bottom bar', "Calendars, the view you're on (tap to switch between Day, Week, Month, Agenda and "
+                                'Year), a + for a new event, task, calendar, linked calendar or files, Today, and '
+                                'Menu (go to a date, sync now, print, holidays, contact birthdays and anniversaries).'),
              ('The whole month', 'Every day of the month with its events, swipe to the next month, or tap the handle '
-                                 'for a smaller month with the day\'s events below.'),
-             ('Calendars panel', 'Every calendar in one place, saying where each is kept (synced, shared or on this '
-                                 'phone only), to show, hide, add or bring in many .ics files at once.'),
-             ('Every calendar', 'This phone, DAVx⁵ and other accounts, side by side in their own colours.'),
-             ('Calendar links', 'Subscribe to read-only calendar links (school terms, sport, public holidays), '
-                                'built in, no extra app needed.'),
+                                 "for a smaller month with the day's events below."),
+             ('Calendars panel', 'Every calendar in one place, in account, shared, linked (read only) and local '
+                                 "(this phone only) calendars, each saying where it's kept. Tick to show or hide; "
+                                 'tap ⋮ beside one to edit it, share it, send a copy or delete it (deleted calendars '
+                                 'go to the recycle bin for 30 days).'),
+             ('Every calendar', 'Your server, this phone, DAVx⁵ and other phone accounts, side by side in their own '
+                                'colours.'),
+             ('Linked calendars', 'Subscribe to read-only calendar links (school terms, sport, public holidays), '
+                                  'built in, no extra app needed. With Plenty Connect, **Share with family** hands a '
+                                  'link to your server, which fetches it for everyone.'),
              ('Household calendars', 'Share each calendar with the household or just some people (each can change it '
-                                     'or only see it) through Plenty Connect, see theirs in your own colour, and give '
-                                     'anyone a view-only link for their own calendar app.'),
-             ('Home Assistant', 'Home Assistant\'s calendars through Plenty Connect, two-way where Home Assistant '
-                                'can change them.'),
+                                     'or only see it) through Plenty Connect, see theirs in your own colour, and '
+                                     'give anyone a view-only link for their own calendar app (for a day, a week, a '
+                                     'month, three months, a year, or until you turn it off).'),
+             ('Home Assistant', "Home Assistant's calendars through Plenty Connect, two-way where Home Assistant can "
+                                'change them.'),
              ('Reminders', 'Up to three reminders per event, and repeating events.'),
              ('Import and export', 'Standard .ics files, to move calendars in or out, password-protected if you like.'),
+             FAMILY_CONNECT,
+             ('Sync with your other phone', 'pair two phones once with a QR code and your calendars stay in step '
+                                            'over your Wi-Fi, encrypted, with no server. Or sync through a folder '
+                                            'you pick (Settings › Plenty Connect › Other ways to sync).'),
+             ('Show in other apps', 'a read-only copy of every calendar (holidays as all-day events too) in your '
+                                    "phone's own calendar store, so Plenty Clock, widgets and other apps can see "
+                                    'them. Off until you turn it on.'),
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
          ],
          credits=[('Fossify Calendar', 'https://github.com/FossifyOrg/Calendar')]),
     dict(slug='notes', name='Plenty Notes', id='org.plentysoftware.notes', repo='plenty-notes', colour='#3D1F5C',
@@ -113,128 +189,371 @@ APPS = [
              ('Three tabs', 'Notes, Folders and Tags, in a coloured bar at the bottom.'),
              ('Your folder', 'Pick any folder, including a Nextcloud, Syncthing or Dropbox folder, or keep notes '
                              'inside the app.'),
-             ('Organise', 'Folders, pins and #tags, with search across titles, text and tags.'),
-             ('Write', 'A formatting row for headings, bold, lists, checkboxes, quotes and links, and a formatted view.'),
-             ('Trash', 'Deleted notes wait in the trash, so you can put them back.'),
-             ('History', 'With Plenty Connect, old versions of every note are kept for 30 days.'),
+             ('Organise', 'Folders, pins and #tags. Search looks through every word of every note.'),
+             ('Sort and view', 'by when it was changed or made, or by title; as a list, a compact list of titles, or '
+                               'a grid of cards.'),
+             ('Write', 'A formatting row for headings, bold, strikethrough, lists, checkboxes, tables, quotes, code '
+                       'and links, and a formatted view.'),
+             ('Photos and files', 'Take a photo or add photos and files to a note. They sit next to it (in '
+                                  '`.attachments`), so the note still shows them in any Markdown app. Photos are '
+                                  'made smaller and lose where they were taken.'),
+             ('Locked notes', 'Give any note a password of its own (AES-256). Not another app, not your server, not '
+                              'us can read it without the password, and someone you share it with needs it too.'),
+             '**Find in note**, and **details**: words, characters, lines, reading time, when it was made and '
+             'changed.',
+             ('Old versions', "Your phone keeps a copy as you write, and Plenty Connect keeps every version it's "
+                              'sent, both for 30 days. Look at one and put it back.'),
+             ('Templates', 'Start a note from a shopping list, meeting notes, a journal page or your own. '
+                           '`{{date}}`, `{{time}}` and `{{weekday}}` are filled in.'),
+             ('Export and print', 'A note as Markdown (with its photos, a .zip), plain text or a PDF, or printed.'),
+             '**Open .md and .txt files** from any file app: read them, or add them to your notes. Share text, '
+             'photos or PDFs to Plenty Notes to make a note.',
+             ('Widgets', 'New note, one note you pick, and your pinned notes. A **New note** tile for Quick '
+                         "Settings, and shortcuts on the app's icon."),
+             ('Recycle bin', 'Deleted notes (with their photos) wait 30 days, and go back to the folder they were in.'),
              ('Shared notes', 'Share a folder or a single note with the household or just some people (each can '
                               'change it or only read it) through Plenty Connect, or keep it on this phone only.'),
+             ('Plenty Connect', "sync and back up with your household's own server, over an encrypted link, photos "
+                                'and files included (up to 50 MB each). Scan its QR code once and every Plenty app '
+                                'on the phone can join; an app installed later says Welcome back and joins with a '
+                                'tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you '
+                                'change something. Old versions say who changed the note and on which phone.'),
+             '**Sync with your other phone**, no server needed: pair two phones once with a QR code, and your notes, '
+             'folders and templates (photos and files too) stay the same on both, encrypted, over your Wi-Fi. Or '
+             'sync through a folder, locked with a password. Locked notes stay locked all the way.',
+             ('Your data', 'Choose what to export (notes, photos and files, templates, the recycle bin, settings), '
+                           'Choose what to import, Move to a new phone, and Bring in notes from .md and .txt files. '
+                           '**Backups** (notes, photos and templates, to a folder and your server, locked with your '
+                           'backup password if you set one) have their own row.'),
+             FAMILY_LOOK,
+             ('Privacy and security', 'App lock (fingerprint, PIN or pattern), Hide from screenshots, and locked '
+                                      'notes.'),
+             ('For tinkerers', "see exactly what the app stores (**Settings › Your data › What's stored**), and save "
+                               'your settings as a readable file.'),
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, on your own Plenty '
+                 'Connect server if you join one, and on your other phone if you pair one (straight over your Wi-Fi, '
+                 'encrypted; nothing goes through the internet). Plenty Notes never fetches pictures from the '
+                 "internet that a note links to. A locked note can't be read by anyone without its password, the "
+                 'server included, and photos added to notes lose where they were taken.',
          credits=[('ideas from Joplin and FUTO Notes (the code is new)', 'https://joplinapp.org/')]),
     dict(slug='to-do', name='Plenty To Do', id='org.plentysoftware.todo', repo='plenty-to-do', colour='#2A2823',
          category='Time', licence='GPL-3.0-only',
          summary='To-do and shopping lists that stay on your phone',
          tagline='To-do lists that stay on your phone.',
-         intro='Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in step '
-               'with your household and Home Assistant.',
+         intro='Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in '
+               'step with your household and Home Assistant.',
          features=[
-             ('Three tabs', 'Today, Lists and Shopping, in a coloured bar at the bottom.'),
+             ('Three tabs', 'Today, Lists and Shopping, in a coloured bar at the bottom. Settings is the cog at the '
+                            'top right.'),
              ('Two looks', 'Sticky notes or the calmer Planner, picked when you start and changeable any time.'),
              ('Lists as notes', 'A grid of colourful lists you can pin, archive and arrange by dragging.'),
-             ('Due dates and reminders', 'Dates, times, reminders before they\'re due and repeats, with a Done button '
+             ('Due dates and reminders', "Dates, times, reminders before they're due and repeats, with a Done button "
                                          'on the notification.'),
              ('Shopping', 'Shopping lists get their own tab, with ticked items sliding to the bottom.'),
              ('Shared lists', 'Share each list with the household or just some people (each can tick it or only see '
                               'it) through Plenty Connect, or keep it on this phone only.'),
              ('Home Assistant', 'Keep lists in step with Home Assistant to-do lists through Plenty Connect.'),
+             ('Your other phone', 'keep your lists in step with your other phone without a server (paired once with '
+                                  'a QR code, encrypted, over Wi-Fi), or through a folder you both sync (Settings › '
+                                  'Plenty Connect › Other ways to sync).'),
+             ('Plenty Clock', "Clock's morning read-out can read out what's due today. Only Plenty apps on the phone "
+                              'can see it, and you can turn it off (Settings › Privacy and security).'),
+             FAMILY_CONNECT,
+             '**Your data** and **Backups**: export and import with tick boxes for exactly what goes in (your '
+             'settings file too), moving to a new phone by QR code over Wi-Fi, and automatic backups to a folder and '
+             'your server.',
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             ('For tinkerers', 'save your settings as a readable JSON file (Your data › Choose what to export), '
+                               'bring them into another phone, and see exactly what the app stores (Your data › '
+                               "What's stored)."),
+             ('Send feedback', 'email support (no account needed) or open a GitHub issue, whichever suits you.'),
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
+                 'Plenty Connect server if you join one. It only goes anywhere else when you choose: your other '
+                 'phone or a sync folder (Other ways to sync, encrypted), a backup folder, a file you export, or '
+                 "someone you share a list with. Other Plenty apps on the same phone (Plenty Clock) can see what's "
+                 'due today, unless you turn that off; no other app can.',
          credits=[]),
     dict(slug='clock', name='Plenty Clock', id='org.plentysoftware.clock', repo='plenty-clock', colour='#3B4A57',
          category='Time', licence='GPL-3.0-only',
          summary='Alarms, timers, a stopwatch and world clocks',
          tagline='Wake up on time, with no tracking.',
-         intro='Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep them '
-               'on your own Plenty Connect server so a new phone has them straight away.',
+         intro='Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep '
+               'them on your own Plenty Connect server so a new phone has them straight away.',
          features=[
-             ('Alarms', 'Repeat on the days you pick, a label, your own sound, snooze, and a gentle rise in volume.'),
-             ('Next up', 'Your next alarm at the top of the screen, a note if an alarm was missed, and (if you turn it on) your next calendar event.'),
-             ('Rings after a restart', 'Alarms ring even if the phone restarted overnight and hasn\'t been unlocked yet.'),
-             ('Timers', 'As many as you like at once, with presets like eggs or the washing machine.'),
-             ('Stopwatch', 'With laps, still running when you close the app.'),
-             ('World clocks', 'Other cities with how far ahead or behind they are.'),
-             ('Plenty Connect', 'Alarms, timers and cities saved to your household server, and back on a new phone straight away.'),
+             ('Wake-up and standard alarms', 'A wake-up alarm has a colourful sleep wheel (green for 7 to 9 hours, '
+                                             'yellow a bit under, red well under), bedtimes between sleep cycles and '
+                                             'a bedtime reminder. A standard alarm is for everything else.'),
+             ('Alarms your way', 'Repeat on the days you pick, or ring on a set date. Your own sound or wake-up '
+                                 'music from Plenty Music, getting louder slowly, five vibration patterns, snooze '
+                                 'length, a snooze limit and snoozes that get shorter.'),
+             ('Groups and pausing', 'Put alarms in groups ("Work week", "Night shift") and turn a whole group on or '
+                                    'off. Pause every alarm until a day you pick, skip public holidays, or turn off '
+                                    'just the next ring from the "upcoming alarm" notice.'),
+             ("Prove you're awake", 'Type a word (or shake the phone) before an alarm stops, slide to stop so a '
+                                    'sleepy tap can\'t, and "Are you awake?" a few minutes later.'),
+             ('Morning read-out', "After a wake-up alarm, a good morning read aloud: the date, the weather, today's "
+                                  'calendar and to-dos, your next alarm and a thought for the day.'),
+             ('Home Assistant', 'An alarm can start a scene as it rings ("Wake up"), lights can come on slowly '
+                                'before you wake, and alarm events can run your own automations, through Plenty '
+                                'Connect or straight to Home Assistant.'),
+             ('Next up', 'Your next alarm at the top of the screen, a note if an alarm was missed, and (if you turn '
+                         'it on) your next calendar event.'),
+             ('Rings after a restart', "Alarms ring even if the phone restarted overnight and hasn't been unlocked "
+                                       'yet.'),
+             ('Timers', 'As many as you like at once, named, repeating if you like, and saved timers you can add, '
+                        'change and reorder. Plus an interval timer for workouts.'),
+             ('Stopwatch', 'Laps with the fastest and slowest marked, still running when you close the app. Save '
+                           'laps and time with a name, then share them or save them as a file.'),
+             ('World clocks', 'Other cities with how far ahead or behind they are, and Compare times: slide to any '
+                              'time and see it everywhere.'),
+             ('Bedside', "A big, dim nightstand clock (also the phone's screen saver), two home-screen widgets, a "
+                         'quick settings tile and app-icon shortcuts.'),
+             ('Plenty Connect', "Alarms, groups, timers, saved times, cities and Clock's settings saved to your "
+                                'household server, and back on a new phone straight away. Sync and back up with your '
+                                "household's own server, over an encrypted link. Scan its QR code once and every "
+                                'Plenty app on the phone can join; an app installed later says Welcome back and '
+                                'joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few '
+                                'seconds after you change something.'),
+             ('Sync with your other phone', 'no server needed. Pair two phones once with a QR code, and your alarms, '
+                                            'timers, world clocks and settings stay the same on both, encrypted, '
+                                            'over your Wi-Fi (or through a folder you pick).'),
+             ('Share with someone', "give an alarm or a world clock to someone else's phone with a QR code (hold it "
+                                    'in the list, then Share with someone).'),
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
+                 'Plenty Connect server if you join one (or your other phone, if you pair them).\n\nClock only goes '
+                 "online for what you turn on: the morning read-out's weather from "
+                 '[Open-Meteo](https://open-meteo.com) (it sees only the place you chose, or nothing when Plenty '
+                 'Weather shares its forecast), Home Assistant (through your Plenty Connect server, or straight to '
+                 'your own Home Assistant; plain http only on your home network), and your Plenty Connect server.',
          credits=[]),
     dict(slug='calculator', name='Plenty Calculator', id='org.plentysoftware.calculator', repo='plenty-calculator',
+         no_connect=True,  # nothing to sync: no Plenty Connect and no phone sync
          colour='#B3471D', category='Science & Education', licence='GPL-3.0-only',
          summary='A simple calculator, with scientific keys when you need them',
          tagline='Sums, simply.',
-         intro='Plenty Calculator is a clean, simple calculator. Tap Scientific, or turn your phone on its side, for '
-               'the scientific keys. It has no internet access at all.',
+         intro='Plenty Calculator is a clean calculator that grows into a full toolkit: Basic and Scientific, a '
+               'converter with 18 kinds of units (currency included), and everyday tools like GST, tip and split, '
+               'date maths, loans and unit prices. Everything works offline; only currency goes online, and only '
+               'once you turn it on.',
          features=[
+             ('One menu for everything', 'tap the name in the top bar to switch between Basic, Scientific, the '
+                                         'Converter and the tools.'),
              ('Answers as you type', 'See the answer before you press equals.'),
-             ('Scientific', 'Trig in degrees or radians, powers, roots, logs, factorials, π and e.'),
-             ('Sideways', 'Turn your phone on its side and every key shows at once.'),
-             ('History', 'Your past sums, ready to use again or copy.'),
-             ('Copy and Paste', 'Hold the sum to copy the answer, or paste a number or sum from anywhere.'),
+             ('Scientific', 'Trig in degrees or radians, powers, roots, logs, factorials, π and e, plus memory keys '
+                            '(MC, MR, M+, M−). Turn your phone on its side and every key shows at once.'),
+             ('Answers as fractions', '0.75 as 3/4, 1.5 as 1 1/2, with the a/b key or in settings.'),
+             ('Converter', 'currency, length, weight, temperature, volume (Australian cups and 20 mL tablespoons), '
+                           'area (squares and acres), speed, time, data, internet speed, fuel use, power, energy, '
+                           'pressure, angle, force, torque and frequency. Type in either box, swap, save the ones '
+                           'you use, and send an answer to the calculator.'),
+             ('Tools', 'GST (rate changeable in settings), percent and discount, tip and split, date maths (days '
+                       'between dates, working days, add or take away), loan repayments and savings, unit price '
+                       '(which pack is cheaper), trip fuel cost, and number bases (decimal, hex, binary, octal).'),
+             ('History', 'Your past sums, searchable, with pins for the ones you keep coming back to. Deleted sums '
+                         'go to the recycle bin for 30 days.'),
+             ('Copy and Paste', 'Hold the sum to copy the answer, paste a number or sum from anywhere, or convert it.'),
+             ('Widget, tile and shortcuts', 'a working calculator on your home screen, a Quick Settings tile, and '
+                                            'icon shortcuts to the converter, GST and tip and split.'),
              ('Percentages done properly', '200 + 10% is 220.'),
-             ('Offline for good', 'No internet permission at all.'),
+             ('Offline', 'Only currency goes online, only once you turn it on, and only for public exchange rates. '
+                         "Plenty Calculator doesn't sync and never joins Plenty Connect: there's nothing to sync."),
+             ('Your data', 'choose what to export (history, memory and saved conversions, your settings) to a file, '
+                           'or move everything to a new phone by QR code over your own Wi-Fi.'),
+             ('Numbers the way your region writes them',
+              '1,284.5 in Australia, 1.284,5 in Germany, 1 284,5 in France (Settings › Language and region). Money '
+              'in the tools uses the currency in Settings › Format.'),
+             '**Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour '
+             'from a wheel, corners, spacing, light, dark or true black, text size, contrast and more. Add the '
+             'widget or the Quick Settings tile from Make it yours.',
+             FAMILY_PRIVACY,
+             ('For tinkerers', 'export just your settings as a readable JSON file (Your data › Choose what to '
+                               'export), bring them into another phone, and see exactly what the app stores.'),
          ],
-         credits=[]),
+         privacy='No ads, no account, no analytics, no tracking, and no Plenty Connect: Plenty Calculator sends '
+                 'nothing about you anywhere, and your sums stay on your phone. The only time it uses the internet '
+                 'is to fetch public currency rates from Frankfurter, and only once you turn currency on. **Move to '
+                 'a new phone** goes straight to your other phone over your own Wi-Fi, encrypted. The camera is only '
+                 "used to scan the other phone's code when you move to a new phone.",
+         credits=[],
+         credits_note='Currency rates from [Frankfurter](https://frankfurter.dev), an open-source service gathering central '
+                      'banks\' reference rates.'),
     dict(slug='voice-recorder', name='Plenty Voice Recorder', id='org.plentysoftware.recorder', repo='plenty-voice-recorder',
          colour='#8C1D2C', category='Multimedia', licence='GPL-3.0-only',
-         summary='Record voice notes and keep them on your own server',
+         summary='Record in any format and transcribe on your phone. Private, no account.',
          tagline='Say it once, keep it.',
-         intro='Plenty Voice Recorder records voice notes, meetings and ideas in good quality, keeps recording with the '
+         intro='Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the format you want, '
+               'writes down what was said on the phone itself (nothing is sent anywhere), keeps recording with the '
                'screen off, and can save every recording to your own Plenty Connect server.',
          features=[
-             ('One tap to record', 'Pause, carry on, then save or throw it away. It pauses for a phone call and carries on after.'),
-             ('Never lost', 'If the phone fills up or the app is closed, what it has so far is saved.'),
-             ('Name and find', 'Give recordings names, star the ones that matter, and search them.'),
-             ('Play back', 'Skip back and forward, and change the speed.'),
-             ('Quality', 'Standard or high quality, in .m4a files any player opens.'),
-             ('Share', 'Send a recording to another app, or by QR code to a phone nearby (same Wi-Fi, encrypted, no server).'),
-             ('Move them all', 'Save every recording to a folder, or add recordings from one.'),
-             ('Plenty Connect', 'Every recording saved to your household server, shared with the household or just '
-                                'some people if you like, or kept on this phone only.'),
+             ('One tap to record', 'from the app, a Record button on the home screen, or a Record tile in quick '
+                                   'settings. Pause, carry on, mark a moment, then save or throw it away. It pauses '
+                                   'for a phone call and carries on after.'),
+             ('Every format', "M4A (small, plays everywhere), WAV, FLAC (every bit kept, half WAV's size), MP3 and "
+                              '3GP. Sample rates from 8 to 48 kHz, mono or stereo. Set your defaults, or change any '
+                              'of them for one recording just before it starts.'),
+             ('Any microphone', "the phone's own, a wired or USB microphone, or a Bluetooth headset. Background "
+                                'noise reduction and steady volume, if the phone has them.'),
+             ('Transcription on the phone', "what's said is written down as you record (or later, for any "
+                                            "recording), with OpenAI's Whisper fine-tuned by FUTO and whisper.cpp. "
+                                            'Nothing you say leaves the phone. Download English-39, English-74 '
+                                            '(recommended) or English-244 with one tap, or import your own model. '
+                                            'Turn it on and off while recording to write down just the part you want.'),
+             ('Transcripts you can use', 'tap a time to play from there, fix a word or delete a line, copy it, share '
+                                         'it (to Plenty Notes or any app), or save it as text or subtitles (.srt, '
+                                         '.vtt). Search finds words inside transcripts too.'),
+             ('Details', 'a description, who recorded it and on what, the format, sample rate, channels, bit rate, '
+                         'length, size, when, and (if you switch it on) where.'),
+             ('Play back', 'a waveform with your markers, skip back and forward, speed from 0.75× to 2×, and skip '
+                           'silence.'),
+             ('Trim and cut', 'keep just a part, or take a part out. Save it as a new recording, or replace the old '
+                              'one (which goes to the recycle bin for 30 days). The transcript and markers move with '
+                              'the sound.'),
+             ('Never lost', 'If the phone fills up or the app is closed, what it has so far is saved (WAV, FLAC and '
+                            'MP3 keep everything up to a few seconds before).'),
+             ('Name and find', 'Give recordings names and descriptions, star the ones that matter, and search them.'),
+             ('Share with someone', 'send a recording at full quality to another app (Quick Share, Bluetooth, '
+                                    'messages), or by QR code to a phone nearby (same Wi-Fi, encrypted, no server), '
+                                    'or share it with people on Plenty Connect, each able to edit it or only listen.'),
+             ('Sync with your other phone', 'pair two phones once with a QR code and your recordings, transcripts '
+                                            'and markers stay in step over Wi-Fi, encrypted, with no server. Or sync '
+                                            'through a folder (**Settings › Plenty Connect › Other ways to sync**).'),
+             ('Move them all', 'Save every recording to a folder as ordinary sound files, or add recordings from one.'),
+             ('Plenty Connect', 'Every recording saved to your household server (long ones go up in pieces that '
+                                'carry on after a dropped connection), with its transcript and markers, shared with '
+                                'the household or just some people if you like, or kept on this phone only. Where a '
+                                'recording was made is yours alone: nobody you share it with sees it.'),
+             FAMILY_CONNECT,
+             ('Your data', 'export everything (or just what you tick) to a file, any size, or move it to a new phone '
+                           'by QR code over Wi-Fi.'),
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             ('For tinkerers', 'export just your settings as a readable file, bring them into another phone, and see '
+                               'exactly what the app stores (**Settings › Your data**).'),
          ],
-         credits=[]),
+         privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, and goes only where '
+                 'you send it: your own Plenty Connect server if you join one, your other phone or a folder if you '
+                 'set that up, or someone you share a recording with. Transcription happens on the phone: what you '
+                 'say is never sent anywhere. The only other thing the app ever downloads is a transcription model, '
+                 'from FUTO, when you tap one. Location is only saved with recordings if you switch it on, and is '
+                 'never sent anywhere but your own server.',
+         fdroid_note='Transcription models are downloaded from FUTO (keyboard.futo.org) only when you tap one in Settings, '
+                     'Transcription: they\'re Apache-2.0 (FUTO\'s fine-tune of OpenAI\'s Whisper), checked against their '
+                     'SHA-256, and nothing about you is sent. The app is about 13 MB because transcription and MP3 '
+                     'recording are built in.',
+         credits=[],
+         credits_note=('- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT): transcription on the phone.\n'
+                       "- [FUTO's Whisper models](https://keyboard.futo.tech/voice-input-models) (Apache-2.0, fine-tuned from OpenAI's Whisper): downloaded from FUTO only when you choose one. None comes with the app.\n"
+                       '- [LAME](https://lame.sourceforge.io) 3.100 (LGPL-2.0): MP3 recording. Its source is in `app/src/main/cpp/lame`.\n'
+                       '- [Media3](https://github.com/androidx/media) (Apache-2.0): playing recordings, speed and skip silence.')),
     dict(slug='wallet', name='Plenty Wallet', id='org.plentysoftware.wallet', repo='plenty-wallet',
          colour='#5C3A21', category='Money', licence='GPL-3.0-only',
          summary='Loyalty cards, passes, tickets and ID cards in one wallet',
          tagline='Every card, one wallet.',
-         intro='Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan at the '
-               'till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards '
-               'locked behind your fingerprint, and can save everything to your own Plenty Connect server.',
+         intro='Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan '
+               'at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps '
+               'ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.',
          features=[
-             ('Add anything', 'Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket.'),
-             ('Every barcode', 'QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.'),
-             ('Passes', 'Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.'),
-             ('ID cards', 'A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, kept out of screenshots, and kept on this phone only if you like.'),
-             ('Move in, move out', 'Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.'),
+             ('Add anything', 'Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF '
+                              'ticket. A PDF with several tickets gives one pass per ticket, each with its page.'),
+             ('Every barcode', 'QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full '
+                               'brightness.'),
+             ('Passes', 'Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever '
+                        'issued them (on any connection), and a reminder on the day: 3 hours before a flight, 2 '
+                        'hours before anything else.'),
+             ('Gift cards', "Say how much is on it when you add it. **Update balance** takes what's left or what you "
+                            "spent, and works out the other. Reminders when it's low or about to run out with money "
+                            'on it, if you turn them on.'),
+             ('Add to calendar', "A pass's day and time, or the day a card runs out. With Plenty Connect it goes "
+                                 'straight onto your own calendar on your server (a card running out gets a reminder '
+                                 "two weeks before); without it, into any calendar app on your phone. Never a card's "
+                                 'number or barcode.'),
+             ('Quick Settings tile', 'Swipe down, tap Wallet, and the card you need opens: a pass on the day, '
+                                     'otherwise your starred card.'),
+             ('ID cards', 'A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, '
+                          'never shared, kept out of screenshots, and kept on this phone only if you like.'),
+             ('Move in, move out', 'Imports Catima, FossWallet and PassAndroid backups, spreadsheets, PDF tickets '
+                                   'and pictures of barcodes; **Choose what to export** lets you tick exactly which '
+                                   "cards go to Plenty Wallet's own file, Catima, .pkpass or .csv."),
              ('Plenty Connect', 'Your cards on your household server, each shared with the household or just some '
                                 'people if you like. ID cards are never shared.'),
+             ('Share with someone', 'send a card or pass to a phone nearby with a QR code (photos and pass included, '
+                                    'straight from phone to phone), or through any app. Never an ID card.'),
+             ('Sync with your other phone', 'no server needed. Pair two phones once with a QR code and your cards '
+                                            'and passes (with their photos) stay in step over your Wi-Fi, encrypted, '
+                                            'or through a folder you pick (Settings › Plenty Connect › Other ways to '
+                                            'sync). ID cards kept on this phone only stay out of it.'),
+             FAMILY_CONNECT,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
+                 'Plenty Connect server if you join one. Plenty Wallet only ever connects to: your Plenty Connect '
+                 "server (if you join one), your other phone on your own Wi-Fi (if you pair them), a pass's issuer "
+                 'when it checks for a new gate or time (over https only; you can turn this off in Settings › Pass '
+                 'updates), and a phone nearby you send a card to. ID cards are never shared, and with **Keep ID '
+                 'cards on this phone only** they never leave this phone unless you export them yourself.',
          credits=[('Catima', 'https://catima.app/'), ('FossWallet', 'https://github.com/SeineEloquenz/fosswallet'),
                   ('ZXing', 'https://github.com/zxing/zxing')]),
     dict(slug='music', name='Plenty Music', id='org.plentysoftware.music', repo='plenty-music',
          colour='#1D4ED8', category='Multimedia', licence='GPL-3.0-only',
          summary='Your own music from Jellyfin, Emby, Navidrome or this phone',
          tagline='Your music, your server.',
-         intro='Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, folders '
-               'on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? Listen names it, '
-               'plays it if you already have it, and can ask your server to get it.',
+         intro='Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, '
+               'folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? '
+               'Listen names it, plays it if you already have it, and can ask your server to get it.',
          features=[
-             ('All your music together', 'Jellyfin, Emby, Navidrome and Subsonic servers, SMB and WebDAV folders, and this '
-                                         'phone, merged into one library with no doubles.'),
-             ('Sounds right', 'Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, volume '
-                              'levelling and a sleep timer.'),
-             ('Listen', 'Names the song playing around you, plays it from your library if you have it, or opens it in '
-                        'Apple Music, Spotify, YouTube Music, Qobuz, Tidal and more.'),
-             ('Request', 'Ask for a song, album or whole artist and Plenty Connect sends it to Lidarr, with approval if '
-                         'the household wants it.'),
-             ('Discover', 'Recently added songs, albums and artists, new releases from artists you have, and your requests.'),
+             ('All your music together', 'Jellyfin, Emby, Navidrome and Subsonic servers, SMB and WebDAV folders, '
+                                         'and this phone, merged into one library with no doubles.'),
+             ('Plays nearly everything', 'MP3, AAC, ALAC, FLAC, Ogg, Opus, WAV, WebM, AMR, AC-3, E-AC-3, DTS and '
+                                         'TrueHD on the phone. WMA, APE, WavPack, AIFF, DSD, TTA and Musepack play '
+                                         'from Jellyfin, Emby and Navidrome, which convert them as they play.'),
+             ('Sounds right', 'Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, '
+                              'volume levelling and a sleep timer.'),
+             ('Android Auto', "your pins, Liked songs, playlists, albums, artists and downloads on the car's screen, "
+                              'and "Hey Google, play … on Plenty Music".'),
+             ('Home your way', 'pin albums, artists and playlists; choose which sections Home shows and in what '
+                               'order, and which tab it opens on. Recently played and pinned items sit at the top of '
+                               'Library too.'),
+             ('Offline mode', 'one switch shows only downloaded songs and music on the phone, and nothing is fetched.'),
+             ('Carry on elsewhere', 'start a song on your phone and pick it up at the same spot on your tablet '
+                                    '(through Plenty Connect 0.20.0 or newer).'),
+             ('Share with someone', 'send a song, album or playlist as a link, by QR code or any app.'),
+             ('Sync with your other phone', 'your sources, pins and settings, end to end encrypted between your own '
+                                            'two phones on the same Wi-Fi (Settings › Plenty Connect › Other ways to '
+                                            'sync). Never the music itself.'),
+             ('Widgets', 'Now playing on your home screen, and a one-tap Listen button.'),
+             ('Listen', 'Names the song playing around you, plays it from your library if you have it, or opens it '
+                        'in Apple Music, Spotify, YouTube Music, Qobuz, Tidal and more.'),
+             ('Request', 'Ask for a song, album or whole artist and Plenty Connect sends it to Lidarr, with approval '
+                         'if the household wants it.'),
+             ('Discover', 'Recently added songs, albums and artists, new releases from artists you have, and your '
+                          'requests.'),
              ('Smart downloads', 'Keeps your favourites and most-played songs on the phone, within a limit you set.'),
-             ('Your server stays in charge', 'Likes are your server\'s favourites, playlists are its playlists and plays '
-                                             'are reported to it, so the Jellyfin app sees the same. Share playlists with '
-                                             'people on your Jellyfin server.'),
-             ('No lock-in', 'Import playlists from Spotify, Apple Music, M3U, XSPF, JSPF or CSV, with a check screen for '
-                            'near matches, and export any playlist the same ways.'),
-             ('Jam and speakers', 'Friends on the same Wi-Fi add songs to the queue from their phone\'s browser, and '
+             ('Your server stays in charge', "Likes are your server's favourites, playlists are its playlists and "
+                                             'plays are reported to it, so the Jellyfin app sees the same. Share '
+                                             'playlists with people on your Jellyfin server.'),
+             ('No lock-in', 'Import playlists from Spotify, Apple Music, M3U, XSPF, JSPF or CSV, with a check screen '
+                            'for near matches, and export any playlist the same ways.'),
+             ('Jam and speakers', "Friends on the same Wi-Fi add songs to the queue from their phone's browser, and "
                                   'music plays on Music Assistant and DLNA speakers.'),
              ('Your listening story', 'What you played most, by week, month and year, kept on your phone.'),
              ('Car mode and alarms', 'Big buttons that open by themselves when the phone connects to your car, and '
                                      'Plenty Clock can wake you to a playlist.'),
+             FAMILY_CONNECT,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
          ],
          credits=[('Audile', 'https://github.com/aleksey-saenko/MusicRecognizer'),
                   ('SongRec', 'https://github.com/marin-m/SongRec'), ('Media3 ExoPlayer', 'https://github.com/androidx/media'),
@@ -245,40 +564,135 @@ APPS = [
          colour='#2E4A2A', category='Science & Education', licence='GPL-3.0-only',
          summary='Recipes, meal plans and cooking timers, from links, scans or your own',
          tagline='What\'s for dinner, sorted.',
-         intro='Plenty Recipes keeps the family\'s recipes in one place: saved from a link, scanned from a cookbook, pasted '
-               'from a message or written yourself. Find something by what\'s in the fridge, the time you have or how much '
-               'effort you feel like, plan the week\'s meals, and cook with timers that ring like an alarm. It can share '
-               'everything with your household through your own Plenty Connect server.',
+         intro="Plenty Recipes keeps the family's recipes in one place: saved from a link, scanned from a cookbook, "
+               "pasted from a message or written yourself. Find something by what's in the fridge, the time you have "
+               "or how much effort you feel like, plan the week's meals, and cook with timers that ring like an "
+               'alarm. It can share everything with your household through your own Plenty Connect server.',
          features=[
-             ('From a link', 'Share a recipe page from your browser (or paste the link) and it\'s saved with its photo, ingredients and steps.'),
-             ('Scan a cookbook', 'Photograph page after page, or bring in a PDF: every recipe is read on the phone and split out on its own, with its page kept beside it. A long scan carries on in the background and can be kept for later.'),
-             ('A real editor', 'Tidy boxes or one page of plain text, highlighted lines the scan wasn\'t sure of, fractions, °F to °C and cups to grams.'),
-             ('Find', 'By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, and by effort.'),
-             ('Cook', 'Step by step, big and clear, with a timer button on every step that has a time in it. Timers ring through silent and Do Not Disturb.'),
-             ('Meal plan', 'The week at a glance, shared with the household, and the week\'s shopping list added up.'),
-             ('Tablets and sideways', 'Recipes, plan days and books as tiles, and a recipe\'s ingredients beside its method.'),
-             ('Books', 'Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, Paprika and Tandoor imports.'),
-             ('Household sharing', 'Recipes and the plan on your household server: private, the whole household, or just some people, each able to edit or only view.'),
+             ('From a link', "Share a recipe page from your browser (or paste the link) and it's saved with its "
+                             'photo, ingredients and steps.'),
+             ('Scan a cookbook', 'Photograph page after page, or bring in a PDF: every recipe is read on the phone '
+                                 'and split out on its own, with its page kept beside it. A long scan carries on in '
+                                 'the background and can be kept for later.'),
+             ('A real editor', "Tidy boxes or one page of plain text, highlighted lines the scan wasn't sure of, "
+                               'fractions, °F to °C and cups to grams.'),
+             ('Find', 'By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, '
+                      'and by effort.'),
+             ('Cook', 'Step by step, big and clear, with a timer button on every step that has a time in it. Timers '
+                      'ring through silent and Do Not Disturb.'),
+             ('Meal plan', "The week at a glance, shared with the household, and the week's shopping list added up."),
+             ('Shopping list', "Send a recipe's ingredients (or the whole week's) to your shopping list, changing "
+                               "each name first so it matches what you buy. It goes to Home Assistant's shopping "
+                               'list (through your Plenty Connect server, or straight from the app), where Restock '
+                               'picks it up too, or to a list in the app on its own Shop tab.'),
+             ('Cooking history', '"We cooked this" (or finishing a recipe step by step) keeps a log; each recipe '
+                                 "shows when it was last made, and you can sort by what you haven't cooked lately."),
+             ('Nutrition per serve', 'Filled in from recipe pages that give it, or typed in yourself.'),
+             ('Print or share', "A clean A4 card of a recipe, the week's plan with its shopping list, or a whole "
+                                'book, as a PDF.'),
+             ('Today widget', "Today's meals on your home screen; tap one to open the recipe."),
+             ('Amounts your way', 'As written, or converted to your units from Settings › Format: metric (g, ml, °C) '
+                                  'or US (cups, oz, °F), without changing the recipe.'),
+             ('Tablets and sideways', "Recipes, plan days and books as tiles, and a recipe's ingredients beside its "
+                                      'method.'),
+             ('Books', 'Scanned cookbooks, PDF books and your own collections, with Mealie, Nextcloud Cookbook, '
+                       'Paprika and Tandoor imports.'),
+             ('Household sharing', 'Recipes, whole books and the plan on your household server: private, the whole '
+                                   'household, or just some people, each able to edit or only view. A recipe added '
+                                   'to a shared book is shared with it.'),
+             ('Share with someone, once', 'send a recipe or a whole book to a phone nearby with a QR code (over '
+                                          'Wi-Fi), or through another app, no server needed.'),
+             ('Your other phone', 'keep your recipes (with their photos), books, meal plan and shopping list in step '
+                                  'with your other phone without a server (paired once with a QR code, encrypted, '
+                                  'over Wi-Fi), or through a folder you both sync (Settings › Plenty Connect › Other '
+                                  'ways to sync).'),
+             FAMILY_CONNECT,
+             ('Your data', 'export and import with tick boxes for exactly what goes in (your settings file too), and '
+                           'moving to a new phone by QR code over Wi-Fi.'),
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             ('For tinkerers', 'save your settings as a readable JSON file (Your data › Choose what to export), '
+                               'bring them into another phone, and see exactly what the app stores (Your data › '
+                               "What's stored)."),
+             ('Send feedback', 'email support (no account needed) or open a GitHub issue, whichever suits you.'),
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
+                 'Plenty Connect server if you join one.\n\nWhat Plenty Recipes reaches over the network, and '
+                 'nothing else:\n\n- **Recipe links you give it**, and their photos. A page out on the internet '
+                 "can't send the phone on to an address on your home network, and a link another app sends in is "
+                 "only fetched straight away when it's out on the internet.\n- **Your own Plenty Connect server**, "
+                 'if you join one, over its encrypted link.\n- **Your other phone**, only if you pair it (Other ways '
+                 'to sync): straight to it on your Wi-Fi, encrypted, or through a sync folder you pick (locked with '
+                 'a password).\n- **Home Assistant**, only if you use it for the shopping list: through your Plenty '
+                 'Connect server, or straight from the app with an address and a long-lived access token. That token '
+                 "is sealed with a key in the phone's keystore and is never in backups, exports, settings files or "
+                 'anything sent to the server or another phone. Plain http is only allowed for addresses on your '
+                 'home network (or Tailscale, or .local), and a name is checked to still point there each time. A '
+                 'recipe link given as plain http to a site out on the internet is fetched over https.\n\nScans and '
+                 "PDFs are read on the phone. Photos are picked one at a time with Android's photo picker, so the "
+                 "app never sees the rest of your photos. Plenty Recipes' own shopping list stays on the phone, and "
+                 'your other phone if you pair them (not backed up, and not on Plenty Connect). Your cooking history '
+                 "goes in your backups with your recipes. Only a PDF card you choose to print or share, the camera's "
+                 'photo and a scanned page opened in the photo viewer can ever be handed to another app.',
          credits=[('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract'), ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android'),
                   ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'), ('Fossify Clock (its timers)', 'https://github.com/FossifyOrg/Clock')]),
     dict(slug='files', name='Plenty Files', id='org.plentysoftware.files', repo='plenty-files',
          colour='#8A5A14', category='System', licence='GPL-3.0-only',
          summary='A private file manager with clouds, a document scanner and PDF editing',
          tagline='All your files, in one place.',
-         intro='Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, '
-               'your NAS) together in one calm, private file manager. Scan documents, fill in and sign PDFs, edit '
-               'text and Markdown, free up space safely and send files to phones nearby.',
+         intro='Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, your '
+               'NAS) together in one calm, private file manager. Scan documents, fill in and sign PDFs, edit text, '
+               "free up space safely and send files to phones nearby. Your files never go anywhere you didn't send "
+               'them.',
          features=[
-             ('Browse', 'Categories, favourites, a safe folder, and this phone, SD cards and USB drives with safe eject.'),
-             ('Clouds and your NAS', 'Nextcloud, OpenCloud, ownCloud, Seafile, WebDAV, SMB, SFTP, FTP and S3, with '
-                                     'sign-ins encrypted on the phone. Folders from other apps open too.'),
-             ('Scan', 'Finds the page, straightens it and cleans it up, then saves a PDF or pictures anywhere.'),
-             ('PDFs', 'Read, highlight, draw, add text, fill in forms and sign, then merge, split, reorder, rotate or shrink.'),
-             ('Text and Markdown', 'Open and edit text and Markdown files, and zip files in and out (with passwords).'),
-             ('Clean', 'A storage map and clean-up you check first: nothing goes without you seeing it, and it waits in the '
-                       'recycle bin for 30 days.'),
-             ('Share', 'To phones nearby over Wi-Fi (works with LocalSend), by QR code, or with any app.'),
+             ('Browse', 'Downloads, Images, Videos, Audio, Documents and Apps at a tap; Favourites, a Safe folder '
+                        'and the Bin; this phone, SD cards and USB drives (with eject), and your clouds, all on one '
+                        'page.'),
+             ('Clouds and network shares', 'Nextcloud, OpenCloud, ownCloud and Seafile; WebDAV, SMB (Windows shares '
+                                           'and most NAS), SFTP, FTP/FTPS and S3-compatible storage; import remotes '
+                                           'from an rclone config. Any folder another app offers (Google Drive, '
+                                           'OneDrive, Dropbox apps) opens too. Browse, open, upload, download, '
+                                           'rename and delete.'),
+             ('Scan', 'Finds the page, straightens it and cleans it up (colour, grey or crisp black and white), even '
+                      'crinkled receipts. Take each page yourself, or switch Auto on and it takes the page when you '
+                      'hold still (once per page). Save as a PDF or pictures to any folder or cloud. PDFs can have '
+                      'their words read on the phone and laid under the picture, so you can select, copy and search '
+                      'them anywhere.'),
+             ('PDFs', 'Read, find words, select and copy text (even from scanned pages), highlight, draw, type on '
+                      'the page, sign (your signatures are kept on the phone), fill in forms; add PDFs together, '
+                      'split, reorder, turn or remove pages, make smaller, add or remove a password, save pages as '
+                      'pictures, print. Share, Tools and More along the bottom, and a clear Save as soon as '
+                      "something's changed. Every change can be undone, and saving over the original puts the old "
+                      'version in the bin.'),
+             ('Opens almost anything, right in the app',
+              'Word, Excel and PowerPoint (and OpenDocument, RTF and CSV) to read, e-books (EPUB), Markdown, '
+              'pictures, songs and videos; look inside 7z, RAR, tar and other archives and take things out safely. '
+              'Calendar invites, contact cards and passes go straight to Plenty Calendar, Contacts and Wallet when '
+              'you have them. Apps (APKs) show what they are and what they ask for before you install. File info '
+              'shows a SHA-256 checksum. A settings page walks you through making Plenty Files the app that opens '
+              'them.'),
+             ('Search inside documents', 'Search finds PDFs, Word, Excel, PowerPoint, text and e-books by the words '
+                                         'in them, from a small list kept on the phone.'),
+             ('Text and Markdown', 'Open and edit text, Markdown, JSON and other plain-text files. Zip files in and '
+                                   'out (with passwords), tucked away in the menu.'),
+             ('Clean', 'A storage map, then clean-up you check first: junk, duplicates, large files, old screenshots '
+                       'and downloads, installed APKs and app caches. Nothing is ticked that you might want, and '
+                       'everything goes to the bin for 30 days.'),
+             ('Share', 'Send to phones and computers nearby over Wi-Fi (works with the LocalSend app), by QR code, '
+                       'by Bluetooth or with any app. Receiving asks you first, every time. Through your Plenty '
+                       "Connect server, send full-quality files to someone in your household even when you're not "
+                       'home, sealed on your phone so only their phones can open them (up to 2 GB each to start; '
+                       "your server's admin can change that)."),
+             ('Safe folder', 'Files only Plenty Files can see, behind your fingerprint or screen lock. It asks every '
+                             "time, however it's opened (a favourite, a shortcut, another app), locks again when "
+                             "you've been away a couple of minutes, and stays shut while another app is choosing a "
+                             'file.'),
+             ('Plenty Connect', 'Your settings and saved clouds (never their passwords) follow you to your other '
+                                'phones through your own server. Your settings can also go straight to your other '
+                                'phone over Wi-Fi, or through a folder (Settings › Plenty Connect › Other ways to '
+                                'sync). Your files are never sent to it, and nor is anything about one phone (its '
+                                'folders, root access, its name for nearby sharing). A reinstall or a new phone gets '
+                                'your clouds back, and a cloud you remove is removed on your other phones too.'),
          ],
          credits=[('Fossify File Manager', 'https://github.com/FossifyOrg/File-Manager'), ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'),
                   ('LocalSend', 'https://localsend.org/'), ('PdfBox-Android', 'https://github.com/TomRoush/PdfBox-Android'),
@@ -287,123 +701,262 @@ APPS = [
          colour='#1D5FA6', category='Science & Education', licence='GPL-3.0-only',
          summary='Weather from the Bureau of Meteorology, with radar and warnings',
          tagline='Plenty of weather, nothing else.',
-         intro='Plenty Weather puts the Bureau of Meteorology\'s forecasts, live radar and warnings in one calm, private '
-               'app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No account, no ads '
-               'and no tracking: your places stay on your phone.',
+         intro="Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one calm, "
+               'private app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No '
+               'account, no ads and no tracking: your places stay on your phone.',
          features=[
-             ('Today', 'One long page: the next hours, rain in the next two hours, the week ahead, and tiles for wind, '
-                       'rain, air quality, humidity, UV, visibility, pressure, sunrise and sunset, the moon and more.'),
-             ('Hourly and week', 'A chart of the next two days, and every day of the week with its rain, wind, UV and fire danger.'),
-             ('Live radar from BOM', 'The Bureau\'s own radar on a map you can move and zoom, played back over the last hour.'),
-             ('Warnings', 'Storm, cyclone, flood, fire and heat warnings for your places, with a notification when one is issued, '
-                          'and urgent ones able to come through Do Not Disturb.'),
-             ('Your places', 'Where you are, a search, a point on the map, a place from Plenty Maps or a pasted link or coordinates. '
-                             'Swipe between them.'),
-             ('Your choice of source', 'The Bureau first in Australia, then Open-Meteo: the free service, your own key, or your own '
-                                       'Open-Meteo server. Pick the forecast model too.'),
-             ('Like the family', 'The same look, settings, recycle bin and Export everything as the other Plenty apps, plus a '
-                                 'home screen widget.'),
+             ('Today', 'One long page: the next hours, rain in the next two hours, the week ahead, and tiles for '
+                       'wind, rain, air quality, humidity, UV, visibility, pressure, sunrise and sunset, the moon '
+                       'and more.'),
+             ('Hourly and week', 'A chart of the next two days, and every day of the week with its rain, wind, UV '
+                                 'and fire danger.'),
+             ('Live radar from BOM', "The Bureau's own radar pictures from the radar nearest you (or any radar you "
+                                     "pick), at 64, 128, 256 or 512 km, on BOM's own map with towns and range rings, "
+                                     'played back over the last hour. Pinch to zoom.'),
+             ('Warnings', 'Storm, cyclone, flood, fire and heat warnings for your places, with a notification when '
+                          'one is issued, and urgent ones able to come through Do Not Disturb.'),
+             ('Your places', 'Where you are, a search, a point on the map, a place shared from Plenty Maps or any '
+                             'map app (Google Maps, Apple Maps, OpenStreetMap, Waze, HERE, Bing, OsmAnd, Organic '
+                             'Maps, CoMaps), or coordinates. Swipe between them.'),
+             ('Share a place', 'give one of your places to anyone, as a QR code their camera reads, or by Bluetooth, '
+                               'a message or another app. Nothing goes through a server.'),
+             ('Your choice of source', 'The Bureau first in Australia, then Open-Meteo: the free service, your own '
+                                       'key, or your own Open-Meteo server. Pick the forecast model too.'),
+             ('Widgets', 'Each widget shows the place you pick, now only or with the next five days, on the app '
+                         'colour, dark, light or see-through, and keeps itself up to date.'),
+             ("Today's forecast for your other Plenty apps",
+              "Plenty Clock can read today's forecast for your first place aloud when you stop a morning alarm. Only "
+              'Plenty apps can read it, and you can turn it off.'),
+             ('Like the family', 'The same look, settings (in the same order), recycle bin and Export everything as '
+                                 'the other Plenty apps, a Permissions page that shows what Weather may use, and a '
+                                 'connection check that shows which weather service is slow or out. Temperature, '
+                                 'rain and distance units come from Format, like every Plenty app.'),
+             ('Plenty Connect', 'your places and settings (never the weather itself) synced and backed up with your '
+                                "household's own server, over an encrypted link, so a new phone gets them back. Scan "
+                                'its QR code once and every Plenty app on the phone can join; an app installed later '
+                                'says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you '
+                                'pick) and a few seconds after you change something.'),
+             ('Sync with your other phone', 'no server needed. Pair two phones once with a QR code, and your places '
+                                            'and settings stay in step over your Wi-Fi, encrypted. Or sync through a '
+                                            'folder you pick (a USB stick, Syncthing, a cloud folder), locked with a '
+                                            'password.'),
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             ('Privacy and security', 'App lock (fingerprint, PIN or pattern), Hide from screenshots, and whether '
+                                      "other Plenty apps may read today's forecast."),
+             ('For tinkerers', 'save your settings as a readable JSON file (Settings › Your data), bring them into '
+                               'another phone, and see exactly what the app stores.'),
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, on your own Plenty '
+                 "Connect server if you join one (only you can see Weather's records there), and on your other phone "
+                 'if you pair it.\n\nWeather asks the Bureau of Meteorology and Open-Meteo about the places you add, '
+                 "straight from your phone: only the place is sent, nothing about you. BOM's radar pictures come "
+                 "from BOM's public radar server, which only offers them unencrypted (only which radar is asked "
+                 'for). A short map link (like `maps.app.goo.gl`) is only opened after you say yes. Picking a place '
+                 "on a map loads OpenStreetMap's map pictures. Other Plenty apps on your phone can read today's "
+                 'forecast for your first place, unless you turn that off.',
          credits=[('Bureau of Meteorology', 'https://www.bom.gov.au/'), ('Open-Meteo', 'https://open-meteo.com/'),
                   ('Socket Weather (how the BOM data is read)', 'https://github.com/chris-horner/SocketWeather'),
-                  ('osmdroid', 'https://github.com/osmdroid/osmdroid'), ('OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright')],
-         extra_note='Forecasts, radar and warnings come straight to your phone from the Bureau of Meteorology and Open-Meteo, '
-                    'for your own personal use. Lightning, satellite pictures and pollen outside Europe need paid services, so '
-                    'they aren\'t here.'),
+                  ('osmdroid', 'https://github.com/osmdroid/osmdroid'), ('OkHttp', 'https://github.com/square/okhttp'),
+                  ('OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright')],
+         extra_note='Forecasts, radar and warnings come straight to your phone from the Bureau of Meteorology and '
+                    'Open-Meteo, for your own personal use. Lightning, satellite pictures and pollen outside Europe '
+                    "need paid services, so they aren't here."),
     dict(slug='warranty', name='Plenty Warranty', id='org.plentysoftware.warranty', repo='plenty-warranty',
          colour='#A9481F', category='Money', licence='GPL-3.0-only',
          summary='Every warranty and receipt in one place, with reminders before they end',
          tagline='Keep the receipt. Plenty does.',
-         intro='Plenty Warranty keeps what you\'ve bought, when, where from and how long it\'s covered, with the receipt, a '
-               'photo and the manual, and reminds you before each warranty ends. Share them with the household through '
-               'Plenty Connect, keep track of claims, and bring everything across from Warracker.',
+         intro="Plenty Warranty keeps what you've bought, when, where from and how long it's covered, with the "
+               'receipt, a photo and the manual, and reminds you before each warranty ends. Share them with the '
+               'household through Plenty Connect, keep track of claims, and bring everything across from Warracker.',
          features=[
-             ('Warranties', 'What it is, brand, model and serial numbers, where and when you bought it, the price, and how long '
-                            'it\'s covered (or for life). Ending soon, covered and ended, at a glance.'),
-             ('Receipts and files', 'Take a photo of the receipt or add the PDF from the email, with photos, manuals and other '
-                                    'documents. Share a receipt to Plenty Warranty from any app.'),
-             ('Reminders', '30 and 7 days before a warranty ends, and on the day, or whenever you like. Each warranty can have its '
-                           'own. The household\'s admins set everyone\'s starting point.'),
-             ('Claims', 'When, the case number, how it\'s going and what happened, with its documents, and a nudge when one '
-                        'has been open a while.'),
-             ('Stats', 'What\'s covered and what it\'s worth, what ends in the next 12 months, and by category, shop and whose.'),
-             ('Household sharing', 'Keep one to yourself, share it with everyone, or with some people, each able to change it '
-                                   'or only see it. Receipts come too.'),
-             ('Moves both ways', 'From a Warracker server (with every file), Warracker\'s spreadsheet or any other, and out as a '
-                                 'spreadsheet Warracker reads, a backup, or a list on paper (PDF).'),
+             ('Warranties', 'What it is, brand, model and serial numbers, where and when you bought it, the price, '
+                            "and how long it's covered (1 year to start with, the usual maker's warranty in "
+                            'Australia, or anything up to life). Ending soon, covered and ended, at a glance.'),
+             ('Find my product', "paste the shop's page for it (or share it from your browser) and the name, brand, "
+                                 'model number, category, price, shop, picture and, when the page says, how long '
+                                 "it's covered fill themselves in."),
+             ('Receipts and files', 'Take a photo of the receipt or add the PDF from the email, with photos, manuals '
+                                    'and other documents. Share a receipt to Plenty Warranty from any app.'),
+             ('Reminders', '30 and 7 days before a warranty ends, and on the day, or whenever you like. Each '
+                           "warranty can have its own. The household's admins set everyone's starting point."),
+             ('Claims', "When, the case number, how it's going and what happened, with its documents, and a nudge "
+                        'when one has been open a while.'),
+             ('Stats', "What's covered and what it's worth, what ends in the next 12 months, and by category, shop "
+                       'and whose.'),
+             ('Household sharing', 'Keep one to yourself, share it with everyone, or with some people, each able to '
+                                   'change it or only see it. Receipts come too.'),
+             ('Moves both ways', "From a Warracker server (with every file), Warracker's spreadsheet or any other, "
+                                 'and out as a spreadsheet Warracker reads, a backup, or a list on paper (PDF). All '
+                                 'of it in **Settings › Your data**.'),
+             ('Add to calendar', 'the day a warranty ends. With Plenty Connect it goes straight onto your own '
+                                 'calendar on your server, with a reminder before it; without it, into any calendar '
+                                 'app on your phone.'),
+             ('Share with someone', 'on Plenty Connect with the household or some people, or send a warranty with '
+                                    'its receipts and claims to a phone nearby with a QR code (straight from phone '
+                                    'to phone), or its details and files through any app.'),
+             ('Sync with your other phone', 'no server needed. Pair two phones once with a QR code and your '
+                                            'warranties, claims and every receipt stay in step over your Wi-Fi, '
+                                            'encrypted, or through a folder you pick (Settings › Plenty Connect › '
+                                            'Other ways to sync). Ones kept on "This phone only" stay out of it.'),
+             FAMILY_CONNECT,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
+                 'Plenty Connect server if you join one. Plenty Warranty only ever connects to: your Plenty Connect '
+                 'server (if you join one), your other phone on your own Wi-Fi (if you pair them), a phone nearby '
+                 'you send a warranty to, your Warracker server (once, when you bring warranties across), and for '
+                 'Find my product only the shop page you give it (and its picture), from your phone, the way a '
+                 'browser would, over https. It never goes to an address on your home network unless you typed it '
+                 'yourself.',
          credits=[('Warracker (what it does, written again)', 'https://github.com/sassanix/Warracker'),
                   ('Fossify Commons', 'https://github.com/FossifyOrg/Commons')],
-         extra_note='Paperless-ngx, for keeping receipts and manuals in your own Paperless-ngx, is coming in a later version.'),
+         extra_note='Paperless-ngx, for keeping receipts and manuals in your own Paperless-ngx, is coming in a later '
+                    'version.'),
     dict(slug='gallery', name='Plenty Gallery', id='org.plentysoftware.gallery', repo='plenty-gallery',
          colour='#2A2F36', category='Multimedia', licence='GPL-3.0-only',
          summary='Your photos and videos, on your phone, with a proper editor',
          tagline='Plenty of memories, all yours.',
-         intro='Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day in '
-               'earlier years. Edit with crop, light and colour, filters and markup, and share at full quality with your '
-               'family through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded '
+         intro='Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day '
+               'in earlier years. It plays nearly anything (GIFs, live photos from Pixel, Samsung and iPhone, and '
+               'videos in almost every format), edits photos and videos, and shares at full quality with your family '
+               'through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded '
                'by itself.',
          features=[
-             ('Photos', 'Everything by day, newest first, with memories at the top. Photos or videos only, search, and '
-                        'pick several to share, favourite or delete.'),
-             ('Albums and Favourites', 'Every folder as an album, Favourites, and a recycle bin that keeps deleted photos '
-                                       'for 30 days.'),
-             ('A proper editor', 'Crop and turn, light and colour (exposure, contrast, highlights, shadows, warmth and more), '
-                                 'filters, and markup: pen, highlighter, arrows, shapes, text, and blur to hide a number plate '
-                                 'or a face. Saves a copy unless you say otherwise.'),
-             ('Share with family', 'Full quality through your own Plenty Connect server, to everyone or just some people. '
-                                   'They\'re taken off the server once everyone has them.'),
-             ('Phone to phone', 'A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, no '
-                                'internet.'),
-             ('Your location stays private', 'Take out where photos were taken before you send them (on unless you turn it '
-                                             'off).'),
+             ('Photos', 'Everything by day, newest first, with memories at the top. Photos or videos only, search, '
+                        'and pick several to share, favourite or delete.'),
+             ('Albums and Favourites', 'Every folder as an album, Favourites, and a recycle bin that keeps deleted '
+                                       'photos for 30 days.'),
+             ('Plays nearly anything', 'JPEG, PNG, HEIC, WebP, AVIF, JPEG XL, SVG and camera RAW; GIFs and animated '
+                                       'WebP and PNG; MP4, MOV, MKV, WebM, AVI, camcorder MTS, FLV and Ogg videos '
+                                       'with H.264, HEVC, VP8, VP9, AV1 and MPEG-4 and nearly any sound (AC-3, '
+                                       "E-AC-3, DTS, Opus, FLAC and more). When the phone can't decode something, "
+                                       "FFmpeg's decoders do. (Old MPEG-2 videos play only where the phone can "
+                                       'decode them.)'),
+             ('GIFs and live photos', 'short videos with no sound (most "GIFs") play by themselves and loop. Live '
+                                      'photos from Pixel, Samsung and iPhone play when they open; tap Live to play '
+                                      'one again with sound.'),
+             ('A proper photo editor', 'Crop (turn, flip, straighten, any shape), Adjust (Auto, then light, colour, '
+                                       'detail and effects: brightness, exposure, contrast, highlights, shadows, '
+                                       'saturation, vibrance, warmth, tint, sharpen, clarity, fade, vignette, '
+                                       'grain), Filters with a strength, Draw (pen, highlighter, arrow, line, box, '
+                                       'circle, blur for faces and number plates, and an eraser you rub over), and '
+                                       'Text (fonts, colours, shadow, outline or a box behind it; drag to move, '
+                                       'pinch to size). Saves a copy unless you say otherwise.'),
+             ('Video editing', 'Trim, turn, mute, put text on it, and save any moment as a photo. Saved as a new '
+                               'video; the original is never changed.'),
+             ('Share with family', 'Full quality through your own Plenty Connect server, to everyone or just some '
+                                   "people. They're taken off the server once everyone has them."),
+             ('Phone to phone', 'A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, '
+                                'no internet.'),
+             ('Your location stays private', 'Take out where photos were taken before you send them (on unless you '
+                                             'turn it off).'),
              ('Everything Fossify Gallery does', 'The viewer, videos, slideshows, hidden and left-out folders, '
                                                  'wallpapers and widgets.'),
+             ('Plenty Connect', "your household's own server, for two things only: sending photos and videos to your "
+                                'family, and keeping your look and settings so a new phone gets the same Plenty '
+                                'Gallery. It never backs up your photos. Scan its QR code once and every Plenty app '
+                                'on the phone can join; an app installed later says Welcome back and joins with a '
+                                'tap.'),
+             ('Your other phone', 'Settings › Plenty Connect › Other ways to sync keeps your favourites and settings '
+                                  'the same on your other phone (paired with a QR code, encrypted, over your Wi-Fi) '
+                                  'or through a folder, without a server. Never the photos themselves.'),
+             ('Your data', 'favourites, hidden folders and settings to a folder you pick, or to another phone by QR '
+                           'code over Wi-Fi. Your settings as a readable file are there too.'),
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             '**Help in the app**, and **Send feedback** by email or on GitHub, whichever you prefer.',
+             FAMILY_TINKER,
          ],
          credits=[('Fossify Gallery', 'https://github.com/FossifyOrg/Gallery'), ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'),
                   ('Android Image Cropper', 'https://github.com/CanHub/Android-Image-Cropper'),
                   ('Image Toolbox (the editor\'s ideas, written again)', 'https://github.com/T8RIN/ImageToolbox')],
-         extra_note='Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to your Plenty '
-                    'Connect server, and only until everyone you sent them to has them.'),
+         extra_note='Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to '
+                    'your Plenty Connect server, and only until everyone you sent them to has them.'),
     dict(slug='mail', name='Plenty Mail', id='org.plentysoftware.mail', repo='plenty-mail',
-         standalone=True,  # Thunderbird underneath, not the shared Plenty code: no Plenty Connect or shared settings yet
+         standalone=True,  # Thunderbird underneath: its README keeps its own words (only Mail's settings go to Plenty Connect)
          colour='#0B6E99', category='Internet', licence='GPL-3.0-only',
          summary='Every email account in one private app, built on Thunderbird for Android',
          tagline='Plenty of mail, sealed and sent.',
-         intro='Plenty Mail is Thunderbird for Android with the Plenty look: every Thunderbird feature, for every email account '
-               'you have. It never signs up with Google or Microsoft, so nothing goes through them that doesn\'t have to, and '
+         intro='Plenty Mail is Thunderbird for Android made to look and work like the rest of Plenty Apps: every '
+               "Thunderbird feature and setting, for every email account you have, in Plenty's screens and menus. It "
+               "never signs up with Google or Microsoft, so nothing goes through them that doesn't have to, and "
                'setup shows you step by step what to do for the providers that make it harder.',
          features=[
-             ('Every account', 'IMAP and POP3, as many accounts as you like, a unified inbox, folders, push and sync on your '
-                               'schedule. Self-hosted and most other servers are found and set up by themselves.'),
-             ('Help where it\'s needed', 'Type a Gmail, iCloud, Yahoo, AOL or Fastmail address and setup shows how to make an '
-                                         'app password, step by step. Outlook and Hotmail addresses get a guide to forwarding '
-                                         'that mail to one that works.'),
-             ('Everything Thunderbird does', 'Threads, search, swipe actions, identities and signatures, OpenPGP encryption '
-                                             'with OpenKeychain, and settings import and export.'),
-             ('Private', 'No telemetry, no Thundermail sign-up, no donation prompts, and none of Thunderbird\'s remote settings. '
-                         'Your mail goes only between your phone and your mail server.'),
+             ('Every account', 'IMAP and POP3, as many accounts as you like, all inboxes together or one account at '
+                               'a time, folders, push and sync on your schedule. Self-hosted and most other servers '
+                               'are found and set up by themselves.'),
+             ('The Plenty look', 'the Plenty top and bottom bars (Mail, Folders, Accounts, Settings), Filter and '
+                                 'Sort at the top, messages on cards, an account sheet to switch accounts, and Make '
+                                 'it yours for the colours.'),
+             ("Help where it's needed", 'Type a Gmail, iCloud, Yahoo, AOL or Fastmail address and setup shows how to '
+                                        'make an app password, step by step. Outlook and Hotmail addresses get a '
+                                        'guide to forwarding that mail to one that works.'),
+             ('Everything Thunderbird does', 'Threads, search, swipe actions, identities and signatures, OpenPGP '
+                                             'encryption with OpenKeychain, and Import from K-9 Mail or Thunderbird.'),
+             ('Locked settings backup', 'your accounts and settings (never your email, never passwords), locked with '
+                                        'your passphrase before they leave the phone, on your Plenty Connect server '
+                                        'or your other phone (Other ways to sync), so a new phone is set up in a '
+                                        'minute.'),
+             ('Private', "No telemetry, no Thundermail sign-up, no donation prompts, and none of Thunderbird's "
+                         'remote settings. App lock and Hide from screenshots, like every Plenty app. Your mail goes '
+                         'only between your phone and your mail server.'),
          ],
+         privacy='No ads, no analytics, no tracking. Your mail goes only between your phone and your own mail '
+                 'servers, and your passwords stay on your phone. When you add an account, setup looks up the '
+                 "settings for the part after the @ (like `example.com`) in Thunderbird's public list of mail "
+                 'providers, and asks that domain itself; nothing else about you goes with it.\n\nIf your phone is '
+                 "joined to your household's Plenty Connect server, Mail backs up its settings there: your accounts, "
+                 'servers, identities, signatures and every setting, never your email and never a password or '
+                 'sign-in. The backup is locked on the phone with your passphrase (AES-256-GCM, with a key made from '
+                 "it by PBKDF2-HMAC-SHA256), so the server only keeps a box it can't open. You can turn it off in "
+                 'Settings, Backups. If you pair your other phone (Settings, Plenty Connect, Other ways to sync), '
+                 'the same locked backup goes to it over your Wi-Fi, encrypted on the way too, and nothing goes in '
+                 'on its own: you bring it in with your passphrase.',
          credits=[('Thunderbird for Android', 'https://github.com/thunderbird/thunderbird-android'),
-                  ('K-9 Mail', 'https://k9mail.app/')],
-         extra_note='Coming in 0.2.0: the Plenty bottom bar (Mail, Folders, Accounts, Settings) and an encrypted backup of your '
-                    'settings to Plenty Connect (only your settings, never your mail, and never a sign-in token).'),
+                  ('K-9 Mail', 'https://k9mail.app/')]),
     dict(slug='maps', name='Plenty Maps', id='org.plentysoftware.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',
          tagline='Plenty to explore.',
-         intro='Plenty Maps is a modern, easy offline maps app, built on CoMaps. Download the area you need once, then search, get '
-               'directions and navigate with no signal at all. Everything you save stays on your phone.',
+         intro='Plenty Maps is a modern, easy offline maps app. Download the area you need once, then search, get '
+               'directions and navigate with no signal at all. Everything you save stays on your phone, and you '
+               'decide exactly what to export, share or sync.',
          features=[
-             ('Works offline', 'Search, directions and turn-by-turn voice navigation for driving, walking and cycling. '
-                              'Downloaded maps can update by themselves on Wi-Fi.'),
-             ('Navigation', 'Lane guidance, speed limits, speed camera alerts, stops along the way and things to avoid.'),
-             ('Saved', 'Big Home and Work buttons, your own lists with colours, and recorded tracks.'),
-             ('Android Auto', 'The map, search, saved places and turn-by-turn on your car\'s screen (beta).'),
-             ('Share and move', 'Places as a QR code any phone opens, lists to another Plenty Maps over Wi-Fi, and all your '
-                                'lists in one file, password-protected if you like.'),
-             ('Like the family', 'The same look, settings, recycle bin, Export everything and Plenty Connect as the other '
-                                 'Plenty apps, and the map goes dark with your phone.'),
+             ('Works offline', 'Search, directions and turn-by-turn voice navigation for driving, walking and '
+                               'cycling, plus public transport routes where the data exists. Download a country, '
+                               'state or region once and you need no signal at all.'),
+             ('A familiar layout', 'A search card across the top, and Explore, Saved and Menu along the bottom. The '
+                                   'menu has Offline maps, Record track, Add a place to OpenStreetMap, Share my '
+                                   'location and Settings.'),
+             ('Easy start', 'A short welcome with our privacy promise, then either restore your maps and saved '
+                            'places from a backup folder (no downloading again) or download the world map and pick '
+                            'your areas.'),
+             ('Navigation', 'Lane guidance, speed limits, speed camera alerts, stops along the way, things to avoid '
+                            '(tolls, motorways, ferries, unpaved roads), and a dark map at night.'),
+             ('Saved', 'Big Home and Work buttons (tap for directions, hold to change), your lists with their own '
+                       'colours, notes on places, recorded tracks with stats and an elevation graph.'),
+             ('Android Auto (beta)', "The map, search, saved places and turn-by-turn on your car's screen."),
+             ('Record tracks', 'Walks, rides and drives, saved into your lists.'),
+             ('Share like the other Plenty apps', "A place as a QR code any phone's camera opens in a maps app; a "
+                                                  'list or track as a QR code another Plenty Maps scans to fetch it '
+                                                  'over Wi-Fi (encrypted, once); or Bluetooth or another app.'),
+             ('Your data, your way', 'Settings › Your data puts all your lists in one file (password-protected if '
+                                     'you like) or moves them to a new phone; import KML, KMZ, GPX and GeoJSON. '
+                                     'Deleted lists, places and tracks wait 30 days in the recycle bin.'),
+             ('Plenty Connect', "Your saved places back up to your household's own server, your phones show each "
+                                "other's places, and you can share lists with the household (each person can edit or "
+                                'only view).'),
+             ('Sync with your other phone', 'Your lists, places, tracks, and Home and Work kept the same on two of '
+                                            'your phones, straight from phone to phone over Wi-Fi (encrypted, no '
+                                            'server needed), or through a folder you pick. Map regions stay on each '
+                                            'phone.'),
+             ('Settings like every Plenty app', 'The same pages, look and accent colour as the rest of the family, '
+                                                "with the map's own detailed settings one tap away."),
+             ('Map layers', 'Hiking, contour lines, public transport, 3D buildings, and a light or dark map.'),
          ],
          credits=[('the CoMaps map engine', 'https://www.comaps.app/'), ('Organic Maps', 'https://organicmaps.app/'),
                   ('OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright')],
@@ -413,23 +966,50 @@ APPS = [
          colour='#2D6A45', category='Science & Education', licence='GPL-3.0-only',
          summary='Identify plants, fix sick ones and keep up with their care',
          tagline='Know your plants. Keep them happy.',
-         intro='Plenty Plants identifies plants from a photo, works out what is wrong with a sick one, and reminds you what '
-               'needs water and care, home by home, following each home\'s own weather and seasons. A free, private '
-               'alternative to PictureThis: no subscription, no account, and it works offline.',
+         intro="Plenty Plants identifies plants from a photo, works out what's wrong with a sick one, and reminds "
+               "you what needs water and care, home by home, following each home's own weather and seasons. It's a "
+               'free, private alternative to PictureThis: no subscription, no account, and it works offline. It can '
+               'share your plants and their care journal with the household through your own Plenty Connect server, '
+               'so whoever waters a plant ticks it off for everyone.',
          features=[
-             ('Identify', 'Up to five photos of a leaf, a flower or the whole plant. The built-in identifier knows about '
-                          '1,500 common plants and works offline; add a free Pl@ntNet key for over 50,000. Toxic plants and '
-                          'Queensland weeds are flagged.'),
-             ('Diagnose', 'A photo of the whole plant and a few close-ups, a few questions, and the likely causes with '
-                          'natural fixes first, and a reminder to check again in a week.'),
-             ('Today', 'What needs water, feeding, misting or turning across your homes. Outdoor plants skip a watering '
-                       'when it rains and get it early on hot days.'),
-             ('More than one home', 'Your place, family\'s, a holiday house or your desk, each with its own town, weather '
-                                    'and climate, and spots inside with their light.'),
-             ('Tools', 'A light meter, water calculator, repot checker, pet and kid safety, Queensland weeds, a pest guide, '
-                       'Home Assistant soil sensors, away mode, QR pot labels, propagation and a veggie calendar.'),
-             ('Household sharing', 'Homes, plants and their care journal on your own Plenty Connect server: everyone sees '
-                                   'what needs doing and who did it. AI is off unless you bring your own.'),
+             ('Identify', 'Take up to five photos (a leaf, a flower, the whole plant). The built-in identifier knows '
+                          'about 1,500 common plants and works offline; add a free Pl@ntNet key for over 50,000. '
+                          'Toxic plants and Queensland weeds are flagged.'),
+             ('Diagnose', 'A photo of the whole plant and up to three close-ups, a few questions (most filled in '
+                          "from the plant's spot, its journal and the weather), and what you've noticed. It ranks "
+                          'causes as **Likely**, **Possible**, **Normal** or **Rule out**, with natural fixes first, '
+                          'and can remind you to check again in a week.'),
+             ('Today', 'What needs water, feeding, misting or turning across your homes. Outdoor plants skip a '
+                       'watering when it rains and get it early on hot days; watering slows in the cool or dry '
+                       'season. Snooze, skip, or tick it off.'),
+             ('More than one home', "Your place, a family member's, a holiday house or your desk, each with its own "
+                                    'town, weather and climate, and spots inside (Lounge, Back patio) with their '
+                                    'light.'),
+             ('Plant pages', 'Care schedule, its spot and whether the light suits it, pet safety, a photo journal '
+                             'and timeline, care notes from the built-in library and Wikipedia, and a family tree '
+                             'for cuttings.'),
+             ('Tools', 'A light meter (with a graph, saved to a spot), water calculator, repot checker, pet and kid '
+                       'safety, Queensland weeds, a pest guide, Home Assistant soil sensors, away mode with a '
+                       'plant-sitter note, QR pot labels, propagation, a veggie calendar for your climate, supplies '
+                       'and care guides.'),
+             ('Your sources', 'The ones on your phone are on to start with; every online source (Pl@ntNet, '
+                              'Open-Meteo weather, Wikipedia, GBIF and the rest) stays off until you switch it on. '
+                              'Switch them on, off or reorder them area by area (Identify, Diagnose, Plant info and '
+                              'care, Safety, Weather). Add your own to any area: a Pl@ntNet or Plant.id key, your '
+                              'own server, or a web page to look plants up on.'),
+             ('AI, if you want it', 'Off to start with. Bring your own: an API key (OpenAI-style or Anthropic), a '
+                                    'model on your own computer (Ollama, LM Studio), or your Plenty Connect server. '
+                                    'Plenty Plants works fully without it.'),
+             ('Household sharing', 'Homes and plants on your household server: everyone sees what needs doing and '
+                                   'who did it.'),
+             ('Share with someone', 'A plant, or a home with its plants: on Plenty Connect with the household or '
+                                    'some people (each able to change it or only see it), to a phone nearby with a '
+                                    'QR code (with its journal and photos, straight from phone to phone), or as '
+                                    'words through any app.'),
+             ('Sync with your other phone', 'No server needed. Pair two phones once with a QR code and your homes, '
+                                            'spots, plants, care journals and photos stay in step over your Wi-Fi, '
+                                            'encrypted, or through a folder you pick (Settings › Plenty Connect › '
+                                            'Other ways to sync).'),
          ],
          credits=[('the Iris plant identifier (Bruno Paiva)', 'https://huggingface.co/brunopaiva15/iris'),
                   ('Pl@ntNet', 'https://my.plantnet.org/'), ('Open-Meteo', 'https://open-meteo.com/'),
@@ -445,7 +1025,8 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                features=[
                    ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
                                  'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, plants '
-                                 'with their care journals, photos you send your family (only until they have them), music finds and requests, and Plenty Files\' '
+                                 'with their care journals, photos you send your family (only until they have them), music finds and requests, Weather\'s '
+                                 'places, a locked backup of Plenty Mail\'s settings (never mail or passwords), and Plenty Files\' '
                                  'settings and saved clouds (never your files or passwords).'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
                                                      'on the phone: they all join. An app installed later says '
@@ -456,8 +1037,22 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('The household\'s things', 'Calendars (with a colour each person can change), notes, to-do lists '
                                                'and family contacts made on the server: every admin can change them, '
                                                'and everyone else gets what the share says.'),
+                   ('Calendar links for everyone', 'Anyone can share a calendar link (school terms, sport) with the '
+                                                   'family and the server fetches it for everyone; view-only links for '
+                                                   'other calendar apps can stop working after a day, a week or a year.'),
+                   ('The web page', 'Notes (locked ones stay locked), recordings with their transcripts, shopping '
+                                    'lists and everything else the household keeps, with Download everything and a '
+                                    'list of where the page is signed in.'),
+                   ('Send files', 'Plenty Files sends a file to someone in the household at full quality, sealed on '
+                                  'the phone so the server can\'t read it or its name. It waits up to 7 days, then '
+                                  'it\'s gone.'),
+                   ('Music for the household', 'Connect your Jellyfin once and everyone signs in to Plenty Music '
+                                               'without a password; requests go to Lidarr, and Carry on elsewhere '
+                                               'picks up the same song on your other device.'),
                    ('Encrypted', 'Data is encrypted on the server\'s disk, and the link between phone and server is '
-                                 'encrypted too, even at home.'),
+                                 'encrypted too, even at home: from 0.20.0 it\'s required. Names, settings and the '
+                                 'activity log (kept 90 days) are sealed on disk, and 0.20.0 had a full security '
+                                 'review with every finding fixed.'),
                    ('Home and away', 'Phones try the home address first, then the away address (Cloudflare Tunnel, '
                                      'a reverse proxy or Tailscale).'),
                    ('Share in the household', 'Keep things to yourself, share with everyone (view only or can change), '
@@ -473,6 +1068,9 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('Home Assistant', 'Household to-do lists in step with Home Assistant, both ways, and Home '
                                       'Assistant\'s calendars in Plenty Calendar (two-way where Home Assistant can '
                                       'change them).'),
+                   ('Home Assistant for apps', 'Tick the scenes, lights and scripts people may use, and Plenty Clock '
+                                               'can start one when an alarm rings. Nothing else in Home Assistant is '
+                                               'reachable from a phone.'),
                    ('Your data, your way', 'Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and '
                                            'notes (.md), everyone\'s or one person\'s.'),
                    ('Nightly backups', 'A copy of everything every night, kept as long as you choose, and put back '
@@ -527,10 +1125,13 @@ BUILT_WITH = {
     'talk': [('libphonenumber', 'https://github.com/google/libphonenumber', APACHE), ('EventBus', 'https://github.com/greenrobot/EventBus', APACHE),
              ('Fossify MMS library', 'https://github.com/FossifyOrg/mmslib', APACHE), ('IndicatorFastScroll', 'https://github.com/FossifyOrg/IndicatorFastScroll', APACHE),
              ('AutoFitTextView', 'https://github.com/grantland/android-autofittextview', APACHE)],
-    'notes': [('Markwon', 'https://github.com/noties/Markwon', APACHE)],
+    'notes': [('Markwon', 'https://github.com/noties/Markwon', APACHE, ' (with its image plugin)'),
+              ('commonmark-java', 'https://github.com/commonmark/commonmark-java', 'BSD-2-Clause')],
     'wallet': [('Zip4j', 'https://github.com/srikanth-lingala/zip4j', APACHE)],
-    'music': [('Media3 ExoPlayer', 'https://github.com/androidx/media', APACHE), ('OkHttp', 'https://github.com/square/okhttp', APACHE),
-              ('smbj', 'https://github.com/hierynomus/smbj', APACHE)],
+    'music': [('Media3 ExoPlayer', 'https://github.com/androidx/media', APACHE),
+              ('Jellyfin\'s Media3 FFmpeg decoder', 'https://github.com/jellyfin/jellyfin-androidx-media', 'GPL-3.0',
+               ' and [FFmpeg](https://ffmpeg.org/)'),
+              ('OkHttp', 'https://github.com/square/okhttp', APACHE), ('smbj', 'https://github.com/hierynomus/smbj', APACHE)],
     'recipes': [('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract', APACHE), ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android', APACHE)],
     'files': [('PdfBox-Android', 'https://github.com/TomRoush/PdfBox-Android', APACHE), ('Zip4j', 'https://github.com/srikanth-lingala/zip4j', APACHE),
               ('OkHttp', 'https://github.com/square/okhttp', APACHE), ('smbj', 'https://github.com/hierynomus/smbj', APACHE),
@@ -540,8 +1141,12 @@ BUILT_WITH = {
               ('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera', APACHE)],
     'maps': [('CoMaps', 'https://www.comaps.app/', APACHE), ('OpenStreetMap data', 'https://www.openstreetmap.org/copyright', 'ODbL')],
     'weather': [('osmdroid', 'https://github.com/osmdroid/osmdroid', APACHE)],
+    'voice-recorder': [('whisper.cpp', 'https://github.com/ggml-org/whisper.cpp', 'MIT'), ('LAME', 'https://lame.sourceforge.io', 'LGPL-2.0'),
+                       ('Media3', 'https://github.com/androidx/media', APACHE)],
     'plants': [('Iris plant identifier (Bruno Paiva)', 'https://huggingface.co/brunopaiva15/iris', 'CC BY 4.0'), ('TensorFlow Lite', 'https://github.com/tensorflow/tensorflow', APACHE)],
-    'gallery': [('Glide', 'https://github.com/bumptech/glide', 'BSD, MIT and Apache-2.0'), ('Media3 ExoPlayer', 'https://github.com/androidx/media', APACHE),
+    'gallery': [('Glide', 'https://github.com/bumptech/glide', 'BSD, MIT and Apache-2.0'), ('Media3 ExoPlayer, Transformer and Effect', 'https://github.com/androidx/media', APACHE),
+                ('NextLib', 'https://github.com/anilbeesetti/nextlib', 'GPL-3.0', ' (FFmpeg\'s decoders for Media3)'),
+                ('FFmpeg', 'https://ffmpeg.org', 'LGPL-2.1+ and BSD-2-Clause', ' and [dav1d](https://code.videolan.org/videolan/dav1d) (in NextLib)'),
                 ('Android Image Cropper', 'https://github.com/CanHub/Android-Image-Cropper', APACHE), ('AndroidPhotoFilters', 'https://github.com/Zomato/AndroidPhotoFilters', APACHE),
                 ('Subsampling Scale Image View', 'https://github.com/davemorrissey/subsampling-scale-image-view', APACHE), ('Room', 'https://developer.android.com/jetpack/androidx/releases/room', APACHE)],
     'connect': [('Node.js', 'https://nodejs.org/', 'MIT'), ('Watchtower (the optional updater)', 'https://github.com/nicholas-fedor/watchtower', APACHE)],
