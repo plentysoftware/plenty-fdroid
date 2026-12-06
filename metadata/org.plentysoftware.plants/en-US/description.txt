@@ -1,13 +1,18 @@
-Plenty Plants identifies plants from a photo, works out what is wrong with a sick one, and reminds you what needs water and care, home by home, following each home's own weather and seasons. A free, private alternative to PictureThis: no subscription, no account, and it works offline.
+Plenty Plants identifies plants from a photo, works out what's wrong with a sick one, and reminds you what needs water and care, home by home, following each home's own weather and seasons. It's a free, private alternative to PictureThis: no subscription, no account, and it works offline. It can share your plants and their care journal with the household through your own Plenty Connect server, so whoever waters a plant ticks it off for everyone.
 
-* Identify: Up to five photos of a leaf, a flower or the whole plant. The built-in identifier knows about 1,500 common plants and works offline; add a free Pl@ntNet key for over 50,000. Toxic plants and Queensland weeds are flagged.
-* Diagnose: A photo of the whole plant and a few close-ups, a few questions, and the likely causes with natural fixes first, and a reminder to check again in a week.
-* Today: What needs water, feeding, misting or turning across your homes. Outdoor plants skip a watering when it rains and get it early on hot days.
-* More than one home: Your place, family's, a holiday house or your desk, each with its own town, weather and climate, and spots inside with their light.
-* Tools: A light meter, water calculator, repot checker, pet and kid safety, Queensland weeds, a pest guide, Home Assistant soil sensors, away mode, QR pot labels, propagation and a veggie calendar.
-* Household sharing: Homes, plants and their care journal on your own Plenty Connect server: everyone sees what needs doing and who did it. AI is off unless you bring your own.
+* Identify: Take up to five photos (a leaf, a flower, the whole plant). The built-in identifier knows about 1,500 common plants and works offline; add a free Pl@ntNet key for over 50,000. Toxic plants and Queensland weeds are flagged.
+* Diagnose: A photo of the whole plant and up to three close-ups, a few questions (most filled in from the plant's spot, its journal and the weather), and what you've noticed. It ranks causes as Likely, Possible, Normal or Rule out, with natural fixes first, and can remind you to check again in a week.
+* Today: What needs water, feeding, misting or turning across your homes. Outdoor plants skip a watering when it rains and get it early on hot days; watering slows in the cool or dry season. Snooze, skip, or tick it off.
+* More than one home: Your place, a family member's, a holiday house or your desk, each with its own town, weather and climate, and spots inside (Lounge, Back patio) with their light.
+* Plant pages: Care schedule, its spot and whether the light suits it, pet safety, a photo journal and timeline, care notes from the built-in library and Wikipedia, and a family tree for cuttings.
+* Tools: A light meter (with a graph, saved to a spot), water calculator, repot checker, pet and kid safety, Queensland weeds, a pest guide, Home Assistant soil sensors, away mode with a plant-sitter note, QR pot labels, propagation, a veggie calendar for your climate, supplies and care guides.
+* Your sources: The ones on your phone are on to start with; every online source (Pl@ntNet, Open-Meteo weather, Wikipedia, GBIF and the rest) stays off until you switch it on. Switch them on, off or reorder them area by area (Identify, Diagnose, Plant info and care, Safety, Weather). Add your own to any area: a Pl@ntNet or Plant.id key, your own server, or a web page to look plants up on.
+* AI, if you want it: Off to start with. Bring your own: an API key (OpenAI-style or Anthropic), a model on your own computer (Ollama, LM Studio), or your Plenty Connect server. Plenty Plants works fully without it.
+* Household sharing: Homes and plants on your household server: everyone sees what needs doing and who did it.
+* Share with someone: A plant, or a home with its plants: on Plenty Connect with the household or some people (each able to change it or only see it), to a phone nearby with a QR code (with its journal and photos, straight from phone to phone), or as words through any app.
+* Sync with your other phone: No server needed. Pair two phones once with a QR code and your homes, spots, plants, care journals and photos stay in step over your Wi-Fi, encrypted, or through a folder you pick (Settings › Plenty Connect › Other ways to sync).
 
-Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
 Built on the Iris plant identifier (Bruno Paiva), Pl@ntNet, Open-Meteo, Wikipedia, GBIF and Fossify Commons. Thank you to everyone who made them.
 

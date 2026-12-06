@@ -10,22 +10,32 @@ Changelog: https://github.com/plentysoftware/plenty-voice-recorder/releases
 
 AutoName: Plenty Voice Recorder
 Name: Plenty Voice Recorder
-Summary: Record voice notes and keep them on your own server
+Summary: Record in any format and transcribe on your phone. Private, no account.
 Description: |-
-  Plenty Voice Recorder records voice notes, meetings and ideas in good quality, keeps recording with the screen off, and can save every recording to your own Plenty Connect server.
+  Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the format you want, writes down what was said on the phone itself (nothing is sent anywhere), keeps recording with the screen off, and can save every recording to your own Plenty Connect server.
 
-  * One tap to record: Pause, carry on, then save or throw it away. It pauses for a phone call and carries on after.
-  * Never lost: If the phone fills up or the app is closed, what it has so far is saved.
-  * Name and find: Give recordings names, star the ones that matter, and search them.
-  * Play back: Skip back and forward, and change the speed.
-  * Quality: Standard or high quality, in .m4a files any player opens.
-  * Share: Send a recording to another app, or by QR code to a phone nearby (same Wi-Fi, encrypted, no server).
-  * Move them all: Save every recording to a folder, or add recordings from one.
-  * Plenty Connect: Every recording saved to your household server, shared with the household or just some people if you like, or kept on this phone only.
+  * One tap to record: From the app, a Record button on the home screen, or a Record tile in quick settings. Pause, carry on, mark a moment, then save or throw it away. It pauses for a phone call and carries on after.
+  * Every format: M4A (small, plays everywhere), WAV, FLAC (every bit kept, half WAV's size), MP3 and 3GP. Sample rates from 8 to 48 kHz, mono or stereo. Set your defaults, or change any of them for one recording just before it starts.
+  * Any microphone: The phone's own, a wired or USB microphone, or a Bluetooth headset. Background noise reduction and steady volume, if the phone has them.
+  * Transcription on the phone: What's said is written down as you record (or later, for any recording), with OpenAI's Whisper fine-tuned by FUTO and whisper.cpp. Nothing you say leaves the phone. Download English-39, English-74 (recommended) or English-244 with one tap, or import your own model. Turn it on and off while recording to write down just the part you want.
+  * Transcripts you can use: Tap a time to play from there, fix a word or delete a line, copy it, share it (to Plenty Notes or any app), or save it as text or subtitles (.srt, .vtt). Search finds words inside transcripts too.
+  * Details: A description, who recorded it and on what, the format, sample rate, channels, bit rate, length, size, when, and (if you switch it on) where.
+  * Play back: A waveform with your markers, skip back and forward, speed from 0.75× to 2×, and skip silence.
+  * Trim and cut: Keep just a part, or take a part out. Save it as a new recording, or replace the old one (which goes to the recycle bin for 30 days). The transcript and markers move with the sound.
+  * Never lost: If the phone fills up or the app is closed, what it has so far is saved (WAV, FLAC and MP3 keep everything up to a few seconds before).
+  * Name and find: Give recordings names and descriptions, star the ones that matter, and search them.
+  * Share with someone: Send a recording at full quality to another app (Quick Share, Bluetooth, messages), or by QR code to a phone nearby (same Wi-Fi, encrypted, no server), or share it with people on Plenty Connect, each able to edit it or only listen.
+  * Sync with your other phone: Pair two phones once with a QR code and your recordings, transcripts and markers stay in step over Wi-Fi, encrypted, with no server. Or sync through a folder (Settings › Plenty Connect › Other ways to sync).
+  * Move them all: Save every recording to a folder as ordinary sound files, or add recordings from one.
+  * Plenty Connect: Every recording saved to your household server (long ones go up in pieces that carry on after a dropped connection), with its transcript and markers, shared with the household or just some people if you like, or kept on this phone only. Where a recording was made is yours alone: nobody you share it with sees it.
 
-  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, and moves your data to a folder or another phone whenever you like.
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
+
+  Transcription models are downloaded from FUTO (keyboard.futo.org) only when you tap one in Settings, Transcription: they're Apache-2.0 (FUTO's fine-tune of OpenAI's Whisper), checked against their SHA-256, and nothing about you is sent. The app is about 13 MB because transcription and MP3 recording are built in.
 
   Built on Fossify Commons. Thank you to everyone who made them.
+
+  Also uses whisper.cpp, LAME, Media3. Every library and its licence: https://apps.plentysoftware.org/credits/
 
   Part of Plenty Apps: https://apps.plentysoftware.org/
 
