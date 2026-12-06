@@ -673,8 +673,8 @@ FAQ = {
     'maps': [
         ('How do I download a map?',
          "Search for a place or open the map where you want it, and Plenty Maps offers the area's map. Downloaded "
-         'maps work with no signal at all and can update by themselves on Wi-Fi. With Plenty Connect, an admin can '
-         'keep map regions on the server so phones get them from home.'),
+         'maps work with no signal at all and can update by themselves on Wi-Fi. Each phone keeps its own downloaded '
+         "maps: they don't sync between phones and they're never kept on Plenty Connect."),
         ('Why is there no traffic, satellite view or Street View?',
          "They need paid online services that track where you go, so they aren't here. Maps come from OpenStreetMap, "
          'made into offline maps by CoMaps every week.'),
