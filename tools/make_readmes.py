@@ -536,6 +536,9 @@ def main():
         if a['slug'] == 'camera':
             put_family('plenty-camera', 'camera')
             continue    # Plenty Camera keeps its own README
+        if a['slug'] == 'budget':
+            put_family('plenty-budget', 'budget')
+            continue    # Plenty Budget keeps its own README
         if a['slug'] == 'plants':
             put_family('plenty-plants', 'plants')
             continue    # Plenty Plants keeps its own README, with its own help

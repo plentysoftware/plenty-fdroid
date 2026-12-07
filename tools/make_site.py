@@ -55,7 +55,7 @@ def icon_svg(slug, size=None):
     name = next((a['name'] for a in APPS if a['slug'] == slug), 'Plenty Connect')
     design = brand.ICONS[slug]()
     # Connect's and Plants' designs already leave room round the picture
-    return brand.svg(design if slug in ('connect', 'plants', 'camera') else brand.breathe(design), size, name)
+    return brand.svg(design if slug in ('connect', 'plants', 'camera', 'budget') else brand.breathe(design), size, name)
 
 
 # ---- brand files --------------------------------------------------------------------------------------------
