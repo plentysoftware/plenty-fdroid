@@ -1014,6 +1014,51 @@ APPS = [
          credits=[('the Iris plant identifier (Bruno Paiva)', 'https://huggingface.co/brunopaiva15/iris'),
                   ('Pl@ntNet', 'https://my.plantnet.org/'), ('Open-Meteo', 'https://open-meteo.com/'),
                   ('Wikipedia', 'https://www.wikipedia.org/'), ('GBIF', 'https://www.gbif.org/')]),
+    dict(slug='camera', name='Plenty Camera', id='org.plentysoftware.camera', repo='plenty-camera',
+         colour='#000000', category='Multimedia', licence='GPL-3.0-only',
+         summary='Photos, video and scanning that stay on your phone',
+         tagline='Take the picture. Keep it private.',
+         intro='Plenty Camera reads what your phone can do and shows only that. Photo, Video and Scan sit along the '
+               'bottom (and Pro, on phones that allow manual control). Photos, videos and scans never leave your '
+               'phone, and Camera can keep its settings on your own Plenty Connect server so a new phone is set up '
+               'straight away.',
+         features=[
+             ('Photo and Video', 'Quick to the shutter, with zoom, tap to focus, a timer, grid, level, flash, '
+                                 'picture shape and a shutter that works from the volume keys or a Bluetooth button.'),
+             ('It reads your phone', 'Lenses, photo and video sizes and what the camera can do are found on the '
+                                     "phone itself. Anything it can't do isn't shown, rather than greyed out."),
+             ('Picture processing', 'None keeps exactly what the camera made. Light tidies colour and sharpness in '
+                                    'the background, and "Never make me wait" keeps the shutter ready. A picture is '
+                                    'never lost: if processing fails, the picture as the camera made it is saved.'),
+             ('Bursts', 'Hold the shutter for a run of pictures. The sharpest is marked as the cover.'),
+             ('Scan', 'QR codes and barcodes are read on the phone and each kind gets the right next step: a link '
+                      'shows its real address first, a Wi-Fi network can be added, a contact or event can be saved, '
+                      'a member card can go to Plenty Wallet. Pages are straightened and saved as a PDF, and text '
+                      'is read with Tesseract.'),
+             ('Lock-screen camera', 'Opens over the lock screen and only ever shows what you took in that visit. It '
+                                    'has no Settings and no sending.'),
+             ('Default camera', 'Other apps can ask Camera for a photo or a video (a profile picture, a scanned '
+                                'receipt).'),
+             ('Private', 'Where a photo was taken is off unless you turn it on, and is taken out of anything you '
+                         'share from Camera. Nothing is downloaded unless you choose it.'),
+             ('Send to', 'Send a photo straight to Plenty Plants, Notes, Warranty or Recipes.'),
+             FAMILY_CONNECT,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking. Photos, videos and scans stay on your phone and '
+                 'never go to a server. Camera only syncs its settings, and only to your own Plenty Connect server '
+                 'if you join one. Where a photo was taken is off unless you turn it on, and is removed from '
+                 'anything you share.',
+         built_with=[('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera', 'Apache-2.0'),
+                     ('zxing-cpp', 'https://github.com/zxing-cpp/zxing-cpp', 'Apache-2.0'),
+                     ('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract', 'Apache-2.0'),
+                     ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android', 'Apache-2.0')],
+         credits=[('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera'),
+                  ('zxing-cpp', 'https://github.com/zxing-cpp/zxing-cpp'),
+                  ('Tesseract', 'https://github.com/tesseract-ocr/tesseract')]),
 ]
 
 CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',
