@@ -1,0 +1,31 @@
+# Written by tools/make_site.py from tools/apps.py: change it there.
+Categories:
+  - Money
+License: GPL-3.0-only
+AuthorName: Plenty Software
+WebSite: https://apps.plentysoftware.org/budget/
+SourceCode: https://github.com/plentysoftware/plenty-budget
+IssueTracker: https://github.com/plentysoftware/plenty-budget/issues
+Changelog: https://github.com/plentysoftware/plenty-budget/releases
+
+AutoName: Plenty Budget
+Name: Plenty Budget
+Summary: Your income, spending and budgets, kept by you
+Description: |-
+  Plenty Budget is a simple, fully manual income and spending app. You type it in (or scan a receipt) and it works out where the money went, like a spreadsheet with the formulas already done. There is no bank or card connection, ever.
+
+  * Five tabs: Home, Activity, Scan, Budget and Insights, in a coloured bar at the bottom. Settings is the cog at the top right.
+  * Several accounts: Split your money the way you do (Bills, Spending, Savings, a pet, anything). Every expense belongs to an account, and everything is broken down by account and by category.
+  * Left to spend: This month (or fortnight) at a glance, with what you can spend each day.
+  * Budget sheet: Plan an amount for each category and account, see Plan, Spent and Left, and tap any number to change it. Monthly or fortnightly, with unspent money rolling over if you like.
+  * Receipts: Scan or pick a receipt photo and Budget reads it on the phone, so nothing is sent anywhere. It finds the items and suggests categories; save it as one expense, or split it by category and account.
+  * Bills and goals: Bills and pay that repeat, paid by themselves or as reminders, with what is coming up; and savings goals with a target to put money aside towards.
+  * Insights: Week, month or year: where it went, by category and by account.
+  * Sync with your other phone: Keep Budget in step with your other phone over your Wi-Fi, encrypted, or through a folder, with no server needed.
+
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
+
+  Built on Fossify Commons, Actual Budget (ideas only), Ivy Wallet (ideas only), Cashew (ideas only) and Tesseract. Thank you to everyone who made them.
+
+  Part of Plenty Apps: https://apps.plentysoftware.org/
+

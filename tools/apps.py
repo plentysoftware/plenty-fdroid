@@ -53,8 +53,8 @@ APPS = [
                                             'own Wi-Fi, encrypted. Or sync through a folder. No server needed '
                                             '(Settings, Plenty Connect, Other ways to sync).'),
              ('Your data', 'Choose what to export or import with a tick box each for call history, texts, contacts '
-                           'and settings. **Move your data** is a full copy of everything for a new phone: save it '
-                           'to a folder, or send it to another phone by QR code over Wi-Fi.'),
+                           'and settings. **Move your data** is a full copy of everything for a new phone, call notes '
+                           'included: save it to a folder, or send it to another phone by QR code over Wi-Fi.'),
              FAMILY_LOOK,
              FAMILY_PRIVACY,
              ('Send feedback', 'email Plenty Software (no account needed) or report it on GitHub; the app and phone '
@@ -848,8 +848,11 @@ APPS = [
                                        'pinch to size). Saves a copy unless you say otherwise.'),
              ('Video editing', 'Trim, turn, mute, put text on it, and save any moment as a photo. Saved as a new '
                                'video; the original is never changed.'),
-             ('Share with family', 'Full quality through your own Plenty Connect server, to everyone or just some '
-                                   "people. They're taken off the server once everyone has them."),
+             ('Share with family', 'Photos and videos at full quality (up to 2 GB each to start; your server\'s admin can '
+                                   'change that) through your own Plenty Connect server, sealed on your phone so the '
+                                   'server can\'t read them, to everyone or just some people. They\'re picked up from a '
+                                   'notice, or from the menu (Waiting for you), and taken off the server once '
+                                   'everyone has them or after 7 days. Gallery never sends your library by itself.'),
              ('Phone to phone', 'A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, '
                                 'no internet.'),
              ('Your location stays private', 'Take out where photos were taken before you send them (on unless you '
@@ -952,8 +955,12 @@ APPS = [
                                 'only view).'),
              ('Sync with your other phone', 'Your lists, places, tracks, and Home and Work kept the same on two of '
                                             'your phones, straight from phone to phone over Wi-Fi (encrypted, no '
-                                            'server needed), or through a folder you pick. Map regions stay on each '
-                                            'phone.'),
+                                            'server needed), or through a folder you pick. Downloaded map regions never '
+                                            'sync: they stay on each phone.'),
+             ('Map settings travel too', "The map's own settings (zoom buttons, 3D, roads to avoid, map theme and the "
+                                         'like) go with your other settings. Where maps are saved, map text size and '
+                                         'the voice stay on each phone, and the two privacy switches, search history '
+                                         'and Google location, can only ever be turned off by a file.'),
              ('Settings like every Plenty app', 'The same pages, look and accent colour as the rest of the family, '
                                                 "with the map's own detailed settings one tap away."),
              ('Map layers', 'Hiking, contour lines, public transport, 3D buildings, and a light or dark map.'),
@@ -1020,8 +1027,7 @@ APPS = [
          tagline='Take the picture. Keep it private.',
          intro='Plenty Camera reads what your phone can do and shows only that. Photo, Video and Scan sit along the '
                'bottom (and Pro, on phones that allow manual control). Photos, videos and scans never leave your '
-               'phone, and Camera can keep its settings on your own Plenty Connect server so a new phone is set up '
-               'straight away.',
+               'phone. Camera never goes online: it has no internet permission at all.',
          features=[
              ('Photo and Video', 'Quick to the shutter, with zoom, tap to focus, a timer, grid, level, flash, '
                                  'picture shape and a shutter that works from the volume keys or a Bluetooth button.'),
@@ -1042,15 +1048,14 @@ APPS = [
              ('Private', 'Where a photo was taken is off unless you turn it on, and is taken out of anything you '
                          'share from Camera. Nothing is downloaded unless you choose it.'),
              ('Send to', 'Send a photo straight to Plenty Plants, Notes, Warranty or Recipes.'),
-             FAMILY_CONNECT,
              FAMILY_DATA,
              FAMILY_LOOK,
              FAMILY_PRIVACY,
              FAMILY_TINKER,
          ],
          privacy='No ads, no account, no analytics, no tracking. Photos, videos and scans stay on your phone and '
-                 'never go to a server. Camera only syncs its settings, and only to your own Plenty Connect server '
-                 'if you join one. Where a photo was taken is off unless you turn it on, and is removed from '
+                 'never go to a server. Camera has no internet permission and no Plenty Connect, so nothing it holds '
+                 'can leave the phone by itself. Where a photo was taken is off unless you turn it on, and is removed from '
                  'anything you share.',
          built_with=[('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera', 'Apache-2.0'),
                      ('zxing-cpp', 'https://github.com/zxing-cpp/zxing-cpp', 'Apache-2.0'),
@@ -1058,6 +1063,48 @@ APPS = [
                      ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android', 'Apache-2.0')],
          credits=[('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera'),
                   ('zxing-cpp', 'https://github.com/zxing-cpp/zxing-cpp'),
+                  ('Tesseract', 'https://github.com/tesseract-ocr/tesseract')]),
+    dict(slug='budget', name='Plenty Budget', id='org.plentysoftware.budget', repo='plenty-budget',
+         colour='#6E1F33', category='Money', licence='GPL-3.0-only',
+         summary='Your income, spending and budgets, kept by you',
+         tagline='Income and spending, kept by you.',
+         intro='Plenty Budget is a simple, fully manual income and spending app. You type it in (or scan a receipt) '
+               'and it works out where the money went, like a spreadsheet with the formulas already done. There is no '
+               'bank or card connection, ever.',
+         features=[
+             ('Five tabs', 'Home, Activity, Scan, Budget and Insights, in a coloured bar at the bottom. Settings is '
+                           'the cog at the top right.'),
+             ('Several accounts', 'Split your money the way you do (Bills, Spending, Savings, a pet, anything). Every '
+                                  'expense belongs to an account, and everything is broken down by account and by '
+                                  'category.'),
+             ('Left to spend', 'This month (or fortnight) at a glance, with what you can spend each day.'),
+             ('Budget sheet', 'Plan an amount for each category and account, see Plan, Spent and Left, and tap any '
+                              'number to change it. Monthly or fortnightly, with unspent money rolling over if you '
+                              'like.'),
+             ('Receipts', 'Scan or pick a receipt photo and Budget reads it on the phone, so nothing is sent '
+                          'anywhere. It finds the items and suggests categories; save it as one expense, or split it '
+                          'by category and account.'),
+             ('Bills and goals', 'Bills and pay that repeat, paid by themselves or as reminders, with what is coming '
+                                 'up; and savings goals with a target to put money aside towards.'),
+             ('Insights', 'Week, month or year: where it went, by category and by account.'),
+             FAMILY_CONNECT,
+             ('Sync with your other phone', 'Keep Budget in step with your other phone over your Wi-Fi, encrypted, '
+                                            'or through a folder, with no server needed.'),
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking, and no bank or card connection. Receipts are read '
+                 'on the phone and the photo is never sent to a server. If you join Plenty Connect, your accounts, '
+                 'entries, plans, bills and goals sync only to your own server, and they are private to you: they '
+                 'can\'t be shared with anyone.',
+         built_with=[('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract', 'Apache-2.0'),
+                     ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android', 'Apache-2.0')],
+         credits=[('Fossify Commons', 'https://github.com/FossifyOrg/Commons'),
+                  ('Actual Budget (ideas only)', 'https://actualbudget.org/'),
+                  ('Ivy Wallet (ideas only)', 'https://github.com/Ivy-Apps/ivy-wallet'),
+                  ('Cashew (ideas only)', 'https://github.com/jameskokoska/Cashew'),
                   ('Tesseract', 'https://github.com/tesseract-ocr/tesseract')]),
 ]
 
@@ -1071,7 +1118,8 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
                                  'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, plants '
                                  'with their care journals, photos you send your family (only until they have them), music finds and requests, Weather\'s '
-                                 'places, a locked backup of Plenty Mail\'s settings (never mail or passwords), and Plenty Files\' '
+                                 'places, Plenty Budget\'s accounts, entries, plans, bills and goals (private to each person, never a '
+                                 'receipt photo), a locked backup of Plenty Mail\'s settings (never mail or passwords), and Plenty Files\' '
                                  'settings and saved clouds (never your files or passwords).'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
                                                      'on the phone: they all join. An app installed later says '
@@ -1088,9 +1136,10 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('The web page', 'Notes (locked ones stay locked), recordings with their transcripts, shopping '
                                     'lists and everything else the household keeps, with Download everything and a '
                                     'list of where the page is signed in.'),
-                   ('Send files', 'Plenty Files sends a file to someone in the household at full quality, sealed on '
-                                  'the phone so the server can\'t read it or its name. It waits up to 7 days, then '
-                                  'it\'s gone.'),
+                   ('Send files and photos', 'Plenty Files sends a file, and Plenty Gallery a photo or video, to someone in the '
+                                  'household at full quality, sealed on the phone so the server can\'t read it or its '
+                                  'name. Up to 2 GB each to start (an admin can change it), and it waits up to 7 days, '
+                                  'then it\'s gone.'),
                    ('Music for the household', 'Connect your Jellyfin once and everyone signs in to Plenty Music '
                                                'without a password; requests go to Lidarr, and Carry on elsewhere '
                                                'picks up the same song on your other device.'),

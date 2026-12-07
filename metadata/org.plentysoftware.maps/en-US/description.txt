@@ -10,7 +10,8 @@ Plenty Maps is a modern, easy offline maps app. Download the area you need once,
 * Share like the other Plenty apps: A place as a QR code any phone's camera opens in a maps app; a list or track as a QR code another Plenty Maps scans to fetch it over Wi-Fi (encrypted, once); or Bluetooth or another app.
 * Your data, your way: Settings › Your data puts all your lists in one file (password-protected if you like) or moves them to a new phone; import KML, KMZ, GPX and GeoJSON. Deleted lists, places and tracks wait 30 days in the recycle bin.
 * Plenty Connect: Your saved places back up to your household's own server, your phones show each other's places, and you can share lists with the household (each person can edit or only view).
-* Sync with your other phone: Your lists, places, tracks, and Home and Work kept the same on two of your phones, straight from phone to phone over Wi-Fi (encrypted, no server needed), or through a folder you pick. Map regions stay on each phone.
+* Sync with your other phone: Your lists, places, tracks, and Home and Work kept the same on two of your phones, straight from phone to phone over Wi-Fi (encrypted, no server needed), or through a folder you pick. Downloaded map regions never sync: they stay on each phone.
+* Map settings travel too: The map's own settings (zoom buttons, 3D, roads to avoid, map theme and the like) go with your other settings. Where maps are saved, map text size and the voice stay on each phone, and the two privacy switches, search history and Google location, can only ever be turned off by a file.
 * Settings like every Plenty app: The same pages, look and accent colour as the rest of the family, with the map's own detailed settings one tap away.
 * Map layers: Hiking, contour lines, public transport, 3D buildings, and a light or dark map.
 

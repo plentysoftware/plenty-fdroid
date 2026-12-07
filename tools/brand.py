@@ -248,7 +248,13 @@ def camera():
     return src.split('</title>', 1)[1].rsplit('</svg>', 1)[0]
 
 
+def budget():
+    """A coin-and-notes design on a burgundy tile (its design lives in plenty-budget/docs/icon.svg)."""
+    src = open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'budget-icon.svg')).read()
+    return src.split('</title>', 1)[1].rsplit('</svg>', 1)[0]
+
+
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
-         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery, 'mail': mail, 'plants': plants, 'camera': camera}
+         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery, 'mail': mail, 'plants': plants, 'camera': camera, 'budget': budget}
