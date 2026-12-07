@@ -21,6 +21,7 @@ TOPICS = {
     'recipes': ['recipes', 'meal-planner', 'cooking', 'ocr'], 'maps': ['maps', 'offline-maps', 'navigation', 'openstreetmap', 'comaps'],
     'gallery': ['gallery', 'photos', 'photo-editor', 'image-viewer', 'fossify'],
     'camera': ['camera', 'camera-app', 'qr-code-scanner', 'document-scanner', 'camerax'],
+    'budget': ['budget', 'budgeting', 'personal-finance', 'expense-tracker', 'receipt-scanner'],
     'plants': ['plants', 'plant-identification', 'gardening', 'plant-care', 'home-assistant'],
     'mail': ['email', 'mail', 'imap', 'thunderbird', 'k-9-mail', 'openpgp'],
     'warranty': ['warranty', 'warranties', 'receipts', 'warracker', 'home-inventory'],
