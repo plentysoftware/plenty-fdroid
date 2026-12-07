@@ -1,0 +1,17 @@
+Plenty Camera reads what your phone can do and shows only that. Photo, Video and Scan sit along the bottom (and Pro, on phones that allow manual control). Photos, videos and scans never leave your phone, and Camera can keep its settings on your own Plenty Connect server so a new phone is set up straight away.
+
+* Photo and Video: Quick to the shutter, with zoom, tap to focus, a timer, grid, level, flash, picture shape and a shutter that works from the volume keys or a Bluetooth button.
+* It reads your phone: Lenses, photo and video sizes and what the camera can do are found on the phone itself. Anything it can't do isn't shown, rather than greyed out.
+* Picture processing: None keeps exactly what the camera made. Light tidies colour and sharpness in the background, and "Never make me wait" keeps the shutter ready. A picture is never lost: if processing fails, the picture as the camera made it is saved.
+* Bursts: Hold the shutter for a run of pictures. The sharpest is marked as the cover.
+* Scan: QR codes and barcodes are read on the phone and each kind gets the right next step: a link shows its real address first, a Wi-Fi network can be added, a contact or event can be saved, a member card can go to Plenty Wallet. Pages are straightened and saved as a PDF, and text is read with Tesseract.
+* Lock-screen camera: Opens over the lock screen and only ever shows what you took in that visit. It has no Settings and no sending.
+* Default camera: Other apps can ask Camera for a photo or a video (a profile picture, a scanned receipt).
+* Private: Where a photo was taken is off unless you turn it on, and is taken out of anything you share from Camera. Nothing is downloaded unless you choose it.
+* Send to: Send a photo straight to Plenty Plants, Notes, Warranty or Recipes.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
+
+Built on CameraX, zxing-cpp, Tesseract and Fossify Commons. Thank you to everyone who made them.
+
+Part of Plenty Apps: https://apps.plentysoftware.org/
