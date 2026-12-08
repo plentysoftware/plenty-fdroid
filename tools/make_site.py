@@ -55,7 +55,7 @@ def icon_svg(slug, size=None):
     name = next((a['name'] for a in APPS if a['slug'] == slug), 'Plenty Connect')
     design = brand.ICONS[slug]()
     # Connect's and Plants' designs already leave room round the picture
-    return brand.svg(design if slug in ('connect', 'plants', 'camera') else brand.breathe(design), size, name)
+    return brand.svg(design if slug in ('connect', 'plants', 'camera', 'budget') else brand.breathe(design), size, name)
 
 
 # ---- brand files --------------------------------------------------------------------------------------------
@@ -616,7 +616,7 @@ def make_privacy():
     <li><b>Services an app is for.</b> <b>Plenty Weather</b> asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the forecast of the places you look at. <b>Plenty Mail</b> talks to your own mail servers, and when you add an account, looks up the part after the @ in Thunderbird's public list of mail providers; if the phone has joined Plenty Connect, it keeps a backup of its settings there, locked with your passphrase on the phone (never your mail or passwords). <b>Plenty Music</b> talks to your own music server, <b>Plenty Recipes</b> to a recipe page you import from, <b>Plenty Warranty</b> to your Warracker server if you bring warranties across from it, and to a shop's page you give Find my product (and its picture), the way a browser would, and <b>Plenty Plants</b> to the sources you leave on (Pl@ntNet with your own key, Open-Meteo for each home's weather, Wikipedia and GBIF for plant names and care notes), each of which stays off until you switch it on. <b>Plenty Voice Recorder</b> downloads a transcription model from FUTO only when you tap one (transcription itself happens on the phone). <b>Plenty Calculator</b> fetches public currency rates from Frankfurter, only once you turn currency on. <b>Plenty Clock</b> asks Open-Meteo for the morning read-out's weather (only the place you chose), and talks to your Home Assistant if you connect it. They see your address on the internet and what was asked for, nothing else.</li>
   </ul>
   <h2>Permissions</h2>
-  <p>Each app asks only for what it needs (contacts for Contacts, the phone for Phone, location for Maps and Weather, photos for Gallery, the camera for Plants and Camera, the microphone for Voice Recorder), and explains why when it asks. Every app's Settings, Permissions page lists each one, what it's for and whether it's allowed. You can take any permission away in Android's settings.</p>
+  <p>Each app asks only for what it needs (contacts for Contacts, the phone for Phone, location for Maps and Weather, photos for Gallery, the camera for Plants, Camera and Budget (to scan receipts), the microphone for Voice Recorder), and explains why when it asks. Every app's Settings, Permissions page lists each one, what it's for and whether it's allowed. You can take any permission away in Android's settings.</p>
   <h2>Children</h2>
   <p>The apps collect nothing from anyone, children included.</p>
   <h2>Changes</h2>

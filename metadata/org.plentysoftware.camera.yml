@@ -12,7 +12,7 @@ AutoName: Plenty Camera
 Name: Plenty Camera
 Summary: Photos, video and scanning that stay on your phone
 Description: |-
-  Plenty Camera reads what your phone can do and shows only that. Photo, Video and Scan sit along the bottom (and Pro, on phones that allow manual control). Photos, videos and scans never leave your phone, and Camera can keep its settings on your own Plenty Connect server so a new phone is set up straight away.
+  Plenty Camera reads what your phone can do and shows only that. Photo, Video and Scan sit along the bottom (and Pro, on phones that allow manual control). Photos, videos and scans never leave your phone. Camera has no sync and no internet permission, and moves its settings to a new phone with Your data.
 
   * Photo and Video: Quick to the shutter, with zoom, tap to focus, a timer, grid, level, flash, picture shape and a shutter that works from the volume keys or a Bluetooth button.
   * It reads your phone: Lenses, photo and video sizes and what the camera can do are found on the phone itself. Anything it can't do isn't shown, rather than greyed out.

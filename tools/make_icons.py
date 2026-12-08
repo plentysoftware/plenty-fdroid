@@ -54,6 +54,7 @@ COLOURS = {
     'gallery': ('#2A2F36', '#E0603F'),
     'plants': ('#2D6A45', '#DCEDE1'),
     'camera': ('#000000', '#F5B33A'),
+    'budget': ('#6E1F33', '#F2B33D'),
     'mail': ('#0B6E99', '#F5B82E'),
 }
 

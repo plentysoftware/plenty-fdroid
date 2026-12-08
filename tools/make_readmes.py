@@ -533,6 +533,9 @@ def main():
             put_help('plenty-files', help_md(a))
             put_family('plenty-files', 'files')
             continue    # Plenty Files keeps its own longer README (every feature and every library it uses)
+        if a['slug'] == 'budget':
+            put_family('plenty-budget', 'budget')
+            continue    # Plenty Budget keeps its own README
         if a['slug'] == 'camera':
             put_family('plenty-camera', 'camera')
             continue    # Plenty Camera keeps its own README

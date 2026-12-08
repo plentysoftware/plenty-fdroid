@@ -1020,8 +1020,7 @@ APPS = [
          tagline='Take the picture. Keep it private.',
          intro='Plenty Camera reads what your phone can do and shows only that. Photo, Video and Scan sit along the '
                'bottom (and Pro, on phones that allow manual control). Photos, videos and scans never leave your '
-               'phone, and Camera can keep its settings on your own Plenty Connect server so a new phone is set up '
-               'straight away.',
+               'phone. Camera has no sync and no internet permission, and moves its settings to a new phone with Your data.',
          features=[
              ('Photo and Video', 'Quick to the shutter, with zoom, tap to focus, a timer, grid, level, flash, '
                                  'picture shape and a shutter that works from the volume keys or a Bluetooth button.'),
@@ -1042,16 +1041,14 @@ APPS = [
              ('Private', 'Where a photo was taken is off unless you turn it on, and is taken out of anything you '
                          'share from Camera. Nothing is downloaded unless you choose it.'),
              ('Send to', 'Send a photo straight to Plenty Plants, Notes, Warranty or Recipes.'),
-             FAMILY_CONNECT,
              FAMILY_DATA,
              FAMILY_LOOK,
              FAMILY_PRIVACY,
              FAMILY_TINKER,
          ],
          privacy='No ads, no account, no analytics, no tracking. Photos, videos and scans stay on your phone and '
-                 'never go to a server. Camera only syncs its settings, and only to your own Plenty Connect server '
-                 'if you join one. Where a photo was taken is off unless you turn it on, and is removed from '
-                 'anything you share.',
+                 'never go anywhere: Camera has no sync and no internet permission. Where a photo was taken is off '
+                 'unless you turn it on, and is removed from anything you share.',
          built_with=[('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera', 'Apache-2.0'),
                      ('zxing-cpp', 'https://github.com/zxing-cpp/zxing-cpp', 'Apache-2.0'),
                      ('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract', 'Apache-2.0'),
@@ -1059,6 +1056,44 @@ APPS = [
          credits=[('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera'),
                   ('zxing-cpp', 'https://github.com/zxing-cpp/zxing-cpp'),
                   ('Tesseract', 'https://github.com/tesseract-ocr/tesseract')]),
+    dict(slug='budget', name='Plenty Budget', id='org.plentysoftware.budget', repo='plenty-budget',
+         colour='#6E1F33', category='Money', licence='GPL-3.0-only',
+         summary='Income and spending, kept by you',
+         tagline='Income and spending, kept by you.',
+         intro='Plenty Budget is a simple, fully manual income and spending app. You type it in (or scan a receipt) '
+               'and it works out where the money went, like a spreadsheet with the formulas already done. There is '
+               'no bank or card connection, ever.',
+         features=[
+             ('Five tabs', 'Home, Activity, Scan, Budget and Insights, in a coloured bar at the bottom.'),
+             ('Several accounts', 'Split your money the way you do (Bills, Spending, Savings, a pet, anything). '
+                                  'Everything is broken down by account and by category.'),
+             ('Left to spend', 'This month (or fortnight) at a glance, with what you can spend each day.'),
+             ('Budget sheet', 'Plan an amount for each category and account, see Plan, Spent and Left, and tap any '
+                              'number to change it. Monthly or fortnightly, with unspent money rolling over if you like.'),
+             ('Keep track your way', 'Log every dollar, fill in a budget sheet like a spreadsheet, or both.'),
+             ('Receipts', 'Scan or pick a receipt photo. Budget reads it on the phone, finds the items and suggests '
+                          'categories. Save it as one expense, or split it by category and account. The photo is kept '
+                          'with the receipt (you can turn that off), in your backups and, with Plenty Connect, on your '
+                          'own server.'),
+             ('Bills and regular payments', 'Bills and pay that repeat, paid by themselves or as reminders, with what '
+                                            'is coming up.'),
+             ('Savings goals', 'Set a target, and put money aside towards it.'),
+             ('Insights', 'Week, month or year: where it went, by category and by account.'),
+             ('Bring in and take out', 'Bring in CSV, QIF and OFX files from other apps, and export a CSV.'),
+             FAMILY_CONNECT,
+             FAMILY_SYNC,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking, and no bank or card connection. Receipts are read on '
+                 'the phone. Your money stays on your phone unless you join your own Plenty Connect server or pair '
+                 'your other phone; receipt photos go with it, and only you can open them on the server.',
+         built_with=[('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract', 'Apache-2.0'),
+                     ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android', 'Apache-2.0')],
+         credits=[('Tesseract', 'https://github.com/tesseract-ocr/tesseract'),
+                  ('Actual Budget, Ivy Wallet and Cashew (ideas only)', 'https://actualbudget.org/')]),
 ]
 
 CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',

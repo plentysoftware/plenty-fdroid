@@ -49,6 +49,7 @@ jobs:
           - { slug: mail, repo: plenty-mail, apk: '*.apk', after: 'tap:Get started;wait:8;tap:Email address;wait:2;type:you@gmail.com;wait:2;hidekeys;wait:3;shot:Setting up a Gmail account' }
           - { slug: plants, repo: plenty-plants, apk: '*.apk' }
           - { slug: camera, repo: plenty-camera, apk: '*.apk' }
+          - { slug: budget, repo: plenty-budget, apk: '*.apk' }
     steps:
       - name: Is this app asked for?
         id: want
