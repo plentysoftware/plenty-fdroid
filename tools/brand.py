@@ -248,7 +248,14 @@ def camera():
     return src.split('</title>', 1)[1].rsplit('</svg>', 1)[0]
 
 
+def budget():
+    """The braided-stem money tree in a pot with a coin (its design lives in plenty-budget/docs/icon.svg)."""
+    src = open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'budget-icon.svg')).read()
+    # drawn on a 512 square: scaled to the 120-unit design every other icon uses
+    return '<g transform="scale(0.234375)">' + src.split('</title>', 1)[1].rsplit('</svg>', 1)[0] + '</g>'
+
+
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
-         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery, 'mail': mail, 'plants': plants, 'camera': camera}
+         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery, 'mail': mail, 'plants': plants, 'camera': camera, 'budget': budget}

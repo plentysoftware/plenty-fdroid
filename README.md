@@ -46,6 +46,7 @@ F-Droid, Obtainium and GitHub give you exactly the same app. Restock has its own
 | <img src="brand/icons/maps.svg" width="44" alt=""> | [**Plenty Maps**](https://apps.plentysoftware.org/maps/) | Plenty to explore. | [GitHub](https://github.com/plentysoftware/plenty-maps) |
 | <img src="brand/icons/plants.svg" width="44" alt=""> | [**Plenty Plants**](https://apps.plentysoftware.org/plants/) | Know your plants. Keep them happy. | [GitHub](https://github.com/plentysoftware/plenty-plants) |
 | <img src="brand/icons/camera.svg" width="44" alt=""> | [**Plenty Camera**](https://apps.plentysoftware.org/camera/) | Take the picture. Keep it private. | [GitHub](https://github.com/plentysoftware/plenty-camera) |
+| <img src="brand/icons/budget.svg" width="44" alt=""> | [**Plenty Budget**](https://apps.plentysoftware.org/budget/) | Income and spending, kept by you. | [GitHub](https://github.com/plentysoftware/plenty-budget) |
 | <img src="brand/icons/connect.svg" width="44" alt=""> | [**Plenty Connect**](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). | [GitHub](https://github.com/plentysoftware/plenty-connect) |
 
 ## How it works
