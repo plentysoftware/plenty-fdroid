@@ -7,6 +7,17 @@ case "$slug" in
   weather)
     # Townsville, so the Bureau of Meteorology's forecast, radar and warnings show
     adb emu geo fix 146.8169 -19.2590 || true
+    # an Australian region (the emulator starts as US English, which shows Fahrenheit): the system locale, then the
+    # screen's software restarted to take it
+    adb root >/dev/null 2>&1 || true
+    adb shell "setprop persist.sys.locale en-AU; setprop persist.sys.language en; setprop persist.sys.country AU" || true
+    adb shell "stop; start" || true
+    adb wait-for-device
+    for i in $(seq 1 60); do
+      [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break
+      sleep 2
+    done
+    sleep 10
     ;;
   gallery)
     # a dozen photos to look at (free-to-use photos from picsum.photos), in the camera folder
