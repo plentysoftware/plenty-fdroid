@@ -1,4 +1,4 @@
-Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, your NAS) together in one calm, private file manager. Scan documents, fill in and sign PDFs, edit text, free up space safely and send files to phones nearby. Your files never go anywhere you didn't send them.
+Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, your NAS) together in one private file manager. Scan documents, fill in and sign PDFs, edit text, free up space safely and send files to phones nearby. Your files never go anywhere you didn't send them.
 
 * Browse: Downloads, Images, Videos, Audio, Documents and Apps at a tap; Favourites, a Safe folder and the Bin; this phone, SD cards and USB drives (with eject), and your clouds, all on one page.
 * Clouds and network shares: Nextcloud, OpenCloud, ownCloud and Seafile; WebDAV, SMB (Windows shares and most NAS), SFTP, FTP/FTPS and S3-compatible storage; import remotes from an rclone config. Any folder another app offers (Google Drive, OneDrive, Dropbox apps) opens too. Browse, open, upload, download, rename and delete.
