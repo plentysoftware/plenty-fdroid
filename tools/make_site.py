@@ -212,7 +212,7 @@ def page(title, desc, body, depth=0, path=''):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="{up}" aria-label="Plenty Apps home"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Apps</span></a>
+  <a class="brand" href="https://plentysoftware.org/" aria-label="Plenty Software home"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Apps</span></a>
   <nav aria-label="Main"><a href="{up}#apps">Apps</a><a href="{up}#install">Install</a><a href="{up}connect/">Plenty Connect</a><a href="{up}help/">Help</a><a href="{up}privacy/">Privacy</a><a href="{up}credits/">Credits</a><a href="{GH}">GitHub</a></nav>
 </div></header>
 <main id="main">
@@ -290,9 +290,11 @@ def install_block(name='the apps', repo=None, app=None):
 
 
 def get_buttons(a):
-    return (f'<div class="cta"><a class="btn fd" href="#install" data-fdroid="{FDROID_LINK}">Get it on F-Droid</a>'
-            f'<a class="btn ghost-light" href="{GH}/{a["repo"]}">GitHub</a></div>'
-            '<p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> from f-droid.org first.</p>')
+    # the official F-Droid badge (F-Droid's own artwork), and GitHub as a plain link for people who install by hand
+    return (f'<div class="badges"><a href="#install" data-fdroid="{FDROID_LINK}"><img src="../brand/badges/fdroid.svg" height="58" '
+            'alt="Get it on F-Droid"></a>'
+            f'<a class="gh-link" href="{GH}/{a["repo"]}">Source and releases on GitHub</a></div>'
+            '<p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>')
 
 
 def app_card(a):
@@ -534,7 +536,7 @@ h2{font-size:30px;letter-spacing:-.01em;margin:0 0 18px}h3{font-size:18px;margin
 .btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--green)}
 .hero .btn.ghost,.btn.ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .btn.light{background:#fff;color:var(--navy);border-color:#fff}
-.btn.fd{background:#fff;color:var(--app,var(--navy));border-color:#fff}
+.gh-link{color:#fff;font-weight:700;text-decoration:underline;font-size:16px}
 .get-fdroid{margin:10px 0 0;font-size:15px}.app-hero .get-fdroid,.hero .get-fdroid{color:rgba(255,255,255,.88)}.get-fdroid a{color:inherit;text-decoration:underline;font-weight:700}
 @media (prefers-color-scheme:dark){.btn.ghost{color:var(--mint);border-color:var(--mint)}}
 .section{padding:64px 24px}
