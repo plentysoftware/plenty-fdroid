@@ -12,7 +12,7 @@ AutoName: Plenty Wallet
 Name: Plenty Wallet
 Summary: Loyalty cards, passes, tickets and ID cards in one wallet
 Description: |-
-  Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.
+  Plenty Wallet keeps your loyalty cards, memberships, tickets and passes together, ready to scan at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.
 
   * Add anything: Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket. A PDF with several tickets gives one pass per ticket, each with its page.
   * Every barcode: QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.
