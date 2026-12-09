@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,30 +9,55 @@
 <meta property="og:description" content="Notes that are just Markdown files you own">
 <meta property="og:image" content="https://apps.plentysoftware.org/brand/plenty-apps-icon-512.png">
 <meta property="og:url" content="https://apps.plentysoftware.org/notes/">
-<meta name="theme-color" content="#0F1F3A">
+<meta name="theme-color" content="#08142A">
 <link rel="icon" href="../brand/plenty-apps-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../brand/plenty-apps-icon-512.png">
-<link rel="stylesheet" href="../site.css?v=c90813ab">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=60934b1a">
+<script src="../a11y.js?v=60934b1a"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="https://plentysoftware.org/" aria-label="Plenty Software home"><img src="../brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Software</span></a>
-  <nav aria-label="Main"><a href="../#apps">Apps</a><a href="../#install">Install</a><a href="../connect/">Plenty Connect</a><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><a href="https://github.com/plentysoftware">GitHub</a></nav>
-</div></header>
+<a class="brand" href="https://plentysoftware.org/"><img src="../brand/plenty-apps-icon.svg" alt="" width="36" height="36">Plenty Software</a>
+<nav class="nav" id="nav" aria-label="Main">
+<div class="prod"><a href="../#apps">Apps</a><a href="../connect/">Plenty Connect</a><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><a href="https://github.com/plentysoftware">GitHub</a></div>
+<span class="sep" aria-hidden="true"></span>
+<a class="dl" href="https://plentysoftware.org/download/">Download</a>
+</nav>
+<div class="top-tools">
+<button class="iconbtn" id="a11y-btn" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
+<button class="iconbtn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<section class="a11y" id="a11y" role="dialog" aria-label="Accessibility options" hidden>
+<div class="a11y-head"><h2>Accessibility</h2><button class="reset" type="button">Reset</button></div>
+<p class="label">Text size</p>
+<div class="sizes" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-size="0" aria-checked="true">Standard</button><button type="button" role="radio" data-size="1" aria-checked="false">Large</button><button type="button" role="radio" data-size="2" aria-checked="false">Larger</button></div>
+<div class="switch-row"><div><b>High contrast</b><span>Stronger colours and clearer edges.</span></div><button class="switch" type="button" role="switch" data-key="hc" aria-checked="false" aria-label="High contrast"></button></div>
+<div class="switch-row"><div><b>Reduce motion</b><span>No sliding or moving pictures.</span></div><button class="switch" type="button" role="switch" data-key="rm" aria-checked="false" aria-label="Reduce motion"></button></div>
+<div class="switch-row"><div><b>Underline links</b><span>Makes every link easy to spot.</span></div><button class="switch" type="button" role="switch" data-key="ul" aria-checked="false" aria-label="Underline links"></button></div>
+<div class="switch-row"><div><b>More space between lines</b><span>Easier to follow long text.</span></div><button class="switch" type="button" role="switch" data-key="ls" aria-checked="false" aria-label="More space between lines"></button></div>
+<p class="note-a11y">Remembered on this device only. Your own browser and phone text settings are followed too.</p>
+</section>
+</header>
 <main id="main">
 <section class="app-hero" style="--app:#3D1F5C"><div class="wrap app-hero-in">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Plenty Notes"><title>Plenty Notes</title><rect width="120" height="120" rx="30" fill="#3D1F5C"/><g transform="translate(6 6) scale(0.9)"><path d="M32 22h40l18 18v52a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10z" fill="#FFF6D8"/><path d="M72 22v18h18" fill="#EEDDA6"/><path d="M34 54h34M34 66h28M34 78h18" stroke="#3D1F5C" stroke-width="6" stroke-linecap="round"/><g transform="rotate(40 84 76)"><rect x="78" y="44" width="12" height="8" rx="3" fill="#FF8FB1"/><rect x="78" y="50" width="12" height="38" fill="#F2B705"/><path d="M78 88h12l-6 11z" fill="#3D1F5C"/></g></g></svg>
-  <div><p class="eyebrow">Plenty Apps · version <span data-v="org.plentysoftware.notes">0.2.0</span> (beta)</p><h1>Plenty Notes</h1><p class="lede">Write it down, find it later.</p>
-  <div class="badges"><a href="#install" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end"><img src="../brand/badges/fdroid.svg" height="58" alt="Get it on F-Droid"></a><a class="gh-link" href="https://github.com/plentysoftware/plenty-notes">Source and releases on GitHub</a></div><p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
-  <p class="jump"><a href="#features">What it does</a> · <a href="#install">Get it</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="https://github.com/plentysoftware/plenty-notes/releases">What's new</a> · <a href="https://github.com/plentysoftware/plenty-notes/issues">Report a problem</a> · <a href="https://github.com/plentysoftware/plenty-notes">Source code</a></p></div>
+  <div class="hero-text">
+  <p class="back"><a href="../#apps">← All Plenty Apps</a></p>
+  <div class="name-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="88" height="88" role="img" aria-label="Plenty Notes"><title>Plenty Notes</title><rect width="120" height="120" rx="30" fill="#3D1F5C"/><g transform="translate(6 6) scale(0.9)"><path d="M32 22h40l18 18v52a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10z" fill="#FFF6D8"/><path d="M72 22v18h18" fill="#EEDDA6"/><path d="M34 54h34M34 66h28M34 78h18" stroke="#3D1F5C" stroke-width="6" stroke-linecap="round"/><g transform="rotate(40 84 76)"><rect x="78" y="44" width="12" height="8" rx="3" fill="#FF8FB1"/><rect x="78" y="50" width="12" height="38" fill="#F2B705"/><path d="M78 88h12l-6 11z" fill="#3D1F5C"/></g></g></svg><div><p class="eyebrow">Version <span data-v="org.plentysoftware.notes"></span> · beta</p><h1>Plenty Notes</h1></div></div>
+  <p class="lede">Write it down, find it later.</p>
+  <div class="cta"><a class="btn" href="#install" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end">Get it on F-Droid</a><a class="gh-link" href="https://github.com/plentysoftware/plenty-notes">Source and releases on GitHub</a></div><p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
+  <p class="jump"><a href="#features">What it does</a> · <a href="#install">Get it</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="https://github.com/plentysoftware/plenty-notes/releases">What's new</a> · <a href="https://github.com/plentysoftware/plenty-notes/issues">Report a problem</a> · <a href="https://github.com/plentysoftware/plenty-notes">Source code</a></p>
+  </div>
+  <div class="hero-shots"><a class="phone side" href="shots/1.webp"><img src="shots/1.webp" width="540" height="1200" alt="Plenty Notes: main screen"></a><a class="phone mid" href="shots/2.webp"><img src="shots/2.webp" width="540" height="1200" alt="Plenty Notes: Folders, tab 2 of 3"></a><a class="phone side" href="shots/3.webp"><img src="shots/3.webp" width="540" height="1200" alt="Plenty Notes: Tags, tab 3 of 3"></a></div>
 </div></section>
-<section class="gallery" aria-label="Pictures of Plenty Notes"><div class="wrap"><div class="strip"><figure><a href="shots/1.webp"><img src="shots/1.webp" width="200" height="444" alt="Plenty Notes: main screen" loading="lazy"></a></figure><figure><a href="shots/2.webp"><img src="shots/2.webp" width="200" height="444" alt="Plenty Notes: Folders, tab 2 of 3" loading="lazy"></a></figure><figure><a href="shots/3.webp"><img src="shots/3.webp" width="200" height="444" alt="Plenty Notes: Tags, tab 3 of 3" loading="lazy"></a></figure><figure><a href="shots/4.webp"><img src="shots/4.webp" width="200" height="444" alt="Plenty Notes: opened" loading="lazy"></a></figure><figure><a href="shots/5.webp"><img src="shots/5.webp" width="200" height="444" alt="Plenty Notes: main screen, dark" loading="lazy"></a></figure></div><p class="hint">Swipe for more · tap a picture to see it full size</p></div></section>
+<section class="gallery" aria-label="More pictures of Plenty Notes"><div class="wrap"><h2>More pictures</h2><div class="strip"><figure><a href="shots/4.webp"><img src="shots/4.webp" width="200" height="444" alt="Plenty Notes: opened" loading="lazy"></a></figure><figure><a href="shots/5.webp"><img src="shots/5.webp" width="200" height="444" alt="Plenty Notes: main screen, dark" loading="lazy"></a></figure></div><p class="hint">Swipe for more · tap a picture to see it full size</p></div></section>
 <section class="wrap section narrow">
   <p class="intro">Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or computer can open it, today and in twenty years.</p>
   
   <ul class="features" id="features"><li><h3>Three tabs</h3><p>Notes, Folders and Tags, in a coloured bar at the bottom.</p></li><li><h3>Your folder</h3><p>Pick any folder, including a Nextcloud, Syncthing or Dropbox folder, or keep notes inside the app.</p></li><li><h3>Organise</h3><p>Folders, pins and #tags. Search looks through every word of every note.</p></li><li><h3>Sort and view</h3><p>By when it was changed or made, or by title; as a list, a compact list of titles, or a grid of cards.</p></li><li><h3>Write</h3><p>A formatting row for headings, bold, strikethrough, lists, checkboxes, tables, quotes, code and links, and a formatted view.</p></li><li><h3>Photos and files</h3><p>Take a photo or add photos and files to a note. They sit next to it (in `.attachments`), so the note still shows them in any Markdown app. Photos are made smaller and lose where they were taken.</p></li><li><h3>Locked notes</h3><p>Give any note a password of its own (AES-256). Not another app, not your server, not us can read it without the password, and someone you share it with needs it too.</p></li><li><h3>Find in note, and details</h3><p>Words, characters, lines, reading time, when it was made and changed.</p></li><li><h3>Old versions</h3><p>Your phone keeps a copy as you write, and Plenty Connect keeps every version it&#x27;s sent, both for 30 days. Look at one and put it back.</p></li><li><h3>Templates</h3><p>Start a note from a shopping list, meeting notes, a journal page or your own. `{{date}}`, `{{time}}` and `{{weekday}}` are filled in.</p></li><li><h3>Export and print</h3><p>A note as Markdown (with its photos, a .zip), plain text or a PDF, or printed.</p></li><li><h3>Open .md and .txt files from any file app</h3><p>Read them, or add them to your notes. Share text, photos or PDFs to Plenty Notes to make a note.</p></li><li><h3>Widgets</h3><p>New note, one note you pick, and your pinned notes. A New note tile for Quick Settings, and shortcuts on the app&#x27;s icon.</p></li><li><h3>Recycle bin</h3><p>Deleted notes (with their photos) wait 30 days, and go back to the folder they were in.</p></li><li><h3>Shared notes</h3><p>Share a folder or a single note with the household or just some people (each can change it or only read it) through Plenty Connect, or keep it on this phone only.</p></li><li><h3>Plenty Connect</h3><p>Sync and back up with your household&#x27;s own server, over an encrypted link, photos and files included (up to 50 MB each). Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something. Old versions say who changed the note and on which phone.</p></li><li><h3>Sync with your other phone, no server needed</h3><p>Pair two phones once with a QR code, and your notes, folders and templates (photos and files too) stay the same on both, encrypted, over your Wi-Fi. Or sync through a folder, locked with a password. Locked notes stay locked all the way.</p></li></ul>
-  <ul class="features also"><li><h3>Sync with your other phone</h3><p>Two phones paired once by QR code stay in step over Wi-Fi, encrypted, or through a folder. No server needed.</p></li><li><h3>Your data</h3><p>Choose what to export or import, with a tick box for each part, or move everything to a new phone by QR code.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, light, dark or true black, Format for units and dates, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, Hide from screenshots, and a Permissions page that says what each permission is for.</p></li><li><h3>Send feedback</h3><p>Email Plenty Software (no account needed) or report it on GitHub, from Settings.</p></li></ul>
+  <h2 class="like">Like every Plenty app</h2><ul class="features also"><li><h3>Sync with your other phone</h3><p>Two phones paired once by QR code stay in step over Wi-Fi, encrypted, or through a folder. No server needed.</p></li><li><h3>Your data</h3><p>Choose what to export or import, with a tick box for each part, or move everything to a new phone by QR code.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, light, dark or true black, Format for units and dates, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, Hide from screenshots, and a Permissions page that says what each permission is for.</p></li><li><h3>Send feedback</h3><p>Email Plenty Software (no account needed) or report it on GitHub, from Settings.</p></li></ul>
   
   
   <div id="install"><h2>Install</h2><div class="install">
@@ -58,10 +83,11 @@
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <div class="foot-brand"><img src="../brand/plenty-apps-icon.svg" alt="" width="32" height="32"><span><b>Plenty</b> Software</span></div>
-  <p>Free, open-source, local-first apps for your household. GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either.</p>
-  <p class="small">Built on the work of many open-source projects, from the <a href="https://github.com/FossifyOrg">Fossify</a> apps on. Every one is named, with its licence, on the <a href="../credits/">credits page</a>. Thank you.</p>
-  <p class="small">Plenty Apps is made by <a href="https://plentysoftware.org/">Plenty Software</a> in Australia · <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
+<div class="foot-row">
+<a class="brand" href="https://plentysoftware.org/"><img src="../brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
+<nav aria-label="More"><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><a href="https://plentysoftware.org/about/">About</a><a href="https://github.com/plentysoftware">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+</div>
+<p class="small">Free, open-source apps under the GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either. Built on the work of many open-source projects, every one named on the <a href="../credits/">credits page</a>.</p>
 </div></footer>
 <script src="../fdroid.js" defer></script>
 </body>

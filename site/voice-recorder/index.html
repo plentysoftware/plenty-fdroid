@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,30 +9,55 @@
 <meta property="og:description" content="Record in any format and transcribe on your phone. Private, no account.">
 <meta property="og:image" content="https://apps.plentysoftware.org/brand/plenty-apps-icon-512.png">
 <meta property="og:url" content="https://apps.plentysoftware.org/voice-recorder/">
-<meta name="theme-color" content="#0F1F3A">
+<meta name="theme-color" content="#08142A">
 <link rel="icon" href="../brand/plenty-apps-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../brand/plenty-apps-icon-512.png">
-<link rel="stylesheet" href="../site.css?v=c90813ab">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=60934b1a">
+<script src="../a11y.js?v=60934b1a"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="https://plentysoftware.org/" aria-label="Plenty Software home"><img src="../brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Software</span></a>
-  <nav aria-label="Main"><a href="../#apps">Apps</a><a href="../#install">Install</a><a href="../connect/">Plenty Connect</a><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><a href="https://github.com/plentysoftware">GitHub</a></nav>
-</div></header>
+<a class="brand" href="https://plentysoftware.org/"><img src="../brand/plenty-apps-icon.svg" alt="" width="36" height="36">Plenty Software</a>
+<nav class="nav" id="nav" aria-label="Main">
+<div class="prod"><a href="../#apps">Apps</a><a href="../connect/">Plenty Connect</a><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><a href="https://github.com/plentysoftware">GitHub</a></div>
+<span class="sep" aria-hidden="true"></span>
+<a class="dl" href="https://plentysoftware.org/download/">Download</a>
+</nav>
+<div class="top-tools">
+<button class="iconbtn" id="a11y-btn" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
+<button class="iconbtn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<section class="a11y" id="a11y" role="dialog" aria-label="Accessibility options" hidden>
+<div class="a11y-head"><h2>Accessibility</h2><button class="reset" type="button">Reset</button></div>
+<p class="label">Text size</p>
+<div class="sizes" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-size="0" aria-checked="true">Standard</button><button type="button" role="radio" data-size="1" aria-checked="false">Large</button><button type="button" role="radio" data-size="2" aria-checked="false">Larger</button></div>
+<div class="switch-row"><div><b>High contrast</b><span>Stronger colours and clearer edges.</span></div><button class="switch" type="button" role="switch" data-key="hc" aria-checked="false" aria-label="High contrast"></button></div>
+<div class="switch-row"><div><b>Reduce motion</b><span>No sliding or moving pictures.</span></div><button class="switch" type="button" role="switch" data-key="rm" aria-checked="false" aria-label="Reduce motion"></button></div>
+<div class="switch-row"><div><b>Underline links</b><span>Makes every link easy to spot.</span></div><button class="switch" type="button" role="switch" data-key="ul" aria-checked="false" aria-label="Underline links"></button></div>
+<div class="switch-row"><div><b>More space between lines</b><span>Easier to follow long text.</span></div><button class="switch" type="button" role="switch" data-key="ls" aria-checked="false" aria-label="More space between lines"></button></div>
+<p class="note-a11y">Remembered on this device only. Your own browser and phone text settings are followed too.</p>
+</section>
+</header>
 <main id="main">
 <section class="app-hero" style="--app:#8C1D2C"><div class="wrap app-hero-in">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Plenty Voice Recorder"><title>Plenty Voice Recorder</title><rect width="120" height="120" rx="30" fill="#8C1D2C"/><g transform="translate(6 6) scale(0.9)"><path d="M18 60h6M28 50v20M36 42v36M84 42v36M92 50v20M96 60h6" stroke="#FF9AA6" stroke-width="5" stroke-linecap="round"/><rect x="46" y="18" width="28" height="52" rx="14" fill="#FFF1EC"/><path d="M52 34h16M52 44h16M52 54h16" stroke="#E8C9C3" stroke-width="3" stroke-linecap="round"/><path d="M38 58a22 22 0 0 0 44 0" stroke="#FFF1EC" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M60 80v14M48 98h24" stroke="#FFF1EC" stroke-width="7" stroke-linecap="round"/><circle cx="84" cy="24" r="7" fill="#FF5A4E"/></g></svg>
-  <div><p class="eyebrow">Plenty Apps · version <span data-v="org.plentysoftware.recorder"></span> (beta)</p><h1>Plenty Voice Recorder</h1><p class="lede">Record it now, read it back later.</p>
-  <div class="badges"><a href="#install" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end"><img src="../brand/badges/fdroid.svg" height="58" alt="Get it on F-Droid"></a><a class="gh-link" href="https://github.com/plentysoftware/plenty-voice-recorder">Source and releases on GitHub</a></div><p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
-  <p class="jump"><a href="#features">What it does</a> · <a href="#install">Get it</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="https://github.com/plentysoftware/plenty-voice-recorder/releases">What's new</a> · <a href="https://github.com/plentysoftware/plenty-voice-recorder/issues">Report a problem</a> · <a href="https://github.com/plentysoftware/plenty-voice-recorder">Source code</a></p></div>
+  <div class="hero-text">
+  <p class="back"><a href="../#apps">← All Plenty Apps</a></p>
+  <div class="name-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="88" height="88" role="img" aria-label="Plenty Voice Recorder"><title>Plenty Voice Recorder</title><rect width="120" height="120" rx="30" fill="#8C1D2C"/><g transform="translate(6 6) scale(0.9)"><path d="M18 60h6M28 50v20M36 42v36M84 42v36M92 50v20M96 60h6" stroke="#FF9AA6" stroke-width="5" stroke-linecap="round"/><rect x="46" y="18" width="28" height="52" rx="14" fill="#FFF1EC"/><path d="M52 34h16M52 44h16M52 54h16" stroke="#E8C9C3" stroke-width="3" stroke-linecap="round"/><path d="M38 58a22 22 0 0 0 44 0" stroke="#FFF1EC" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M60 80v14M48 98h24" stroke="#FFF1EC" stroke-width="7" stroke-linecap="round"/><circle cx="84" cy="24" r="7" fill="#FF5A4E"/></g></svg><div><p class="eyebrow">Version <span data-v="org.plentysoftware.recorder"></span> · beta</p><h1>Plenty Voice Recorder</h1></div></div>
+  <p class="lede">Record it now, read it back later.</p>
+  <div class="cta"><a class="btn" href="#install" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end">Get it on F-Droid</a><a class="gh-link" href="https://github.com/plentysoftware/plenty-voice-recorder">Source and releases on GitHub</a></div><p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
+  <p class="jump"><a href="#features">What it does</a> · <a href="#install">Get it</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="https://github.com/plentysoftware/plenty-voice-recorder/releases">What's new</a> · <a href="https://github.com/plentysoftware/plenty-voice-recorder/issues">Report a problem</a> · <a href="https://github.com/plentysoftware/plenty-voice-recorder">Source code</a></p>
+  </div>
+  <div class="hero-shots"><a class="phone side" href="shots/1.webp"><img src="shots/1.webp" width="540" height="1200" alt="Plenty Voice Recorder: main screen"></a><a class="phone mid" href="shots/2.webp"><img src="shots/2.webp" width="540" height="1200" alt="Plenty Voice Recorder: opened"></a><a class="phone side" href="shots/3.webp"><img src="shots/3.webp" width="540" height="1200" alt="Plenty Voice Recorder: main screen, dark"></a></div>
 </div></section>
-<section class="gallery" aria-label="Pictures of Plenty Voice Recorder"><div class="wrap"><div class="strip"><figure><a href="shots/1.webp"><img src="shots/1.webp" width="200" height="444" alt="Plenty Voice Recorder: main screen" loading="lazy"></a></figure><figure><a href="shots/2.webp"><img src="shots/2.webp" width="200" height="444" alt="Plenty Voice Recorder: opened" loading="lazy"></a></figure><figure><a href="shots/3.webp"><img src="shots/3.webp" width="200" height="444" alt="Plenty Voice Recorder: main screen, dark" loading="lazy"></a></figure></div><p class="hint">Swipe for more · tap a picture to see it full size</p></div></section>
+
 <section class="wrap section narrow">
   <p class="intro">Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the format you want, writes down what was said on the phone itself (nothing is sent anywhere), keeps recording with the screen off, and can save every recording to your own Plenty Connect server.</p>
   
   <ul class="features" id="features"><li><h3>One tap to record</h3><p>From the app, a Record button on the home screen, or a Record tile in quick settings. Pause, carry on, mark a moment, then save or throw it away. It pauses for a phone call and carries on after.</p></li><li><h3>Every format</h3><p>M4A (small, plays everywhere), WAV, FLAC (every bit kept, half WAV&#x27;s size), MP3 and 3GP. Sample rates from 8 to 48 kHz, mono or stereo. Set your defaults, or change any of them for one recording just before it starts.</p></li><li><h3>Any microphone</h3><p>The phone&#x27;s own, a wired or USB microphone, or a Bluetooth headset. Background noise reduction and steady volume, if the phone has them.</p></li><li><h3>Transcription on the phone</h3><p>What&#x27;s said is written down as you record (or later, for any recording), with OpenAI&#x27;s Whisper fine-tuned by FUTO and whisper.cpp. Nothing you say leaves the phone. Download English-39, English-74 (recommended) or English-244 with one tap, or import your own model. Turn it on and off while recording to write down just the part you want.</p></li><li><h3>Transcripts you can use</h3><p>Tap a time to play from there, fix a word or delete a line, copy it, share it (to Plenty Notes or any app), or save it as text or subtitles (.srt, .vtt). Search finds words inside transcripts too.</p></li><li><h3>Details</h3><p>A description, who recorded it and on what, the format, sample rate, channels, bit rate, length, size, when, and (if you switch it on) where.</p></li><li><h3>Play back</h3><p>A waveform with your markers, skip back and forward, speed from 0.75× to 2×, and skip silence.</p></li><li><h3>Trim and cut</h3><p>Keep just a part, or take a part out. Save it as a new recording, or replace the old one (which goes to the recycle bin for 30 days). The transcript and markers move with the sound.</p></li><li><h3>Never lost</h3><p>If the phone fills up or the app is closed, what it has so far is saved (WAV, FLAC and MP3 keep everything up to a few seconds before).</p></li><li><h3>Name and find</h3><p>Give recordings names and descriptions, star the ones that matter, and search them.</p></li><li><h3>Share with someone</h3><p>Send a recording at full quality to another app (Quick Share, Bluetooth, messages), or by QR code to a phone nearby (same Wi-Fi, encrypted, no server), or share it with people on Plenty Connect, each able to edit it or only listen.</p></li><li><h3>Sync with your other phone</h3><p>Pair two phones once with a QR code and your recordings, transcripts and markers stay in step over Wi-Fi, encrypted, with no server. Or sync through a folder (Settings › Plenty Connect › Other ways to sync).</p></li><li><h3>Move them all</h3><p>Save every recording to a folder as ordinary sound files, or add recordings from one.</p></li><li><h3>Plenty Connect</h3><p>Every recording saved to your household server (long ones go up in pieces that carry on after a dropped connection), with its transcript and markers, shared with the household or just some people if you like, or kept on this phone only. Where a recording was made is yours alone: nobody you share it with sees it.</p></li></ul>
-  <ul class="features also"><li><h3>Your data</h3><p>Choose what to export or import, with a tick box for each part, or move everything to a new phone by QR code.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, light, dark or true black, Format for units and dates, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, Hide from screenshots, and a Permissions page that says what each permission is for.</p></li><li><h3>Send feedback</h3><p>Email Plenty Software (no account needed) or report it on GitHub, from Settings.</p></li></ul>
+  <h2 class="like">Like every Plenty app</h2><ul class="features also"><li><h3>Your data</h3><p>Choose what to export or import, with a tick box for each part, or move everything to a new phone by QR code.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, light, dark or true black, Format for units and dates, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, Hide from screenshots, and a Permissions page that says what each permission is for.</p></li><li><h3>Send feedback</h3><p>Email Plenty Software (no account needed) or report it on GitHub, from Settings.</p></li></ul>
   
   
   <div id="install"><h2>Install</h2><div class="install">
@@ -64,10 +89,11 @@
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <div class="foot-brand"><img src="../brand/plenty-apps-icon.svg" alt="" width="32" height="32"><span><b>Plenty</b> Software</span></div>
-  <p>Free, open-source, local-first apps for your household. GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either.</p>
-  <p class="small">Built on the work of many open-source projects, from the <a href="https://github.com/FossifyOrg">Fossify</a> apps on. Every one is named, with its licence, on the <a href="../credits/">credits page</a>. Thank you.</p>
-  <p class="small">Plenty Apps is made by <a href="https://plentysoftware.org/">Plenty Software</a> in Australia · <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
+<div class="foot-row">
+<a class="brand" href="https://plentysoftware.org/"><img src="../brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
+<nav aria-label="More"><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><a href="https://plentysoftware.org/about/">About</a><a href="https://github.com/plentysoftware">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+</div>
+<p class="small">Free, open-source apps under the GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either. Built on the work of many open-source projects, every one named on the <a href="../credits/">credits page</a>.</p>
 </div></footer>
 <script src="../fdroid.js" defer></script>
 </body>

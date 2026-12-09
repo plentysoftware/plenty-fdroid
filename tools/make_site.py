@@ -23,9 +23,7 @@ ADD_LINK = f'{REPO_URL}?fingerprint={REPO_FP}'
 # section if no F-Droid is installed. A bare fdroidrepos:// link is often ignored by phone browsers.
 FDROID_LINK = (f'intent://{REPO_URL.split("://")[1]}?fingerprint={REPO_FP}#Intent;scheme=fdroidrepos;'
                f'S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end')
-VERSIONS = {'org.plentysoftware.talk': '0.2.0', 'org.plentysoftware.phone': '0.2.0', 'org.plentysoftware.messages': '0.2.0',
-            'org.plentysoftware.contacts': '0.2.0', 'org.plentysoftware.calendar': '0.2.0', 'org.plentysoftware.notes': '0.2.0',
-            'org.plentysoftware.todo': '0.2.0', 'org.plentysoftware.maps': '0.2.1', 'connect': '0.2.1'}
+VERSIONS = {}  # filled in from the F-Droid repo by tools/fill_versions.py when the site is published
 e = html.escape
 
 
@@ -191,10 +189,32 @@ def ver(key):
     return f'<span data-v="{key}">{VERSIONS.get(key, '')}</span>'
 
 
+A11Y_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+             'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/>'
+             '<path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/></svg>')
+MENU_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+             'aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>')
+A11Y_PANEL = (
+    '<section class="a11y" id="a11y" role="dialog" aria-label="Accessibility options" hidden>\n'
+    '<div class="a11y-head"><h2>Accessibility</h2><button class="reset" type="button">Reset</button></div>\n'
+    '<p class="label">Text size</p>\n'
+    '<div class="sizes" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-size="0" aria-checked="true">Standard</button>'
+    '<button type="button" role="radio" data-size="1" aria-checked="false">Large</button>'
+    '<button type="button" role="radio" data-size="2" aria-checked="false">Larger</button></div>\n'
+    + ''.join(f'<div class="switch-row"><div><b>{t}</b><span>{d}</span></div><button class="switch" type="button" role="switch" '
+              f'data-key="{k}" aria-checked="false" aria-label="{t}"></button></div>\n'
+              for k, t, d in [('hc', 'High contrast', 'Stronger colours and clearer edges.'),
+                              ('rm', 'Reduce motion', 'No sliding or moving pictures.'),
+                              ('ul', 'Underline links', 'Makes every link easy to spot.'),
+                              ('ls', 'More space between lines', 'Easier to follow long text.')])
+    + '<p class="note-a11y">Remembered on this device only. Your own browser and phone text settings are followed too.</p>\n'
+    '</section>')
+
+
 def page(title, desc, body, depth=0, path=''):
     up = '../' * depth
     return f'''<!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -204,25 +224,38 @@ def page(title, desc, body, depth=0, path=''):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}/brand/plenty-apps-icon-512.png">
 <meta property="og:url" content="{SITE}/{path}">
-<meta name="theme-color" content="#0F1F3A">
+<meta name="theme-color" content="#08142A">
 <link rel="icon" href="{up}brand/plenty-apps-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}brand/plenty-apps-icon-512.png">
+<link rel="preload" href="{up}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}site.css?v={CSS_V}">
+<script src="{up}a11y.js?v={CSS_V}"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="https://plentysoftware.org/" aria-label="Plenty Software home"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Software</span></a>
-  <nav aria-label="Main"><a href="{up}#apps">Apps</a><a href="{up}#install">Install</a><a href="{up}connect/">Plenty Connect</a><a href="{up}help/">Help</a><a href="{up}privacy/">Privacy</a><a href="{up}credits/">Credits</a><a href="{GH}">GitHub</a></nav>
-</div></header>
+<a class="brand" href="https://plentysoftware.org/"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="36" height="36">Plenty Software</a>
+<nav class="nav" id="nav" aria-label="Main">
+<div class="prod"><a href="{up}#apps">Apps</a><a href="{up}connect/">Plenty Connect</a><a href="{up}help/">Help</a><a href="{up}privacy/">Privacy</a><a href="{up}credits/">Credits</a><a href="{GH}">GitHub</a></div>
+<span class="sep" aria-hidden="true"></span>
+<a class="dl" href="https://plentysoftware.org/download/">Download</a>
+</nav>
+<div class="top-tools">
+<button class="iconbtn" id="a11y-btn" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11y">{A11Y_ICON}</button>
+<button class="iconbtn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">{MENU_ICON}</button>
+</div>
+</div>
+{A11Y_PANEL}
+</header>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-  <div class="foot-brand"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="32" height="32"><span><b>Plenty</b> Software</span></div>
-  <p>Free, open-source, local-first apps for your household. GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either.</p>
-  <p class="small">Built on the work of many open-source projects, from the <a href="https://github.com/FossifyOrg">Fossify</a> apps on. Every one is named, with its licence, on the <a href="{up}credits/">credits page</a>. Thank you.</p>
-  <p class="small">Plenty Apps is made by <a href="https://plentysoftware.org/">Plenty Software</a> in Australia · <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
+<div class="foot-row">
+<a class="brand" href="https://plentysoftware.org/"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
+<nav aria-label="More"><a href="{up}help/">Help</a><a href="{up}privacy/">Privacy</a><a href="{up}credits/">Credits</a><a href="https://plentysoftware.org/about/">About</a><a href="{GH}">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+</div>
+<p class="small">Free, open-source apps under the GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either. Built on the work of many open-source projects, every one named on the <a href="{up}credits/">credits page</a>.</p>
 </div></footer>
 <script src="{up}fdroid.js" defer></script>
 </body>
@@ -239,17 +272,26 @@ def shots_of(slug):
     return json.load(open(p))
 
 
-def gallery(a, up=''):
-    """A row of small phone pictures on the app's own page, swiped sideways; tap one for the full size."""
-    shots = shots_of(a['slug'])
+def hero_shots(a):
+    """Up to three of the app's pictures, in phone frames, beside its name."""
+    shots = shots_of(a['slug'])[:3]
     if not shots:
         return ''
-    # the size is in the tag too, so a phone with an old copy of site.css still shows them small
+    cls = ['side', 'mid', 'side'] if len(shots) == 3 else ['mid'] * len(shots)
+    return '<div class="hero-shots">' + ''.join(
+        f'<a class="phone {c}" href="{s["src"]}"><img src="{s["src"]}" width="{s["w"]}" height="{s["h"]}" alt="{e(s["alt"])}"></a>'
+        for c, s in zip(cls, shots)) + '</div>'
+
+
+def gallery(a, up=''):
+    """The rest of the app's pictures, swiped sideways; tap one for the full size."""
+    shots = shots_of(a['slug'])[3:]
+    if not shots:
+        return ''
     imgs = ''.join(f'<figure><a href="{up}{s["src"]}"><img src="{up}{s["src"]}" width="200" height="{round(s["h"] * 200 / s["w"])}" '
                    f'alt="{e(s["alt"])}" loading="lazy"></a></figure>' for s in shots)
-    return (f'<section class="gallery" aria-label="Pictures of {e(a["name"])}"><div class="wrap">'
-            f'<div class="strip">{imgs}</div><p class="hint">Swipe for more · tap a picture to see it full size</p></div></section>')
-
+    return (f'<section class="gallery" aria-label="More pictures of {e(a["name"])}"><div class="wrap">'
+            f'<h2>More pictures</h2><div class="strip">{imgs}</div><p class="hint">Swipe for more · tap a picture to see it full size</p></div></section>')
 
 
 def lib_li(x):
@@ -290,18 +332,16 @@ def install_block(name='the apps', repo=None, app=None):
 
 
 def get_buttons(a):
-    # the official F-Droid badge (F-Droid's own artwork), and GitHub as a plain link for people who install by hand
-    return (f'<div class="badges"><a href="#install" data-fdroid="{FDROID_LINK}"><img src="../brand/badges/fdroid.svg" height="58" '
-            'alt="Get it on F-Droid"></a>'
+    # F-Droid is the coloured button; GitHub is a plain link for people who install by hand
+    return (f'<div class="cta"><a class="btn" href="#install" data-fdroid="{FDROID_LINK}">Get it on F-Droid</a>'
             f'<a class="gh-link" href="{GH}/{a["repo"]}">Source and releases on GitHub</a></div>'
             '<p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>')
 
 
 def app_card(a):
-    return f'''<a class="card" href="{a["slug"]}/">
-  {icon_svg(a.get("icon_file", a["slug"]), 64)}
-  <div><h3>{e(a["name"])}</h3><p>{e(a["tagline"])}</p><span class="ver">Version {ver(a.get("id", "connect"))}</span></div>
-</a>'''
+    return (f'<a class="tile" href="{a["slug"]}/"><span class="well" style="background:{a["colour"]}22">'
+            f'{icon_svg(a.get("icon_file", a["slug"]), 56)}</span><div><h3>{e(a["name"])}</h3><p>{e(a["tagline"])}</p>'
+            f'<span class="ver">Version {ver(a.get("id", "connect"))}</span></div></a>')
 
 
 def look_inside():
@@ -353,41 +393,41 @@ def make_index():
                        for t, d, i in PROMISES)
     groups = [('Calls, texts and contacts', 'Plenty Talk is all three in one app. Or take Phone, Messages and Contacts on their own.', ['talk', 'phone', 'messages', 'contacts']),
               ('Your day', 'Plans, lists and money, kept on your phone.', ['calendar', 'notes', 'to-do', 'budget', 'clock']),
-              ('Everyday tools', 'The things you reach for without thinking.', ['maps', 'weather', 'calculator', 'files', 'wallet', 'camera', 'voice-recorder']),
-              ('Everything else', 'Email, photos, music, food and more.', ['mail', 'gallery', 'music', 'recipes', 'warranty', 'plants'])]
+              ('Everyday tools', 'The things you reach for without thinking.', ['maps', 'weather', 'calculator', 'files', 'wallet', 'camera', 'gallery', 'voice-recorder']),
+              ('Everything else', 'Email, music, food, plants and more.', ['mail', 'music', 'recipes', 'warranty', 'plants'])]
     by = {a['slug']: a for a in APPS}
     listed = {x for _, _, xs in groups for x in xs}
     missing = [a['slug'] for a in APPS if a['slug'] not in listed]
     if missing:
         groups[-1][2].extend(missing)  # a new app shows up somewhere until it's given its group
-    cards = ''.join(f'<h3 class="group-title">{e(t)}</h3><p class="note group-line">{e(line)}</p><div class="cards">'
+    cards = ''.join(f'<div class="group"><h2 class="group-title">{e(t)}</h2><p class="group-line">{e(line)}</p></div><div class="tiles">'
                     + ''.join(app_card(by[x]) for x in xs if x in by) + '</div>' for t, line, xs in groups)
     body = f'''<section class="hero"><div class="wrap hero-in">
-  <div>
-    <p class="eyebrow">Free · Open source · No ads · No account</p>
-    <h1>Apps that stay yours.</h1>
-    <p class="lede">Calendar, notes, calls, maps and more. Every app looks the same and keeps its settings in the same place, so once you know one, you know them all. Use one, or all of them together.</p>
-    <div class="cta"><a class="btn" href="#install" data-fdroid="{FDROID_LINK}">Get them on F-Droid</a><a class="btn ghost" href="https://github.com/plentysoftware">GitHub</a></div>
-    <p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
+  <div class="hero-text">
+    <p class="eyebrow">Plenty Apps</p>
+    <h1>Everyday apps, one look.</h1>
+    <p class="lede">{len(APPS)} apps for the things you do every day. They look and work the same, back up the same way, and can share one server at home. Take one or take them all.</p>
   </div>
-  <img class="hero-logo" src="brand/plenty-apps-icon.svg" alt="The Plenty Apps logo: a branching tree inside a shield" width="280" height="280">
+  <div class="get-panel">
+    <a class="btn wide" href="#install" data-fdroid="{FDROID_LINK}">Get them on F-Droid</a>
+    <p>Adds the Plenty Apps repo to F-Droid, then install the ones you want. No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a>.</p>
+  </div>
 </div></section>
-<section id="privacy" class="wrap section">
-  <h2>What you can count on</h2>
-  <p class="note" style="background:transparent;padding:0"><a href="privacy/">Read the privacy policy</a> · every app's SECURITY.md on GitHub says exactly how each promise is kept.</p>
-  <ul class="promises">{promises}</ul>
-</section>
 <section id="apps" class="wrap section">
-  <h2>The apps</h2>
   <p class="note">Every app is in beta (versions 0.x). They work and people use them every day, but expect the odd rough edge, and back up anything important.</p>
   {cards}
 </section>
-<section class="band"><div class="wrap band-in">
-  <img src="brand/icons/connect.svg" width="88" height="88" alt="">
-  <div><h2>Plenty Connect: your household's own server</h2>
-  <p>Every app works fully on its own. Add Plenty Connect on a NAS, mini PC or old laptop, and the whole household syncs, shares and backs up through a server you own, encrypted, with no cloud in the middle.</p>
-  <a class="btn light" href="connect/">About Plenty Connect</a></div>
+<section class="wrap"><div class="band">
+  <img src="brand/icons/connect.svg" width="72" height="72" alt="">
+  <div class="txt"><h2>Made to work together</h2>
+  <p>With Plenty Connect at home, the family shares calendars, lists, contacts and recipes, and each person's own things follow them to a new phone. Without it, two phones can still sync straight to each other over Wi-Fi.</p></div>
+  <a class="btn" href="connect/">See Plenty Connect</a>
 </div></section>
+<section id="privacy" class="wrap section">
+  <h2>What you can count on</h2>
+  <p class="sub"><a href="privacy/">Read the privacy policy</a> · every app's SECURITY.md on GitHub says exactly how each promise is kept. All of it follows <a href="https://plentysoftware.org/standard/">the Plenty Software Standard</a>.</p>
+  <ul class="promises">{promises}</ul>
+</section>
 <section id="install" class="wrap section">
   <h2>Install</h2>
   {install_block()}
@@ -498,17 +538,21 @@ def make_app_page(a, connect=False):
         get = '<h2>Install</h2>' + install_block(a['name'], a['repo'], a)
     extra = f'<p class="note">{e(a["extra_note"])}</p>' if a.get('extra_note') else ''
     body = f'''<section class="app-hero" style="--app:{a["colour"]}"><div class="wrap app-hero-in">
-  {icon_svg(a.get("icon_file", a["slug"]), 132)}
-  <div><p class="eyebrow">Plenty Apps · version {ver(key)} (beta)</p><h1>{e(a["name"])}</h1><p class="lede">{e(a["tagline"])}</p>
-  {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + SITE + '/#install">Get the phone app (F-Droid)</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
-  <p class="jump"><a href="#features">What it does</a> · <a href="#install">{"Get it" if not connect else "Run it"}</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a> · <a href="{GH}/{a["repo"]}/issues">Report a problem</a> · <a href="{GH}/{a.get("source", a["repo"])}">Source code</a></p></div>
+  <div class="hero-text">
+  <p class="back"><a href="../#apps">← All Plenty Apps</a></p>
+  <div class="name-row">{icon_svg(a.get("icon_file", a["slug"]), 88)}<div><p class="eyebrow">Version {ver(key)} · beta</p><h1>{e(a["name"])}</h1></div></div>
+  <p class="lede">{e(a["tagline"])}</p>
+  {get_buttons(a) if not connect else '<div class="cta"><a class="btn" href="#install">Run it</a><a class="gh-link" href="' + SITE + '/#install">Get the phone app (F-Droid)</a><a class="gh-link" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
+  <p class="jump"><a href="#features">What it does</a> · <a href="#install">{"Get it" if not connect else "Run it"}</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a> · <a href="{GH}/{a["repo"]}/issues">Report a problem</a> · <a href="{GH}/{a.get("source", a["repo"])}">Source code</a></p>
+  </div>
+  {hero_shots(a)}
 </div></section>
 {gallery(a)}
 <section class="wrap section narrow">
   <p class="intro">{e(a["intro"])}</p>
   {shared}
   <ul class="features" id="features">{feats}</ul>
-  {"" if connect or a.get("standalone") else family_row(a)}
+  {"" if connect or a.get("standalone") else '<h2 class="like">Like every Plenty app</h2>' + family_row(a)}
   {extra}
   {default}
   <div id="install">{get}</div>
@@ -525,77 +569,7 @@ def make_app_page(a, connect=False):
           page(f'{a["name"]}: {a["tagline"].rstrip(".")} · Plenty Apps', a['summary'], body, 1, a['slug'] + '/'))
 
 
-CSS = '''
-:root{--navy:#0F1F3A;--green:#0B6E4F;--mint:#3DDC97;--bg:#F6F8F7;--card:#FFFFFF;--ink:#0F1F3A;--muted:#4A5A70;--line:#E1E7E4;--radius:20px;
-font-family:Inter,"Segoe UI",Roboto,system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-@media (prefers-color-scheme:dark){:root{--bg:#0B1220;--card:#121C2E;--ink:#E8EEF4;--muted:#A9B6C6;--line:#22304A}}
-*{box-sizing:border-box}body{margin:0;line-height:1.55;font-size:17px}img,svg{max-width:100%}
-a{color:var(--green)}@media (prefers-color-scheme:dark){a{color:var(--mint)}}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}.narrow{max-width:820px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
-.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:21px}.brand b{font-weight:700}
-.top nav{display:flex;gap:18px;flex-wrap:wrap}.top nav a{color:#DCE6F0;text-decoration:none;font-size:15px;padding:6px 0}.top nav a:hover{color:#fff;text-decoration:underline}
-.hero{background:linear-gradient(160deg,#0F1F3A 0%,#13305A 60%,#0B6E4F 140%);color:#fff;padding:72px 0}
-.hero-in{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}.hero-logo{justify-self:center;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35));border-radius:64px}
-.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:600;opacity:.85;margin:0 0 10px}
-h1{font-size:clamp(38px,6vw,62px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
-h2{font-size:30px;letter-spacing:-.01em;margin:0 0 18px}h3{font-size:18px;margin:0 0 4px}
-.lede{font-size:20px;max-width:620px;opacity:.92;margin:0 0 26px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;border:2px solid var(--green)}
-.btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--green)}
-.hero .btn.ghost,.btn.ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
-.btn.light{background:#fff;color:var(--navy);border-color:#fff}
-.group-title{margin:28px 0 4px;font-size:22px}.group-line{margin:0 0 12px;background:transparent;padding:0}
-.gh-link{color:#fff;font-weight:700;text-decoration:underline;font-size:16px}
-.get-fdroid{margin:10px 0 0;font-size:15px}.app-hero .get-fdroid,.hero .get-fdroid{color:rgba(255,255,255,.88)}.get-fdroid a{color:inherit;text-decoration:underline;font-weight:700}
-@media (prefers-color-scheme:dark){.btn.ghost{color:var(--mint);border-color:var(--mint)}}
-.section{padding:64px 24px}
-.promises{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.promises li,.card,.features li,.install .fdroid,.others li,.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.promises svg{width:34px;height:34px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
-@media (prefers-color-scheme:dark){.promises svg{stroke:var(--mint)}}
-.promises p,.card p,.features p,.others p{margin:0;color:var(--muted);font-size:15.5px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,31,58,.10)}.card svg{flex:none;border-radius:16px}
-.ver{display:inline-block;margin-top:8px;font-size:13px;color:var(--muted);background:var(--bg);border-radius:999px;padding:2px 10px}
-[id]{scroll-margin-top:84px}
-.origins{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0 12px}.origins li a{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:15px}.libs-more .libs{margin:10px 0}
-.qas{margin:8px 0 18px}.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:0 16px}
-.qa summary{cursor:pointer;font-weight:650;padding:13px 0;list-style-position:inside}.qa[open] summary{border-bottom:1px solid var(--line)}
-.qa p{margin:10px 0}.qa code{font-size:.92em}.apps-inline{display:flex;flex-wrap:wrap;gap:8px 16px;padding:0;list-style:none;margin:0 0 8px}
-.note{background:#FFF7E0;color:#4A3B00;border-radius:14px;padding:12px 16px;font-size:15.5px;margin:0 0 20px}
-@media (prefers-color-scheme:dark){.note{background:#2B2610;color:#F6E7A8}}
-.band{background:var(--navy);color:#fff}.band-in{display:flex;gap:28px;align-items:center;padding:52px 24px}.band p{opacity:.9;max-width:720px}.band svg,.band img{flex:none;border-radius:22px;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
-.install{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
-.fdroid .qr{display:flex;gap:14px;align-items:center;margin:18px 0 6px}.fdroid .qr img{background:#fff;border-radius:12px;padding:8px}.fdroid .qr p{margin:0;color:var(--muted);font-size:15px}
-.tag{font-size:12px;background:var(--mint);color:var(--navy);border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:6px}
-.others{list-style:none;padding:0;margin:0;display:grid;gap:18px}.others .btn{margin-top:12px;padding:8px 16px}
-code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--bg);border-radius:6px;padding:1px 5px}
-.wrapcode{word-break:break-all}pre{background:#0F1F3A;color:#E8EEF4;border-radius:14px;padding:16px;overflow:auto}pre code{background:none;color:inherit}
-.fine{font-size:14px;color:var(--muted)}details summary{cursor:pointer;font-weight:600}.faq{display:grid;gap:12px}.faq p{color:var(--muted);margin:10px 0 0}
-.app-hero{background:linear-gradient(150deg,var(--app) 0%,var(--app) 55%,#0F1F3A 160%);color:#fff;padding:56px 0}
-.app-hero-in{display:flex;gap:32px;align-items:center}.app-hero svg{flex:none;border-radius:34px;box-shadow:0 0 0 3px rgba(255,255,255,.22),0 14px 34px rgba(0,0,0,.3)}
-.intro{font-size:20px}.badges{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 14px}.badges{align-items:center}.badges img{height:54px;width:auto;display:block}.badges img.obt{height:70px;margin:-8px -6px}.jump{font-size:15px;margin:0}.jump a{color:#fff;opacity:.9}.features{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.features.also li{background:transparent}
-.foot{background:var(--navy);color:#C9D4E0;padding:40px 0;font-size:15px}.foot a{color:#fff}.foot-brand{display:flex;gap:10px;align-items:center;color:#fff;font-size:19px}.foot .small{font-size:13.5px;opacity:.85}
-.gallery{background:linear-gradient(180deg,var(--app-soft,#E9EFEC) 0,var(--bg) 100%);padding:28px 0 8px}
-.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 22px;scrollbar-width:thin}
-.strip figure{margin:0;flex:none;scroll-snap-align:start}.hint{margin:0 0 6px;font-size:14px;color:var(--muted,#5B6B66)}
-.strip img,.peek img{width:200px;height:auto;border-radius:26px;border:6px solid #0F1F3A;box-shadow:0 14px 34px rgba(15,31,58,.22);background:#0F1F3A;display:block}
-.strip.wide{max-width:none;padding:6px 24px 26px}.peek{flex:none;text-decoration:none;color:inherit;text-align:center;scroll-snap-align:start}
-.peek span{display:block;margin-top:10px;font-weight:600;font-size:15px}.peek:hover img{transform:translateY(-3px);transition:transform .15s}
-.look h2{margin-bottom:6px}
-.libs{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.libs li{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:15px}
-.libs span{color:var(--muted);font-size:13.5px;white-space:nowrap}
-.credits-grid{display:grid;gap:18px}.credit{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.credit .libs li{background:var(--bg)}
-@media (max-width:960px){.promises,.cards{grid-template-columns:1fr 1fr}.hero-in,.install{grid-template-columns:1fr}.hero-logo{width:180px;height:180px}}
-@media (max-width:600px){.promises,.cards,.features,.libs{grid-template-columns:1fr}.strip img,.peek img{width:150px}.hint{display:block}.app-hero-in,.band-in{flex-direction:column;align-items:flex-start}.top nav{gap:12px}.top nav a{font-size:14px}body{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
-'''
+CSS = open(os.path.join(ROOT, 'tools', 'site.css')).read()
 FDROID_JS = """// Android phones get the link that opens F-Droid; anywhere else the button goes to the QR code to scan with a phone.
 if (/Android/i.test(navigator.userAgent)) for (const a of document.querySelectorAll("a[data-fdroid]")) a.href = a.dataset.fdroid;
 """
@@ -645,6 +619,8 @@ def make_site():
     img.save(os.path.join(ROOT, 'site/fdroid-qr.svg'))
     write('site/site.css', CSS.strip() + '\n')
     write('site/fdroid.js', FDROID_JS)
+    shutil.copy(os.path.join(ROOT, 'tools', 'a11y.js'), os.path.join(ROOT, 'site', 'a11y.js'))
+    shutil.copytree(os.path.join(ROOT, 'tools', 'fonts'), os.path.join(ROOT, 'site', 'fonts'), dirs_exist_ok=True)
     make_index()
     for a in APPS:
         make_app_page(a)
