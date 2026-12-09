@@ -24,10 +24,9 @@ COMMON = [
          'Android 8 or newer, on any phone or tablet. No Google Play services needed, so they run on GrapheneOS, '
          'CalyxOS, /e/OS and LineageOS too.'),
         ('How do I get updates?',
-         'If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/), F-Droid (or Droid-ify, '
-         'Neo Store) updates them for you. With Obtainium, use the **Add to Obtainium** button on each app\'s page. From '
-         'GitHub, download the newest APK from the app\'s releases and open it: it installs over the old one and keeps '
-         'everything.'),
+         'If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/), F-Droid updates them for '
+         'you. If you installed by hand from GitHub, download the newest APK from the app\'s releases and open it: it '
+         'installs over the old one and keeps everything.'),
         ('Why is it called "beta"?',
          'Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but '
          'expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished '
@@ -326,7 +325,7 @@ FAQ = {
          "It shows by itself once you have a shopping list (or Home Assistant's shopping list). To have it straight "
          "away, turn it on in To Do's settings. Ticked items slide to the bottom."),
         ('How do I change between Sticky notes and Planner?',
-         "In To Do's settings, pick the look: sticky notes on charcoal and yellow, or calm Planner cards with a "
+         "In To Do's settings, pick the look: sticky notes on charcoal and yellow, or Planner cards with a "
          "progress bar. Picking one sets its colours (change them any time in **Make it yours**). Your lists don't "
          'change.'),
         ('How do I share a list?',
