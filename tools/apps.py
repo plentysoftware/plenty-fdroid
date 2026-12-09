@@ -21,7 +21,7 @@ APPS = [
          category='Phone & SMS', licence='GPL-3.0-only',
          summary='Calls, texts and contacts in one private app',
          tagline='Calls, texts and contacts in one app.',
-         intro='Plenty Talk puts your calls, texts and contacts together in one calm, private app. Everything stays '
+         intro='Plenty Talk puts your calls, texts and contacts together in one private app. Everything stays '
                "on your phone, and it can sync with your household's own Plenty Connect server.",
          features=[
              ('Three tabs', 'Calls, Messages and Contacts, in a coloured bar at the bottom.'),
@@ -246,7 +246,7 @@ APPS = [
          features=[
              ('Three tabs', 'Today, Lists and Shopping, in a coloured bar at the bottom. Settings is the cog at the '
                             'top right.'),
-             ('Two looks', 'Sticky notes or the calmer Planner, picked when you start and changeable any time.'),
+             ('Two looks', 'Sticky notes or the simpler Planner, picked when you start and changeable any time.'),
              ('Lists as notes', 'A grid of colourful lists you can pin, archive and arrange by dragging.'),
              ('Due dates and reminders', "Dates, times, reminders before they're due and repeats, with a Done button "
                                          'on the notification.'),
@@ -641,7 +641,7 @@ APPS = [
          summary='A private file manager with clouds, a document scanner and PDF editing',
          tagline='Your files and clouds in one place.',
          intro='Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, your '
-               'NAS) together in one calm, private file manager. Scan documents, fill in and sign PDFs, edit text, '
+               'NAS) together in one private file manager. Scan documents, fill in and sign PDFs, edit text, '
                "free up space safely and send files to phones nearby. Your files never go anywhere you didn't send "
                'them.',
          features=[
@@ -701,7 +701,7 @@ APPS = [
          colour='#1D5FA6', category='Science & Education', licence='GPL-3.0-only',
          summary='Weather from the Bureau of Meteorology, with radar and warnings',
          tagline='Forecasts, radar and warnings from the BOM.',
-         intro="Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one calm, "
+         intro="Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one "
                'private app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No '
                'account, no ads and no tracking: your places stay on your phone.',
          features=[
@@ -1165,15 +1165,10 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                ])
 
 PROMISES = [
-    ('Private by design', 'No accounts, no ads, no analytics, no tracking. Your data lives on your phone, and on your '
-                          'own household server if you choose one.', 'lock'),
-    ('Open source', 'Every app is free software under the GPL-3.0. Every line is on GitHub for anyone to read, check '
-                    'and improve.', 'code'),
-    ('Secure', 'Signed releases you can verify, password-protected exports and backups, an encrypted link to your '
-               'server, and encryption on its disk.',
-     'shield'),
-    ('Built to last', 'Local-first, so the apps keep working offline and never depend on a company\'s servers. They run '
-                      'on phones back to Android 8, so older phones stay useful.', 'leaf'),
+    ('Nothing to sign up for', "No accounts and no ads. We don't collect anything, so there's nothing to sell.", 'lock'),
+    ('Works without signal', 'Your things are kept on your phone, so the apps work anywhere, with or without the internet.', 'leaf'),
+    ('Your own server, if you like', "Plenty Connect keeps the house in step on a box you own. Nothing goes to anyone else's cloud.", 'shield'),
+    ('Open for anyone to check', "Every line of code is on GitHub. Read it, build it yourself, or tell us what's wrong.", 'code'),
 ]
 
 # Every app (and the Connect app) is built on plenty-apps, which carries Fossify Commons: say so on every page.
