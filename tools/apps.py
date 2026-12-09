@@ -116,7 +116,7 @@ APPS = [
          default_app=True),
     dict(slug='contacts', name='Plenty Contacts', id='org.plentysoftware.contacts', repo='plenty-talk', apk='plenty-contacts',
          colour='#C0265E', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
-         summary='Every contact from every account in one place',
+         summary='Every contact from every account, in one list',
          tagline='Everyone you know, from every account.',
          intro='Plenty Contacts gathers the people from every account on your phone into one tidy list.',
          features=[
@@ -139,8 +139,8 @@ APPS = [
          credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')]),
     dict(slug='calendar', name='Plenty Calendar', id='org.plentysoftware.calendar', repo='plenty-calendar',
          colour='#2E2A6B', category='Time', licence='GPL-3.0-only',
-         summary='All your calendars in one place, kept private',
-         tagline='Every calendar in one place.',
+         summary='Your calendars and the household\'s, side by side',
+         tagline='Your calendar and the family\'s, side by side.',
          intro='Plenty Calendar brings together the calendars on your phone, the ones you share with your household '
                "and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.",
          features=[
@@ -149,7 +149,7 @@ APPS = [
                                 'Menu (go to a date, sync now, print, holidays, contact birthdays and anniversaries).'),
              ('The whole month', 'Every day of the month with its events, swipe to the next month, or tap the handle '
                                  "for a smaller month with the day's events below."),
-             ('Calendars panel', 'Every calendar in one place, in account, shared, linked (read only) and local '
+             ('Calendars panel', 'Every calendar you have: account, shared, linked (read only) and local '
                                  "(this phone only) calendars, each saying where it's kept. Tick to show or hide; "
                                  'tap ⋮ beside one to edit it, share it, send a copy or delete it (deleted calendars '
                                  'go to the recycle bin for 30 days).'),
@@ -456,8 +456,8 @@ APPS = [
     dict(slug='wallet', name='Plenty Wallet', id='org.plentysoftware.wallet', repo='plenty-wallet',
          colour='#5C3A21', category='Money', licence='GPL-3.0-only',
          summary='Loyalty cards, passes, tickets and ID cards in one wallet',
-         tagline='Your cards and tickets in one place.',
-         intro='Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan '
+         tagline='Cards and tickets, ready at the till.',
+         intro='Plenty Wallet keeps your loyalty cards, memberships, tickets and passes together, ready to scan '
                'at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps '
                'ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.',
          features=[
@@ -564,7 +564,7 @@ APPS = [
          colour='#2E4A2A', category='Science & Education', licence='GPL-3.0-only',
          summary='Recipes, meal plans and cooking timers, from links, scans or your own',
          tagline="What's for dinner, and what to buy.",
-         intro="Plenty Recipes keeps the family's recipes in one place: saved from a link, scanned from a cookbook, "
+         intro="Plenty Recipes keeps the family's recipes together: saved from a link, scanned from a cookbook, "
                "pasted from a message or written yourself. Find something by what's in the fridge, the time you have "
                "or how much effort you feel like, plan the week's meals, and cook with timers that ring like an "
                'alarm. It can share everything with your household through your own Plenty Connect server.',
@@ -639,7 +639,7 @@ APPS = [
     dict(slug='files', name='Plenty Files', id='org.plentysoftware.files', repo='plenty-files',
          colour='#8A5A14', category='System', licence='GPL-3.0-only',
          summary='A private file manager with clouds, a document scanner and PDF editing',
-         tagline='Your files and clouds in one place.',
+         tagline='Your phone\'s files and your clouds.',
          intro='Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, your '
                'NAS) together in one private file manager. Scan documents, fill in and sign PDFs, edit text, '
                "free up space safely and send files to phones nearby. Your files never go anywhere you didn't send "
@@ -764,7 +764,7 @@ APPS = [
                     "need paid services, so they aren't here."),
     dict(slug='warranty', name='Plenty Warranty', id='org.plentysoftware.warranty', repo='plenty-warranty',
          colour='#A9481F', category='Money', licence='GPL-3.0-only',
-         summary='Every warranty and receipt in one place, with reminders before they end',
+         summary='Warranties and receipts, with a reminder before each one ends',
          tagline='Every warranty and receipt, with a reminder before it ends.',
          intro="Plenty Warranty keeps what you've bought, when, where from and how long it's covered, with the "
                'receipt, a photo and the manual, and reminds you before each warranty ends. Share them with the '
