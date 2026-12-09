@@ -1,81 +1,81 @@
 # F-Droid repo: success
 
-- commit: 7c847d6a71fa35b5de925f20fce58fd54a114117
+- commit: 46177de6bf96a7d991c430b9880866550b64b570
 - event: push
-- run: https://github.com/plentysoftware/plenty-fdroid/actions/runs/48279775415
-- time: 2026-12-09T10:25:20Z
+- run: https://github.com/plentysoftware/plenty-fdroid/actions/runs/48290060346
+- time: 2026-12-09T11:29:36Z
 
 ```
 ## __run
-total 1298296
--rw-r--r-- 1 runner runner 66589744 Dec  9 10:19 PlentyMaps-0.20.1-arm64.apk
--rw-r--r-- 1 runner runner 66589744 Dec  9 10:19 PlentyMaps-0.20.2-arm64.apk
--rw-r--r-- 1 runner runner 66588744 Dec  9 10:19 PlentyMaps-0.20.3-arm64.apk
--rw-r--r-- 1 runner runner 35824284 Dec  9 10:21 plenty-budget-0.1.0.apk
--rw-r--r-- 1 runner runner 35828760 Dec  9 10:21 plenty-budget-0.2.0.apk
--rw-r--r-- 1 runner runner  6595106 Dec  9 10:20 plenty-calculator-0.20.0.apk
--rw-r--r-- 1 runner runner  6596354 Dec  9 10:20 plenty-calculator-0.20.1.apk
--rw-r--r-- 1 runner runner  6597006 Dec  9 10:20 plenty-calculator-0.20.3.apk
--rw-r--r-- 1 runner runner  8342566 Dec  9 10:19 plenty-calendar-0.20.0.apk
--rw-r--r-- 1 runner runner  8360754 Dec  9 10:19 plenty-calendar-0.20.1.apk
--rw-r--r-- 1 runner runner  8361410 Dec  9 10:19 plenty-calendar-0.20.3.apk
--rw-r--r-- 1 runner runner 34976040 Dec  9 10:21 plenty-camera-0.3.0.apk
--rw-r--r-- 1 runner runner 34916376 Dec  9 10:21 plenty-camera-0.3.1.apk
--rw-r--r-- 1 runner runner 34917024 Dec  9 10:21 plenty-camera-0.3.2.apk
--rw-r--r-- 1 runner runner  6835819 Dec  9 10:20 plenty-clock-0.20.0.apk
--rw-r--r-- 1 runner runner  6839567 Dec  9 10:20 plenty-clock-0.20.1.apk
--rw-r--r-- 1 runner runner  6840223 Dec  9 10:20 plenty-clock-0.20.3.apk
--rw-r--r-- 1 runner runner  6734620 Dec  9 10:20 plenty-connect-0.21.1.apk
--rw-r--r-- 1 runner runner  6734616 Dec  9 10:20 plenty-connect-0.21.2.apk
--rw-r--r-- 1 runner runner  6735200 Dec  9 10:20 plenty-connect-0.21.3.apk
--rw-r--r-- 1 runner runner  9429061 Dec  9 10:19 plenty-contacts-0.20.0.apk
--rw-r--r-- 1 runner runner  9435385 Dec  9 10:19 plenty-contacts-0.20.1.apk
--rw-r--r-- 1 runner runner  9228933 Dec  9 10:19 plenty-contacts-0.9.0.apk
--rw-r--r-- 1 runner runner 43075314 Dec  9 10:20 plenty-files-0.20.0.apk
--rw-r--r-- 1 runner runner 43068730 Dec  9 10:20 plenty-files-0.20.1.apk
--rw-r--r-- 1 runner runner 42837857 Dec  9 10:20 plenty-files-0.4.0.apk
--rw-r--r-- 1 runner runner 62473871 Dec  9 10:21 plenty-gallery-0.20.0.apk
--rw-r--r-- 1 runner runner 62474583 Dec  9 10:21 plenty-gallery-0.20.1.apk
--rw-r--r-- 1 runner runner 62512511 Dec  9 10:21 plenty-gallery-0.20.2.apk
--rw-r--r-- 1 runner runner  9781282 Dec  9 10:21 plenty-mail-0.20.0.apk
--rw-r--r-- 1 runner runner  9798462 Dec  9 10:21 plenty-mail-0.20.1.apk
--rw-r--r-- 1 runner runner  9798598 Dec  9 10:21 plenty-mail-0.20.3.apk
--rw-r--r-- 1 runner runner 10298530 Dec  9 10:19 plenty-messages-0.20.0.apk
--rw-r--r-- 1 runner runner 10321238 Dec  9 10:19 plenty-messages-0.20.1.apk
--rw-r--r-- 1 runner runner 10114166 Dec  9 10:19 plenty-messages-0.9.0.apk
--rw-r--r-- 1 runner runner 14903842 Dec  9 10:20 plenty-music-0.20.0.apk
--rw-r--r-- 1 runner runner 14920930 Dec  9 10:20 plenty-music-0.20.1.apk
--rw-r--r-- 1 runner runner 14921582 Dec  9 10:20 plenty-music-0.20.3.apk
--rw-r--r-- 1 runner runner  6100810 Dec  9 10:19 plenty-notes-0.20.0.apk
--rw-r--r-- 1 runner runner  6104134 Dec  9 10:19 plenty-notes-0.20.1.apk
--rw-r--r-- 1 runner runner  6104798 Dec  9 10:19 plenty-notes-0.20.3.apk
--rw-r--r-- 1 runner runner  9555798 Dec  9 10:19 plenty-phone-0.20.0.apk
--rw-r--r-- 1 runner runner  9578510 Dec  9 10:19 plenty-phone-0.20.1.apk
--rw-r--r-- 1 runner runner  9372130 Dec  9 10:19 plenty-phone-0.9.0.apk
--rw-r--r-- 1 runner runner 29991656 Dec  9 10:21 plenty-plants-0.2.0.apk
--rw-r--r-- 1 runner runner 30218748 Dec  9 10:21 plenty-plants-0.20.0.apk
--rw-r--r-- 1 runner runner 30241180 Dec  9 10:21 plenty-plants-0.20.1.apk
--rw-r--r-- 1 runner runner 42509592 Dec  9 10:20 plenty-recipes-0.20.0.apk
--rw-r--r-- 1 runner runner 42528880 Dec  9 10:20 plenty-recipes-0.20.1.apk
--rw-r--r-- 1 runner runner 42529528 Dec  9 10:20 plenty-recipes-0.20.3.apk
--rw-r--r-- 1 runner runner 10417816 Dec  9 10:19 plenty-talk-0.20.0.apk
--rw-r--r-- 1 runner runner 10424156 Dec  9 10:19 plenty-talk-0.20.1.apk
--rw-r--r-- 1 runner runner 10217092 Dec  9 10:19 plenty-talk-0.9.0.apk
--rw-r--r-- 1 runner runner  6628368 Dec  9 10:19 plenty-to-do-0.20.0.apk
--rw-r--r-- 1 runner runner  6631572 Dec  9 10:19 plenty-to-do-0.20.1.apk
--rw-r--r-- 1 runner runner  6632228 Dec  9 10:19 plenty-to-do-0.20.3.apk
--rw-r--r-- 1 runner runner 13522386 Dec  9 10:20 plenty-voice-recorder-0.20.0.apk
--rw-r--r-- 1 runner runner 13525322 Dec  9 10:20 plenty-voice-recorder-0.20.1.apk
--rw-r--r-- 1 runner runner 13301426 Dec  9 10:20 plenty-voice-recorder-0.5.0.apk
--rw-r--r-- 1 runner runner  6769848 Dec  9 10:20 plenty-wallet-0.20.0.apk
--rw-r--r-- 1 runner runner  6791024 Dec  9 10:20 plenty-wallet-0.20.1.apk
--rw-r--r-- 1 runner runner  6791668 Dec  9 10:20 plenty-wallet-0.20.3.apk
--rw-r--r-- 1 runner runner  6729247 Dec  9 10:21 plenty-warranty-0.20.0.apk
--rw-r--r-- 1 runner runner  6731599 Dec  9 10:20 plenty-warranty-0.20.1.apk
--rw-r--r-- 1 runner runner  6732247 Dec  9 10:20 plenty-warranty-0.20.3.apk
--rw-r--r-- 1 runner runner  7138199 Dec  9 10:20 plenty-weather-0.20.0.apk
--rw-r--r-- 1 runner runner  7138899 Dec  9 10:20 plenty-weather-0.20.1.apk
--rw-r--r-- 1 runner runner  7139559 Dec  9 10:20 plenty-weather-0.20.3.apk
+total 1298248
+-rw-r--r-- 1 runner runner 66589744 Dec  9 11:24 PlentyMaps-0.20.1-arm64.apk
+-rw-r--r-- 1 runner runner 66589744 Dec  9 11:24 PlentyMaps-0.20.2-arm64.apk
+-rw-r--r-- 1 runner runner 66588744 Dec  9 11:24 PlentyMaps-0.20.3-arm64.apk
+-rw-r--r-- 1 runner runner 35824284 Dec  9 11:25 plenty-budget-0.1.0.apk
+-rw-r--r-- 1 runner runner 35828760 Dec  9 11:25 plenty-budget-0.2.0.apk
+-rw-r--r-- 1 runner runner  6595106 Dec  9 11:24 plenty-calculator-0.20.0.apk
+-rw-r--r-- 1 runner runner  6596354 Dec  9 11:24 plenty-calculator-0.20.1.apk
+-rw-r--r-- 1 runner runner  6597006 Dec  9 11:24 plenty-calculator-0.20.3.apk
+-rw-r--r-- 1 runner runner  8342566 Dec  9 11:24 plenty-calendar-0.20.0.apk
+-rw-r--r-- 1 runner runner  8360754 Dec  9 11:24 plenty-calendar-0.20.1.apk
+-rw-r--r-- 1 runner runner  8361410 Dec  9 11:24 plenty-calendar-0.20.3.apk
+-rw-r--r-- 1 runner runner 34916376 Dec  9 11:25 plenty-camera-0.3.1.apk
+-rw-r--r-- 1 runner runner 34917024 Dec  9 11:25 plenty-camera-0.3.2.apk
+-rw-r--r-- 1 runner runner 34927968 Dec  9 11:25 plenty-camera-0.3.3.apk
+-rw-r--r-- 1 runner runner  6835819 Dec  9 11:24 plenty-clock-0.20.0.apk
+-rw-r--r-- 1 runner runner  6839567 Dec  9 11:24 plenty-clock-0.20.1.apk
+-rw-r--r-- 1 runner runner  6840223 Dec  9 11:24 plenty-clock-0.20.3.apk
+-rw-r--r-- 1 runner runner  6734620 Dec  9 11:24 plenty-connect-0.21.1.apk
+-rw-r--r-- 1 runner runner  6734616 Dec  9 11:24 plenty-connect-0.21.2.apk
+-rw-r--r-- 1 runner runner  6735200 Dec  9 11:24 plenty-connect-0.21.3.apk
+-rw-r--r-- 1 runner runner  9429061 Dec  9 11:24 plenty-contacts-0.20.0.apk
+-rw-r--r-- 1 runner runner  9435385 Dec  9 11:24 plenty-contacts-0.20.1.apk
+-rw-r--r-- 1 runner runner  9228933 Dec  9 11:24 plenty-contacts-0.9.0.apk
+-rw-r--r-- 1 runner runner 43075314 Dec  9 11:25 plenty-files-0.20.0.apk
+-rw-r--r-- 1 runner runner 43068730 Dec  9 11:25 plenty-files-0.20.1.apk
+-rw-r--r-- 1 runner runner 42837857 Dec  9 11:25 plenty-files-0.4.0.apk
+-rw-r--r-- 1 runner runner 62473871 Dec  9 11:25 plenty-gallery-0.20.0.apk
+-rw-r--r-- 1 runner runner 62474583 Dec  9 11:25 plenty-gallery-0.20.1.apk
+-rw-r--r-- 1 runner runner 62512511 Dec  9 11:25 plenty-gallery-0.20.2.apk
+-rw-r--r-- 1 runner runner  9781282 Dec  9 11:25 plenty-mail-0.20.0.apk
+-rw-r--r-- 1 runner runner  9798462 Dec  9 11:25 plenty-mail-0.20.1.apk
+-rw-r--r-- 1 runner runner  9798598 Dec  9 11:25 plenty-mail-0.20.3.apk
+-rw-r--r-- 1 runner runner 10298530 Dec  9 11:24 plenty-messages-0.20.0.apk
+-rw-r--r-- 1 runner runner 10321238 Dec  9 11:24 plenty-messages-0.20.1.apk
+-rw-r--r-- 1 runner runner 10114166 Dec  9 11:24 plenty-messages-0.9.0.apk
+-rw-r--r-- 1 runner runner 14903842 Dec  9 11:25 plenty-music-0.20.0.apk
+-rw-r--r-- 1 runner runner 14920930 Dec  9 11:25 plenty-music-0.20.1.apk
+-rw-r--r-- 1 runner runner 14921582 Dec  9 11:25 plenty-music-0.20.3.apk
+-rw-r--r-- 1 runner runner  6100810 Dec  9 11:24 plenty-notes-0.20.0.apk
+-rw-r--r-- 1 runner runner  6104134 Dec  9 11:24 plenty-notes-0.20.1.apk
+-rw-r--r-- 1 runner runner  6104798 Dec  9 11:24 plenty-notes-0.20.3.apk
+-rw-r--r-- 1 runner runner  9555798 Dec  9 11:24 plenty-phone-0.20.0.apk
+-rw-r--r-- 1 runner runner  9578510 Dec  9 11:24 plenty-phone-0.20.1.apk
+-rw-r--r-- 1 runner runner  9372130 Dec  9 11:24 plenty-phone-0.9.0.apk
+-rw-r--r-- 1 runner runner 29991656 Dec  9 11:25 plenty-plants-0.2.0.apk
+-rw-r--r-- 1 runner runner 30218748 Dec  9 11:25 plenty-plants-0.20.0.apk
+-rw-r--r-- 1 runner runner 30241180 Dec  9 11:25 plenty-plants-0.20.1.apk
+-rw-r--r-- 1 runner runner 42509592 Dec  9 11:25 plenty-recipes-0.20.0.apk
+-rw-r--r-- 1 runner runner 42528880 Dec  9 11:25 plenty-recipes-0.20.1.apk
+-rw-r--r-- 1 runner runner 42529528 Dec  9 11:25 plenty-recipes-0.20.3.apk
+-rw-r--r-- 1 runner runner 10417816 Dec  9 11:24 plenty-talk-0.20.0.apk
+-rw-r--r-- 1 runner runner 10424156 Dec  9 11:24 plenty-talk-0.20.1.apk
+-rw-r--r-- 1 runner runner 10217092 Dec  9 11:24 plenty-talk-0.9.0.apk
+-rw-r--r-- 1 runner runner  6628368 Dec  9 11:24 plenty-to-do-0.20.0.apk
+-rw-r--r-- 1 runner runner  6631572 Dec  9 11:24 plenty-to-do-0.20.1.apk
+-rw-r--r-- 1 runner runner  6632228 Dec  9 11:24 plenty-to-do-0.20.3.apk
+-rw-r--r-- 1 runner runner 13522386 Dec  9 11:25 plenty-voice-recorder-0.20.0.apk
+-rw-r--r-- 1 runner runner 13525322 Dec  9 11:24 plenty-voice-recorder-0.20.1.apk
+-rw-r--r-- 1 runner runner 13301426 Dec  9 11:25 plenty-voice-recorder-0.5.0.apk
+-rw-r--r-- 1 runner runner  6769848 Dec  9 11:25 plenty-wallet-0.20.0.apk
+-rw-r--r-- 1 runner runner  6791024 Dec  9 11:25 plenty-wallet-0.20.1.apk
+-rw-r--r-- 1 runner runner  6791668 Dec  9 11:25 plenty-wallet-0.20.3.apk
+-rw-r--r-- 1 runner runner  6729247 Dec  9 11:25 plenty-warranty-0.20.0.apk
+-rw-r--r-- 1 runner runner  6731599 Dec  9 11:25 plenty-warranty-0.20.1.apk
+-rw-r--r-- 1 runner runner  6732247 Dec  9 11:25 plenty-warranty-0.20.3.apk
+-rw-r--r-- 1 runner runner  7138199 Dec  9 11:25 plenty-weather-0.20.0.apk
+-rw-r--r-- 1 runner runner  7138899 Dec  9 11:25 plenty-weather-0.20.1.apk
+-rw-r--r-- 1 runner runner  7139559 Dec  9 11:25 plenty-weather-0.20.3.apk
 ## __run_2
 ## __run_3
 ## __run_4
@@ -84,18 +84,18 @@ total 1298296
 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
 pyopenssl 25.3.0 requires cryptography<47,>=45.0.7, but you have cryptography 51.0.1 which is incompatible.
 68 changelogs
-2026-12-09 10:22:09,902 INFO: Using /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner 
-2026-12-09 10:23:11,254 INFO: Creating signed index with this key (SHA256):
-2026-12-09 10:23:11,254 INFO: DA 44 D6 58 27 E4 71 D6 0B 62 37 02 1C 0D F3 62 D2 08 F9 90 46 6E 1C 71 A3 60 FD CD 46 9E 2A 87
-2026-12-09 10:23:13,822 INFO: Finished
+2026-12-09 11:26:30,820 INFO: Using /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner 
+2026-12-09 11:27:33,515 INFO: Creating signed index with this key (SHA256):
+2026-12-09 11:27:33,515 INFO: DA 44 D6 58 27 E4 71 D6 0B 62 37 02 1C 0D F3 62 D2 08 F9 90 46 6E 1C 71 A3 60 FD CD 46 9E 2A 87
+2026-12-09 11:27:36,375 INFO: Finished
 ## __run_5
-{'org.plentysoftware.budget': '0.2.0', 'org.plentysoftware.calculator': '0.20.3', 'org.plentysoftware.calendar': '0.20.3', 'org.plentysoftware.camera': '0.3.2', 'org.plentysoftware.clock': '0.20.3', 'org.plentysoftware.connect': '0.21.3', 'org.plentysoftware.contacts': '0.20.1', 'org.plentysoftware.files': '0.20.1', 'org.plentysoftware.gallery': '0.20.2', 'org.plentysoftware.mail': '0.20.3', 'org.plentysoftware.maps': '0.20.3', 'org.plentysoftware.messages': '0.20.1', 'org.plentysoftware.music': '0.20.3', 'org.plentysoftware.notes': '0.20.3', 'org.plentysoftware.phone': '0.20.1', 'org.plentysoftware.plants': '0.20.1', 'org.plentysoftware.recipes': '0.20.3', 'org.plentysoftware.recorder': '0.20.1', 'org.plentysoftware.talk': '0.20.1', 'org.plentysoftware.todo': '0.20.3', 'org.plentysoftware.wallet': '0.20.3', 'org.plentysoftware.warranty': '0.20.3', 'org.plentysoftware.weather': '0.20.3'}
+{'org.plentysoftware.budget': '0.2.0', 'org.plentysoftware.calculator': '0.20.3', 'org.plentysoftware.calendar': '0.20.3', 'org.plentysoftware.camera': '0.3.3', 'org.plentysoftware.clock': '0.20.3', 'org.plentysoftware.connect': '0.21.3', 'org.plentysoftware.contacts': '0.20.1', 'org.plentysoftware.files': '0.20.1', 'org.plentysoftware.gallery': '0.20.2', 'org.plentysoftware.mail': '0.20.3', 'org.plentysoftware.maps': '0.20.3', 'org.plentysoftware.messages': '0.20.1', 'org.plentysoftware.music': '0.20.3', 'org.plentysoftware.notes': '0.20.3', 'org.plentysoftware.phone': '0.20.1', 'org.plentysoftware.plants': '0.20.1', 'org.plentysoftware.recipes': '0.20.3', 'org.plentysoftware.recorder': '0.20.1', 'org.plentysoftware.talk': '0.20.1', 'org.plentysoftware.todo': '0.20.3', 'org.plentysoftware.wallet': '0.20.3', 'org.plentysoftware.warranty': '0.20.3', 'org.plentysoftware.weather': '0.20.3'}
 remote: warning: See https://gh.io/lfs for more information.        
+remote: warning: File repo/PlentyMaps-0.20.2-arm64.apk is 63.50 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
+remote: warning: File repo/PlentyMaps-0.20.1-arm64.apk is 63.50 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
 remote: warning: File repo/plenty-gallery-0.20.1.apk is 59.58 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
 remote: warning: File repo/PlentyMaps-0.20.3-arm64.apk is 63.50 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
 remote: warning: File repo/plenty-gallery-0.20.0.apk is 59.58 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
 remote: warning: File repo/plenty-gallery-0.20.2.apk is 59.62 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
-remote: warning: File repo/PlentyMaps-0.20.2-arm64.apk is 63.50 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
-remote: warning: File repo/PlentyMaps-0.20.1-arm64.apk is 63.50 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB        
 remote: warning: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
 ```
