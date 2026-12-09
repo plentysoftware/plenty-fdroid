@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,30 +9,55 @@
 <meta property="og:description" content="A simple calculator, with scientific keys when you need them">
 <meta property="og:image" content="https://apps.plentysoftware.org/brand/plenty-apps-icon-512.png">
 <meta property="og:url" content="https://apps.plentysoftware.org/calculator/">
-<meta name="theme-color" content="#0F1F3A">
+<meta name="theme-color" content="#08142A">
 <link rel="icon" href="../brand/plenty-apps-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../brand/plenty-apps-icon-512.png">
-<link rel="stylesheet" href="../site.css?v=c90813ab">
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?v=60934b1a">
+<script src="../a11y.js?v=60934b1a"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="https://plentysoftware.org/" aria-label="Plenty Software home"><img src="../brand/plenty-apps-icon.svg" alt="" width="36" height="36"><span><b>Plenty</b> Software</span></a>
-  <nav aria-label="Main"><a href="../#apps">Apps</a><a href="../#install">Install</a><a href="../connect/">Plenty Connect</a><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><a href="https://github.com/plentysoftware">GitHub</a></nav>
-</div></header>
+<a class="brand" href="https://plentysoftware.org/"><img src="../brand/plenty-apps-icon.svg" alt="" width="36" height="36">Plenty Software</a>
+<nav class="nav" id="nav" aria-label="Main">
+<div class="prod"><a href="../#apps">Apps</a><a href="../connect/">Plenty Connect</a><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><a href="https://github.com/plentysoftware">GitHub</a></div>
+<span class="sep" aria-hidden="true"></span>
+<a class="dl" href="https://plentysoftware.org/download/">Download</a>
+</nav>
+<div class="top-tools">
+<button class="iconbtn" id="a11y-btn" type="button" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
+<button class="iconbtn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<section class="a11y" id="a11y" role="dialog" aria-label="Accessibility options" hidden>
+<div class="a11y-head"><h2>Accessibility</h2><button class="reset" type="button">Reset</button></div>
+<p class="label">Text size</p>
+<div class="sizes" role="radiogroup" aria-label="Text size"><button type="button" role="radio" data-size="0" aria-checked="true">Standard</button><button type="button" role="radio" data-size="1" aria-checked="false">Large</button><button type="button" role="radio" data-size="2" aria-checked="false">Larger</button></div>
+<div class="switch-row"><div><b>High contrast</b><span>Stronger colours and clearer edges.</span></div><button class="switch" type="button" role="switch" data-key="hc" aria-checked="false" aria-label="High contrast"></button></div>
+<div class="switch-row"><div><b>Reduce motion</b><span>No sliding or moving pictures.</span></div><button class="switch" type="button" role="switch" data-key="rm" aria-checked="false" aria-label="Reduce motion"></button></div>
+<div class="switch-row"><div><b>Underline links</b><span>Makes every link easy to spot.</span></div><button class="switch" type="button" role="switch" data-key="ul" aria-checked="false" aria-label="Underline links"></button></div>
+<div class="switch-row"><div><b>More space between lines</b><span>Easier to follow long text.</span></div><button class="switch" type="button" role="switch" data-key="ls" aria-checked="false" aria-label="More space between lines"></button></div>
+<p class="note-a11y">Remembered on this device only. Your own browser and phone text settings are followed too.</p>
+</section>
+</header>
 <main id="main">
 <section class="app-hero" style="--app:#B3471D"><div class="wrap app-hero-in">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Plenty Calculator"><title>Plenty Calculator</title><rect width="120" height="120" rx="30" fill="#B3471D"/><g transform="translate(6 6) scale(0.9)"><rect x="26" y="16" width="68" height="88" rx="14" fill="#FFF4E6"/><rect x="34" y="25" width="52" height="20" rx="6" fill="#3A2A1F"/><path d="M71 35h9" stroke="#FFC23D" stroke-width="5" stroke-linecap="round"/><rect x="34" y="52" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="53" y="52" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="72" y="52" width="14" height="12" rx="4" fill="#FF8A4C"/><rect x="34" y="69" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="53" y="69" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="72" y="69" width="14" height="12" rx="4" fill="#FF8A4C"/><rect x="34" y="86" width="33" height="10" rx="4" fill="#F2D3BE"/><rect x="72" y="86" width="14" height="10" rx="4" fill="#3A2A1F"/></g></svg>
-  <div><p class="eyebrow">Plenty Apps · version <span data-v="org.plentysoftware.calculator"></span> (beta)</p><h1>Plenty Calculator</h1><p class="lede">Sums, conversions and currency.</p>
-  <div class="badges"><a href="#install" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end"><img src="../brand/badges/fdroid.svg" height="58" alt="Get it on F-Droid"></a><a class="gh-link" href="https://github.com/plentysoftware/plenty-calculator">Source and releases on GitHub</a></div><p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
-  <p class="jump"><a href="#features">What it does</a> · <a href="#install">Get it</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="https://github.com/plentysoftware/plenty-calculator/releases">What's new</a> · <a href="https://github.com/plentysoftware/plenty-calculator/issues">Report a problem</a> · <a href="https://github.com/plentysoftware/plenty-calculator">Source code</a></p></div>
+  <div class="hero-text">
+  <p class="back"><a href="../#apps">← All Plenty Apps</a></p>
+  <div class="name-row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="88" height="88" role="img" aria-label="Plenty Calculator"><title>Plenty Calculator</title><rect width="120" height="120" rx="30" fill="#B3471D"/><g transform="translate(6 6) scale(0.9)"><rect x="26" y="16" width="68" height="88" rx="14" fill="#FFF4E6"/><rect x="34" y="25" width="52" height="20" rx="6" fill="#3A2A1F"/><path d="M71 35h9" stroke="#FFC23D" stroke-width="5" stroke-linecap="round"/><rect x="34" y="52" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="53" y="52" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="72" y="52" width="14" height="12" rx="4" fill="#FF8A4C"/><rect x="34" y="69" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="53" y="69" width="14" height="12" rx="4" fill="#F2D3BE"/><rect x="72" y="69" width="14" height="12" rx="4" fill="#FF8A4C"/><rect x="34" y="86" width="33" height="10" rx="4" fill="#F2D3BE"/><rect x="72" y="86" width="14" height="10" rx="4" fill="#3A2A1F"/></g></svg><div><p class="eyebrow">Version <span data-v="org.plentysoftware.calculator"></span> · beta</p><h1>Plenty Calculator</h1></div></div>
+  <p class="lede">Sums, conversions and currency.</p>
+  <div class="cta"><a class="btn" href="#install" data-fdroid="intent://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87#Intent;scheme=fdroidrepos;S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end">Get it on F-Droid</a><a class="gh-link" href="https://github.com/plentysoftware/plenty-calculator">Source and releases on GitHub</a></div><p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
+  <p class="jump"><a href="#features">What it does</a> · <a href="#install">Get it</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="https://github.com/plentysoftware/plenty-calculator/releases">What's new</a> · <a href="https://github.com/plentysoftware/plenty-calculator/issues">Report a problem</a> · <a href="https://github.com/plentysoftware/plenty-calculator">Source code</a></p>
+  </div>
+  <div class="hero-shots"><a class="phone side" href="shots/1.webp"><img src="shots/1.webp" width="540" height="1200" alt="Plenty Calculator: main screen"></a><a class="phone mid" href="shots/2.webp"><img src="shots/2.webp" width="540" height="1200" alt="Plenty Calculator: ."></a><a class="phone side" href="shots/3.webp"><img src="shots/3.webp" width="540" height="1200" alt="Plenty Calculator: ="></a></div>
 </div></section>
-<section class="gallery" aria-label="Pictures of Plenty Calculator"><div class="wrap"><div class="strip"><figure><a href="shots/1.webp"><img src="shots/1.webp" width="200" height="444" alt="Plenty Calculator: main screen" loading="lazy"></a></figure><figure><a href="shots/2.webp"><img src="shots/2.webp" width="200" height="444" alt="Plenty Calculator: ." loading="lazy"></a></figure><figure><a href="shots/3.webp"><img src="shots/3.webp" width="200" height="444" alt="Plenty Calculator: =" loading="lazy"></a></figure><figure><a href="shots/4.webp"><img src="shots/4.webp" width="200" height="444" alt="Plenty Calculator: main screen, dark" loading="lazy"></a></figure></div><p class="hint">Swipe for more · tap a picture to see it full size</p></div></section>
+<section class="gallery" aria-label="More pictures of Plenty Calculator"><div class="wrap"><h2>More pictures</h2><div class="strip"><figure><a href="shots/4.webp"><img src="shots/4.webp" width="200" height="444" alt="Plenty Calculator: main screen, dark" loading="lazy"></a></figure></div><p class="hint">Swipe for more · tap a picture to see it full size</p></div></section>
 <section class="wrap section narrow">
   <p class="intro">Plenty Calculator is a clean calculator that grows into a full toolkit: Basic and Scientific, a converter with 18 kinds of units (currency included), and everyday tools like GST, tip and split, date maths, loans and unit prices. Everything works offline; only currency goes online, and only once you turn it on.</p>
   
   <ul class="features" id="features"><li><h3>One menu for everything</h3><p>Tap the name in the top bar to switch between Basic, Scientific, the Converter and the tools.</p></li><li><h3>Answers as you type</h3><p>See the answer before you press equals.</p></li><li><h3>Scientific</h3><p>Trig in degrees or radians, powers, roots, logs, factorials, π and e, plus memory keys (MC, MR, M+, M−). Turn your phone on its side and every key shows at once.</p></li><li><h3>Answers as fractions</h3><p>0.75 as 3/4, 1.5 as 1 1/2, with the a/b key or in settings.</p></li><li><h3>Converter</h3><p>Currency, length, weight, temperature, volume (Australian cups and 20 mL tablespoons), area (squares and acres), speed, time, data, internet speed, fuel use, power, energy, pressure, angle, force, torque and frequency. Type in either box, swap, save the ones you use, and send an answer to the calculator.</p></li><li><h3>Tools</h3><p>GST (rate changeable in settings), percent and discount, tip and split, date maths (days between dates, working days, add or take away), loan repayments and savings, unit price (which pack is cheaper), trip fuel cost, and number bases (decimal, hex, binary, octal).</p></li><li><h3>History</h3><p>Your past sums, searchable, with pins for the ones you keep coming back to. Deleted sums go to the recycle bin for 30 days.</p></li><li><h3>Copy and Paste</h3><p>Hold the sum to copy the answer, paste a number or sum from anywhere, or convert it.</p></li><li><h3>Widget, tile and shortcuts</h3><p>A working calculator on your home screen, a Quick Settings tile, and icon shortcuts to the converter, GST and tip and split.</p></li><li><h3>Percentages done properly</h3><p>200 + 10% is 220.</p></li><li><h3>Offline</h3><p>Only currency goes online, only once you turn it on, and only for public exchange rates. Plenty Calculator doesn&#x27;t sync and never joins Plenty Connect: there&#x27;s nothing to sync.</p></li><li><h3>Numbers the way your region writes them</h3><p>1,284.5 in Australia, 1.284,5 in Germany, 1 284,5 in France (Settings › Language and region). Money in the tools uses the currency in Settings › Format.</p></li></ul>
-  <ul class="features also"><li><h3>Your data</h3><p>Choose what to export or import, with a tick box for each part, or move everything to a new phone by QR code.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, light, dark or true black, Format for units and dates, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, Hide from screenshots, and a Permissions page that says what each permission is for.</p></li><li><h3>Send feedback</h3><p>Email Plenty Software (no account needed) or report it on GitHub, from Settings.</p></li></ul>
+  <h2 class="like">Like every Plenty app</h2><ul class="features also"><li><h3>Your data</h3><p>Choose what to export or import, with a tick box for each part, or move everything to a new phone by QR code.</p></li><li><h3>Make it yours</h3><p>Its own colours or the family’s, any colour from a wheel, corners, spacing, light, dark or true black, Format for units and dates, and full Accessibility settings.</p></li><li><h3>Privacy and security</h3><p>App lock with your fingerprint, a PIN or a pattern, Hide from screenshots, and a Permissions page that says what each permission is for.</p></li><li><h3>Send feedback</h3><p>Email Plenty Software (no account needed) or report it on GitHub, from Settings.</p></li></ul>
   
   
   <div id="install"><h2>Install</h2><div class="install">
@@ -58,10 +83,11 @@
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <div class="foot-brand"><img src="../brand/plenty-apps-icon.svg" alt="" width="32" height="32"><span><b>Plenty</b> Software</span></div>
-  <p>Free, open-source, local-first apps for your household. GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either.</p>
-  <p class="small">Built on the work of many open-source projects, from the <a href="https://github.com/FossifyOrg">Fossify</a> apps on. Every one is named, with its licence, on the <a href="../credits/">credits page</a>. Thank you.</p>
-  <p class="small">Plenty Apps is made by <a href="https://plentysoftware.org/">Plenty Software</a> in Australia · <a href="mailto:support@plentysoftware.org">support@plentysoftware.org</a></p>
+<div class="foot-row">
+<a class="brand" href="https://plentysoftware.org/"><img src="../brand/plenty-apps-icon.svg" alt="" width="28" height="28">Plenty Software</a>
+<nav aria-label="More"><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a><a href="https://plentysoftware.org/about/">About</a><a href="https://github.com/plentysoftware">GitHub</a><a href="mailto:support@plentysoftware.org">Contact</a></nav>
+</div>
+<p class="small">Free, open-source apps under the GPL-3.0. No ads, no account, no tracking, and this site has no cookies, analytics or outside fonts either. Built on the work of many open-source projects, every one named on the <a href="../credits/">credits page</a>.</p>
 </div></footer>
 <script src="../fdroid.js" defer></script>
 </body>
