@@ -1,4 +1,4 @@
-Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one calm, private app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No account, no ads and no tracking: your places stay on your phone.
+Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one private app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No account, no ads and no tracking: your places stay on your phone.
 
 * Today: One long page: the next hours, rain in the next two hours, the week ahead, and tiles for wind, rain, air quality, humidity, UV, visibility, pressure, sunrise and sunset, the moon and more.
 * Hourly and week: A chart of the next two days, and every day of the week with its rain, wind, UV and fire danger.

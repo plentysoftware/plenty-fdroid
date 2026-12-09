@@ -351,25 +351,36 @@ NUMBER_WORD = NUMBERS.get(len(APPS), str(len(APPS)))
 def make_index():
     promises = ''.join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICON_PATHS[i]}</svg><h3>{e(t)}</h3><p>{e(d)}</p></li>'
                        for t, d, i in PROMISES)
-    cards = ''.join(app_card(a) for a in APPS)
+    groups = [('Calls, texts and contacts', 'Plenty Talk is all three in one app. Or take Phone, Messages and Contacts on their own.', ['talk', 'phone', 'messages', 'contacts']),
+              ('Your day', 'Plans, lists and money, kept on your phone.', ['calendar', 'notes', 'to-do', 'budget', 'clock']),
+              ('Everyday tools', 'The things you reach for without thinking.', ['maps', 'weather', 'calculator', 'files', 'wallet', 'camera', 'voice-recorder']),
+              ('Everything else', 'Email, photos, music, food and more.', ['mail', 'gallery', 'music', 'recipes', 'warranty', 'plants'])]
+    by = {a['slug']: a for a in APPS}
+    listed = {x for _, _, xs in groups for x in xs}
+    missing = [a['slug'] for a in APPS if a['slug'] not in listed]
+    if missing:
+        groups[-1][2].extend(missing)  # a new app shows up somewhere until it's given its group
+    cards = ''.join(f'<h3 class="group-title">{e(t)}</h3><p class="note group-line">{e(line)}</p><div class="cards">'
+                    + ''.join(app_card(by[x]) for x in xs if x in by) + '</div>' for t, line, xs in groups)
     body = f'''<section class="hero"><div class="wrap hero-in">
   <div>
     <p class="eyebrow">Free · Open source · No ads · No account</p>
     <h1>Apps that stay yours.</h1>
-    <p class="lede">Plenty Apps is a family of {NUMBER_WORD} everyday Android apps, with one calm look and a household server they can all share. Private by design, open for anyone to check, and built to keep working for years without anyone's cloud.</p>
-    <div class="cta"><a class="btn" href="#install">Get the apps</a><a class="btn ghost" href="#apps">See the apps</a></div>
+    <p class="lede">Calendar, notes, calls, maps and more. Every app looks the same and keeps its settings in the same place, so once you know one, you know them all. Use one, or all of them together.</p>
+    <div class="cta"><a class="btn" href="#install" data-fdroid="{FDROID_LINK}">Get them on F-Droid</a><a class="btn ghost" href="https://github.com/plentysoftware">GitHub</a></div>
+    <p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> first.</p>
   </div>
   <img class="hero-logo" src="brand/plenty-apps-icon.svg" alt="The Plenty Apps logo: a branching tree inside a shield" width="280" height="280">
 </div></section>
 <section id="privacy" class="wrap section">
-  <h2>What every Plenty app promises</h2>
+  <h2>What you can count on</h2>
   <p class="note" style="background:transparent;padding:0"><a href="privacy/">Read the privacy policy</a> · every app's SECURITY.md on GitHub says exactly how each promise is kept.</p>
   <ul class="promises">{promises}</ul>
 </section>
 <section id="apps" class="wrap section">
   <h2>The apps</h2>
   <p class="note">Every app is in beta (versions 0.x). They work and people use them every day, but expect the odd rough edge, and back up anything important.</p>
-  <div class="cards">{cards}</div>
+  {cards}
 </section>
 <section class="band"><div class="wrap band-in">
   <img src="brand/icons/connect.svg" width="88" height="88" alt="">
@@ -536,6 +547,7 @@ h2{font-size:30px;letter-spacing:-.01em;margin:0 0 18px}h3{font-size:18px;margin
 .btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--green)}
 .hero .btn.ghost,.btn.ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .btn.light{background:#fff;color:var(--navy);border-color:#fff}
+.group-title{margin:28px 0 4px;font-size:22px}.group-line{margin:0 0 12px;background:transparent;padding:0}
 .gh-link{color:#fff;font-weight:700;text-decoration:underline;font-size:16px}
 .get-fdroid{margin:10px 0 0;font-size:15px}.app-hero .get-fdroid,.hero .get-fdroid{color:rgba(255,255,255,.88)}.get-fdroid a{color:inherit;text-decoration:underline;font-weight:700}
 @media (prefers-color-scheme:dark){.btn.ghost{color:var(--mint);border-color:var(--mint)}}
