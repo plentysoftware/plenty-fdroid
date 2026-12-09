@@ -274,32 +274,25 @@ def credits_html(a):
 
 
 def install_block(name='the apps', repo=None, app=None):
-    obt = obtainium(app) if app else (f'https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{repo}' if repo else None)
-    obt_li = (f'<li><h3>Obtainium</h3><p>Updates straight from GitHub.</p><a class="btn ghost" href="{obt}">Add to Obtainium</a></li>'
-              if obt else '<li><h3>Obtainium</h3><p>Each app\'s page here has an Add to Obtainium button, set up to pick the right APK '
-              '(Phone, Messages and Contacts come from Plenty Talk\'s releases).</p></li>')
-    apk = (f'<li><h3>APK</h3><p>Download it yourself from GitHub.</p><a class="btn ghost" href="{GH}/{repo}/releases/latest">Latest release</a></li>'
-           if repo else '<li><h3>APK</h3><p>Every app\'s releases page on GitHub has the APK.</p></li>')
+    gh = f'{GH}/{repo}/releases' if repo else f'{GH}/plentysoftware'
     return f'''<div class="install">
   <div class="fdroid">
     <h3>F-Droid <span class="tag">recommended</span></h3>
     <p>One repo for every Plenty app, with automatic updates. On your phone, tap the button, or in F-Droid go to Settings, Repositories, + and add the link.</p>
     <a class="btn" href="#install" data-fdroid="{FDROID_LINK}">Add the Plenty Apps repo</a>
+    <p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> from f-droid.org, open it once, then add the repo.</p>
     <div class="qr"><img src="{'../' if repo else ''}fdroid-qr.svg" width="132" height="132" alt="QR code that adds the Plenty Apps repo to F-Droid"><p>Or scan this with F-Droid on your phone.</p></div>
     <details><summary>Repo link and fingerprint</summary><p><code class="wrapcode">{ADD_LINK}</code></p><p>Repo key (SHA-256): <code class="wrapcode">{REPO_FP_COLONS}</code></p></details>
   </div>
-  <ul class="others">{obt_li}{apk}</ul>
+  <ul class="others"><li><h3>GitHub</h3><p>Every release has the APK, for anyone who'd rather install by hand.</p><a class="btn ghost" href="{gh}">Releases on GitHub</a></li></ul>
 </div>
-<p class="fine">Every Plenty app is signed with the same key, so F-Droid, Obtainium and GitHub give you exactly the same app. App signing certificate (SHA-256): <code class="wrapcode">{APP_FP}</code></p>'''
+<p class="fine">Every Plenty app is signed with the same key, so F-Droid and GitHub give you exactly the same app. App signing certificate (SHA-256): <code class="wrapcode">{APP_FP}</code></p>'''
 
 
 def get_buttons(a):
-    return (f'<div class="badges"><a href="#install" data-fdroid="{FDROID_LINK}"><img src="../brand/badges/fdroid.svg" height="54" '
-            'alt="Get it on F-Droid from the Plenty Apps repo"></a>'
-            f'<a href="{GH}/{a["repo"]}/releases/latest"><img src="../brand/badges/download-apk.svg" height="54" '
-            'alt="Download the APK from GitHub"></a>'
-            f'<a href="{obtainium(a)}">'
-            '<img src="../brand/badges/obtainium.png" class="obt" height="70" alt="Get it on Obtainium"></a></div>')
+    return (f'<div class="cta"><a class="btn fd" href="#install" data-fdroid="{FDROID_LINK}">Get it on F-Droid</a>'
+            f'<a class="btn ghost-light" href="{GH}/{a["repo"]}">GitHub</a></div>'
+            '<p class="get-fdroid">No F-Droid yet? <a href="https://f-droid.org/F-Droid.apk">Download F-Droid</a> from f-droid.org first.</p>')
 
 
 def app_card(a):
@@ -494,7 +487,7 @@ def make_app_page(a, connect=False):
     body = f'''<section class="app-hero" style="--app:{a["colour"]}"><div class="wrap app-hero-in">
   {icon_svg(a.get("icon_file", a["slug"]), 132)}
   <div><p class="eyebrow">Plenty Apps · version {ver(key)} (beta)</p><h1>{e(a["name"])}</h1><p class="lede">{e(a["tagline"])}</p>
-  {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + SITE + '/#install">Get the phone app (F-Droid)</a><a class="btn ghost-light" href="' + obtainium(a) + '">Phone app on Obtainium</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
+  {get_buttons(a) if not connect else '<div class="cta"><a class="btn light" href="#install">Run it</a><a class="btn ghost-light" href="' + SITE + '/#install">Get the phone app (F-Droid)</a><a class="btn ghost-light" href="' + GH + '/' + a["repo"] + '">GitHub</a></div>'}
   <p class="jump"><a href="#features">What it does</a> · <a href="#install">{"Get it" if not connect else "Run it"}</a> · <a href="#help">Help</a> · <a href="#privacy">Privacy</a> · <a href="{GH}/{a["repo"]}/releases">What's new</a> · <a href="{GH}/{a["repo"]}/issues">Report a problem</a> · <a href="{GH}/{a.get("source", a["repo"])}">Source code</a></p></div>
 </div></section>
 {gallery(a)}
@@ -541,6 +534,8 @@ h2{font-size:30px;letter-spacing:-.01em;margin:0 0 18px}h3{font-size:18px;margin
 .btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--green)}
 .hero .btn.ghost,.btn.ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .btn.light{background:#fff;color:var(--navy);border-color:#fff}
+.btn.fd{background:#fff;color:var(--app,var(--navy));border-color:#fff}
+.get-fdroid{margin:10px 0 0;font-size:15px}.app-hero .get-fdroid,.hero .get-fdroid{color:rgba(255,255,255,.88)}.get-fdroid a{color:inherit;text-decoration:underline;font-weight:700}
 @media (prefers-color-scheme:dark){.btn.ghost{color:var(--mint);border-color:var(--mint)}}
 .section{padding:64px 24px}
 .promises{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
