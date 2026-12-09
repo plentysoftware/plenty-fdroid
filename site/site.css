@@ -19,7 +19,7 @@ h2{font-size:30px;letter-spacing:-.01em;margin:0 0 18px}h3{font-size:18px;margin
 .btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--green)}
 .hero .btn.ghost,.btn.ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .btn.light{background:#fff;color:var(--navy);border-color:#fff}
-.btn.fd{background:#fff;color:var(--app,var(--navy));border-color:#fff}
+.gh-link{color:#fff;font-weight:700;text-decoration:underline;font-size:16px}
 .get-fdroid{margin:10px 0 0;font-size:15px}.app-hero .get-fdroid,.hero .get-fdroid{color:rgba(255,255,255,.88)}.get-fdroid a{color:inherit;text-decoration:underline;font-weight:700}
 @media (prefers-color-scheme:dark){.btn.ghost{color:var(--mint);border-color:var(--mint)}}
 .section{padding:64px 24px}

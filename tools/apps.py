@@ -69,7 +69,7 @@ APPS = [
     dict(slug='phone', name='Plenty Phone', id='org.plentysoftware.phone', repo='plenty-talk', apk='plenty-phone', colour='#0E4A4A',
          category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
          summary='A private phone app for calls and contacts',
-         tagline='Your calls and contacts, simply.',
+         tagline='Calls and contacts, nothing else.',
          intro='Plenty Phone is Plenty Talk without the texting: a private phone app for your calls and contacts.',
          features=[
              ('Two tabs', 'Calls and Contacts, in a coloured bar at the bottom.'),
@@ -95,7 +95,7 @@ APPS = [
     dict(slug='messages', name='Plenty Messages', id='org.plentysoftware.messages', repo='plenty-talk', apk='plenty-messages',
          colour='#1E4FB3', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
          summary='Private texting for SMS and picture messages',
-         tagline='Texts and picture messages, kept private.',
+         tagline='Texts and picture messages.',
          intro='Plenty Messages is a private texting app for SMS and picture messages (MMS).',
          features=[
              ('Two tabs', 'Messages and Contacts, in a coloured bar at the bottom.'),
@@ -117,7 +117,7 @@ APPS = [
     dict(slug='contacts', name='Plenty Contacts', id='org.plentysoftware.contacts', repo='plenty-talk', apk='plenty-contacts',
          colour='#C0265E', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
          summary='Every contact from every account in one place',
-         tagline='Everyone you know, in one place.',
+         tagline='Everyone you know, from every account.',
          intro='Plenty Contacts gathers the people from every account on your phone into one tidy list.',
          features=[
              ('Every account', 'This phone, DAVx⁵, Google and more, in one list, with switches for what syncs where.'),
@@ -140,7 +140,7 @@ APPS = [
     dict(slug='calendar', name='Plenty Calendar', id='org.plentysoftware.calendar', repo='plenty-calendar',
          colour='#2E2A6B', category='Time', licence='GPL-3.0-only',
          summary='All your calendars in one place, kept private',
-         tagline='All your calendars, in one place.',
+         tagline='Every calendar in one place.',
          intro='Plenty Calendar brings together the calendars on your phone, the ones you share with your household '
                "and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.",
          features=[
@@ -182,7 +182,7 @@ APPS = [
     dict(slug='notes', name='Plenty Notes', id='org.plentysoftware.notes', repo='plenty-notes', colour='#3D1F5C',
          category='Writing', licence='GPL-3.0-only',
          summary='Notes that are just Markdown files you own',
-         tagline='Notes that are just files.',
+         tagline='Write it down, find it later.',
          intro='Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or '
                'computer can open it, today and in twenty years.',
          features=[
@@ -240,7 +240,7 @@ APPS = [
     dict(slug='to-do', name='Plenty To Do', id='org.plentysoftware.todo', repo='plenty-to-do', colour='#2A2823',
          category='Time', licence='GPL-3.0-only',
          summary='To-do and shopping lists that stay on your phone',
-         tagline='To-do lists that stay on your phone.',
+         tagline='Lists for the day and for the shops.',
          intro='Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in '
                'step with your household and Home Assistant.',
          features=[
@@ -279,7 +279,7 @@ APPS = [
     dict(slug='clock', name='Plenty Clock', id='org.plentysoftware.clock', repo='plenty-clock', colour='#3B4A57',
          category='Time', licence='GPL-3.0-only',
          summary='Alarms, timers, a stopwatch and world clocks',
-         tagline='Wake up on time, with no tracking.',
+         tagline='Alarms, timers and world clocks.',
          intro='Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep '
                'them on your own Plenty Connect server so a new phone has them straight away.',
          features=[
@@ -338,7 +338,7 @@ APPS = [
          no_connect=True,  # nothing to sync: no Plenty Connect and no phone sync
          colour='#B3471D', category='Science & Education', licence='GPL-3.0-only',
          summary='A simple calculator, with scientific keys when you need them',
-         tagline='Sums, simply.',
+         tagline='Sums, conversions and currency.',
          intro='Plenty Calculator is a clean calculator that grows into a full toolkit: Basic and Scientific, a '
                'converter with 18 kinds of units (currency included), and everyday tools like GST, tip and split, '
                'date maths, loans and unit prices. Everything works offline; only currency goes online, and only '
@@ -388,7 +388,7 @@ APPS = [
     dict(slug='voice-recorder', name='Plenty Voice Recorder', id='org.plentysoftware.recorder', repo='plenty-voice-recorder',
          colour='#8C1D2C', category='Multimedia', licence='GPL-3.0-only',
          summary='Record in any format and transcribe on your phone. Private, no account.',
-         tagline='Say it once, keep it.',
+         tagline='Record it now, read it back later.',
          intro='Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the format you want, '
                'writes down what was said on the phone itself (nothing is sent anywhere), keeps recording with the '
                'screen off, and can save every recording to your own Plenty Connect server.',
@@ -456,7 +456,7 @@ APPS = [
     dict(slug='wallet', name='Plenty Wallet', id='org.plentysoftware.wallet', repo='plenty-wallet',
          colour='#5C3A21', category='Money', licence='GPL-3.0-only',
          summary='Loyalty cards, passes, tickets and ID cards in one wallet',
-         tagline='Every card, one wallet.',
+         tagline='Your cards and tickets in one place.',
          intro='Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan '
                'at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps '
                'ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.',
@@ -507,7 +507,7 @@ APPS = [
     dict(slug='music', name='Plenty Music', id='org.plentysoftware.music', repo='plenty-music',
          colour='#1D4ED8', category='Multimedia', licence='GPL-3.0-only',
          summary='Your own music from Jellyfin, Emby, Navidrome or this phone',
-         tagline='Your music, your server.',
+         tagline='Your own music, from home or the phone.',
          intro='Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, '
                'folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? '
                'Listen names it, plays it if you already have it, and can ask your server to get it.',
@@ -563,7 +563,7 @@ APPS = [
     dict(slug='recipes', name='Plenty Recipes', id='org.plentysoftware.recipes', repo='plenty-recipes',
          colour='#2E4A2A', category='Science & Education', licence='GPL-3.0-only',
          summary='Recipes, meal plans and cooking timers, from links, scans or your own',
-         tagline='What\'s for dinner, sorted.',
+         tagline="What's for dinner, and what to buy.",
          intro="Plenty Recipes keeps the family's recipes in one place: saved from a link, scanned from a cookbook, "
                "pasted from a message or written yourself. Find something by what's in the fridge, the time you have "
                "or how much effort you feel like, plan the week's meals, and cook with timers that ring like an "
@@ -639,7 +639,7 @@ APPS = [
     dict(slug='files', name='Plenty Files', id='org.plentysoftware.files', repo='plenty-files',
          colour='#8A5A14', category='System', licence='GPL-3.0-only',
          summary='A private file manager with clouds, a document scanner and PDF editing',
-         tagline='All your files, in one place.',
+         tagline='Your files and clouds in one place.',
          intro='Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, your '
                'NAS) together in one calm, private file manager. Scan documents, fill in and sign PDFs, edit text, '
                "free up space safely and send files to phones nearby. Your files never go anywhere you didn't send "
@@ -700,7 +700,7 @@ APPS = [
     dict(slug='weather', name='Plenty Weather', id='org.plentysoftware.weather', repo='plenty-weather',
          colour='#1D5FA6', category='Science & Education', licence='GPL-3.0-only',
          summary='Weather from the Bureau of Meteorology, with radar and warnings',
-         tagline='Plenty of weather, nothing else.',
+         tagline='Forecasts, radar and warnings from the BOM.',
          intro="Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one calm, "
                'private app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No '
                'account, no ads and no tracking: your places stay on your phone.',
@@ -765,7 +765,7 @@ APPS = [
     dict(slug='warranty', name='Plenty Warranty', id='org.plentysoftware.warranty', repo='plenty-warranty',
          colour='#A9481F', category='Money', licence='GPL-3.0-only',
          summary='Every warranty and receipt in one place, with reminders before they end',
-         tagline='Keep the receipt. Plenty does.',
+         tagline='Every warranty and receipt, with a reminder before it ends.',
          intro="Plenty Warranty keeps what you've bought, when, where from and how long it's covered, with the "
                'receipt, a photo and the manual, and reminds you before each warranty ends. Share them with the '
                'household through Plenty Connect, keep track of claims, and bring everything across from Warracker.',
@@ -819,7 +819,7 @@ APPS = [
     dict(slug='gallery', name='Plenty Gallery', id='org.plentysoftware.gallery', repo='plenty-gallery',
          colour='#2A2F36', category='Multimedia', licence='GPL-3.0-only',
          summary='Your photos and videos, on your phone, with a proper editor',
-         tagline='Plenty of memories, all yours.',
+         tagline='Your photos, kept on your phone.',
          intro='Plenty Gallery shows every photo and video on your phone, newest first, with memories from this day '
                'in earlier years. It plays nearly anything (GIFs, live photos from Pixel, Samsung and iPhone, and '
                'videos in almost every format), edits photos and videos, and shares at full quality with your family '
@@ -880,7 +880,7 @@ APPS = [
          standalone=True,  # Thunderbird underneath: its README keeps its own words (only Mail's settings go to Plenty Connect)
          colour='#0B6E99', category='Internet', licence='GPL-3.0-only',
          summary='Every email account in one private app, built on Thunderbird for Android',
-         tagline='Plenty of mail, sealed and sent.',
+         tagline='All your email in one app.',
          intro='Plenty Mail is Thunderbird for Android made to look and work like the rest of Plenty Apps: every '
                "Thunderbird feature and setting, for every email account you have, in Plenty's screens and menus. It "
                "never signs up with Google or Microsoft, so nothing goes through them that doesn't have to, and "
@@ -921,7 +921,7 @@ APPS = [
     dict(slug='maps', name='Plenty Maps', id='org.plentysoftware.maps', repo='plenty-maps', colour='#37653F',
          category='Navigation', licence='GPL-3.0-or-later', icon_file='maps',
          summary='Plenty to explore. Free offline maps with no tracking.',
-         tagline='Plenty to explore.',
+         tagline='Offline maps, with no tracking.',
          intro='Plenty Maps is a modern, easy offline maps app. Download the area you need once, then search, get '
                'directions and navigate with no signal at all. Everything you save stays on your phone, and you '
                'decide exactly what to export, share or sync.',
@@ -965,7 +965,7 @@ APPS = [
     dict(slug='plants', name='Plenty Plants', id='org.plentysoftware.plants', repo='plenty-plants',
          colour='#2D6A45', category='Science & Education', licence='GPL-3.0-only',
          summary='Identify plants, fix sick ones and keep up with their care',
-         tagline='Know your plants. Keep them happy.',
+         tagline='Know your plants and when to water them.',
          intro="Plenty Plants identifies plants from a photo, works out what's wrong with a sick one, and reminds "
                "you what needs water and care, home by home, following each home's own weather and seasons. It's a "
                'free, private alternative to PictureThis: no subscription, no account, and it works offline. It can '
@@ -1017,7 +1017,7 @@ APPS = [
     dict(slug='camera', name='Plenty Camera', id='org.plentysoftware.camera', repo='plenty-camera',
          colour='#000000', category='Multimedia', licence='GPL-3.0-only',
          summary='Photos, video and scanning that stay on your phone',
-         tagline='Take the picture. Keep it private.',
+         tagline='Photos, video and scanning.',
          intro='Plenty Camera reads what your phone can do and shows only that. Photo, Video and Scan sit along the '
                'bottom (and Pro, on phones that allow manual control). Photos, videos and scans never leave your '
                'phone. Camera has no sync and no internet permission, and moves its settings to a new phone with Your data.',
@@ -1059,7 +1059,7 @@ APPS = [
     dict(slug='budget', name='Plenty Budget', id='org.plentysoftware.budget', repo='plenty-budget',
          colour='#6E1F33', category='Money', licence='GPL-3.0-only',
          summary='Income and spending, kept by you',
-         tagline='Income and spending, kept by you.',
+         tagline='What comes in, and what goes out.',
          intro='Plenty Budget is a simple, fully manual income and spending app. You type it in (or scan a receipt) '
                'and it works out where the money went, like a spreadsheet with the formulas already done. There is '
                'no bank or card connection, ever.',
