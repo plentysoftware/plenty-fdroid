@@ -46,7 +46,9 @@ def buttons(a):
     if a['slug'] == 'connect':
         return ''
     return f'''<p align="center">
+  <a href="{GH}/{a["repo"]}/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
   <a href="{SITE}/{a["slug"]}/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
+  <a href="{obtainium(a)}"><img alt="Get it on Obtainium" src="{OBTAINIUM_BADGE}" height="62"></a>
 </p>
 '''
 
@@ -94,7 +96,8 @@ def install(a):
 | | |
 |---|---|
 | **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [{SITE}/{a["slug"]}/]({SITE}/{a["slug"]}/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for {a["name"]}. |
-| **By hand** | Every release has the APK: [Releases]({GH}/{a["repo"]}/releases/latest). |
+| **Obtainium** | [Add {a["name"]} to Obtainium]({obt}), or add `{GH}/{a["repo"]}`. |
+| **APK** | Download it from [Releases]({GH}/{a["repo"]}/releases/latest). |
 
 ```
 {ADD}
@@ -482,7 +485,7 @@ its QR code in F-Droid. Or in F-Droid go to Settings → Repositories → **+** 
 Repo signing key (SHA-256): `{REPO_FP_COLONS}`
 
 The APKs are the same files as on each app's GitHub releases, signed with the same key (SHA-256 `{APP_FP}`), so
-F-Droid and GitHub give you exactly the same app. Restock has its own repo
+F-Droid, Obtainium and GitHub give you exactly the same app. Restock has its own repo
 ([restock.plentysoftware.org](https://plentysoftware.org/restock/)).
 
 ## The apps
