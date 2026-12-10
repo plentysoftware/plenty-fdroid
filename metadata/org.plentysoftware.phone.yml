@@ -3,7 +3,7 @@ Categories:
   - Phone & SMS
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/phone/
+WebSite: https://plentysoftware.org/apps/phone/
 SourceCode: https://github.com/plentysoftware/plenty-talk
 IssueTracker: https://github.com/plentysoftware/plenty-talk/issues
 Changelog: https://github.com/plentysoftware/plenty-talk/releases
@@ -29,7 +29,7 @@ Description: |-
 
   Built on Fossify Phone and Fossify Contacts. Thank you to everyone who made them.
 
-  Also uses libphonenumber, EventBus, Fossify MMS library, IndicatorFastScroll, AutoFitTextView. Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses libphonenumber, EventBus, Fossify MMS library, IndicatorFastScroll, AutoFitTextView. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

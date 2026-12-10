@@ -3,7 +3,7 @@ Categories:
   - Time
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/calendar/
+WebSite: https://plentysoftware.org/apps/calendar/
 SourceCode: https://github.com/plentysoftware/plenty-calendar
 IssueTracker: https://github.com/plentysoftware/plenty-calendar/issues
 Changelog: https://github.com/plentysoftware/plenty-calendar/releases
@@ -30,5 +30,5 @@ Description: |-
 
   Built on Fossify Calendar. Thank you to everyone who made them.
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

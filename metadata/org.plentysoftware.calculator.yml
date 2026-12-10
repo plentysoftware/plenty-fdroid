@@ -3,7 +3,7 @@ Categories:
   - Science & Education
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/calculator/
+WebSite: https://plentysoftware.org/apps/calculator/
 SourceCode: https://github.com/plentysoftware/plenty-calculator
 IssueTracker: https://github.com/plentysoftware/plenty-calculator/issues
 Changelog: https://github.com/plentysoftware/plenty-calculator/releases
@@ -31,5 +31,5 @@ Description: |-
 
   Built on Fossify Commons. Thank you to everyone who made them.
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

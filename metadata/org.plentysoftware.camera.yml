@@ -3,7 +3,7 @@ Categories:
   - Multimedia
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/camera/
+WebSite: https://plentysoftware.org/apps/camera/
 SourceCode: https://github.com/plentysoftware/plenty-camera
 IssueTracker: https://github.com/plentysoftware/plenty-camera/issues
 Changelog: https://github.com/plentysoftware/plenty-camera/releases
@@ -28,5 +28,5 @@ Description: |-
 
   Built on CameraX, zxing-cpp, Tesseract and Fossify Commons. Thank you to everyone who made them.
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

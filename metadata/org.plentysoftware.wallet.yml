@@ -3,7 +3,7 @@ Categories:
   - Money
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/wallet/
+WebSite: https://plentysoftware.org/apps/wallet/
 SourceCode: https://github.com/plentysoftware/plenty-wallet
 IssueTracker: https://github.com/plentysoftware/plenty-wallet/issues
 Changelog: https://github.com/plentysoftware/plenty-wallet/releases
@@ -30,7 +30,7 @@ Description: |-
 
   Built on Catima, FossWallet, ZXing and Fossify Commons. Thank you to everyone who made them.
 
-  Also uses Zip4j. Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses Zip4j. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

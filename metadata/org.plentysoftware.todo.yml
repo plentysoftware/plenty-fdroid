@@ -3,7 +3,7 @@ Categories:
   - Time
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/to-do/
+WebSite: https://plentysoftware.org/apps/to-do/
 SourceCode: https://github.com/plentysoftware/plenty-to-do
 IssueTracker: https://github.com/plentysoftware/plenty-to-do/issues
 Changelog: https://github.com/plentysoftware/plenty-to-do/releases
@@ -28,5 +28,5 @@ Description: |-
 
   Built on Fossify Commons. Thank you to everyone who made them.
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

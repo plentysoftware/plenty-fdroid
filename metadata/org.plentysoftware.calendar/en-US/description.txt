@@ -16,4 +16,4 @@ Free and open source, with no ads, no account and no tracking. It can sync with 
 
 Built on Fossify Calendar. Thank you to everyone who made them.
 
-Part of Plenty Apps: https://apps.plentysoftware.org/
+Part of Plenty Apps: https://plentysoftware.org/apps/

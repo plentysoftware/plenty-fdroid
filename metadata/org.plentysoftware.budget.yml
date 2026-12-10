@@ -3,7 +3,7 @@ Categories:
   - Money
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/budget/
+WebSite: https://plentysoftware.org/apps/budget/
 SourceCode: https://github.com/plentysoftware/plenty-budget
 IssueTracker: https://github.com/plentysoftware/plenty-budget/issues
 Changelog: https://github.com/plentysoftware/plenty-budget/releases
@@ -29,5 +29,5 @@ Description: |-
 
   Built on Tesseract, Actual Budget, Ivy Wallet and Cashew (ideas only) and Fossify Commons. Thank you to everyone who made them.
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 
