@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Plenty Apps brand files, website, and F-Droid metadata from brand.py and apps.py.
 
-    python3 tools/make_site.py            # writes brand/, site/, metadata/ and repo-icon.png
+    python3 tools/make_site.py            # writes brand/, metadata/, repo-icon.png and the moved-page notes in site/
 Needs rsvg-convert for the PNGs and the qrcode module for the add-to-F-Droid QR code.
 """
 import html
@@ -22,7 +22,7 @@ ADD_LINK = f'{REPO_URL}?fingerprint={REPO_FP}'
 # Android's own link format: Chrome, Brave and Firefox hand it to F-Droid (or Droid-ify), and open the install
 # section if no F-Droid is installed. A bare fdroidrepos:// link is often ignored by phone browsers.
 FDROID_LINK = (f'intent://{REPO_URL.split("://")[1]}?fingerprint={REPO_FP}#Intent;scheme=fdroidrepos;'
-               f'S.browser_fallback_url=https%3A%2F%2Fapps.plentysoftware.org%2F%23install;end')
+               f'S.browser_fallback_url=https%3A%2F%2Fplentysoftware.org%2Fapps%2F%23install;end')
 VERSIONS = {}  # filled in from the F-Droid repo by tools/fill_versions.py when the site is published
 e = html.escape
 
@@ -614,23 +614,28 @@ def make_privacy():
 
 
 def make_site():
-    import qrcode
-    import qrcode.image.svg
-    img = qrcode.make(f'fdroidrepos://{REPO_URL.split("://")[1]}?fingerprint={REPO_FP}', image_factory=qrcode.image.svg.SvgPathFillImage, box_size=10, border=2)
-    img.save(os.path.join(ROOT, 'site/fdroid-qr.svg'))
-    write('site/site.css', CSS.strip() + '\n')
-    write('site/fdroid.js', FDROID_JS)
-    shutil.copy(os.path.join(ROOT, 'tools', 'a11y.js'), os.path.join(ROOT, 'site', 'a11y.js'))
-    shutil.copytree(os.path.join(ROOT, 'tools', 'fonts'), os.path.join(ROOT, 'site', 'fonts'), dirs_exist_ok=True)
-    make_index()
-    for a in APPS:
-        make_app_page(a)
-    make_app_page(CONNECT, connect=True)
-    make_privacy()
-    make_credits()
-    make_help()
-    shutil.copytree(os.path.join(ROOT, 'brand'), os.path.join(ROOT, 'site/brand'), dirs_exist_ok=True)
+    """The pages themselves are built into plentysoftware.org/apps/ (its tools/make_apps.py uses the functions above).
+    This leaves site/ with the app pictures it reads, and a page at each old address here that sends people there."""
+    for old in ['site.css', 'fdroid.js', 'a11y.js', 'fdroid-qr.svg']:
+        if os.path.exists(os.path.join(ROOT, 'site', old)):
+            os.remove(os.path.join(ROOT, 'site', old))
+    for old in ['fonts', 'brand']:
+        shutil.rmtree(os.path.join(ROOT, 'site', old), ignore_errors=True)
+    for path in [''] + [a['slug'] + '/' for a in APPS] + ['connect/', 'privacy/', 'credits/', 'help/']:
+        write(f'site/{path}index.html', moved(path))
+    write('site/404.html', moved(''))
     write('site/.nojekyll', '')
+
+
+def moved(path):
+    url = f'{SITE}/{path}'
+    return f'''<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><title>Plenty Apps has moved</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace("{url}" + location.hash)</script></head>
+<body><p>Plenty Apps has moved to <a href="{url}">{url.replace('https://', '')}</a>. The F-Droid repo hasn't moved: keep using it as it is.</p></body></html>
+'''
 
 
 if __name__ == '__main__':

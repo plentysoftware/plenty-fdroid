@@ -1,5 +1,5 @@
 """Help: the questions people ask, answered once and shown everywhere (every app's README, its page on
-apps.plentysoftware.org, and the Help page). Plain words, real menu names, nothing promised that the apps don't do.
+plentysoftware.org/apps, and the Help page). Plain words, real menu names, nothing promised that the apps don't do.
 
 COMMON is for every Plenty app. FAQ[slug] is each app's own. Answers are Markdown-lite: **bold** and `code` only, and
 [text](link) links; make_site.py turns them into HTML.
@@ -24,7 +24,7 @@ COMMON = [
          'Android 8 or newer, on any phone or tablet. No Google Play services needed, so they run on GrapheneOS, '
          'CalyxOS, /e/OS and LineageOS too.'),
         ('How do I get updates?',
-         'If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/), F-Droid updates them for '
+         'If you installed from the [Plenty F-Droid repo](https://plentysoftware.org/apps/#install), F-Droid updates them for '
          'you. If you installed by hand from GitHub, download the newest APK from the app\'s releases and open it: it '
          'installs over the old one and keeps everything.'),
         ('Why is it called "beta"?',

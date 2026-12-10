@@ -1,14 +1,14 @@
-<p align="center"><a href="https://apps.plentysoftware.org/"><img src="brand/plenty-apps-icon.svg" width="120" height="120" alt="Plenty Apps logo"></a></p>
+<p align="center"><a href="https://plentysoftware.org/apps/"><img src="brand/plenty-apps-icon.svg" width="120" height="120" alt="Plenty Apps logo"></a></p>
 <h1 align="center">Plenty Apps</h1>
-<p align="center"><b>Apps that stay yours.</b><br>The F-Droid repo and website for every Plenty app: <a href="https://apps.plentysoftware.org/">apps.plentysoftware.org</a></p>
+<p align="center"><b>Apps that stay yours.</b><br>The F-Droid repo for every Plenty app, and the words and pictures for its pages on plentysoftware.org: <a href="https://plentysoftware.org/apps/">plentysoftware.org/apps</a></p>
 
 <p align="center">
-  <a href="https://apps.plentysoftware.org/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="brand/badges/fdroid.svg" height="54"></a>
+  <a href="https://plentysoftware.org/apps/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="brand/badges/fdroid.svg" height="54"></a>
 </p>
 
 ## Add the repo to F-Droid
 
-On your phone, open **[apps.plentysoftware.org](https://apps.plentysoftware.org/#install)** and tap **Add the Plenty Apps repo**, or scan
+On your phone, open **[plentysoftware.org/apps](https://plentysoftware.org/apps/#install)** and tap **Add the Plenty Apps repo**, or scan
 its QR code in F-Droid. Or in F-Droid go to Settings → Repositories → **+** and paste:
 
 ```
@@ -25,38 +25,40 @@ F-Droid, Obtainium and GitHub give you exactly the same app. Restock has its own
 
 | | App | | Source |
 |---|---|---|---|
-| <img src="brand/icons/talk.svg" width="44" alt=""> | [**Plenty Talk**](https://apps.plentysoftware.org/talk/) | Calls, texts and contacts in one app. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
-| <img src="brand/icons/phone.svg" width="44" alt=""> | [**Plenty Phone**](https://apps.plentysoftware.org/phone/) | Your calls and contacts, simply. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
-| <img src="brand/icons/messages.svg" width="44" alt=""> | [**Plenty Messages**](https://apps.plentysoftware.org/messages/) | Texts and picture messages, kept private. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
-| <img src="brand/icons/contacts.svg" width="44" alt=""> | [**Plenty Contacts**](https://apps.plentysoftware.org/contacts/) | Everyone you know, in one place. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
-| <img src="brand/icons/calendar.svg" width="44" alt=""> | [**Plenty Calendar**](https://apps.plentysoftware.org/calendar/) | All your calendars, in one place. | [GitHub](https://github.com/plentysoftware/plenty-calendar) |
-| <img src="brand/icons/notes.svg" width="44" alt=""> | [**Plenty Notes**](https://apps.plentysoftware.org/notes/) | Notes that are just files. | [GitHub](https://github.com/plentysoftware/plenty-notes) |
-| <img src="brand/icons/to-do.svg" width="44" alt=""> | [**Plenty To Do**](https://apps.plentysoftware.org/to-do/) | To-do lists that stay on your phone. | [GitHub](https://github.com/plentysoftware/plenty-to-do) |
-| <img src="brand/icons/clock.svg" width="44" alt=""> | [**Plenty Clock**](https://apps.plentysoftware.org/clock/) | Wake up on time, with no tracking. | [GitHub](https://github.com/plentysoftware/plenty-clock) |
-| <img src="brand/icons/calculator.svg" width="44" alt=""> | [**Plenty Calculator**](https://apps.plentysoftware.org/calculator/) | Sums, simply. | [GitHub](https://github.com/plentysoftware/plenty-calculator) |
-| <img src="brand/icons/voice-recorder.svg" width="44" alt=""> | [**Plenty Voice Recorder**](https://apps.plentysoftware.org/voice-recorder/) | Say it once, keep it. | [GitHub](https://github.com/plentysoftware/plenty-voice-recorder) |
-| <img src="brand/icons/wallet.svg" width="44" alt=""> | [**Plenty Wallet**](https://apps.plentysoftware.org/wallet/) | Every card, one wallet. | [GitHub](https://github.com/plentysoftware/plenty-wallet) |
-| <img src="brand/icons/music.svg" width="44" alt=""> | [**Plenty Music**](https://apps.plentysoftware.org/music/) | Your music, your server. | [GitHub](https://github.com/plentysoftware/plenty-music) |
-| <img src="brand/icons/recipes.svg" width="44" alt=""> | [**Plenty Recipes**](https://apps.plentysoftware.org/recipes/) | What's for dinner, sorted. | [GitHub](https://github.com/plentysoftware/plenty-recipes) |
-| <img src="brand/icons/files.svg" width="44" alt=""> | [**Plenty Files**](https://apps.plentysoftware.org/files/) | All your files, in one place. | [GitHub](https://github.com/plentysoftware/plenty-files) |
-| <img src="brand/icons/weather.svg" width="44" alt=""> | [**Plenty Weather**](https://apps.plentysoftware.org/weather/) | Plenty of weather, nothing else. | [GitHub](https://github.com/plentysoftware/plenty-weather) |
-| <img src="brand/icons/warranty.svg" width="44" alt=""> | [**Plenty Warranty**](https://apps.plentysoftware.org/warranty/) | Keep the receipt. Plenty does. | [GitHub](https://github.com/plentysoftware/plenty-warranty) |
-| <img src="brand/icons/gallery.svg" width="44" alt=""> | [**Plenty Gallery**](https://apps.plentysoftware.org/gallery/) | Plenty of memories, all yours. | [GitHub](https://github.com/plentysoftware/plenty-gallery) |
-| <img src="brand/icons/mail.svg" width="44" alt=""> | [**Plenty Mail**](https://apps.plentysoftware.org/mail/) | Plenty of mail, sealed and sent. | [GitHub](https://github.com/plentysoftware/plenty-mail) |
-| <img src="brand/icons/maps.svg" width="44" alt=""> | [**Plenty Maps**](https://apps.plentysoftware.org/maps/) | Plenty to explore. | [GitHub](https://github.com/plentysoftware/plenty-maps) |
-| <img src="brand/icons/plants.svg" width="44" alt=""> | [**Plenty Plants**](https://apps.plentysoftware.org/plants/) | Know your plants. Keep them happy. | [GitHub](https://github.com/plentysoftware/plenty-plants) |
-| <img src="brand/icons/camera.svg" width="44" alt=""> | [**Plenty Camera**](https://apps.plentysoftware.org/camera/) | Take the picture. Keep it private. | [GitHub](https://github.com/plentysoftware/plenty-camera) |
-| <img src="brand/icons/budget.svg" width="44" alt=""> | [**Plenty Budget**](https://apps.plentysoftware.org/budget/) | Income and spending, kept by you. | [GitHub](https://github.com/plentysoftware/plenty-budget) |
-| <img src="brand/icons/connect.svg" width="44" alt=""> | [**Plenty Connect**](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). | [GitHub](https://github.com/plentysoftware/plenty-connect) |
+| <img src="brand/icons/talk.svg" width="44" alt=""> | [**Plenty Talk**](https://plentysoftware.org/apps/talk/) | Calls, texts and contacts in one app. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
+| <img src="brand/icons/phone.svg" width="44" alt=""> | [**Plenty Phone**](https://plentysoftware.org/apps/phone/) | Your calls and contacts, simply. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
+| <img src="brand/icons/messages.svg" width="44" alt=""> | [**Plenty Messages**](https://plentysoftware.org/apps/messages/) | Texts and picture messages, kept private. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
+| <img src="brand/icons/contacts.svg" width="44" alt=""> | [**Plenty Contacts**](https://plentysoftware.org/apps/contacts/) | Everyone you know, in one place. | [GitHub](https://github.com/plentysoftware/plenty-talk) |
+| <img src="brand/icons/calendar.svg" width="44" alt=""> | [**Plenty Calendar**](https://plentysoftware.org/apps/calendar/) | All your calendars, in one place. | [GitHub](https://github.com/plentysoftware/plenty-calendar) |
+| <img src="brand/icons/notes.svg" width="44" alt=""> | [**Plenty Notes**](https://plentysoftware.org/apps/notes/) | Notes that are just files. | [GitHub](https://github.com/plentysoftware/plenty-notes) |
+| <img src="brand/icons/to-do.svg" width="44" alt=""> | [**Plenty To Do**](https://plentysoftware.org/apps/to-do/) | To-do lists that stay on your phone. | [GitHub](https://github.com/plentysoftware/plenty-to-do) |
+| <img src="brand/icons/clock.svg" width="44" alt=""> | [**Plenty Clock**](https://plentysoftware.org/apps/clock/) | Wake up on time, with no tracking. | [GitHub](https://github.com/plentysoftware/plenty-clock) |
+| <img src="brand/icons/calculator.svg" width="44" alt=""> | [**Plenty Calculator**](https://plentysoftware.org/apps/calculator/) | Sums, simply. | [GitHub](https://github.com/plentysoftware/plenty-calculator) |
+| <img src="brand/icons/voice-recorder.svg" width="44" alt=""> | [**Plenty Voice Recorder**](https://plentysoftware.org/apps/voice-recorder/) | Say it once, keep it. | [GitHub](https://github.com/plentysoftware/plenty-voice-recorder) |
+| <img src="brand/icons/wallet.svg" width="44" alt=""> | [**Plenty Wallet**](https://plentysoftware.org/apps/wallet/) | Every card, one wallet. | [GitHub](https://github.com/plentysoftware/plenty-wallet) |
+| <img src="brand/icons/music.svg" width="44" alt=""> | [**Plenty Music**](https://plentysoftware.org/apps/music/) | Your music, your server. | [GitHub](https://github.com/plentysoftware/plenty-music) |
+| <img src="brand/icons/recipes.svg" width="44" alt=""> | [**Plenty Recipes**](https://plentysoftware.org/apps/recipes/) | What's for dinner, sorted. | [GitHub](https://github.com/plentysoftware/plenty-recipes) |
+| <img src="brand/icons/files.svg" width="44" alt=""> | [**Plenty Files**](https://plentysoftware.org/apps/files/) | All your files, in one place. | [GitHub](https://github.com/plentysoftware/plenty-files) |
+| <img src="brand/icons/weather.svg" width="44" alt=""> | [**Plenty Weather**](https://plentysoftware.org/apps/weather/) | Plenty of weather, nothing else. | [GitHub](https://github.com/plentysoftware/plenty-weather) |
+| <img src="brand/icons/warranty.svg" width="44" alt=""> | [**Plenty Warranty**](https://plentysoftware.org/apps/warranty/) | Keep the receipt. Plenty does. | [GitHub](https://github.com/plentysoftware/plenty-warranty) |
+| <img src="brand/icons/gallery.svg" width="44" alt=""> | [**Plenty Gallery**](https://plentysoftware.org/apps/gallery/) | Plenty of memories, all yours. | [GitHub](https://github.com/plentysoftware/plenty-gallery) |
+| <img src="brand/icons/mail.svg" width="44" alt=""> | [**Plenty Mail**](https://plentysoftware.org/apps/mail/) | Plenty of mail, sealed and sent. | [GitHub](https://github.com/plentysoftware/plenty-mail) |
+| <img src="brand/icons/maps.svg" width="44" alt=""> | [**Plenty Maps**](https://plentysoftware.org/apps/maps/) | Plenty to explore. | [GitHub](https://github.com/plentysoftware/plenty-maps) |
+| <img src="brand/icons/plants.svg" width="44" alt=""> | [**Plenty Plants**](https://plentysoftware.org/apps/plants/) | Know your plants. Keep them happy. | [GitHub](https://github.com/plentysoftware/plenty-plants) |
+| <img src="brand/icons/camera.svg" width="44" alt=""> | [**Plenty Camera**](https://plentysoftware.org/apps/camera/) | Take the picture. Keep it private. | [GitHub](https://github.com/plentysoftware/plenty-camera) |
+| <img src="brand/icons/budget.svg" width="44" alt=""> | [**Plenty Budget**](https://plentysoftware.org/apps/budget/) | Income and spending, kept by you. | [GitHub](https://github.com/plentysoftware/plenty-budget) |
+| <img src="brand/icons/connect.svg" width="44" alt=""> | [**Plenty Connect**](https://plentysoftware.org/apps/connect/) | The household server they can all sync with (optional). | [GitHub](https://github.com/plentysoftware/plenty-connect) |
 
 ## How it works
 
 - **Every hour**, the [F-Droid repo workflow](.github/workflows/repo.yml) picks up the newest three releases of each app
   in [`apps.txt`](apps.txt), adds each release's notes as F-Droid's *What's new*, builds and signs the index, and
-  publishes it with the website on GitHub Pages.
+  publishes it on GitHub Pages at apps.plentysoftware.org/repo (that address never changes).
 - **[`tools/apps.py`](tools/apps.py)** is the one place that describes every app: its words, features, credits and
-  the libraries it uses. [`tools/make_site.py`](tools/make_site.py) makes the website (`site/`), the F-Droid listings
-  (`metadata/`) and the brand files (`brand/`); [`tools/make_readmes.py`](tools/make_readmes.py) writes every repo's
+  the libraries it uses. [`tools/make_site.py`](tools/make_site.py) makes the F-Droid listings
+  (`metadata/`) and the brand files (`brand/`). The web pages are built from the same words by plentysoftware.org's
+  [`tools/make_apps.py`](https://github.com/plentysoftware/plentysoftware.org/blob/main/tools/make_apps.py) into
+  plentysoftware.org/apps; `site/` here keeps only the app pictures and notes that send old links there; [`tools/make_readmes.py`](tools/make_readmes.py) writes every repo's
   README, with versions read from the live releases.
 - **Pictures**: the [Showcase workflow](.github/workflows/showcase.yml) photographs each app's newest release on a test
   phone with made-up data, for the website, the READMEs and F-Droid.
@@ -74,4 +76,4 @@ evergreen canopy, for privacy, security and sustainability) and every app icon, 
 
 ## Licence
 
-GPL-3.0. See [LICENSE](LICENSE). Every open-source project the apps use: [credits](https://apps.plentysoftware.org/credits/).
+GPL-3.0. See [LICENSE](LICENSE). Every open-source project the apps use: [credits](https://plentysoftware.org/apps/credits/).

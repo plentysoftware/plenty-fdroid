@@ -206,3 +206,4 @@ code{background:var(--deep);color:var(--ink)}
 .switch{background:#3A4A63}
 .switch::after{background:var(--stone)}
 .section:nth-of-type(even){border-radius:28px}
+.app-hero-in>div:not(.hero-text):not(.hero-shots){padding-bottom:3rem}

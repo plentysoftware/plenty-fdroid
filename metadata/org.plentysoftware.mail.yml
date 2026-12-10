@@ -3,7 +3,7 @@ Categories:
   - Internet
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/mail/
+WebSite: https://plentysoftware.org/apps/mail/
 SourceCode: https://github.com/plentysoftware/plenty-mail
 IssueTracker: https://github.com/plentysoftware/plenty-mail/issues
 Changelog: https://github.com/plentysoftware/plenty-mail/releases
@@ -25,5 +25,5 @@ Description: |-
 
   Built on Thunderbird for Android, K-9 Mail and Fossify Commons. Thank you to everyone who made them.
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

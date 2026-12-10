@@ -11,4 +11,4 @@ Free and open source, with no ads, no account and no tracking.
 
 Built on Thunderbird for Android, K-9 Mail and Fossify Commons. Thank you to everyone who made them.
 
-Part of Plenty Apps: https://apps.plentysoftware.org/
+Part of Plenty Apps: https://plentysoftware.org/apps/

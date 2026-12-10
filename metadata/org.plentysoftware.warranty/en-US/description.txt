@@ -18,4 +18,4 @@ Paperless-ngx, for keeping receipts and manuals in your own Paperless-ngx, is co
 
 Built on Warracker (what it does, written again) and Fossify Commons. Thank you to everyone who made them.
 
-Part of Plenty Apps: https://apps.plentysoftware.org/
+Part of Plenty Apps: https://plentysoftware.org/apps/
