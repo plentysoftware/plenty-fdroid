@@ -112,7 +112,7 @@ jobs:
           repo_description: >-
             Free, open-source, local-first Android apps from Plenty Software: Talk, Phone, Messages, Contacts,
             Calendar, Notes, To Do, Clock, Calculator, Voice Recorder, Wallet, Files, Music, Recipes, Maps and
-            Plenty Connect. No ads, no account, no tracking. More at https://apps.plentysoftware.org/
+            Plenty Connect. No ads, no account, no tracking. More at https://plentysoftware.org/apps/
           repo_keyalias: plenty-fdroid
           keystore: $RUNNER_TEMP/fdroid.p12
           keystorepass: $FDROID_PASSWORD
@@ -125,9 +125,9 @@ jobs:
           rm -f config.yml "$RUNNER_TEMP/fdroid.p12"
       - name: Publish to GitHub Pages
         run: |
-          # the Plenty Apps website (site/, written by tools/make_site.py) with the repo inside it
+          # the repo, with a page at each old website address that sends people to plentysoftware.org/apps
+          # (site/, written by tools/make_site.py; the pages themselves are built by plentysoftware.org)
           mkdir -p out && cp -r site/. out/ && cp -r fdroid/repo out/repo
-          python3 tools/fill_versions.py fdroid/repo/index-v1.json out
           cd out
           touch .nojekyll
           # served at apps.plentysoftware.org (GitHub Pages reads this file; without it each publish drops the address)
