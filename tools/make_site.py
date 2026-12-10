@@ -233,6 +233,7 @@ def page(title, desc, body, depth=0, path=''):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="betabar" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span><b>Beta releases.</b> Plenty Apps haven’t been fully tested yet and aren’t recommended for daily use.</span><a href="{up}#apps">What this means</a></div>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="https://plentysoftware.org/"><img src="{up}brand/plenty-apps-icon.svg" alt="" width="36" height="36">Plenty Software</a>
 <nav class="nav" id="nav" aria-label="Main">
@@ -414,7 +415,7 @@ def make_index():
   </div>
 </div></section>
 <section id="apps" class="wrap section">
-  <p class="note">Every app is in beta (versions 0.x). They work and people use them every day, but expect the odd rough edge, and back up anything important.</p>
+  <p class="note">Every app is in beta (versions 0.x). That means they haven’t been fully tested yet and aren’t recommended for daily use. Expect rough edges, and back up anything important.</p>
   {cards}
 </section>
 <section class="wrap"><div class="band">
