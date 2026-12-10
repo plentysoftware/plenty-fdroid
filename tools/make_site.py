@@ -353,7 +353,7 @@ def look_inside():
             tiles.append(f'<a class="peek" href="{a["slug"]}/"><img src="{a["slug"]}/{sh[0]["src"]}" width="{sh[0]["w"]}" height="{sh[0]["h"]}" alt="{e(sh[0]["alt"])}" loading="lazy"><span>{e(a["name"])}</span></a>')
     if len(tiles) < 3:
         return ''
-    return ('<section class="section look"><div class="wrap"><h2>A look inside</h2><p class="note" style="background:transparent;padding:0">'
+    return ('<section class="section look"><div class="wrap"><h2>A look inside</h2><p class="note" style="background:transparent;padding:0;border:0;color:var(--muted)">'
             'Every picture is the real app, taken on a test phone with made-up data.</p></div>'
             f'<div class="strip wide">{"".join(tiles)}</div></section>')
 
