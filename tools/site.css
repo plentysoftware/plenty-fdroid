@@ -6,8 +6,8 @@
 @font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
-:root{--night:#08142A;--panel:#0E1E3B;--navy:#0F1F3A;--green:#0B6E4F;--mint:#3DDC97;--mint-ink:#06261A;--bg:#F3F6F4;--card:#FFFFFF;
---ink:#0F1F3A;--muted:#4A5A70;--line:#E1E7E4;--soft:#B9C6D8;--radius:20px;--lh:1.6;
+:root{--night:#08142A;--panel:#0E1E3B;--navy:#0F1F3A;--green:#0B6E4F;--mint:#3DDC97;--mint-ink:#06261A;--bg:#08142A;--card:#0E1E3B;--deep:#0B1A33;
+--ink:#E8EEF6;--muted:#A9B8CC;--line:rgba(255,255,255,.09);--stone:#F3F6F4;--soft:#B9C6D8;--radius:20px;--lh:1.6;
 --head:"Space Grotesk",Inter,system-ui,sans-serif;--body:Inter,"Segoe UI",Roboto,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html{font-size:100%}html.t-large{font-size:118%}html.t-larger{font-size:137.5%}html.ls{--lh:1.95}
@@ -72,8 +72,8 @@ h3{font-size:1.07rem;font-family:var(--body);margin:0 0 .25rem}
 .switch::after{content:"";width:24px;height:24px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .switch[aria-checked=true]{background:var(--green);justify-content:flex-end}
 .note-a11y{font-size:.78rem;color:var(--muted);margin:.6rem 0 0}
-html.hc{--muted:#1F2A3A;--line:#0F1F3A;--soft:#fff}
-html.hc .tile,html.hc .card,html.hc .features li,html.hc .qa{border:2px solid #0F1F3A}
+html.hc{--muted:#E8EEF6;--line:rgba(255,255,255,.6);--soft:#fff;--bg:#000;--card:#0A0A0A}
+html.hc .tile,html.hc .card,html.hc .features li,html.hc .qa{border:2px solid #fff}
 html.rm *,html.rm *::before,html.rm *::after{transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -180,3 +180,29 @@ code{font-family:var(--mono);font-size:.85em;background:#E9EEEB;border-radius:6p
 .betabar b{color:#fff}
 .betabar a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 @media (max-width:640px){.betabar{display:grid;grid-template-columns:auto 1fr;gap:.25rem .6rem;text-align:left;font-size:.9rem}.betabar a{grid-column:2}}
+
+/* Dark look, the same as plentysoftware.org: navy tones for depth, green and mint accents, white only for text */
+a{color:var(--mint)}
+h1,h2,h3{color:var(--stone)}
+.hero,.band,.foot,.top{background:var(--night)}
+.section:nth-of-type(even){background:var(--deep)}
+.tile,.promises li,.features li,.install .fdroid,.others li,.faq details,.credit,.qa,.libs li,.origins li a{background:var(--card);border-color:var(--line);color:var(--ink)}
+.tile:hover{box-shadow:0 14px 30px rgba(0,0,0,.35);border-color:rgba(61,220,151,.45)}
+.credit .libs li,.ver{background:var(--deep)}
+.btn.ghost{color:var(--mint);border-color:var(--mint)}
+.note{background:#4A1416;color:#FBE0DD;border:1px solid #C5221F}
+.features h3{color:var(--stone)}
+.features.also{background:#0B3B2E;border:1px solid rgba(61,220,151,.25)}
+.features.also h3{color:var(--stone)}
+code{background:var(--deep);color:var(--ink)}
+.fdroid .qr img{border:3px solid var(--green)}
+.strip img,.peek img{box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.a11y{background:#0E1E3B;color:#E8EEF6;border:1px solid rgba(255,255,255,.12)}
+.a11y h2{color:var(--stone)}
+.a11y .reset{background:transparent;border-color:rgba(255,255,255,.25);color:var(--mint)}
+.sizes{background:var(--night)}
+.sizes button{color:#E8EEF6}
+.switch-row{border-top-color:rgba(255,255,255,.1)}
+.switch{background:#3A4A63}
+.switch::after{background:var(--stone)}
+.section:nth-of-type(even){border-radius:28px}
