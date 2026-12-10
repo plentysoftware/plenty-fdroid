@@ -3,7 +3,7 @@ Categories:
   - Multimedia
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/voice-recorder/
+WebSite: https://plentysoftware.org/apps/voice-recorder/
 SourceCode: https://github.com/plentysoftware/plenty-voice-recorder
 IssueTracker: https://github.com/plentysoftware/plenty-voice-recorder/issues
 Changelog: https://github.com/plentysoftware/plenty-voice-recorder/releases
@@ -35,7 +35,7 @@ Description: |-
 
   Built on Fossify Commons. Thank you to everyone who made them.
 
-  Also uses whisper.cpp, LAME, Media3. Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses whisper.cpp, LAME, Media3. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

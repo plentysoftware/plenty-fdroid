@@ -4,7 +4,7 @@ REPO_URL = 'https://apps.plentysoftware.org/repo'
 REPO_FP = 'DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87'
 REPO_FP_COLONS = ':'.join(REPO_FP[i:i + 2] for i in range(0, len(REPO_FP), 2))
 APP_FP = '1A:5E:1A:45:D5:A3:11:F2:80:6E:65:D2:73:CE:D9:68:AE:A7:37:F7:D7:0C:9C:5C:8E:B4:BF:E6:2A:45:D8:3B'
-SITE = 'https://apps.plentysoftware.org'
+SITE = 'https://plentysoftware.org/apps'  # the pages are built into plentysoftware.org; the F-Droid repo stays at REPO_URL
 GH = 'https://github.com/plentysoftware'
 
 # The lines about what every Plenty app shares (Plenty Connect, Your data, the look, privacy, feedback, settings files).

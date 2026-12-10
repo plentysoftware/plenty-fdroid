@@ -3,7 +3,7 @@ Categories:
   - Money
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/warranty/
+WebSite: https://plentysoftware.org/apps/warranty/
 SourceCode: https://github.com/plentysoftware/plenty-warranty
 IssueTracker: https://github.com/plentysoftware/plenty-warranty/issues
 Changelog: https://github.com/plentysoftware/plenty-warranty/releases
@@ -32,5 +32,5 @@ Description: |-
 
   Built on Warracker (what it does, written again) and Fossify Commons. Thank you to everyone who made them.
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

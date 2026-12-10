@@ -21,6 +21,6 @@ Transcription models are downloaded from FUTO (keyboard.futo.org) only when you 
 
 Built on Fossify Commons. Thank you to everyone who made them.
 
-Also uses whisper.cpp, LAME, Media3. Every library and its licence: https://apps.plentysoftware.org/credits/
+Also uses whisper.cpp, LAME, Media3. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-Part of Plenty Apps: https://apps.plentysoftware.org/
+Part of Plenty Apps: https://plentysoftware.org/apps/

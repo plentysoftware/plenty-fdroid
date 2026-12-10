@@ -3,7 +3,7 @@ Categories:
   - Science & Education
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/weather/
+WebSite: https://plentysoftware.org/apps/weather/
 SourceCode: https://github.com/plentysoftware/plenty-weather
 IssueTracker: https://github.com/plentysoftware/plenty-weather/issues
 Changelog: https://github.com/plentysoftware/plenty-weather/releases
@@ -33,7 +33,7 @@ Description: |-
 
   Built on Bureau of Meteorology, Open-Meteo, Socket Weather (how the BOM data is read), osmdroid, OkHttp, OpenStreetMap contributors and Fossify Commons. Thank you to everyone who made them.
 
-  Also uses osmdroid. Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses osmdroid. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

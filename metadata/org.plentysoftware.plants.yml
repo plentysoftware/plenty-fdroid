@@ -3,7 +3,7 @@ Categories:
   - Science & Education
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/plants/
+WebSite: https://plentysoftware.org/apps/plants/
 SourceCode: https://github.com/plentysoftware/plenty-plants
 IssueTracker: https://github.com/plentysoftware/plenty-plants/issues
 Changelog: https://github.com/plentysoftware/plenty-plants/releases
@@ -30,7 +30,7 @@ Description: |-
 
   Built on the Iris plant identifier (Bruno Paiva), Pl@ntNet, Open-Meteo, Wikipedia, GBIF and Fossify Commons. Thank you to everyone who made them.
 
-  Also uses Iris plant identifier (Bruno Paiva), TensorFlow Lite. Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses Iris plant identifier (Bruno Paiva), TensorFlow Lite. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

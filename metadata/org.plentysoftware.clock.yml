@@ -3,7 +3,7 @@ Categories:
   - Time
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/clock/
+WebSite: https://plentysoftware.org/apps/clock/
 SourceCode: https://github.com/plentysoftware/plenty-clock
 IssueTracker: https://github.com/plentysoftware/plenty-clock/issues
 Changelog: https://github.com/plentysoftware/plenty-clock/releases
@@ -34,5 +34,5 @@ Description: |-
 
   Built on Fossify Commons. Thank you to everyone who made them.
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

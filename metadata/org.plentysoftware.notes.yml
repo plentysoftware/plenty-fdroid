@@ -3,7 +3,7 @@ Categories:
   - Writing
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/notes/
+WebSite: https://plentysoftware.org/apps/notes/
 SourceCode: https://github.com/plentysoftware/plenty-notes
 IssueTracker: https://github.com/plentysoftware/plenty-notes/issues
 Changelog: https://github.com/plentysoftware/plenty-notes/releases
@@ -36,7 +36,7 @@ Description: |-
 
   Built on ideas from Joplin and FUTO Notes (the code is new) and Fossify Commons. Thank you to everyone who made them.
 
-  Also uses Markwon (with its image plugin), commonmark-java. Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses Markwon (with its image plugin), commonmark-java. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

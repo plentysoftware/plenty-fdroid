@@ -16,6 +16,6 @@ Free and open source, with no ads, no account and no tracking. It can sync with 
 
 Built on Catima, FossWallet, ZXing and Fossify Commons. Thank you to everyone who made them.
 
-Also uses Zip4j. Every library and its licence: https://apps.plentysoftware.org/credits/
+Also uses Zip4j. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-Part of Plenty Apps: https://apps.plentysoftware.org/
+Part of Plenty Apps: https://plentysoftware.org/apps/

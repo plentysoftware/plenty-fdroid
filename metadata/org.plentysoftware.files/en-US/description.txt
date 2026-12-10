@@ -16,6 +16,6 @@ Free and open source, with no ads, no account and no tracking. It can sync with 
 
 Built on Fossify File Manager, Fossify Commons, LocalSend, PdfBox-Android and Zip4j. Thank you to everyone who made them.
 
-Also uses PdfBox-Android, Zip4j, OkHttp, smbj, sshj, Apache Commons Net, Bouncy Castle, RootTools and RootShell, GestureViews, AutoFitTextView, CameraX. Every library and its licence: https://apps.plentysoftware.org/credits/
+Also uses PdfBox-Android, Zip4j, OkHttp, smbj, sshj, Apache Commons Net, Bouncy Castle, RootTools and RootShell, GestureViews, AutoFitTextView, CameraX. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-Part of Plenty Apps: https://apps.plentysoftware.org/
+Part of Plenty Apps: https://plentysoftware.org/apps/

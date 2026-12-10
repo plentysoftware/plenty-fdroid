@@ -3,7 +3,7 @@ Categories:
   - Multimedia
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/gallery/
+WebSite: https://plentysoftware.org/apps/gallery/
 SourceCode: https://github.com/plentysoftware/plenty-gallery
 IssueTracker: https://github.com/plentysoftware/plenty-gallery/issues
 Changelog: https://github.com/plentysoftware/plenty-gallery/releases
@@ -34,7 +34,7 @@ Description: |-
 
   Built on Fossify Gallery, Fossify Commons, Android Image Cropper and Image Toolbox (the editor's ideas, written again). Thank you to everyone who made them.
 
-  Also uses Glide, Media3 ExoPlayer, Transformer and Effect, NextLib (FFmpeg's decoders for Media3), FFmpeg and dav1d (in NextLib), Android Image Cropper, AndroidPhotoFilters, Subsampling Scale Image View, Room. Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses Glide, Media3 ExoPlayer, Transformer and Effect, NextLib (FFmpeg's decoders for Media3), FFmpeg and dav1d (in NextLib), Android Image Cropper, AndroidPhotoFilters, Subsampling Scale Image View, Room. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

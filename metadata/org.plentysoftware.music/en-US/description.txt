@@ -26,6 +26,6 @@ Listen sends a short fingerprint of the sound (never the recording) to Shazam to
 
 Built on Audile, SongRec, Media3 ExoPlayer, LRCLIB, MusicBrainz and Fossify Commons. Thank you to everyone who made them.
 
-Also uses Media3 ExoPlayer, Jellyfin's Media3 FFmpeg decoder and FFmpeg, OkHttp, smbj. Every library and its licence: https://apps.plentysoftware.org/credits/
+Also uses Media3 ExoPlayer, Jellyfin's Media3 FFmpeg decoder and FFmpeg, OkHttp, smbj. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-Part of Plenty Apps: https://apps.plentysoftware.org/
+Part of Plenty Apps: https://plentysoftware.org/apps/

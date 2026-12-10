@@ -22,6 +22,6 @@ Free and open source, with no ads, no account and no tracking. It can sync with 
 
 Built on Tesseract OCR, Tesseract4Android, Fossify Commons and Fossify Clock (its timers). Thank you to everyone who made them.
 
-Also uses Tesseract OCR, Tesseract4Android. Every library and its licence: https://apps.plentysoftware.org/credits/
+Also uses Tesseract OCR, Tesseract4Android. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-Part of Plenty Apps: https://apps.plentysoftware.org/
+Part of Plenty Apps: https://plentysoftware.org/apps/

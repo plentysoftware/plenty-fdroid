@@ -3,7 +3,7 @@ Categories:
   - Connectivity
 License: GPL-3.0-only
 AuthorName: Plenty Software
-WebSite: https://apps.plentysoftware.org/connect/
+WebSite: https://plentysoftware.org/apps/connect/
 SourceCode: https://github.com/plentysoftware/plenty-connect
 IssueTracker: https://github.com/plentysoftware/plenty-connect/issues
 Changelog: https://github.com/plentysoftware/plenty-connect/releases
@@ -40,7 +40,7 @@ Description: |-
 
   Built on Fossify Commons. Thank you to everyone who made them.
 
-  Also uses Node.js, Watchtower (the optional updater). Every library and its licence: https://apps.plentysoftware.org/credits/
+  Also uses Node.js, Watchtower (the optional updater). Every library and its licence: https://plentysoftware.org/apps/credits/
 
-  Part of Plenty Apps: https://apps.plentysoftware.org/
+  Part of Plenty Apps: https://plentysoftware.org/apps/
 

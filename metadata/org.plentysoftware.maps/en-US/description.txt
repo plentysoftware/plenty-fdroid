@@ -20,6 +20,6 @@ Maps download from the CoMaps map servers, which turn OpenStreetMap into offline
 
 Built on the CoMaps map engine, Organic Maps, OpenStreetMap contributors and Fossify Commons. Thank you to everyone who made them.
 
-Also uses CoMaps, OpenStreetMap data. Every library and its licence: https://apps.plentysoftware.org/credits/
+Also uses CoMaps, OpenStreetMap data. Every library and its licence: https://plentysoftware.org/apps/credits/
 
-Part of Plenty Apps: https://apps.plentysoftware.org/
+Part of Plenty Apps: https://plentysoftware.org/apps/
