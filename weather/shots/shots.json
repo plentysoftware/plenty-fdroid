@@ -1,0 +1,32 @@
+[
+ {
+  "src": "shots/1.webp",
+  "alt": "Plenty Weather: Today, with the warnings at the top",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/2.webp",
+  "alt": "Plenty Weather: Hourly, the next two days",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/3.webp",
+  "alt": "Plenty Weather: Week, every day with its rain and UV",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/4.webp",
+  "alt": "Plenty Weather: live radar from the Bureau of Meteorology, Townsville",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/5.webp",
+  "alt": "Plenty Weather: Alerts, the warnings for your places",
+  "w": 540,
+  "h": 1200
+ }
+]

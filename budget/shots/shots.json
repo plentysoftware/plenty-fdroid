@@ -1,0 +1,38 @@
+[
+ {
+  "src": "shots/1.webp",
+  "alt": "Plenty Budget: main screen",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/2.webp",
+  "alt": "Plenty Budget: Activity, tab 2 of 5",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/3.webp",
+  "alt": "Plenty Budget: Scan, tab 3 of 5",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/4.webp",
+  "alt": "Plenty Budget: Budget, tab 4 of 5",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/5.webp",
+  "alt": "Plenty Budget: Insights, tab 5 of 5",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/6.webp",
+  "alt": "Plenty Budget: main screen, dark",
+  "w": 540,
+  "h": 1200
+ }
+]
