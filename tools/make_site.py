@@ -144,11 +144,13 @@ def fdroid_description(a):
 
 
 # The Plenty Connect phone app, in the F-Droid repo like the others (the server itself is a Docker image).
-CONNECT_APP = dict(CONNECT, id='org.plentysoftware.connect', category='Connectivity', licence='GPL-3.0-only', credits=[COMMONS],
+# from 0.30.0 the app is Rust on Plenty Core, with none of Fossify's code (CONNECT's credits are empty)
+CONNECT_APP = dict(CONNECT, id='org.plentysoftware.connect', category='Connectivity', licence='GPL-3.0-only', credits=[], standalone=True,
                    summary='Join every Plenty app to your household server, and run it',
                    intro='The phone side of Plenty Connect, your household\'s own server. Join it once and every '
-                         'Plenty app on the phone joins with it. Admins can run the whole server from here, and sign '
-                         'in to its web page by scanning a code.')
+                         'Plenty app on the phone joins with it. Admins run the whole server from here (Home, Apps, '
+                         'People and Server), and sign in to its web page by scanning a code; everyone else sees a '
+                         'simple joined screen.')
 
 
 def make_metadata():
