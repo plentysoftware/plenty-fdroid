@@ -335,6 +335,7 @@ APPS = [
                  'your own Home Assistant; plain http only on your home network), and your Plenty Connect server.',
          credits=[]),
     dict(slug='calculator', name='Plenty Calculator', id='org.plentysoftware.calculator', repo='plenty-calculator',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0): its GitHub topics say rust, not kotlin
          no_connect=True,  # nothing to sync: no Plenty Connect and no phone sync
          colour='#B3471D', category='Science & Education', licence='GPL-3.0-only',
          summary='A simple calculator, with scientific keys when you need them',
