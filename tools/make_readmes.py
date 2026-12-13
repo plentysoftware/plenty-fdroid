@@ -562,10 +562,9 @@ def main():
         .replace('on a phone', 'on a server'), features(c),
         '''## Run it
 
-> **0.30.0, the Rust server, is a beta that isn't `latest` yet.** `:latest` is still the Node server (0.22.0). To try
-> 0.30.0, copy your `data` folder first, then use `ghcr.io/plentysoftware/plenty-connect:0.30` as the image and restart.
-> To go back, use `ghcr.io/plentysoftware/plenty-connect:node` (the last Node server) and restart: it opens the same
-> data folder.
+> **From 0.30, `:latest` is the Rust server.** It opens the same `data` folder as the Node server. Copy your `data`
+> folder before you update. To go back, use `ghcr.io/plentysoftware/plenty-connect:node` (the last Node server,
+> 0.22.0) and restart.
 
 Plenty Connect runs in Docker. Add this to Dockge, Portainer or a `compose.yaml` and start it:
 
