@@ -562,6 +562,11 @@ def main():
         .replace('on a phone', 'on a server'), features(c),
         '''## Run it
 
+> **0.30.0, the Rust server, is a beta that isn't `latest` yet.** `:latest` is still the Node server (0.22.0). To try
+> 0.30.0, copy your `data` folder first, then use `ghcr.io/plentysoftware/plenty-connect:0.30` as the image and restart.
+> To go back, use `ghcr.io/plentysoftware/plenty-connect:node` (the last Node server) and restart: it opens the same
+> data folder.
+
 Plenty Connect runs in Docker. Add this to Dockge, Portainer or a `compose.yaml` and start it:
 
 ```yaml
@@ -675,13 +680,20 @@ Every app works fully without a server; Plenty Connect is optional.
         help_md(c),
         '''## Develop
 
-Node 22.13 or newer, no npm packages. `npm test` runs the tests; [docs/protocol.md](docs/protocol.md) is what the apps
-and the server agree on, including the encrypted link. Raising the version in `package.json` on `main` makes a release
-and a new image.
-
-The phone app is in [`android/`](android) and builds like the other Plenty apps (`cd android && ./gradlew
-:app:assembleFossDebug`, with the shared code in the `plenty-apps` submodule). Raising `VERSION_NAME` in
-`android/gradle.properties` makes a release tagged `android-v<version>`, which the F-Droid repo picks up.
+- **The server** is in [`server/`](server), in Rust (`cd server && cargo build`, then `cargo test`). It serves the web
+  page from [`public/`](public): HTML, CSS and JavaScript, no outside code. The Node server it replaces (`src/`) stays
+  for the tests and to go back to, until 1.0.
+- **The tests** are black-box: `npm test` runs them against the Node server (Node 22.13 or newer, no npm packages);
+  with `PLENTY_TEST_URL` set, against any server, like the Rust one (`PLENTY_TEST_FIXTURES=1
+  server/target/debug/plenty-connect test-server 18990`). [docs/protocol.md](docs/protocol.md) is what the apps and the
+  server agree on, including the encrypted link.
+- **The phone app** is in [`app/`](app), in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (the
+  `app/plenty-core` submodule): `cd app/crates/app && cargo test`, and for a phone `cargo ndk --platform 26 -t arm64-v8a
+  -o jniLibs build --release`, then `android/gradlew -p app/android assembleDebug`. `android/` is the Kotlin app it
+  replaced.
+- **Releases:** raising the version in `package.json` on `main` makes a server release and image; raising
+  `VERSION_NAME` in `android/gradle.properties` makes an app release tagged `android-v<version>`, which the F-Droid
+  repo picks up. Both always share one version number.
 
 ## Credits
 
