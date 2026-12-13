@@ -340,12 +340,13 @@ APPS = [
          summary='A simple calculator, with scientific keys when you need them',
          tagline='Sums, conversions and currency.',
          intro='Plenty Calculator is a clean calculator that grows into a full toolkit: Basic and Scientific, a '
-               'converter with 18 kinds of units (currency included), and everyday tools like GST, tip and split, '
-               'date maths, loans and unit prices. Everything works offline; only currency goes online, and only '
-               'once you turn it on.',
+               'converter with 18 kinds of units (currency included), and 16 everyday tools, from GST, tip and '
+               'split and loans to pay, time maths, power cost, paint and statistics. Everything works offline; '
+               'only currency goes online, and only once you turn it on. Rebuilt in Rust from 0.21.0, with '
+               'everything it did before.',
          features=[
-             ('One menu for everything', 'tap the name in the top bar to switch between Basic, Scientific, the '
-                                         'Converter and the tools.'),
+             ('Switch to', 'tap the name in the top bar for every mode and tool in one place, in groups, with a '
+                           'search and your recent ones first.'),
              ('Answers as you type', 'See the answer before you press equals.'),
              ('Scientific', 'Trig in degrees or radians, powers, roots, logs, factorials, π and e, plus memory keys '
                             '(MC, MR, M+, M−). Turn your phone on its side and every key shows at once.'),
@@ -356,9 +357,14 @@ APPS = [
                            'you use, and send an answer to the calculator.'),
              ('Tools', 'GST (rate changeable in settings), percent and discount, tip and split, date maths (days '
                        'between dates, working days, add or take away), loan repayments and savings, unit price '
-                       '(which pack is cheaper), trip fuel cost, and number bases (decimal, hex, binary, octal).'),
-             ('History', 'Your past sums, searchable, with pins for the ones you keep coming back to. Deleted sums '
-                         'go to the recycle bin for 30 days.'),
+                       '(which pack is cheaper), trip cost (fuel or electric), and number bases (decimal, hex, '
+                       'binary, octal).'),
+             ('New tools', 'Pay (hourly to yearly), Time maths (shift length, add up the week, add or take away '
+                           'hours), Power cost, Paint and materials (with tiles and concrete), Speed, distance and '
+                           'time, Ratio and scaling, Statistics, and Equations. Round cash to 5c is an option.'),
+             ('History', 'Your past sums on their own screen, searchable, with pins for the ones you keep coming '
+                         'back to. Hold to choose several, then pin, copy or delete them. Deleted sums go to the '
+                         'recycle bin for 30 days.'),
              ('Copy and Paste', 'Hold the sum to copy the answer, paste a number or sum from anywhere, or convert it.'),
              ('Widget, tile and shortcuts', 'a working calculator on your home screen, a Quick Settings tile, and '
                                             'icon shortcuts to the converter, GST and tip and split.'),
@@ -366,7 +372,9 @@ APPS = [
              ('Offline', 'Only currency goes online, only once you turn it on, and only for public exchange rates. '
                          "Plenty Calculator doesn't sync and never joins Plenty Connect: there's nothing to sync."),
              ('Your data', 'choose what to export (history, memory and saved conversions, your settings) to a file, '
-                           'or move everything to a new phone by QR code over your own Wi-Fi.'),
+                           'or transfer everything between devices by QR code over your own Wi-Fi.'),
+             ('Backups', 'daily or weekly to a folder you choose, locked with a password if you like; the newest '
+                         '8 are kept.'),
              ('Numbers the way your region writes them',
               '1,284.5 in Australia, 1.284,5 in Germany, 1 284,5 in France (Settings › Language and region). Money '
               'in the tools uses the currency in Settings › Format.'),
@@ -379,9 +387,9 @@ APPS = [
          ],
          privacy='No ads, no account, no analytics, no tracking, and no Plenty Connect: Plenty Calculator sends '
                  'nothing about you anywhere, and your sums stay on your phone. The only time it uses the internet '
-                 'is to fetch public currency rates from Frankfurter, and only once you turn currency on. **Move to '
-                 'a new phone** goes straight to your other phone over your own Wi-Fi, encrypted. The camera is only '
-                 "used to scan the other phone's code when you move to a new phone.",
+                 'is to fetch public currency rates from Frankfurter, and only once you turn currency on. **Transfer '
+                 'between devices** goes straight to your other phone over your own Wi-Fi, encrypted. The camera is '
+                 "only used to scan the other phone's code when you transfer between devices.",
          credits=[],
          credits_note='Currency rates from [Frankfurter](https://frankfurter.dev), an open-source service gathering central '
                       'banks\' reference rates.'),

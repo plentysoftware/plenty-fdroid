@@ -1,16 +1,18 @@
-Plenty Calculator is a clean calculator that grows into a full toolkit: Basic and Scientific, a converter with 18 kinds of units (currency included), and everyday tools like GST, tip and split, date maths, loans and unit prices. Everything works offline; only currency goes online, and only once you turn it on.
+Plenty Calculator is a clean calculator that grows into a full toolkit: Basic and Scientific, a converter with 18 kinds of units (currency included), and 16 everyday tools, from GST, tip and split and loans to pay, time maths, power cost, paint and statistics. Everything works offline; only currency goes online, and only once you turn it on. Rebuilt in Rust from 0.21.0, with everything it did before.
 
-* One menu for everything: Tap the name in the top bar to switch between Basic, Scientific, the Converter and the tools.
+* Switch to: Tap the name in the top bar for every mode and tool in one place, in groups, with a search and your recent ones first.
 * Answers as you type: See the answer before you press equals.
 * Scientific: Trig in degrees or radians, powers, roots, logs, factorials, π and e, plus memory keys (MC, MR, M+, M−). Turn your phone on its side and every key shows at once.
 * Answers as fractions: 0.75 as 3/4, 1.5 as 1 1/2, with the a/b key or in settings.
 * Converter: Currency, length, weight, temperature, volume (Australian cups and 20 mL tablespoons), area (squares and acres), speed, time, data, internet speed, fuel use, power, energy, pressure, angle, force, torque and frequency. Type in either box, swap, save the ones you use, and send an answer to the calculator.
-* Tools: GST (rate changeable in settings), percent and discount, tip and split, date maths (days between dates, working days, add or take away), loan repayments and savings, unit price (which pack is cheaper), trip fuel cost, and number bases (decimal, hex, binary, octal).
-* History: Your past sums, searchable, with pins for the ones you keep coming back to. Deleted sums go to the recycle bin for 30 days.
+* Tools: GST (rate changeable in settings), percent and discount, tip and split, date maths (days between dates, working days, add or take away), loan repayments and savings, unit price (which pack is cheaper), trip cost (fuel or electric), and number bases (decimal, hex, binary, octal).
+* New tools: Pay (hourly to yearly), Time maths (shift length, add up the week, add or take away hours), Power cost, Paint and materials (with tiles and concrete), Speed, distance and time, Ratio and scaling, Statistics, and Equations. Round cash to 5c is an option.
+* History: Your past sums on their own screen, searchable, with pins for the ones you keep coming back to. Hold to choose several, then pin, copy or delete them. Deleted sums go to the recycle bin for 30 days.
 * Copy and Paste: Hold the sum to copy the answer, paste a number or sum from anywhere, or convert it.
 * Widget, tile and shortcuts: A working calculator on your home screen, a Quick Settings tile, and icon shortcuts to the converter, GST and tip and split.
 * Percentages done properly: 200 + 10% is 220.
 * Offline: Only currency goes online, only once you turn it on, and only for public exchange rates. Plenty Calculator doesn't sync and never joins Plenty Connect: there's nothing to sync.
+* Backups: Daily or weekly to a folder you choose, locked with a password if you like; the newest 8 are kept.
 * Numbers the way your region writes them: 1,284.5 in Australia, 1.284,5 in Germany, 1 284,5 in France (Settings › Language and region). Money in the tools uses the currency in Settings › Format.
 
 Free and open source, with no ads, no account and no tracking. Your data moves to a file or a new phone whenever you like.
