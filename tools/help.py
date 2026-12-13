@@ -407,25 +407,26 @@ FAQ = {
         ("Why doesn't it sync or back up to my server?",
          "There's nothing worth syncing in a calculator, so it never joins Plenty Connect and your sums never leave "
          'the phone. Use **Settings › Your data** to take your history, memory, saved conversions and settings to '
-         'another phone: **Choose what to export** saves a file, and **Move to a new phone** sends everything '
-         'straight to the other phone over your Wi-Fi.'),
+         'another phone: **Choose what to export** saves a file, and **Transfer between devices** sends everything '
+         'straight to the other phone over your Wi-Fi. For copies on a schedule, use **Settings › Backups**.'),
         ('Does it go online?',
          'For the internet, only for currency, and only once you turn it on (the first time you open Currency it '
          'asks, with **Turn on** and **Keep off**). It then fetches public exchange rates from '
          '[Frankfurter](https://frankfurter.dev): one HTTPS request, no account, nothing about you or your sums in '
          "it. The rates are kept on the phone so currency works offline, and they update when they're more than 6 "
          'hours old and you open Currency, or when you tap the rates line. Turn currency off in Settings, Converter, '
-         'and the kept rates are deleted. A settings file or Move to a new phone can turn currency off but never on: '
-         'going online is only ever your choice on that phone. (**Move to a new phone** talks to your other phone '
+         'and the kept rates are deleted. A settings file or Transfer between devices can turn currency off but never on: '
+         'going online is only ever your choice on that phone. (**Transfer between devices** talks to your other phone '
          'over your own Wi-Fi, encrypted, never through the internet.)'),
         ('How do I switch to the converter or a tool?',
-         'Tap the name in the top bar (Basic, with a ▾). The menu lists Basic and Scientific, the Converter, then '
-         'the tools. Settings, Numbers and keys, **Open in** picks what shows when you open the app. You can also '
-         'hold the app icon for the converter, GST and tip and split.'),
+         'Tap the name in the top bar (Basic, with a ▾) to open **Switch to**: Basic and Scientific, the '
+         'Converter and every tool, in groups, with a search and your recent ones at the top. Settings, Numbers '
+         'and keys, **Open in** picks what shows when you open the app. You can also hold the app icon for the '
+         'converter, GST and tip and split.'),
         ('How does the converter work?',
          "Pick a kind of unit from the row at the top, then tap a unit's name to change it. Tap either box to type "
-         'in it; the other one follows. ⇅ swaps the units, ☆ saves the conversion to the row at the top, and **Use '
-         'in calculator** puts the answer into a sum. From the calculator, hold the sum and tap **Convert this**.'),
+         'in it; the other one follows. ⇄ swaps the units, **Save this conversion** keeps it in the row of chips, '
+         'with your recent ones beside it. From the calculator, hold the sum and tap **Convert this**.'),
         ('How do the memory keys work?',
          'In Scientific (or turned sideways): **M+** adds the number on screen to memory, **M−** takes it away, '
          "**MR** puts what's in memory into the sum, and **MC** empties it. An **M** on the display means memory "
@@ -442,7 +443,8 @@ FAQ = {
          'Hold the sum to copy the answer, or paste a number or a whole sum from anywhere.'),
         ('How much history does it keep?',
          "The last 200 sums, on the phone only, plus any you pin (pinned sums stay at the top and aren't cleared). "
-         'Tap one to use it again; hold it to pin, copy or delete it. You can search them, and turn history off in '
+         'Tap one to use it again. Hold one to choose it, tap others to choose them too, then **Pin to the top**, '
+         '**Copy** or **Delete** from the top bar. You can search them, and turn history off in '
          'settings. A deleted sum, or a cleared history, goes to **Settings › Recycle bin** for 30 days, where you '
          'can put it back.'),
         ('Can I change decimal places or number grouping?',
@@ -452,6 +454,16 @@ FAQ = {
          'Yes: numbers follow your region (**Settings › Language and region**). Where a region writes 1.284,5, the '
          'decimal key shows a comma and answers are written that way. You can still type a point on a keyboard that '
          'only has one, and pasting 1.284,50 or 1,284.50 both work.'),
+        ('How do backups work?',
+         '**Settings › Backups**: choose a folder (on the phone, an SD card or a cloud folder your phone shows), '
+         'then **Back up** daily or weekly, or tap **Back up now**. Each backup is the whole Export everything '
+         'file; the newest 8 are kept. Turn on **Password for backups** and every backup is locked with it '
+         "(it's kept sealed by your phone's secure hardware; forget it and those backups can't be opened). Bring "
+         'one back with **Your data › Import**, or **Bring back a backup** when you first open the app.'),
+        ('How do I add up my shifts for the week?',
+         'Open **Time maths** (Switch to), work out a shift with Start, Finish and the unpaid break, then tap **Add '
+         'to the week**. The **This week** card lists each shift with its day (tap a day to change it, hold it to '
+         'remove it) and the **Week total**. **Start a new week** clears it. The week stays on this phone.'),
     ],
     'voice-recorder': [
         ('Does it keep recording with the screen off?',
