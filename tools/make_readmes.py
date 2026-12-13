@@ -341,6 +341,23 @@ def live_versions():
 VERSIONS = {**{a['slug']: '0.20.0' for a in APPS}, 'connect': '0.20.1'}   # read from the live releases when run
 
 BUILD = {
+    'plenty-calculator': '''## Build
+
+All in Rust since 0.21.0 (`crates/calc`, the maths; `crates/app`, the screens on
+[Plenty Core](https://github.com/plentysoftware/plenty-core)); `android/` only wraps it for Android. Raising `VERSION_NAME`
+in `gradle.properties` on `main` makes a release.
+
+```
+git clone --recurse-submodules https://github.com/plentysoftware/plenty-calculator
+cd plenty-calculator
+cargo test                                   # the maths and its tests
+cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release && cd ../..
+./gradlew -p android assembleDebug           # the app
+```
+
+Building the app needs Rust, cargo-ndk, the Android NDK and Slint's screen-reader branch (see
+`.github/workflows/build.yml` for the exact steps).
+''',
     'plenty-mail': '''## Build
 
 Plenty Mail is built from Thunderbird for Android's own code, with Java 21. Raising `PLENTY_VERSION_NAME` in
