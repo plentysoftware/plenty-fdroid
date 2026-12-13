@@ -28,7 +28,7 @@ TARGETS = {
     'calendar': ('plenty-calendar/app/src/main/res', 'calendar_icon_background'),
     'notes': ('plenty-notes/app/src/main/res', 'notes_icon_background'),
     'to-do': ('plenty-to-do/app/src/main/res', 'todo_icon_background'),
-    'connect': ('plenty-connect/android/app/src/main/res', 'connect_icon_background'),
+    'connect': ('plenty-connect/app/android/app/src/main/res', 'connect_icon_background'),
     'calculator': ('plenty-calculator/app/src/main/res', 'calculator_icon_background'),
     'voice-recorder': ('plenty-voice-recorder/app/src/main/res', 'recorder_icon_background'),
     'clock': ('plenty-clock/app/src/main/res', 'clock_icon_background'),
@@ -44,7 +44,7 @@ TARGETS = {
 COLOURS = {
     'talk': ('#13233F', '#17A35B'), 'phone': ('#0E4A4A', '#FFD166'), 'messages': ('#1E4FB3', '#FFB703'),
     'contacts': ('#C0265E', '#FFC23D'), 'calendar': ('#2E2A6B', '#FF6B5B'), 'notes': ('#3D1F5C', '#F2B705'),
-    'to-do': ('#2A2823', '#F5C842'), 'connect': ('#0F1F3A', '#3DDC97'),
+    'to-do': ('#2A2823', '#F5C842'), 'connect': ('#0F1F3A', '#0B6E4F'),
     'calculator': ('#B3471D', '#FF8A4C'), 'voice-recorder': ('#8C1D2C', '#FF5A4E'), 'clock': ('#3B4A57', '#FFC23D'),
     'wallet': ('#5C3A21', '#F5B841'),
     'recipes': ('#2E4A2A', '#C2401F'),
@@ -104,9 +104,16 @@ MONO = {
     'files': '<path d="M18 34a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>'
              '<g transform="rotate(7 70 44)"><rect x="50" y="22" width="40" height="44" rx="6" fill="#FFFFFF"/></g>'
              '<path d="M14 52a8 8 0 0 1 8-8h76a8 8 0 0 1 8 8l-3 36a8 8 0 0 1-8 8H25a8 8 0 0 1-8-8z" fill="#FFFFFF"/>',
-    'connect': brand.connect().split('<g transform=', 1)[1].join(['<g transform=', '']).replace(brand.MINT, '#FFFFFF')
-               .replace('<rect x="51" y="51" width="18" height="18" rx="3.5" fill="#FFFFFF"/>', '<rect x="52" y="52" width="16" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>')
-               .replace(f'stroke="{brand.NAVY}"', 'stroke="#FFFFFF"'),
+    'connect': '<path d="M80.5 24.49A41 41 0 0 1 56.43 100.84M39.5 95.51A41 41 0 0 1 63.57 19.16" stroke="#FFFFFF" '
+               'stroke-width="6.5" stroke-linecap="round" fill="none"/>'
+               '<path d="M50.08 99.78L57.46 108.41L58.25 93.48zM69.92 20.22L62.54 11.59L61.75 26.52z" fill="#FFFFFF" '
+               'stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>'
+               '<g transform="translate(28.8 29.8) scale(0.52)"><path d="M60 14l36 12v32c0 24-15 40-36 48-21-8-36-24-36-48V26z" '
+               'fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>'
+               '<path d="M60 94V40M60 70L44 54M60 60l16-16M44 54V44M60 80l14-12" stroke="#FFFFFF" stroke-width="6" '
+               'stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="60" cy="36" r="7" fill="#FFFFFF"/>'
+               '<circle cx="44" cy="40" r="7" fill="#FFFFFF"/><circle cx="78" cy="42" r="7" fill="#FFFFFF"/>'
+               '<circle cx="76" cy="66" r="6" fill="#FFFFFF"/></g>',  # no server badge: in one colour it runs into the shield
     'weather': '<circle cx="48" cy="50" r="16" fill="#FFFFFF"/><path d="M48 22v6M48 72v6M20 50h6M28.2 30.2l4.2 4.2M63.6 34.4l4.2-4.2M28.2 69.8l4.2-4.2" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/><path d="M46 88.5h36a12.4 12.4 0 0 0 1.6-24.7a17 17 0 0 0-32.4-3.8a13 13 0 0 0-5.2 28.5z" fill="#FFFFFF"/>',
     'warranty': '<g transform="scale(0.75)"><path d="M44 28h64v104l-10-7-11 7-10-7-11 7-11-7-11 7z" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>'
                 '<path d="M56 48h40M56 62h28" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>'
