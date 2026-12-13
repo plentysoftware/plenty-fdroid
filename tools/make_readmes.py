@@ -405,14 +405,6 @@ cd plenty-clock
 ./gradlew :app:assembleFossDebug
 ```
 ''',
-    'plenty-calculator': '''## Build
-
-```
-git clone --recurse-submodules https://github.com/plentysoftware/plenty-calculator
-cd plenty-calculator
-./gradlew :app:assembleFossDebug
-```
-''',
     'plenty-voice-recorder': '''## Build
 
 ```
