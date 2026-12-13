@@ -85,7 +85,8 @@ jobs:
           ctag=$(gh api "repos/plentysoftware/plenty-connect/releases?per_page=20" --jq '[.[] | select(.tag_name | startswith("android-v"))][0].tag_name')
           gh release download "$ctag" -R plentysoftware/plenty-connect --pattern '*.apk' -D connect
           mv "$(ls apk/*.apk | head -1)" app.apk
-          mv "$(ls connect/*.apk | head -1)" connect.apk
+          # from 0.30.0 there's one APK per phone processor: the emulator is x86_64
+          mv "$(ls connect/*x86_64*.apk 2>/dev/null | head -1 || true)" connect.apk 2>/dev/null || mv "$(ls connect/*.apk | head -1)" connect.apk
       - name: The showcase household
         if: steps.want.outputs.go
         run: |

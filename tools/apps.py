@@ -1110,8 +1110,13 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                tagline='Your household\'s own server.',
                intro='Run Plenty Connect at home, on any NAS, mini PC or old laptop with Docker, and every phone in the '
                      'house syncs and backs up through it. No account, no cloud, no tracking: everything stays on your '
-                     'server.',
+                     'server. Rewritten in Rust from 0.30.0, with a new look for the app and the web page.',
                features=[
+                   ('Apps switch on as you use them', 'The first time anyone\'s phone syncs an app, it switches on. '
+                                                      'Turn off any you don\'t want, and phones are told in plain words.'),
+                   ('One look, app and web page', 'Home, Apps, People and Server in both, in navy and Plenty green: '
+                                                  'what needs you, each app\'s page with Sync now and Resync, and '
+                                                  'everyone else sees a simple joined screen.'),
                    ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
                                  'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, plants '
                                  'with their care journals, photos you send your family (only until they have them), music finds and requests, Weather\'s '
@@ -1148,7 +1153,7 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                               'or with picked people. Taking a share away takes it off their phones.'),
                    ('The Plenty Connect app', 'Join once and every Plenty app on the phone joins with it. Admins run '
                                               'the whole server from their phone, and sign in to the web page by '
-                                              'scanning its code.'),
+                                              'scanning its code: "Is this you signing in?", with big number buttons.'),
                    ('Everyone their own passphrase', 'Each person has their own. Admins (you pick them) open the web '
                                                      'page; everyone else just syncs.'),
                    ('Two-step sign-in', 'Signing in to the web page can also need a yes in the Plenty Connect app: tap '
@@ -1168,6 +1173,8 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                             'takes off wait in a recycle bin for 30 days, their data kept or deleted.'),
                    ('Updates in a tap', 'Update the server from its web page or the app, with the small updater '
                                         'container beside it.'),
+                   ('Small and quick', 'Written in Rust, on Plenty Core: the server uses about 32 MB of memory, and the '
+                                       'app updates in place and stays joined.'),
                    ('Careful by default', 'Downloads protected by a password, phone sign-in to the web page only at '
                                           'home unless you allow it, each person their own space, and calendar link '
                                           'addresses only shown to admins.'),
@@ -1233,14 +1240,18 @@ BUILT_WITH = {
                 ('FFmpeg', 'https://ffmpeg.org', 'LGPL-2.1+ and BSD-2-Clause', ' and [dav1d](https://code.videolan.org/videolan/dav1d) (in NextLib)'),
                 ('Android Image Cropper', 'https://github.com/CanHub/Android-Image-Cropper', APACHE), ('AndroidPhotoFilters', 'https://github.com/Zomato/AndroidPhotoFilters', APACHE),
                 ('Subsampling Scale Image View', 'https://github.com/davemorrissey/subsampling-scale-image-view', APACHE), ('Room', 'https://developer.android.com/jetpack/androidx/releases/room', APACHE)],
-    'connect': [('Node.js', 'https://nodejs.org/', 'MIT'), ('Watchtower (the optional updater)', 'https://github.com/nicholas-fedor/watchtower', APACHE)],
+    'connect': [('Plenty Core', 'https://github.com/plentysoftware/plenty-core', 'GPL-3.0'), ('Slint', 'https://slint.dev/', 'GPL-3.0'),
+                ('SQLite and rusqlite', 'https://github.com/rusqlite/rusqlite', 'Public domain and MIT'), ('hyper', 'https://hyper.rs/', 'MIT'),
+                ('Inter (the web page\'s font)', 'https://rsms.me/inter/', 'OFL-1.1'), ('Node.js (for the Restock inside)', 'https://nodejs.org/', 'MIT'),
+                ('Watchtower (the optional updater)', 'https://github.com/nicholas-fedor/watchtower', APACHE)],
 }
 for _k in ('phone', 'messages', 'contacts'):
     BUILT_WITH[_k] = BUILT_WITH['talk']
 for _a in APPS + [CONNECT]:
     _a['built_with'] = BUILT_WITH.get(_a['slug'], [])
-# Plenty Connect: the server is its own code (no outside libraries but Node.js); its phone app uses the shared code
-CONNECT['credits'] = [COMMONS]
+# Plenty Connect: from 0.30.0 the server and the app are Rust on Plenty Core, with none of Fossify's code
+CONNECT['credits'] = []
+CONNECT['lang'] = 'rust'
 CONNECT['apk'] = 'plenty-connect'
 CONNECT['id'] = 'org.plentysoftware.connect'
 
