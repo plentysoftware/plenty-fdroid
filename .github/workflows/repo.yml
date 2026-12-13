@@ -4,6 +4,7 @@ name: F-Droid repo
 # apps.txt, metadata, site or tools change on main. Each run's log goes on the ci-results branch (fdroid/latest.md).
 # GitHub can drop the hourly schedule when a repo moves (it did after the move to plentysoftware on 3 Dec 2026):
 # pushing a change to this file registers it again, and runs it straight away.
+# Last re-registered 14 Dec 2026 (it had stopped after 13 Dec 06:00 UTC).
 # Needs secrets PLENTY_FDROID_P12_B64 and PLENTY_FDROID_PASSWORD (the F-Droid repo key, alias plenty-fdroid).
 on:
   schedule:
