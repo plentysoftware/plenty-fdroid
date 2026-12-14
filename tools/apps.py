@@ -277,11 +277,13 @@ APPS = [
                  'due today, unless you turn that off; no other app can.',
          credits=[]),
     dict(slug='clock', name='Plenty Clock', id='org.plentysoftware.clock', repo='plenty-clock', colour='#3B4A57',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0): its GitHub topics say rust, not kotlin
          category='Time', licence='GPL-3.0-only',
          summary='Alarms, timers, a stopwatch and world clocks',
          tagline='Alarms, timers and world clocks.',
          intro='Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep '
-               'them on your own Plenty Connect server so a new phone has them straight away.',
+               'them on your own Plenty Connect server so a new phone has them straight away. Rebuilt in Rust from '
+               '0.21.0, with everything it did before.',
          features=[
              ('Wake-up and standard alarms', 'A wake-up alarm has a colourful sleep wheel (green for 7 to 9 hours, '
                                              'yellow a bit under, red well under), bedtimes between sleep cycles and '
@@ -322,6 +324,14 @@ APPS = [
                                             'over your Wi-Fi (or through a folder you pick).'),
              ('Share with someone', "give an alarm or a world clock to someone else's phone with a QR code (hold it "
                                     'in the list, then Share with someone).'),
+                          ('Alarms might not ring?', 'If something would stop your alarms ringing (notifications off, alarm '
+                                        'volume at 0, battery saving), a card on the Alarms tab says so, with '
+                                        'Fix it.'),
+             ('Choose what Clock sends', 'Four switches for Plenty Connect and your other phones: alarms and '
+                                         'groups, timers and saved times, world clocks, and settings. A note says '
+                                         'what never leaves this phone.'),
+             ('Little extras', 'Quick nap, Make a copy, +1 min on a ringing timer, volume buttons, flip or shake to '
+                               'snooze, and Big words and buttons on the ringing screen.'),
              FAMILY_DATA,
              FAMILY_LOOK,
              FAMILY_PRIVACY,

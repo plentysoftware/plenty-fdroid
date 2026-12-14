@@ -12,7 +12,7 @@ AutoName: Plenty Clock
 Name: Plenty Clock
 Summary: Alarms, timers, a stopwatch and world clocks
 Description: |-
-  Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep them on your own Plenty Connect server so a new phone has them straight away.
+  Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep them on your own Plenty Connect server so a new phone has them straight away. Rebuilt in Rust from 0.21.0, with everything it did before.
 
   * Wake-up and standard alarms: A wake-up alarm has a colourful sleep wheel (green for 7 to 9 hours, yellow a bit under, red well under), bedtimes between sleep cycles and a bedtime reminder. A standard alarm is for everything else.
   * Alarms your way: Repeat on the days you pick, or ring on a set date. Your own sound or wake-up music from Plenty Music, getting louder slowly, five vibration patterns, snooze length, a snooze limit and snoozes that get shorter.
@@ -29,6 +29,9 @@ Description: |-
   * Plenty Connect: Alarms, groups, timers, saved times, cities and Clock's settings saved to your household server, and back on a new phone straight away. Sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
   * Sync with your other phone: No server needed. Pair two phones once with a QR code, and your alarms, timers, world clocks and settings stay the same on both, encrypted, over your Wi-Fi (or through a folder you pick).
   * Share with someone: Give an alarm or a world clock to someone else's phone with a QR code (hold it in the list, then Share with someone).
+  * Alarms might not ring?: If something would stop your alarms ringing (notifications off, alarm volume at 0, battery saving), a card on the Alarms tab says so, with Fix it.
+  * Choose what Clock sends: Four switches for Plenty Connect and your other phones: alarms and groups, timers and saved times, world clocks, and settings. A note says what never leaves this phone.
+  * Little extras: Quick nap, Make a copy, +1 min on a ringing timer, volume buttons, flip or shake to snooze, and Big words and buttons on the ringing screen.
 
   Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
