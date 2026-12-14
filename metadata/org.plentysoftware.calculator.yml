@@ -26,7 +26,8 @@ Description: |-
   * Widget, tile and shortcuts: A working calculator on your home screen, a Quick Settings tile, and icon shortcuts to the converter, GST and tip and split.
   * Percentages done properly: 200 + 10% is 220.
   * Offline: Only currency goes online, only once you turn it on, and only for public exchange rates. Plenty Calculator doesn't sync and never joins Plenty Connect: there's nothing to sync.
-  * Backups: Daily or weekly to a folder you choose, locked with a password if you like; the newest 8 are kept.
+  * Backups: Once a day (or once a week) to a folder you choose, locked with a password if you like; it keeps the newest 7 (4 for weekly), or as many as you choose.
+  * Screenshots off to start with: So nothing private ends up in your photos. Try one and Calculator asks once whether to allow them (Settings › Privacy and security).
   * Numbers the way your region writes them: 1,284.5 in Australia, 1.284,5 in Germany, 1 284,5 in France (Settings › Language and region). Money in the tools uses the currency in Settings › Format.
 
   Free and open source, with no ads, no account and no tracking. Your data moves to a file or a new phone whenever you like.
