@@ -1171,6 +1171,9 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                            'notes (.md), everyone\'s or one person\'s.'),
                    ('Nightly backups', 'A copy of everything every night, kept as long as you choose, and put back '
                                        'from the web page or the app in a tap.'),
+                   ('Room for everyone', 'Each person gets 20 GB on the server for their things, pictures, recordings '
+                                         'and phone backups (of any size). An admin changes one person\'s room on the '
+                                         'web page, or gives them no limit.'),
                    ('Leaving and removing', 'Leave keeping your data, or have it deleted after 30 days. People an admin '
                                             'takes off wait in a recycle bin for 30 days, their data kept or deleted.'),
                    ('Updates in a tap', 'Update the server from its web page or the app, with the small updater '
