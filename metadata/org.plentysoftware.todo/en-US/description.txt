@@ -1,4 +1,4 @@
-Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in step with your household and Home Assistant.
+Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in step with your household and Home Assistant. Rebuilt in Rust from 0.21.0, with everything it did before.
 
 * Three tabs: Today, Lists and Shopping, in a coloured bar at the bottom. Settings is the cog at the top right.
 * Two looks: Sticky notes or the simpler Planner, picked when you start and changeable any time.
@@ -9,6 +9,9 @@ Plenty To Do keeps your to-do and shopping lists on your phone, works offline, a
 * Home Assistant: Keep lists in step with Home Assistant to-do lists through Plenty Connect.
 * Your other phone: Keep your lists in step with your other phone without a server (paired once with a QR code, encrypted, over Wi-Fi), or through a folder you both sync (Settings › Plenty Connect › Other ways to sync).
 * Plenty Clock: Clock's morning read-out can read out what's due today. Only Plenty apps on the phone can see it, and you can turn it off (Settings › Privacy and security).
+* Widgets, shortcuts and a tile: Today, or any one list, on your home screen with ticks you can tap; New to-do and Shopping when you hold the icon; a New to-do tile in Quick Settings.
+* Calendar files and Markdown: Export your lists as an .ics calendar file or Markdown, and bring them in again.
+* Choose what To Do sends: Lists and their to-dos, shopping lists, and To Do's settings, each with its own switch for Plenty Connect and your other phones, with a note of what stays on this phone.
 
 Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
