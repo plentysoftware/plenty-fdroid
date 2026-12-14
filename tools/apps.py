@@ -800,12 +800,14 @@ APPS = [
                     'Open-Meteo, for your own personal use. Lightning, satellite pictures and pollen outside Europe '
                     "need paid services, so they aren't here."),
     dict(slug='warranty', name='Plenty Warranty', id='org.plentysoftware.warranty', repo='plenty-warranty',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#A9481F', category='Money', licence='GPL-3.0-only',
          summary='Warranties and receipts, with a reminder before each one ends',
          tagline='Every warranty and receipt, with a reminder before it ends.',
          intro="Plenty Warranty keeps what you've bought, when, where from and how long it's covered, with the "
                'receipt, a photo and the manual, and reminds you before each warranty ends. Share them with the '
-               'household through Plenty Connect, keep track of claims, and bring everything across from Warracker.',
+               'household through Plenty Connect, keep track of claims, and bring everything across from Warracker. '
+               'Rebuilt in Rust from 0.21.0.',
          features=[
              ('Warranties', 'What it is, brand, model and serial numbers, where and when you bought it, the price, '
                             "and how long it's covered (1 year to start with, the usual maker's warranty in "
@@ -813,12 +815,19 @@ APPS = [
              ('Find my product', "paste the shop's page for it (or share it from your browser) and the name, brand, "
                                  'model number, category, price, shop, picture and, when the page says, how long '
                                  "it's covered fill themselves in."),
-             ('Receipts and files', 'Take a photo of the receipt or add the PDF from the email, with photos, manuals '
-                                    'and other documents. Share a receipt to Plenty Warranty from any app.'),
+             ('Scan a receipt', 'take a photo with your camera app and Warranty finds the receipt\'s edges, '
+                                'straightens and cleans it, and keeps it as a picture or a PDF, several pages if you '
+                                'like. Or add the PDF from the email, photos, manuals and other documents.'),
+             ('Receipts on their own', 'keep a receipt before you know which warranty it belongs to, see every '
+                                       'receipt with its shop, date and price, and open photos and PDFs right in '
+                                       'the app. Share a receipt to Plenty Warranty from any app.'),
              ('Reminders', '30 and 7 days before a warranty ends, and on the day, or whenever you like. Each '
                            "warranty can have its own. The household's admins set everyone's starting point."),
-             ('Claims', "When, the case number, how it's going and what happened, with its documents, and a nudge "
-                        'when one has been open a while.'),
+             ('Claims', "When, the case number, how it's going and what happened, with its documents, a chase-up "
+                        'day with a nudge, and Add to calendar.'),
+             ('Widget, shortcuts and buttons', 'an Ending soon widget, shortcuts for Add a warranty, Add a receipt '
+                                               'and Find my product, and Start a claim or Add to calendar on a '
+                                               'reminder.'),
              ('Stats', "What's covered and what it's worth, what ends in the next 12 months, and by category, shop "
                        'and whose.'),
              ('Household sharing', 'Keep one to yourself, share it with everyone, or with some people, each able to '
@@ -850,7 +859,7 @@ APPS = [
                  'browser would, over https. It never goes to an address on your home network unless you typed it '
                  'yourself.',
          credits=[('Warracker (what it does, written again)', 'https://github.com/sassanix/Warracker'),
-                  ('Fossify Commons', 'https://github.com/FossifyOrg/Commons')],
+                  ],
          extra_note='Paperless-ngx, for keeping receipts and manuals in your own Paperless-ngx, is coming in a later '
                     'version.'),
     dict(slug='gallery', name='Plenty Gallery', id='org.plentysoftware.gallery', repo='plenty-gallery',
