@@ -288,8 +288,9 @@ APPS = [
              ('Wake-up and standard alarms', 'A wake-up alarm has a colourful sleep wheel (green for 7 to 9 hours, '
                                              'yellow a bit under, red well under), bedtimes between sleep cycles and '
                                              'a bedtime reminder. A standard alarm is for everything else.'),
-             ('Alarms your way', 'Repeat on the days you pick, or ring on a set date. Your own sound or wake-up '
-                                 'music from Plenty Music, getting louder slowly, five vibration patterns, snooze '
+             ('Alarms your way', 'Repeat on the days you pick, or ring on a set date. Your own sound (wake-up '
+                                 'music from Plenty Music is coming back soon: until then such an alarm rings with '
+                                 'the phone\'s alarm sound), getting louder slowly, five vibration patterns, snooze '
                                  'length, a snooze limit and snoozes that get shorter.'),
              ('Groups and pausing', 'Put alarms in groups ("Work week", "Night shift") and turn a whole group on or '
                                     'off. Pause every alarm until a day you pick, skip public holidays, or turn off '
