@@ -822,8 +822,9 @@ FAQ = {
          "Format). Never the weather, your location, your Open-Meteo key or your own server's address. Only you can "
          "see them. It needs a Plenty Connect server that keeps Weather's places (0.20.0 or newer): if yours is "
          'older, Settings › Plenty Connect says it needs an update, and everything stays on your phone until '
-         'then.\n\nPairing with your other phone (**Settings › Plenty Connect › Other ways to sync**) keeps the same '
-         'places and settings in step between your phones, with or without a server.'),
+         'then.\n\nA sync folder (**Settings › Plenty Connect › Other ways to sync**) keeps the same places and '
+         'settings in step between your phones, with or without a server. (Pairing two phones over your Wi-Fi is '
+         'coming back in a later version.)'),
         ('How do I set up a widget?',
          '**Settings › Make it yours › Widgets › Add a widget**, or touch and hold your home screen, tap **Widgets** '
          "and find Weather. Pick its place, look and background as it's added; change them later in **Settings › "

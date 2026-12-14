@@ -730,12 +730,13 @@ APPS = [
                   ('LocalSend', 'https://localsend.org/'), ('PdfBox-Android', 'https://github.com/TomRoush/PdfBox-Android'),
                   ('Zip4j', 'https://github.com/srikanth-lingala/zip4j')]),
     dict(slug='weather', name='Plenty Weather', id='org.plentysoftware.weather', repo='plenty-weather',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#1D5FA6', category='Science & Education', licence='GPL-3.0-only',
          summary='Weather from the Bureau of Meteorology, with radar and warnings',
          tagline='Forecasts, radar and warnings from the BOM.',
          intro="Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one "
                'private app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No '
-               'account, no ads and no tracking: your places stay on your phone.',
+               'account, no ads and no tracking: your places stay on your phone. Rebuilt in Rust from 0.21.0.',
          features=[
              ('Today', 'One long page: the next hours, rain in the next two hours, the week ahead, and tiles for '
                        'wind, rain, air quality, humidity, UV, visibility, pressure, sunrise and sunset, the moon '
@@ -749,7 +750,8 @@ APPS = [
                           'one is issued, and urgent ones able to come through Do Not Disturb.'),
              ('Your places', 'Where you are, a search, a point on the map, a place shared from Plenty Maps or any '
                              'map app (Google Maps, Apple Maps, OpenStreetMap, Waze, HERE, Bing, OsmAnd, Organic '
-                             'Maps, CoMaps), or coordinates. Swipe between them.'),
+                             'Maps, CoMaps), or coordinates. Swipe between them. Places outside Australia '
+                             'are named by OpenStreetMap if you allow it, or by their coordinates.'),
              ('Share a place', 'give one of your places to anyone, as a QR code their camera reads, or by Bluetooth, '
                                'a message or another app. Nothing goes through a server.'),
              ('Your choice of source', 'The Bureau first in Australia, then Open-Meteo: the free service, your own '
@@ -768,10 +770,9 @@ APPS = [
                                 'its QR code once and every Plenty app on the phone can join; an app installed later '
                                 'says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you '
                                 'pick) and a few seconds after you change something.'),
-             ('Sync with your other phone', 'no server needed. Pair two phones once with a QR code, and your places '
-                                            'and settings stay in step over your Wi-Fi, encrypted. Or sync through a '
-                                            'folder you pick (a USB stick, Syncthing, a cloud folder), locked with a '
-                                            'password.'),
+             ('Sync without a server', 'sync through a folder you pick (a USB stick, Syncthing, a cloud folder), '
+                                       'locked with a password. (Pairing two phones over your Wi-Fi is coming back '
+                                       'in a later version.)'),
              FAMILY_DATA,
              FAMILY_LOOK,
              ('Privacy and security', 'App lock (fingerprint, PIN or pattern), Hide from screenshots, and whether '
@@ -780,17 +781,18 @@ APPS = [
                                'another phone, and see exactly what the app stores.'),
          ],
          privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, on your own Plenty '
-                 "Connect server if you join one (only you can see Weather's records there), and on your other phone "
-                 'if you pair it.\n\nWeather asks the Bureau of Meteorology and Open-Meteo about the places you add, '
+                 "Connect server if you join one (only you can see Weather's records there), and in a sync folder if "
+                 'you pick one.\n\nWeather asks the Bureau of Meteorology and Open-Meteo about the places you add, '
                  "straight from your phone: only the place is sent, nothing about you. BOM's radar pictures come "
                  "from BOM's public radar server, which only offers them unencrypted (only which radar is asked "
                  'for). A short map link (like `maps.app.goo.gl`) is only opened after you say yes. Picking a place '
-                 "on a map loads OpenStreetMap's map pictures. Other Plenty apps on your phone can read today's "
+                 "on a map loads OpenStreetMap's map pictures, only while it's open. A point you add outside Australia is "
+                 "named by OpenStreetMap's Nominatim (sent the point, once); turn OpenStreetMap off in Going online and "
+                 "it's named by its coordinates instead. Other Plenty apps on your phone can read today's "
                  'forecast for your first place, unless you turn that off.',
          credits=[('Bureau of Meteorology', 'https://www.bom.gov.au/'), ('Open-Meteo', 'https://open-meteo.com/'),
                   ('Socket Weather (how the BOM data is read)', 'https://github.com/chris-horner/SocketWeather'),
-                  ('osmdroid', 'https://github.com/osmdroid/osmdroid'), ('OkHttp', 'https://github.com/square/okhttp'),
-                  ('OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright')],
+                  ('OpenStreetMap contributors (the map, and names through Nominatim)', 'https://www.openstreetmap.org/copyright')],
          extra_note='Forecasts, radar and warnings come straight to your phone from the Bureau of Meteorology and '
                     'Open-Meteo, for your own personal use. Lightning, satellite pictures and pollen outside Europe '
                     "need paid services, so they aren't here."),
@@ -1215,7 +1217,10 @@ PROMISES = [
 
 # Every app (and the Connect app) is built on plenty-apps, which carries Fossify Commons: say so on every page.
 COMMONS = ('Fossify Commons', 'https://github.com/FossifyOrg/Commons')
+# Apps rebuilt in Rust on Plenty Core (lang='rust') carry none of Fossify's code, so they don't get it.
 for _a in APPS:
+    if _a.get('lang') == 'rust':
+        continue
     _c = list(_a.get('credits') or [])
     if not any('fossify' in u.lower() for _, u in _c):
         _a['credits'] = _c + [COMMONS]
@@ -1275,6 +1280,11 @@ for _k in ('phone', 'messages', 'contacts'):
     BUILT_WITH[_k] = BUILT_WITH['talk']
 for _a in APPS + [CONNECT]:
     _a['built_with'] = BUILT_WITH.get(_a['slug'], [])
+# Rust apps are built on Plenty Core and Slint, not the Android libraries listed for their Kotlin versions.
+RUST_BUILT_WITH = [('Plenty Core', 'https://github.com/plentysoftware/plenty-core', 'GPL-3.0'), ('Slint', 'https://slint.dev/', 'GPL-3.0')]
+for _a in APPS:
+    if _a.get('lang') == 'rust':
+        _a['built_with'] = RUST_BUILT_WITH
 # Plenty Connect: from 0.30.0 the server and the app are Rust on Plenty Core, with none of Fossify's code
 CONNECT['credits'] = []
 CONNECT['lang'] = 'rust'

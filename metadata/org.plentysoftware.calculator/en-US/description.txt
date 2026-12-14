@@ -18,6 +18,6 @@ Plenty Calculator is a clean calculator that grows into a full toolkit: Basic an
 
 Free and open source, with no ads, no account and no tracking. Your data moves to a file or a new phone whenever you like.
 
-Built on Fossify Commons. Thank you to everyone who made them.
+Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
 Part of Plenty Apps: https://plentysoftware.org/apps/
