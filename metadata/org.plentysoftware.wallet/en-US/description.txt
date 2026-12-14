@@ -1,11 +1,11 @@
-Plenty Wallet keeps your loyalty cards, memberships, tickets and passes together, ready to scan at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.
+Plenty Wallet keeps your loyalty cards, memberships, tickets and passes together, ready to scan at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server. Rebuilt in Rust from 0.21.0.
 
 * Add anything: Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket. A PDF with several tickets gives one pass per ticket, each with its page.
 * Every barcode: QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.
-* Passes: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them (on any connection), and a reminder on the day: 3 hours before a flight, 2 hours before anything else.
-* Gift cards: Say how much is on it when you add it. Update balance takes what's left or what you spent, and works out the other. Reminders when it's low or about to run out with money on it, if you turn them on.
+* Passes: Boarding passes, game and cinema tickets with their gate, seat and time and their own logo, updated by whoever issued them (on any connection, https only), and a reminder on the day: 3 hours before a flight, 2 hours before anything else.
+* Gift cards: Say how much is on it when you add it. Update balance takes what's left or what you spent, and works out the other. Each update is kept in the card's Balance history. Reminders when it's low or about to run out with money on it, if you turn them on.
 * Add to calendar: A pass's day and time, or the day a card runs out. With Plenty Connect it goes straight onto your own calendar on your server (a card running out gets a reminder two weeks before); without it, into any calendar app on your phone. Never a card's number or barcode.
-* Quick Settings tile: Swipe down, tap Wallet, and the card you need opens: a pass on the day, otherwise your starred card.
+* Quick Settings tile, widget and shortcuts: Swipe down, tap Wallet, and the card you need opens: a pass on the day, otherwise your starred card. The widget shows today's pass first, then your most used cards. Hold the icon for Add a card and the cards you use most.
 * ID cards: A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, kept out of screenshots, and kept on this phone only if you like.
 * Move in, move out: Imports Catima, FossWallet and PassAndroid backups, spreadsheets, PDF tickets and pictures of barcodes; Choose what to export lets you tick exactly which cards go to Plenty Wallet's own file, Catima, .pkpass or .csv.
 * Plenty Connect: Your cards on your household server, each shared with the household or just some people if you like. ID cards are never shared.
@@ -14,8 +14,8 @@ Plenty Wallet keeps your loyalty cards, memberships, tickets and passes together
 
 Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
-Built on Catima, FossWallet, ZXing and Fossify Commons. Thank you to everyone who made them.
+Built on Catima, FossWallet and ZXing. Thank you to everyone who made them.
 
-Also uses Zip4j. Every library and its licence: https://plentysoftware.org/apps/credits/
+Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
 Part of Plenty Apps: https://plentysoftware.org/apps/
