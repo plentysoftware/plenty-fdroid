@@ -486,29 +486,32 @@ APPS = [
                        '- [LAME](https://lame.sourceforge.io) 3.100 (LGPL-2.0): MP3 recording. Its source is in `app/src/main/cpp/lame`.\n'
                        '- [Media3](https://github.com/androidx/media) (Apache-2.0): playing recordings, speed and skip silence.')),
     dict(slug='wallet', name='Plenty Wallet', id='org.plentysoftware.wallet', repo='plenty-wallet',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#5C3A21', category='Money', licence='GPL-3.0-only',
          summary='Loyalty cards, passes, tickets and ID cards in one wallet',
          tagline='Cards and tickets, ready at the till.',
          intro='Plenty Wallet keeps your loyalty cards, memberships, tickets and passes together, ready to scan '
                'at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps '
-               'ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.',
+               'ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server. Rebuilt in Rust from 0.21.0.',
          features=[
              ('Add anything', 'Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF '
                               'ticket. A PDF with several tickets gives one pass per ticket, each with its page.'),
              ('Every barcode', 'QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full '
                                'brightness.'),
-             ('Passes', 'Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever '
-                        'issued them (on any connection), and a reminder on the day: 3 hours before a flight, 2 '
+             ('Passes', 'Boarding passes, game and cinema tickets with their gate, seat and time and their own logo, '
+                        'updated by whoever issued them (on any connection, https only), and a reminder on the day: 3 hours before a flight, 2 '
                         'hours before anything else.'),
              ('Gift cards', "Say how much is on it when you add it. **Update balance** takes what's left or what you "
-                            "spent, and works out the other. Reminders when it's low or about to run out with money "
+                            "spent, and works out the other. Each update is kept in the card's **Balance history**. Reminders when it's low or about to run out with money "
                             'on it, if you turn them on.'),
              ('Add to calendar', "A pass's day and time, or the day a card runs out. With Plenty Connect it goes "
                                  'straight onto your own calendar on your server (a card running out gets a reminder '
                                  "two weeks before); without it, into any calendar app on your phone. Never a card's "
                                  'number or barcode.'),
-             ('Quick Settings tile', 'Swipe down, tap Wallet, and the card you need opens: a pass on the day, '
-                                     'otherwise your starred card.'),
+             ('Quick Settings tile, widget and shortcuts', 'Swipe down, tap Wallet, and the card you need opens: a '
+                                                          'pass on the day, otherwise your starred card. The widget '
+                                                          "shows today's pass first, then your most used cards. Hold "
+                                                          'the icon for Add a card and the cards you use most.'),
              ('ID cards', 'A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, '
                           'never shared, kept out of screenshots, and kept on this phone only if you like.'),
              ('Move in, move out', 'Imports Catima, FossWallet and PassAndroid backups, spreadsheets, PDF tickets '
