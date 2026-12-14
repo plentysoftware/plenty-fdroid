@@ -238,11 +238,13 @@ APPS = [
                  'server included, and photos added to notes lose where they were taken.',
          credits=[('ideas from Joplin and FUTO Notes (the code is new)', 'https://joplinapp.org/')]),
     dict(slug='to-do', name='Plenty To Do', id='org.plentysoftware.todo', repo='plenty-to-do', colour='#2A2823',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0): its GitHub topics say rust, not kotlin
          category='Time', licence='GPL-3.0-only',
          summary='To-do and shopping lists that stay on your phone',
          tagline='Lists for the day and for the shops.',
          intro='Plenty To Do keeps your to-do and shopping lists on your phone, works offline, and can keep them in '
-               'step with your household and Home Assistant.',
+               'step with your household and Home Assistant. Rebuilt in Rust from 0.21.0, with everything it did '
+               'before.',
          features=[
              ('Three tabs', 'Today, Lists and Shopping, in a coloured bar at the bottom. Settings is the cog at the '
                             'top right.'),
@@ -263,6 +265,14 @@ APPS = [
              '**Your data** and **Backups**: export and import with tick boxes for exactly what goes in (your '
              'settings file too), moving to a new phone by QR code over Wi-Fi, and automatic backups to a folder and '
              'your server.',
+                          ('Widgets, shortcuts and a tile', 'Today, or any one list, on your home screen with ticks you can tap; '
+                                               'New to-do and Shopping when you hold the icon; a New to-do tile in '
+                                               'Quick Settings.'),
+             ('Calendar files and Markdown', 'export your lists as an .ics calendar file or Markdown, and bring them '
+                                             'in again.'),
+             ('Choose what To Do sends', 'lists and their to-dos, shopping lists, and To Do\'s settings, each with its '
+                                         'own switch for Plenty Connect and your other phones, with a note of what '
+                                         'stays on this phone.'),
              FAMILY_LOOK,
              FAMILY_PRIVACY,
              ('For tinkerers', 'save your settings as a readable JSON file (Your data › Choose what to export), '
