@@ -374,8 +374,10 @@ APPS = [
                          "Plenty Calculator doesn't sync and never joins Plenty Connect: there's nothing to sync."),
              ('Your data', 'choose what to export (history, memory and saved conversions, your settings) to a file, '
                            'or transfer everything between devices by QR code over your own Wi-Fi.'),
-             ('Backups', 'daily or weekly to a folder you choose, locked with a password if you like; the newest '
-                         '8 are kept.'),
+             ('Backups', 'once a day (or once a week) to a folder you choose, locked with a password if you like; '
+                         'it keeps the newest 7 (4 for weekly), or as many as you choose.'),
+             ('Screenshots off to start with', 'so nothing private ends up in your photos. Try one and Calculator '
+                                               'asks once whether to allow them (Settings › Privacy and security).'),
              ('Numbers the way your region writes them',
               '1,284.5 in Australia, 1.284,5 in Germany, 1 284,5 in France (Settings › Language and region). Money '
               'in the tools uses the currency in Settings › Format.'),
