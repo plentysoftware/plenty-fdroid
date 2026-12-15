@@ -674,8 +674,8 @@ APPS = [
                  "goes in your backups with your recipes. Only a PDF card you choose to print or share, the camera's "
                  'photo and a scanned page opened in the photo viewer can ever be handed to another app.',
          credits=[],
-         credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten) (MIT/Apache-2.0): reading scanned pages on the phone.\n'
-                       '- ocrs\' text models (CC BY-SA 4.0, trained on Google\'s HierText dataset): built into the app, checked against their SHA-256.')),
+         credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten), by Robert Knight (MIT or Apache-2.0): reading scanned pages on the phone.\n'
+                       '- [Ocrs models](https://github.com/robertknight/ocrs-models) by Robert Knight (CC BY-SA 4.0, trained on the HierText dataset by Google Research): built into the app, checked against their SHA-256.')),
     dict(slug='files', name='Plenty Files', id='org.plentysoftware.files', repo='plenty-files',
          colour='#8A5A14', category='System', licence='GPL-3.0-only',
          summary='A private file manager with clouds, a document scanner and PDF editing',
@@ -1148,8 +1148,8 @@ APPS = [
                  'the phone. Your money stays on your phone unless you join your own Plenty Connect server or pair '
                  'your other phone; receipt photos go with it, and only you can open them on the server.',
          credits=[('Actual Budget, Ivy Wallet and Cashew (ideas only)', 'https://actualbudget.org/')],
-         credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten) (MIT/Apache-2.0): reading receipts on the phone.\n'
-                       '- ocrs\' text models (CC BY-SA 4.0, trained on Google\'s HierText dataset): built into the app, checked against their SHA-256.')),
+         credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten), by Robert Knight (MIT or Apache-2.0): reading receipts on the phone.\n'
+                       '- [Ocrs models](https://github.com/robertknight/ocrs-models) by Robert Knight (CC BY-SA 4.0, trained on the HierText dataset by Google Research): built into the app, checked against their SHA-256.')),
 ]
 
 CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',
