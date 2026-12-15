@@ -12,7 +12,7 @@ AutoName: Plenty Voice Recorder
 Name: Plenty Voice Recorder
 Summary: Record in any format and transcribe on your phone. Private, no account.
 Description: |-
-  Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the format you want, writes down what was said on the phone itself (nothing is sent anywhere), keeps recording with the screen off, and can save every recording to your own Plenty Connect server.
+  Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the format you want, writes down what was said on the phone itself (nothing is sent anywhere), keeps recording with the screen off, and can save every recording to your own Plenty Connect server. Rebuilt in Rust from 0.21.0, with everything it did before, and transcription now on 32-bit phones too.
 
   * One tap to record: From the app, a Record button on the home screen, or a Record tile in quick settings. Pause, carry on, mark a moment, then save or throw it away. It pauses for a phone call and carries on after.
   * Every format: M4A (small, plays everywhere), WAV, FLAC (every bit kept, half WAV's size), MP3 and 3GP. Sample rates from 8 to 48 kHz, mono or stereo. Set your defaults, or change any of them for one recording just before it starts.
@@ -31,11 +31,9 @@ Description: |-
 
   Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
-  Transcription models are downloaded from FUTO (keyboard.futo.org) only when you tap one in Settings, Transcription: they're Apache-2.0 (FUTO's fine-tune of OpenAI's Whisper), checked against their SHA-256, and nothing about you is sent. The app is about 13 MB because transcription and MP3 recording are built in.
+  Transcription models are downloaded from FUTO (keyboard.futo.org) only when you tap one in Settings, Transcription: they're Apache-2.0 (FUTO's fine-tune of OpenAI's Whisper), checked against their SHA-256, and nothing about you is sent. The app is 16 to 26 MB (by phone type) because transcription and MP3 recording are built in.
 
-  Built on Fossify Commons. Thank you to everyone who made them.
-
-  Also uses whisper.cpp, LAME, Media3. Every library and its licence: https://plentysoftware.org/apps/credits/
+  Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
   Part of Plenty Apps: https://plentysoftware.org/apps/
 

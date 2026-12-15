@@ -419,12 +419,14 @@ APPS = [
          credits_note='Currency rates from [Frankfurter](https://frankfurter.dev), an open-source service gathering central '
                       'banks\' reference rates.'),
     dict(slug='voice-recorder', name='Plenty Voice Recorder', id='org.plentysoftware.recorder', repo='plenty-voice-recorder',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#8C1D2C', category='Multimedia', licence='GPL-3.0-only',
          summary='Record in any format and transcribe on your phone. Private, no account.',
          tagline='Record it now, read it back later.',
          intro='Plenty Voice Recorder records voice notes, meetings, lectures and ideas in the format you want, '
                'writes down what was said on the phone itself (nothing is sent anywhere), keeps recording with the '
-               'screen off, and can save every recording to your own Plenty Connect server.',
+               'screen off, and can save every recording to your own Plenty Connect server. Rebuilt in Rust from 0.21.0, '
+               'with everything it did before, and transcription now on 32-bit phones too.',
          features=[
              ('One tap to record', 'from the app, a Record button on the home screen, or a Record tile in quick '
                                    'settings. Pause, carry on, mark a moment, then save or throw it away. It pauses '
@@ -479,13 +481,13 @@ APPS = [
                  'never sent anywhere but your own server.',
          fdroid_note='Transcription models are downloaded from FUTO (keyboard.futo.org) only when you tap one in Settings, '
                      'Transcription: they\'re Apache-2.0 (FUTO\'s fine-tune of OpenAI\'s Whisper), checked against their '
-                     'SHA-256, and nothing about you is sent. The app is about 13 MB because transcription and MP3 '
+                     'SHA-256, and nothing about you is sent. The app is 16 to 26 MB (by phone type) because transcription and MP3 '
                      'recording are built in.',
          credits=[],
-         credits_note=('- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT): transcription on the phone.\n'
+         credits_note=('- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT), through [whisper-rs](https://codeberg.org/tazz4843/whisper-rs) (Unlicense): transcription on the phone.\n'
                        "- [FUTO's Whisper models](https://keyboard.futo.tech/voice-input-models) (Apache-2.0, fine-tuned from OpenAI's Whisper): downloaded from FUTO only when you choose one. None comes with the app.\n"
-                       '- [LAME](https://lame.sourceforge.io) 3.100 (LGPL-2.0): MP3 recording. Its source is in `app/src/main/cpp/lame`.\n'
-                       '- [Media3](https://github.com/androidx/media) (Apache-2.0): playing recordings, speed and skip silence.')),
+                       '- [LAME](https://lame.sourceforge.io) 3.100 (LGPL-2.0), through [mp3lame-encoder](https://github.com/DoumanAsh/mp3lame-encoder) (LGPL-3.0): MP3 recording.\n'
+                       '- [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): reading recordings to play, trim and transcribe them.')),
     dict(slug='wallet', name='Plenty Wallet', id='org.plentysoftware.wallet', repo='plenty-wallet',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#5C3A21', category='Money', licence='GPL-3.0-only',
