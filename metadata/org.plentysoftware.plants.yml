@@ -12,7 +12,7 @@ AutoName: Plenty Plants
 Name: Plenty Plants
 Summary: Identify plants, fix sick ones and keep up with their care
 Description: |-
-  Plenty Plants identifies plants from a photo, works out what's wrong with a sick one, and reminds you what needs water and care, home by home, following each home's own weather and seasons. It's a free, private alternative to PictureThis: no subscription, no account, and it works offline. It can share your plants and their care journal with the household through your own Plenty Connect server, so whoever waters a plant ticks it off for everyone.
+  Plenty Plants identifies plants from a photo, works out what's wrong with a sick one, and reminds you what needs water and care, home by home, following each home's own weather and seasons. It's a free, private alternative to PictureThis: no subscription, no account, and it works offline. It can share your plants and their care journal with the household through your own Plenty Connect server, so whoever waters a plant ticks it off for everyone. Rebuilt in Rust from 0.21.0.
 
   * Identify: Take up to five photos (a leaf, a flower, the whole plant). The built-in identifier knows about 1,500 common plants and works offline; add a free Pl@ntNet key for over 50,000. Toxic plants and Queensland weeds are flagged.
   * Diagnose: A photo of the whole plant and up to three close-ups, a few questions (most filled in from the plant's spot, its journal and the weather), and what you've noticed. It ranks causes as Likely, Possible, Normal or Rule out, with natural fixes first, and can remind you to check again in a week.
@@ -28,9 +28,9 @@ Description: |-
 
   Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
-  Built on the Iris plant identifier (Bruno Paiva), Pl@ntNet, Open-Meteo, Wikipedia, GBIF and Fossify Commons. Thank you to everyone who made them.
+  Built on the Iris plant identifier (Bruno Paiva), Pl@ntNet, Open-Meteo, Wikipedia and GBIF. Thank you to everyone who made them.
 
-  Also uses Iris plant identifier (Bruno Paiva), TensorFlow Lite. Every library and its licence: https://plentysoftware.org/apps/credits/
+  Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
   Part of Plenty Apps: https://plentysoftware.org/apps/
 

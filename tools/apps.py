@@ -1014,6 +1014,7 @@ APPS = [
          extra_note='Maps download from the CoMaps map servers, which turn OpenStreetMap into offline maps every week. '
                     'Live traffic, satellite imagery and Street View need paid online services, so they aren\'t here.'),
     dict(slug='plants', name='Plenty Plants', id='org.plentysoftware.plants', repo='plenty-plants',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#2D6A45', category='Science & Education', licence='GPL-3.0-only',
          summary='Identify plants, fix sick ones and keep up with their care',
          tagline='Know your plants and when to water them.',
@@ -1021,7 +1022,7 @@ APPS = [
                "you what needs water and care, home by home, following each home's own weather and seasons. It's a "
                'free, private alternative to PictureThis: no subscription, no account, and it works offline. It can '
                'share your plants and their care journal with the household through your own Plenty Connect server, '
-               'so whoever waters a plant ticks it off for everyone.',
+               'so whoever waters a plant ticks it off for everyone. Rebuilt in Rust from 0.21.0.',
          features=[
              ('Identify', 'Take up to five photos (a leaf, a flower, the whole plant). The built-in identifier knows '
                           'about 1,500 common plants and works offline; add a free Pl@ntNet key for over 50,000. '
@@ -1064,7 +1065,9 @@ APPS = [
          ],
          credits=[('the Iris plant identifier (Bruno Paiva)', 'https://huggingface.co/brunopaiva15/iris'),
                   ('Pl@ntNet', 'https://my.plantnet.org/'), ('Open-Meteo', 'https://open-meteo.com/'),
-                  ('Wikipedia', 'https://www.wikipedia.org/'), ('GBIF', 'https://www.gbif.org/')]),
+                  ('Wikipedia', 'https://www.wikipedia.org/'), ('GBIF', 'https://www.gbif.org/')],
+         credits_note=('- [The Iris plant identifier](https://huggingface.co/brunopaiva15/iris) by Bruno Paiva (CC BY 4.0): fetched when the app is built, checked against its SHA-256, and run on the phone.\n'
+                       '- [RTen](https://github.com/robertknight/rten), by Robert Knight (MIT or Apache-2.0): runs it.')),
     dict(slug='camera', name='Plenty Camera', id='org.plentysoftware.camera', repo='plenty-camera',
          colour='#000000', category='Multimedia', licence='GPL-3.0-only',
          summary='Photos, video and scanning that stay on your phone',
