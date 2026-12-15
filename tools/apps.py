@@ -597,13 +597,14 @@ APPS = [
          extra_note='Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. '
                     'Lyrics come from LRCLIB and new releases from MusicBrainz.'),
     dict(slug='recipes', name='Plenty Recipes', id='org.plentysoftware.recipes', repo='plenty-recipes',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#2E4A2A', category='Science & Education', licence='GPL-3.0-only',
          summary='Recipes, meal plans and cooking timers, from links, scans or your own',
          tagline="What's for dinner, and what to buy.",
          intro="Plenty Recipes keeps the family's recipes together: saved from a link, scanned from a cookbook, "
                "pasted from a message or written yourself. Find something by what's in the fridge, the time you have "
                "or how much effort you feel like, plan the week's meals, and cook with timers that ring like an "
-               'alarm. It can share everything with your household through your own Plenty Connect server.',
+               'alarm. It can share everything with your household through your own Plenty Connect server. Rebuilt in Rust from 0.21.0.',
          features=[
              ('From a link', "Share a recipe page from your browser (or paste the link) and it's saved with its "
                              'photo, ingredients and steps.'),
@@ -615,7 +616,8 @@ APPS = [
              ('Find', 'By ingredients (tomato finds tomato pasta, bruschetta and shakshuka), by the time you have, '
                       'and by effort.'),
              ('Cook', 'Step by step, big and clear, with a timer button on every step that has a time in it. Timers '
-                      'ring through silent and Do Not Disturb.'),
+                      'ring through silent and Do Not Disturb, with Pause, +1 min and Stop on the notification. With messy '
+                     'hands: tap either half of the step, swipe, or use the volume keys; and make the text bigger.'),
              ('Meal plan', "The week at a glance, shared with the household, and the week's shopping list added up."),
              ('Shopping list', "Send a recipe's ingredients (or the whole week's) to your shopping list, changing "
                                "each name first so it matches what you buy. It goes to Home Assistant's shopping "
@@ -626,6 +628,7 @@ APPS = [
              ('Nutrition per serve', 'Filled in from recipe pages that give it, or typed in yourself.'),
              ('Print or share', "A clean A4 card of a recipe, the week's plan with its shopping list, or a whole "
                                 'book, as a PDF.'),
+             ('Shortcuts', 'Hold the icon for Add a recipe, This week\'s plan and Shopping list.'),
              ('Today widget', "Today's meals on your home screen; tap one to open the recipe."),
              ('Amounts your way', 'As written, or converted to your units from Settings › Format: metric (g, ml, °C) '
                                   'or US (cups, oz, °F), without changing the recipe.'),
@@ -670,8 +673,9 @@ APPS = [
                  'your other phone if you pair them (not backed up, and not on Plenty Connect). Your cooking history '
                  "goes in your backups with your recipes. Only a PDF card you choose to print or share, the camera's "
                  'photo and a scanned page opened in the photo viewer can ever be handed to another app.',
-         credits=[('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract'), ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android'),
-                  ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'), ('Fossify Clock (its timers)', 'https://github.com/FossifyOrg/Clock')]),
+         credits=[],
+         credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten) (MIT/Apache-2.0): reading scanned pages on the phone.\n'
+                       '- ocrs\' text models (CC BY-SA 4.0, trained on Google\'s HierText dataset): built into the app, checked against their SHA-256.')),
     dict(slug='files', name='Plenty Files', id='org.plentysoftware.files', repo='plenty-files',
          colour='#8A5A14', category='System', licence='GPL-3.0-only',
          summary='A private file manager with clouds, a document scanner and PDF editing',
