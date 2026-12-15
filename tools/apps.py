@@ -870,6 +870,7 @@ APPS = [
          extra_note='Paperless-ngx, for keeping receipts and manuals in your own Paperless-ngx, is coming in a later '
                     'version.'),
     dict(slug='gallery', name='Plenty Gallery', id='org.plentysoftware.gallery', repo='plenty-gallery',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#2A2F36', category='Multimedia', licence='GPL-3.0-only',
          summary='Your photos and videos, on your phone, with a proper editor',
          tagline='Your photos, kept on your phone.',
@@ -877,29 +878,25 @@ APPS = [
                'in earlier years. It plays nearly anything (GIFs, live photos from Pixel, Samsung and iPhone, and '
                'videos in almost every format), edits photos and videos, and shares at full quality with your family '
                'through your own Plenty Connect server, or phone to phone with a QR code. Nothing is ever uploaded '
-               'by itself.',
+               'by itself. Rebuilt in Rust from 0.21.0.',
          features=[
              ('Photos', 'Everything by day, newest first, with memories at the top. Photos or videos only, search, '
                         'and pick several to share, favourite or delete.'),
              ('Albums and Favourites', 'Every folder as an album, Favourites, and a recycle bin that keeps deleted '
                                        'photos for 30 days.'),
-             ('Plays nearly anything', 'JPEG, PNG, HEIC, WebP, AVIF, JPEG XL, SVG and camera RAW; GIFs and animated '
-                                       'WebP and PNG; MP4, MOV, MKV, WebM, AVI, camcorder MTS, FLV and Ogg videos '
-                                       'with H.264, HEVC, VP8, VP9, AV1 and MPEG-4 and nearly any sound (AC-3, '
-                                       "E-AC-3, DTS, Opus, FLAC and more). When the phone can't decode something, "
-                                       "FFmpeg's decoders do. (Old MPEG-2 videos play only where the phone can "
-                                       'decode them.)'),
+             ('Plays what your phone plays', 'photos and videos are decoded by the phone itself: JPEG, PNG, WebP, GIF '
+                                             'and, on newer phones, HEIC and AVIF; MP4, MOV, MKV and WebM videos in the '
+                                             "formats your phone supports. Something the phone can't show gets a plain "
+                                             'tile.'),
              ('GIFs and live photos', 'short videos with no sound (most "GIFs") play by themselves and loop. Live '
-                                      'photos from Pixel, Samsung and iPhone play when they open; tap Live to play '
-                                      'one again with sound.'),
+                                      'photos from Pixel, Samsung and iPhone: tap Live to play one with sound.'),
              ('A proper photo editor', 'Crop (turn, flip, straighten, any shape), Adjust (Auto, then light, colour, '
                                        'detail and effects: brightness, exposure, contrast, highlights, shadows, '
                                        'saturation, vibrance, warmth, tint, sharpen, clarity, fade, vignette, '
                                        'grain), Filters with a strength, Draw (pen, highlighter, arrow, line, box, '
-                                       'circle, blur for faces and number plates, and an eraser you rub over), and '
-                                       'Text (fonts, colours, shadow, outline or a box behind it; drag to move, '
-                                       'pinch to size). Saves a copy unless you say otherwise.'),
-             ('Video editing', 'Trim, turn, mute, put text on it, and save any moment as a photo. Saved as a new '
+                                       'circle, blur for faces and number plates, and an eraser you rub over). '
+                                       'Saves a copy that keeps the photo\'s date and camera.'),
+             ('Video editing', 'Trim, turn, mute, and save any moment as a photo. Saved as a new '
                                'video; the original is never changed.'),
              ('Share with family', 'Full quality through your own Plenty Connect server, to everyone or just some '
                                    "people. They're taken off the server once everyone has them."),
@@ -909,9 +906,9 @@ APPS = [
                                              'turn it off).'),
              ('Everything Fossify Gallery does', 'The viewer, videos, slideshows, hidden and left-out folders, '
                                                  'wallpapers and widgets.'),
-             ('Plenty Connect', "your household's own server, for two things only: sending photos and videos to your "
-                                'family, and keeping your look and settings so a new phone gets the same Plenty '
-                                'Gallery. It never backs up your photos. Scan its QR code once and every Plenty app '
+             ('Plenty Connect', "your household's own server, for one thing only: sending photos and videos to your "
+                                'family. Photos sent to you are saved straight into Pictures › Shared with me. It '
+                                'never backs up your photos. Scan its QR code once and every Plenty app '
                                 'on the phone can join; an app installed later says Welcome back and joins with a '
                                 'tap.'),
              ('Your other phone', 'Settings › Plenty Connect › Other ways to sync keeps your favourites and settings '
@@ -924,8 +921,7 @@ APPS = [
              '**Help in the app**, and **Send feedback** by email or on GitHub, whichever you prefer.',
              FAMILY_TINKER,
          ],
-         credits=[('Fossify Gallery', 'https://github.com/FossifyOrg/Gallery'), ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'),
-                  ('Android Image Cropper', 'https://github.com/CanHub/Android-Image-Cropper'),
+         credits=[('Fossify Gallery (what it does, written again)', 'https://github.com/FossifyOrg/Gallery'),
                   ('Image Toolbox (the editor\'s ideas, written again)', 'https://github.com/T8RIN/ImageToolbox')],
          extra_note='Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to '
                     'your Plenty Connect server, and only until everyone you sent them to has them.'),
