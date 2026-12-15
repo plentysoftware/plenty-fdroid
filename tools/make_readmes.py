@@ -450,6 +450,25 @@ cd plenty-to-do
 }
 
 
+# Apps rebuilt in Rust on Plenty Core build with Cargo and a small Android wrapper, not the old Gradle app.
+RUST_BUILD_EXTRA = {
+    'plenty-budget': 'sh plenty-core/tools/ocr-models.sh android/app/src/main/assets\n',
+    'plenty-recipes': 'sh plenty-core/tools/ocr-models.sh android/app/src/main/assets\n',
+    'plenty-plants': 'sh tools/iris-model.sh android/app/src/main/assets\n',
+}
+
+
+def rust_build(a):
+    repo = a['repo']
+    return (f"## Build\n\n{a['name']} is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) "
+            "(its screens in\n[Slint](https://slint.dev)). GitHub Actions builds every APK (`.github/workflows/build.yml`); "
+            "to build one yourself:\n\n```\n"
+            f"git clone --recurse-submodules https://github.com/plentysoftware/{repo}\ncd {repo}\ncargo test --workspace\n"
+            "(cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release)\n"
+            f"{RUST_BUILD_EXTRA.get(repo, '')}./gradlew -p android assembleDebug\n```\n")
+
+
+
 def app_readme(a):
     VERSIONS.update(LIVE)
     v = VERSIONS.get(a['slug'], '')
@@ -461,7 +480,7 @@ def app_readme(a):
     note = f'\n> {a["extra_note"]}\n' if a.get('extra_note') else ''
     return '\n'.join(x for x in [
         header(a), gallery(a), a['intro'] + '\n', shared, status(a, v), features(a), note, default_app(a), install(a),
-        help_md(a), BUILD.get(a['repo'], ''), credits_block(a),
+        help_md(a), (rust_build(a) if a.get('lang') == 'rust' else BUILD.get(a['repo'], '')), credits_block(a),
         ('## Privacy\n\n' + a['privacy'] + '\n' if a.get('privacy') else
          f'## Privacy\n\nNo ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own '
          f'Plenty Connect server if you join one.\n'),
