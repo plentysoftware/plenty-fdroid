@@ -180,11 +180,12 @@ APPS = [
          ],
          credits=[('Fossify Calendar', 'https://github.com/FossifyOrg/Calendar')]),
     dict(slug='notes', name='Plenty Notes', id='org.plentysoftware.notes', repo='plenty-notes', colour='#3D1F5C',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          category='Writing', licence='GPL-3.0-only',
          summary='Notes that are just Markdown files you own',
          tagline='Write it down, find it later.',
          intro='Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or '
-               'computer can open it, today and in twenty years.',
+               'computer can open it, today and in twenty years. Rebuilt in Rust from 0.21.0.',
          features=[
              ('Three tabs', 'Notes, Folders and Tags, in a coloured bar at the bottom.'),
              ('Your folder', 'Pick any folder, including a Nextcloud, Syncthing or Dropbox folder, or keep notes '
@@ -218,7 +219,7 @@ APPS = [
                                 'on the phone can join; an app installed later says Welcome back and joins with a '
                                 'tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you '
                                 'change something. Old versions say who changed the note and on which phone.'),
-             '**Sync with your other phone**, no server needed: pair two phones once with a QR code, and your notes, '
+             '**Sync with another device**, no server needed: pair two phones once with a QR code, and your notes, '
              'folders and templates (photos and files too) stay the same on both, encrypted, over your Wi-Fi. Or '
              'sync through a folder, locked with a password. Locked notes stay locked all the way.',
              ('Your data', 'Choose what to export (notes, photos and files, templates, the recycle bin, settings), '

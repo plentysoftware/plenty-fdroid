@@ -1,4 +1,4 @@
-Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or computer can open it, today and in twenty years.
+Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose, so any app or computer can open it, today and in twenty years. Rebuilt in Rust from 0.21.0.
 
 * Three tabs: Notes, Folders and Tags, in a coloured bar at the bottom.
 * Your folder: Pick any folder, including a Nextcloud, Syncthing or Dropbox folder, or keep notes inside the app.
@@ -16,12 +16,12 @@ Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose
 * Recycle bin: Deleted notes (with their photos) wait 30 days, and go back to the folder they were in.
 * Shared notes: Share a folder or a single note with the household or just some people (each can change it or only read it) through Plenty Connect, or keep it on this phone only.
 * Plenty Connect: Sync and back up with your household's own server, over an encrypted link, photos and files included (up to 50 MB each). Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something. Old versions say who changed the note and on which phone.
-* Sync with your other phone, no server needed: Pair two phones once with a QR code, and your notes, folders and templates (photos and files too) stay the same on both, encrypted, over your Wi-Fi. Or sync through a folder, locked with a password. Locked notes stay locked all the way.
+* Sync with another device, no server needed: Pair two phones once with a QR code, and your notes, folders and templates (photos and files too) stay the same on both, encrypted, over your Wi-Fi. Or sync through a folder, locked with a password. Locked notes stay locked all the way.
 
 Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
-Built on ideas from Joplin and FUTO Notes (the code is new) and Fossify Commons. Thank you to everyone who made them.
+Built on ideas from Joplin and FUTO Notes (the code is new). Thank you to everyone who made them.
 
-Also uses Markwon (with its image plugin), commonmark-java. Every library and its licence: https://plentysoftware.org/apps/credits/
+Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
 Part of Plenty Apps: https://plentysoftware.org/apps/
