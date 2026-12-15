@@ -1103,28 +1103,34 @@ APPS = [
                   ('zxing-cpp', 'https://github.com/zxing-cpp/zxing-cpp'),
                   ('Tesseract', 'https://github.com/tesseract-ocr/tesseract')]),
     dict(slug='budget', name='Plenty Budget', id='org.plentysoftware.budget', repo='plenty-budget',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#6E1F33', category='Money', licence='GPL-3.0-only',
          summary='Income and spending, kept by you',
          tagline='What comes in, and what goes out.',
          intro='Plenty Budget is a simple, fully manual income and spending app. You type it in (or scan a receipt) '
                'and it works out where the money went, like a spreadsheet with the formulas already done. There is '
-               'no bank or card connection, ever.',
+               'no bank or card connection, ever. Rebuilt in Rust from 0.21.0.',
          features=[
              ('Five tabs', 'Home, Activity, Scan, Budget and Insights, in a coloured bar at the bottom.'),
-             ('Several accounts', 'Split your money the way you do (Bills, Spending, Savings, a pet, anything). '
-                                  'Everything is broken down by account and by category.'),
+             ('Several accounts', 'Split your money the way you do: tick Bills, Spending, Savings or Investments when '
+                                  'you start, and write in your own (a pet, anything). Everything is broken down by '
+                                  'account and by category.'),
              ('Left to spend', 'This month (or fortnight) at a glance, with what you can spend each day.'),
              ('Budget sheet', 'Plan an amount for each category and account, see Plan, Spent and Left, and tap any '
                               'number to change it. Monthly or fortnightly, with unspent money rolling over if you like.'),
              ('Keep track your way', 'Log every dollar, fill in a budget sheet like a spreadsheet, or both.'),
              ('Receipts', 'Scan or pick a receipt photo. Budget reads it on the phone, finds the items and suggests '
-                          'categories. Save it as one expense, or split it by category and account. The photo is kept '
+                          'categories. Save it as one expense, or split it item by item across categories and accounts. Up to 4 '
+                          'photos for a long receipt. The photos are kept '
                           'with the receipt (you can turn that off), in your backups and, with Plenty Connect, on your '
                           'own server.'),
              ('Bills and regular payments', 'Bills and pay that repeat, paid by themselves or as reminders, with what '
-                                            'is coming up.'),
+                                            'is coming up. A reminder the evening before has Mark paid right on it.'),
+             ('Change several at once', 'Hold an entry to select, then delete, change the category or move them, '
+                                        'with Undo.'),
+             ('Shortcuts', 'Hold Budget\'s icon for Add an expense or Scan a receipt.'),
              ('Savings goals', 'Set a target, and put money aside towards it.'),
-             ('Insights', 'Week, month or year: where it went, by category and by account.'),
+             ('Insights', 'Week, month or year: where it went, by category and by account, with a one-line summary.'),
              ('Bring in and take out', 'Bring in CSV, QIF and OFX files from other apps, and export a CSV.'),
              FAMILY_CONNECT,
              FAMILY_SYNC,
@@ -1136,10 +1142,9 @@ APPS = [
          privacy='No ads, no account, no analytics, no tracking, and no bank or card connection. Receipts are read on '
                  'the phone. Your money stays on your phone unless you join your own Plenty Connect server or pair '
                  'your other phone; receipt photos go with it, and only you can open them on the server.',
-         built_with=[('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract', 'Apache-2.0'),
-                     ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android', 'Apache-2.0')],
-         credits=[('Tesseract', 'https://github.com/tesseract-ocr/tesseract'),
-                  ('Actual Budget, Ivy Wallet and Cashew (ideas only)', 'https://actualbudget.org/')]),
+         credits=[('Actual Budget, Ivy Wallet and Cashew (ideas only)', 'https://actualbudget.org/')],
+         credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten) (MIT/Apache-2.0): reading receipts on the phone.\n'
+                       '- ocrs\' text models (CC BY-SA 4.0, trained on Google\'s HierText dataset): built into the app, checked against their SHA-256.')),
 ]
 
 CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',
