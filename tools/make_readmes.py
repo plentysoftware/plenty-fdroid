@@ -456,6 +456,17 @@ RUST_BUILD_EXTRA = {
     'plenty-recipes': 'sh plenty-core/tools/ocr-models.sh android/app/src/main/assets\n',
     'plenty-plants': 'sh tools/iris-model.sh android/app/src/main/assets\n',
 }
+# Set before cargo ndk, for apps with C or C++ built from source.
+RUST_NDK_ENV = {
+    'plenty-voice-recorder': 'GGML_NATIVE=OFF GGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16 ',
+}
+# A paragraph after the build steps.
+RUST_BUILD_NOTE = {
+    'plenty-voice-recorder': ('\nwhisper.cpp (for transcription) and LAME (for MP3) are built from source by `cargo ndk` with the '
+                              'Android NDK, CMake and clang. arm64 is built for ARMv8.2 (dot product and half-precision maths); '
+                              'a phone whose processor is older (Cortex-A53 only) says "Transcription needs a newer phone", and '
+                              'records and plays as usual. The 32-bit build goes through `plenty-core/tools/android-bindgen.sh`.\n'),
+}
 
 
 def rust_build(a):
@@ -464,8 +475,8 @@ def rust_build(a):
             "(its screens in\n[Slint](https://slint.dev)). GitHub Actions builds every APK (`.github/workflows/build.yml`); "
             "to build one yourself:\n\n```\n"
             f"git clone --recurse-submodules https://github.com/plentysoftware/{repo}\ncd {repo}\ncargo test --workspace\n"
-            "(cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release)\n"
-            f"{RUST_BUILD_EXTRA.get(repo, '')}./gradlew -p android assembleDebug\n```\n")
+            f"(cd crates/app && {RUST_NDK_ENV.get(repo, '')}cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release)\n"
+            f"{RUST_BUILD_EXTRA.get(repo, '')}./gradlew -p android assembleDebug\n```\n{RUST_BUILD_NOTE.get(repo, '')}")
 
 
 
