@@ -136,7 +136,10 @@ def fdroid_description(a):
         lines += ['', a['fdroid_note']]
     if a['credits']:
         ns = [n for n, _ in a['credits']]
-        lines += ['', 'Built on ' + (ns[0] if len(ns) == 1 else ', '.join(ns[:-1]) + ' and ' + ns[-1]) + '. Thank you to everyone who made them.']
+        names = ns[0] if len(ns) == 1 else ', '.join(ns[:-1]) + ' and ' + ns[-1]
+        # a Rust app carries none of the code it started from: it thanks them instead of saying it's built on them
+        lines += ['', ('With thanks to ' + names + ', and everyone who worked on them.') if a.get('lang') == 'rust' else
+                  ('Built on ' + names + '. Thank you to everyone who made them.')]
     if a.get('built_with'):
         lines += ['', 'Also uses ' + ', '.join(x[0] + re.sub(r'\[(.+?)\]\(.+?\)', r'\1', x[3] if len(x) > 3 else '') for x in a['built_with']) + '. Every library and its licence: ' + SITE + '/credits/']
     lines += ['', 'Part of Plenty Apps: ' + SITE + '/']
@@ -313,13 +316,16 @@ def credits_html(a):
     if a.get('built_with'):
         out += ('<details class="qa libs-more"><summary>Also built with</summary><ul class="libs">' +
                 ''.join(lib_li(x) for x in a['built_with']) + '</ul></details>')
-    out += ('<p class="fine">And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): '
-            '<a href="../credits/">every one, with its licence</a>.</p>')
+    if a.get('lang') == 'rust':
+        out += '<p class="fine">Every library it uses, with its licence: <a href="../credits/">the credits page</a>.</p>'
+    else:
+        out += ('<p class="fine">And the libraries in every Plenty app not yet rebuilt in Rust (Android Jetpack, Material '
+                'Components, Glide, ZXing and more): <a href="../credits/">every one, with its licence</a>.</p>')
     return out
 
 
 def install_block(name='the apps', repo=None, app=None):
-    gh = f'{GH}/{repo}/releases' if repo else f'{GH}/plentysoftware'
+    gh = f'{GH}/{repo}/releases' if repo else GH
     return f'''<div class="install">
   <div class="fdroid">
     <h3>F-Droid <span class="tag">recommended</span></h3>
@@ -368,7 +374,7 @@ def make_credits():
         if a.get('source'):
             continue
         ps = [f'<a href="{u}">{e(n)}</a>' for n, u in a.get('credits', [])]
-        built_on = ('<p>Built on ' + ', '.join(ps) + '.</p>') if ps else ''
+        built_on = (('<p>With thanks to ' if a.get('lang') == 'rust' else '<p>Built on ') + ', '.join(ps) + '.</p>') if ps else ''
         names = a['name'] + (' (and Plenty Phone, Messages and Contacts)' if a['slug'] == 'talk' else '')
         per += f'<div class="credit"><h3><a href="../{a["slug"]}/">{e(names)}</a></h3>{built_on}{libs(a["built_with"]) if a.get("built_with") else "<p class=\"fine\">Only the libraries every Plenty app uses.</p>"}</div>'
     body = f'''<section class="app-hero" style="--app:#0B6E4F"><div class="wrap app-hero-in">
@@ -376,12 +382,15 @@ def make_credits():
   <div><p class="eyebrow">Plenty Apps</p><h1>Credits</h1><p class="lede">Plenty Apps stand on the shoulders of a lot of generous people. Here is every project the apps are built on and with, and its licence.</p></div>
 </div></section>
 <section class="wrap section narrow">
-  <h2>In every Plenty app</h2>
-  <p>The shared code, <a href="{GH}/plenty-apps">plenty-apps</a>, started as a fork of Fossify Commons. Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.</p>
+  <h2>In every app rebuilt in Rust</h2>
+  <p>Plenty Connect and every app marked "rebuilt in Rust" are written in Rust on <a href="{GH}/plenty-core">Plenty Core</a>, our own shared code, with screens drawn by Slint. Each app's own libraries are listed below it.</p>
+  {libs([('Plenty Core', GH + '/plenty-core', 'GPL-3.0'), ('Slint', 'https://slint.dev/', 'GPL-3.0')])}
+  <h2>In the apps not yet rebuilt</h2>
+  <p>Plenty Talk (with Phone, Messages and Contacts), Mail and Maps are still Kotlin apps. Their shared code, <a href="{GH}/plenty-apps">plenty-apps</a>, started as a fork of Fossify Commons. Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.</p>
   {libs(SHARED_BUILT_WITH)}
   <h2>App by app</h2>
   <div class="credits-grid">{per}</div>
-  <p class="fine">Each app's full list of libraries and versions is in its source code on GitHub (gradle/libs.versions.toml). Spotted something missing? <a href="{GH}/plenty-fdroid/issues">Tell us</a>.</p>
+  <p class="fine">Each app's full list of libraries and versions is in its source code on GitHub (Cargo.lock for the Rust apps, gradle/libs.versions.toml for the others). Spotted something missing? <a href="{GH}/plenty-fdroid/issues">Tell us</a>.</p>
   <p><a href="../">← Plenty Apps</a></p>
 </section>'''
     write('site/credits/index.html', page('Credits · Plenty Apps', 'Every open-source project the Plenty apps are built on and with, and its licence.', body, 1, 'credits/'))
@@ -594,12 +603,12 @@ def make_privacy():
   <h2>When it leaves your phone</h2>
   <p>Only when you send it, and only to where you choose:</p>
   <ul>
-    <li><b>Your own Plenty Connect server</b>, if you join one: every request is signed with a key that never leaves your phone, and everything is encrypted to your server's key, which the phone checks against the QR code. The server keeps it encrypted on its disk. Whoever runs the server (your household) can see what's shared with it.</li>
+    <li><b>Your own Plenty Connect server</b>, if you join one: every request is signed with a key that never leaves your phone, and everything is encrypted to your server's key, which the phone checks against the QR code. The server keeps it encrypted on its disk. Whoever runs the server (your household) can see what's shared with it. Photos and videos someone sends you go straight into Pictures › Shared with me on your phone, and the server keeps them only until your phone has them.</li>
     <li><b>Accounts you add</b> (DAVx⁵, Google and so on) sync through those apps, under their own policies.</li>
     <li><b>Another phone</b>, when you use Share with someone or Move to a new phone: by QR code, or directly over your Wi-Fi with a one-time key, or through an app you pick from the share menu.</li>
     <li><b>Your other phone</b>, if you pair two of your phones (Settings, Plenty Connect, Other ways to sync): straight from phone to phone over your Wi-Fi, encrypted with keys only those two phones have, or through a folder you pick, locked with a password. Plenty Mail only ever sends its locked settings backup this way, never your mail or passwords.</li>
     <li><b>Calendar links</b> you subscribe to are fetched from where they're hosted. <b>Plenty Maps</b> downloads maps from the CoMaps map servers; they see your address on the internet and which map you asked for, nothing else.</li>
-    <li><b>Services an app is for.</b> <b>Plenty Weather</b> asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the forecast of the places you look at. <b>Plenty Mail</b> talks to your own mail servers, and when you add an account, looks up the part after the @ in Thunderbird's public list of mail providers; if the phone has joined Plenty Connect, it keeps a backup of its settings there, locked with your passphrase on the phone (never your mail or passwords). <b>Plenty Music</b> talks to your own music server, <b>Plenty Recipes</b> to a recipe page you import from, <b>Plenty Warranty</b> to your Warracker server if you bring warranties across from it, and to a shop's page you give Find my product (and its picture), the way a browser would, and <b>Plenty Plants</b> to the sources you leave on (Pl@ntNet with your own key, Open-Meteo for each home's weather, Wikipedia and GBIF for plant names and care notes), each of which stays off until you switch it on. <b>Plenty Voice Recorder</b> downloads a transcription model from FUTO only when you tap one (transcription itself happens on the phone). <b>Plenty Calculator</b> fetches public currency rates from Frankfurter, only once you turn currency on. <b>Plenty Clock</b> asks Open-Meteo for the morning read-out's weather (only the place you chose), and talks to your Home Assistant if you connect it. They see your address on the internet and what was asked for, nothing else.</li>
+    <li><b>Services an app is for.</b> <b>Plenty Weather</b> asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the forecast of the places you look at. <b>Plenty Mail</b> talks to your own mail servers, and when you add an account, looks up the part after the @ in Thunderbird's public list of mail providers; if the phone has joined Plenty Connect, it keeps a backup of its settings there, locked with your passphrase on the phone (never your mail or passwords). <b>Plenty Music</b> talks to your own music server, to MusicBrainz, Cover Art Archive, LRCLIB and Odesli for song details, covers and lyrics, and, only while Listen is listening, sends Shazam a short fingerprint of the sound (never the recording); <b>Plenty Recipes</b> to a recipe page you import from, <b>Plenty Warranty</b> to your Warracker server if you bring warranties across from it, and to a shop's page you give Find my product (and its picture), the way a browser would, and <b>Plenty Plants</b> to the sources you leave on (Pl@ntNet with your own key, Open-Meteo for each home's weather, Wikipedia and GBIF for plant names and care notes, and an AI service you bring yourself), each of which stays off until you switch it on. <b>Plenty Voice Recorder</b> downloads a transcription model from FUTO only when you tap one (transcription itself happens on the phone). <b>Plenty Calculator</b> fetches public currency rates from Frankfurter, only once you turn currency on. <b>Plenty Clock</b> asks Open-Meteo for the morning read-out's weather (only the place you chose), and talks to your Home Assistant if you connect it. They see your address on the internet and what was asked for, nothing else.</li>
   </ul>
   <h2>Permissions</h2>
   <p>Each app asks only for what it needs (contacts for Contacts, the phone for Phone, location for Maps and Weather, photos for Gallery, the camera for Plants, Camera and Budget (to scan receipts), the microphone for Voice Recorder), and explains why when it asks. Every app's Settings, Permissions page lists each one, what it's for and whether it's allowed. You can take any permission away in Android's settings.</p>
@@ -609,7 +618,7 @@ def make_privacy():
   <p>If this ever changes, it will change here first, and in the open on GitHub, where you can see every change to the apps' code.</p>
   <h2>Questions</h2>
   <p>Ask on <a href="{GH}/plenty-fdroid/issues">GitHub</a>. To report a security problem privately, see each app's SECURITY.md.</p>
-  <p class="fine">Last updated 6 December 2026.</p>
+  <p class="fine">Last updated 16 December 2026.</p>
   <p><a href="../">← Plenty Apps</a></p>
 </section>'''
     write('site/privacy/index.html', page('Privacy policy · Plenty Apps', 'The Plenty Apps privacy policy: we collect nothing.', body, 1, 'privacy/'))
