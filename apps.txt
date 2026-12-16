@@ -20,3 +20,4 @@ plentysoftware/plenty-mail
 plentysoftware/plenty-plants
 plentysoftware/plenty-camera
 plentysoftware/plenty-budget
+plentysoftware/plenty-bookmarks

@@ -231,7 +231,14 @@ def budget():
     return '<g transform="scale(0.234375)">' + src.split('</title>', 1)[1].rsplit('</svg>', 1)[0] + '</g>'
 
 
+def bookmarks():
+    """Three ribbons with a globe, an open book and a link, on teal (its design lives in plenty-bookmarks/docs/icon.svg)."""
+    src = open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'bookmarks-icon.svg')).read()
+    return src.split('</title>', 1)[1].rsplit('</svg>', 1)[0]
+
+
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
-         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery, 'mail': mail, 'plants': plants, 'camera': camera, 'budget': budget}
+         'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery, 'mail': mail, 'plants': plants, 'camera': camera, 'budget': budget,
+         'bookmarks': bookmarks}
