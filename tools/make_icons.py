@@ -19,26 +19,42 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~')
 SCALE = 0.62          # 120-unit design -> 108 dp canvas: everything fits inside the circle launchers show (72 dp)
 OFFSET = 54 - 60 * SCALE
 
-# Where each app's launcher icon lives, and the name of its background colour.
+# Where each app's launcher icon lives: (repo, source set, name of its background colour). The Rust apps keep
+# their Android shell in <repo>/android/app; an app still on Kotlin has it in <repo>/app. See res_dir().
 TARGETS = {
-    'talk': ('plenty-talk/app/src/main/res', 'talk_icon_background'),
-    'phone': ('plenty-talk/app/src/phone/res', 'talk_icon_background'),
-    'messages': ('plenty-talk/app/src/messages/res', 'talk_icon_background'),
-    'contacts': ('plenty-talk/app/src/contacts/res', 'talk_icon_background'),
-    'calendar': ('plenty-calendar/app/src/main/res', 'calendar_icon_background'),
-    'notes': ('plenty-notes/app/src/main/res', 'notes_icon_background'),
-    'to-do': ('plenty-to-do/app/src/main/res', 'todo_icon_background'),
-    'connect': ('plenty-connect/app/android/app/src/main/res', 'connect_icon_background'),
-    'calculator': ('plenty-calculator/app/src/main/res', 'calculator_icon_background'),
-    'voice-recorder': ('plenty-voice-recorder/app/src/main/res', 'recorder_icon_background'),
-    'clock': ('plenty-clock/app/src/main/res', 'clock_icon_background'),
-    'wallet': ('plenty-wallet/app/src/main/res', 'wallet_icon_background'),
-    'recipes': ('plenty-recipes/app/src/main/res', 'recipes_icon_background'),
-    'files': ('plenty-files/app/src/main/res', 'files_icon_background'),
-    'weather': ('plenty-weather/app/src/main/res', 'weather_icon_background'),
-    'warranty': ('plenty-warranty/app/src/main/res', 'warranty_icon_background'),
-    'gallery': ('plenty-gallery/app/src/main/res', 'gallery_icon_background'),
+    'talk': ('plenty-talk', 'main', 'talk_icon_background'),
+    'phone': ('plenty-talk', 'phone', 'talk_icon_background'),
+    'messages': ('plenty-talk', 'messages', 'talk_icon_background'),
+    'contacts': ('plenty-talk', 'contacts', 'talk_icon_background'),
+    'calendar': ('plenty-calendar', 'main', 'calendar_icon_background'),
+    'notes': ('plenty-notes', 'main', 'notes_icon_background'),
+    'to-do': ('plenty-to-do', 'main', 'todo_icon_background'),
+    'connect': ('plenty-connect', 'main', 'connect_icon_background'),
+    'calculator': ('plenty-calculator', 'main', 'calculator_icon_background'),
+    'voice-recorder': ('plenty-voice-recorder', 'main', 'recorder_icon_background'),
+    'clock': ('plenty-clock', 'main', 'clock_icon_background'),
+    'wallet': ('plenty-wallet', 'main', 'wallet_icon_background'),
+    'recipes': ('plenty-recipes', 'main', 'recipes_icon_background'),
+    'files': ('plenty-files', 'main', 'files_icon_background'),
+    'weather': ('plenty-weather', 'main', 'weather_icon_background'),
+    'warranty': ('plenty-warranty', 'main', 'warranty_icon_background'),
+    'gallery': ('plenty-gallery', 'main', 'gallery_icon_background'),
 }
+
+# The Android app module of each layout, Rust first. Connect is the odd one: its Rust phone app is app/android/app
+# and its Kotlin app android/app.
+RUST_APP, KOTLIN_APP = 'android/app', 'app'
+APP_DIRS = {'plenty-connect': ('app/android/app', 'android/app')}
+
+
+def res_dir(repo, source_set):
+    """The res folder to write into, and whether it is a Rust app: the Rust shell when the repo has one, otherwise
+    the Kotlin app's, otherwise None."""
+    rust, kotlin = APP_DIRS.get(repo, (RUST_APP, KOTLIN_APP))
+    for app, is_rust in ((rust, True), (kotlin, False)):
+        if os.path.isdir(os.path.join(BASE, repo, app, 'src', 'main')):
+            return os.path.join(BASE, repo, app, 'src', source_set, 'res'), is_rust
+    return None, False
 
 # Default colours for each app (top bar = icon tile, accent = the icon's highlight). See PlentyTheme.
 COLOURS = {
@@ -220,24 +236,38 @@ def write(path, text):
         f.write(text)
 
 
-def set_colour(values_file, name, value):
-    """Sets <color name=...> in a values file, creating the file or the entry as needed."""
+def colour_file(values_dir, name):
+    """The values file that already defines <color name=...>, if any (Rust apps keep theirs in e.g. values/calc.xml)."""
+    if os.path.isdir(values_dir):
+        for f in sorted(os.listdir(values_dir)):
+            path = os.path.join(values_dir, f)
+            if f.endswith('.xml') and f'<color name="{name}">' in open(path).read():
+                return path
+    return None
+
+
+def set_colour(values_dir, name, value, create=True):
+    """Sets <color name=...> where the app defines it; otherwise, if create, adds it to plenty_app_colours.xml
+    (creating the file as needed). Never defines a colour twice."""
     value = '#FF' + value.lstrip('#').upper()
-    if os.path.exists(values_file):
-        text = open(values_file).read()
-        if f'name="{name}"' in text:
-            text = re.sub(rf'(<color name="{name}">)[^<]*(</color>)', rf'\g<1>{value}\g<2>', text)
-        else:
-            text = text.replace('</resources>', f'    <color name="{name}">{value}</color>\n</resources>')
+    values_file = colour_file(values_dir, name)
+    if values_file:
+        text = re.sub(rf'(<color name="{name}">)[^<]*(</color>)', rf'\g<1>{value}\g<2>', open(values_file).read())
+    elif not create:
+        return
     else:
-        text = f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="{name}">{value}</color>\n</resources>\n'
+        values_file = os.path.join(values_dir, 'plenty_app_colours.xml')
+        if os.path.exists(values_file):
+            text = open(values_file).read().replace('</resources>', f'    <color name="{name}">{value}</color>\n</resources>')
+        else:
+            text = f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="{name}">{value}</color>\n</resources>\n'
     write(values_file, text)
 
 
 def main():
-    for slug, (res, bg_name) in TARGETS.items():
-        res = os.path.join(BASE, res)
-        if not os.path.isdir(os.path.dirname(os.path.dirname(res))):
+    for slug, (repo, source_set, bg_name) in TARGETS.items():
+        res, is_rust = res_dir(repo, source_set)
+        if not res:
             print('skip', slug)
             continue
         tile, rest = split_tile(brand.ICONS[slug]())
@@ -246,11 +276,12 @@ def main():
         write(os.path.join(res, 'drawable', 'ic_launcher_monochrome.xml'),
               vector(MONO[slug], f'Plenty {name} themed (one-colour) icon.'))
         bar, accent = COLOURS[slug]
-        colours = os.path.join(res, 'values', 'plenty_app_colours.xml')
-        set_colour(colours, bg_name, tile)
-        set_colour(colours, 'plenty_default_bar', bar)
-        set_colour(colours, 'plenty_default_accent', accent)
-        print('icon', slug, tile)
+        values = os.path.join(res, 'values')
+        set_colour(values, bg_name, tile)
+        # The Kotlin apps' PlentyTheme reads the default bar and accent; a Rust app has them only where it uses them.
+        set_colour(values, 'plenty_default_bar', bar, create=not is_rust)
+        set_colour(values, 'plenty_default_accent', accent, create=not is_rust)
+        print('icon', slug, tile, os.path.relpath(res, BASE))
 
 
 if __name__ == '__main__':
