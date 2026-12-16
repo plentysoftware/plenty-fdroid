@@ -1161,6 +1161,56 @@ APPS = [
          credits=[('Actual Budget, Ivy Wallet and Cashew (ideas only)', 'https://actualbudget.org/')],
          credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten), by Robert Knight (MIT or Apache-2.0): reading receipts on the phone.\n'
                        '- [Ocrs models](https://github.com/robertknight/ocrs-models) by Robert Knight (CC BY-SA 4.0, trained on the HierText dataset by Google Research): built into the app, checked against their SHA-256.')),
+    dict(slug='bookmarks', name='Plenty Bookmarks', id='org.plentysoftware.bookmarks', repo='plenty-bookmarks',
+         lang='rust',  # Rust on Plenty Core from the start (0.1.0)
+         colour='#0F766E', category='Internet', licence='GPL-3.0-only',
+         summary='Your household\'s links, folders and reading list',
+         tagline='Links, folders and a reading list.',
+         intro='Plenty Bookmarks keeps a household\'s links. Save a link from any app with the share button, sort it '
+               'into folders and tags, keep a reading list with offline copies and a reader view, find broken links '
+               'each week, and share folders through your own Plenty Connect server, with an optional public '
+               'view-only page and RSS feed. New in the family (0.1.0, beta). The browser extension comes later.',
+         features=[
+             ('Save from anywhere', 'Share a link to Bookmarks (it goes straight to the last folder used, with '
+                                    'Change to pick another) or to Add to reading list. A message with several links '
+                                    'saves each one. Tracking bits like utm_source and fbclid are taken out.'),
+             ('Folders and tags', 'Folders inside folders, each with its own icon and colour; tags on any link; '
+                                  'Unsorted for quick saves; smart folders (saved searches); favourites.'),
+             ('Search', 'Titles, addresses, notes, tags and page copies, plus tag:, folder:, site:, is:reading, '
+                        'added:2026-12 and more.'),
+             ('Reading list', 'Page copies to read offline, a reader view with text size, spacing, theme and font, '
+                              'where you\'re up to (each person\'s own), and reminders.'),
+             ('Link checks', 'Each week on Wi-Fi, broken and moved links are found, with the page copy or the '
+                             'Wayback copy offered for a dead one. Every hop of a redirect is checked first.'),
+             ('Rules', 'Tag and sort new links by themselves, by site or words. No AI anywhere.'),
+             ('Locked folders', 'Behind your fingerprint, face or PIN, hidden from search, and sealed on your phone '
+                                'before they reach your server, which keeps them but can\'t read them.'),
+             ('Sharing', 'Share a folder with the household or chosen people through Plenty Connect (reading lists '
+                         'and favourites stay each person\'s own), with an optional public view-only page and RSS '
+                         'feed. Notes and page copies are never public.'),
+             ('Clean up', 'Saved twice (merge), broken, moved, not opened in a year, unread for 60 days.'),
+             ('Bring in and take out', 'Browser bookmarks (HTML from Firefox, Chrome, Edge, Brave, Vivaldi and '
+                                       'Safari) and XBEL both ways, Karakeep and Linkwarden (files or straight from '
+                                       'their servers), Pocket CSV, CSV out, a folder as a web page, and the Plenty '
+                                       'Bookmarks file. A backup a day.'),
+             ('Quick to reach', 'Favourites and reading list widgets, a Quick Settings tile (Save copied link), and '
+                                'shortcuts (New link, Reading list).'),
+             FAMILY_CONNECT,
+             FAMILY_SYNC,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking, and no AI. Your links stay on your phone unless you '
+                 'join your own Plenty Connect server or pair your other phone. The app only goes online to the '
+                 'websites you save (for titles, pictures, page copies and link checks), and you can turn that off. '
+                 'Locked folders are sealed on the phone, so your server can\'t read them.',
+         credits=[('Karakeep, Linkwarden, linkding, Linkora and Wallabag (ideas only)', 'https://karakeep.app/')],
+         credits_note=('- [libreadability](https://crates.io/crates/libreadability) (MIT), a port of readeck\'s readability and Mozilla\'s Readability: readable page copies.\n'
+                       '- [ammonia](https://github.com/rust-ammonia/ammonia) (MIT or Apache-2.0): page copies cleaned of anything unsafe.\n'
+                       '- [scraper](https://github.com/rust-scraper/scraper) and [html5ever](https://github.com/servo/html5ever) (ISC, MIT or Apache-2.0): reading pages. [quick-xml](https://github.com/tafia/quick-xml) (MIT): XBEL and RSS. [url](https://github.com/servo/rust-url) (MIT or Apache-2.0): cleaning addresses.\n'
+                       '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
 ]
 
 CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',
@@ -1177,7 +1227,7 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                                   'everyone else sees a simple joined screen.'),
                    ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
                                  'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, plants '
-                                 'with their care journals, photos you send your family (they go straight into Pictures › Shared with me on their phones, and the server keeps them only until then), music finds and requests, Weather\'s '
+                                 'with their care journals, photos you send your family (they go straight into Pictures › Shared with me on their phones, and the server keeps them only until then), music finds and requests, Little Joey\'s feeds, sleeps and nappies (shared live between parents, with Log only for daycare; never shown on the web page), Plenty Bookmarks\' links, folders and reading list (locked folders sealed so the server can\'t read them; a shared folder can have a public page and RSS feed), Weather\'s '
                                  'places, a locked backup of Plenty Mail\'s settings (never mail or passwords), and Plenty Files\' '
                                  'settings and saved clouds (never your files or passwords).'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '

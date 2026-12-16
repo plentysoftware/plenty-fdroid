@@ -1,0 +1,21 @@
+Plenty Bookmarks keeps a household's links. Save a link from any app with the share button, sort it into folders and tags, keep a reading list with offline copies and a reader view, find broken links each week, and share folders through your own Plenty Connect server, with an optional public view-only page and RSS feed. New in the family (0.1.0, beta). The browser extension comes later.
+
+* Save from anywhere: Share a link to Bookmarks (it goes straight to the last folder used, with Change to pick another) or to Add to reading list. A message with several links saves each one. Tracking bits like utm_source and fbclid are taken out.
+* Folders and tags: Folders inside folders, each with its own icon and colour; tags on any link; Unsorted for quick saves; smart folders (saved searches); favourites.
+* Search: Titles, addresses, notes, tags and page copies, plus tag:, folder:, site:, is:reading, added:2026-12 and more.
+* Reading list: Page copies to read offline, a reader view with text size, spacing, theme and font, where you're up to (each person's own), and reminders.
+* Link checks: Each week on Wi-Fi, broken and moved links are found, with the page copy or the Wayback copy offered for a dead one. Every hop of a redirect is checked first.
+* Rules: Tag and sort new links by themselves, by site or words. No AI anywhere.
+* Locked folders: Behind your fingerprint, face or PIN, hidden from search, and sealed on your phone before they reach your server, which keeps them but can't read them.
+* Sharing: Share a folder with the household or chosen people through Plenty Connect (reading lists and favourites stay each person's own), with an optional public view-only page and RSS feed. Notes and page copies are never public.
+* Clean up: Saved twice (merge), broken, moved, not opened in a year, unread for 60 days.
+* Bring in and take out: Browser bookmarks (HTML from Firefox, Chrome, Edge, Brave, Vivaldi and Safari) and XBEL both ways, Karakeep and Linkwarden (files or straight from their servers), Pocket CSV, CSV out, a folder as a web page, and the Plenty Bookmarks file. A backup a day.
+* Quick to reach: Favourites and reading list widgets, a Quick Settings tile (Save copied link), and shortcuts (New link, Reading list).
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
+
+With thanks to Karakeep, Linkwarden, linkding, Linkora and Wallabag (ideas only), and everyone who worked on them.
+
+Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
+
+Part of Plenty Apps: https://plentysoftware.org/apps/
