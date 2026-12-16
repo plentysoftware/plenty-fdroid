@@ -173,25 +173,26 @@ TALK_FAMILY = [
      'enabled (you don\'t need to use it). Plenty Talk and Plenty Phone hand emergency numbers to it.'),
     ('Incoming calls ring, but the screen doesn\'t turn on',
      'Allow the app to show over other apps and to show full-screen notifications (it asks; or **Settings › Apps ›** '
-     'the app). Some brands also need battery use set to **Unrestricted**. There\'s an **Always display incoming calls '
-     'on full screen** option in the app\'s settings.'),
+     'the app). Some brands also need battery use set to **Unrestricted**. There\'s an **Incoming calls full screen** switch '
+     'in **Settings › Calls and dialpad**.'),
     ('Some contacts are missing',
-     'Check which accounts are shown (Contacts settings, accounts to show) and whether **Show only contacts with phone '
-     'numbers** is on. Contacts in accounts the app can\'t see (some work profiles) won\'t appear.'),
+     'Check which accounts are shown (**Settings › Accounts**) and whether **Only contacts with numbers** is on '
+     '(**Settings › Contacts**). Contacts in accounts the app can\'t see (some work profiles) won\'t appear.'),
     ('Group texts arrive as separate messages',
-     'Turn on **Send group messages as MMS** in the texting settings: replies then stay in one conversation (your '
+     'Turn on **Send group texts as picture messages** in **Settings › Messages**: replies then stay in one conversation (your '
      'carrier may charge for MMS).'),
     ('Picture messages won\'t send or arrive',
      'Picture messages (MMS) need mobile data, even on Wi-Fi. Check mobile data is on and, if your carrier needs it, '
-     'the APN settings. If the other person doesn\'t get them, set a smaller picture size limit in the texting '
-     'settings: carriers limit MMS size.'),
-    ('Can I schedule a text, or block someone?',
-     'Hold the **Send** button to pick a date and time. Block a number from a conversation or the call history, and manage blocked numbers (and, for texts, blocked '
-     'words) in the app\'s settings. Keep the phone on and the app free to run in the background for '
-     'scheduled texts.'),
-    ('What are family contacts?',
-     'With Plenty Connect, the household\'s shared contacts (the plumber, the school, grandparents) show in a '
-     '**Family** group on everyone\'s phone, kept in step both ways.'),
+     'the APN settings. If the other person doesn\'t get them, turn off **As big as my carrier allows** in '
+     '**Settings › Messages**: carriers limit MMS size.'),
+    ('How do I block someone?',
+     'Add numbers (or bring in a list of them) and blocked words in **Settings › Blocking**, with switches for '
+     'numbers not in your contacts and hidden numbers. **Silence unknown callers** sends them quietly to voicemail '
+     'instead.'),
+    ('Can I use the app during a call?',
+     'Yes. Opening Talk, Phone, Messages or Contacts while you\'re on a call opens the app as usual, with a call bar at '
+     'the top (Mute, Speaker and End; tap it for the full call screen). **Back to Talk** on the call screen leaves the '
+     'call running.'),
     ('Do my texts and calls go to my server?',
      'Only if you join Plenty Connect. Then your contacts, call history and texts are kept on your own server (only '
      'you can see your calls and texts), so a new phone has them all. Nothing goes anywhere else.'),
@@ -200,7 +201,7 @@ TALK_FAMILY = [
 FAQ = {
     'talk': TALK_FAMILY,
     # 0 which app, 1 default app, 2 emergency calls, 3 screen on for calls, 4 missing contacts, 5 group texts,
-    # 6 picture messages, 7 schedule or block, 8 family contacts, 9 what goes to the server
+    # 6 picture messages, 7 blocking, 8 using the app during a call, 9 what goes to the server
     'phone': [TALK_FAMILY[i] for i in (0, 1, 2, 3, 4, 8, 9)],
     'messages': [TALK_FAMILY[i] for i in (0, 1, 4, 5, 6, 7, 8, 9)],
     'contacts': [TALK_FAMILY[0], TALK_FAMILY[4], TALK_FAMILY[8],

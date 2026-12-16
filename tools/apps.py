@@ -16,127 +16,157 @@ FAMILY = (FAMILY_CONNECT, FAMILY_SYNC, FAMILY_DATA, FAMILY_LOOK, FAMILY_PRIVACY,
 
 FOSSIFY = 'the Fossify team and everyone who worked on Simple Mobile Tools before them'
 
+# The Rust Talk family (Talk, Phone, Messages, Contacts) is one library, so every one of the four carries the same code.
+TALK_CREDITS = ('- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT), through [whisper-rs](https://codeberg.org/tazz4843/whisper-rs) (Unlicense): voicemail turned into words on the phone.\n'
+                "- [FUTO's Whisper models](https://keyboard.futo.tech/voice-input-models) (Apache-2.0, fine-tuned from OpenAI's Whisper): English-74, downloaded from FUTO only if you say yes. None comes with the app.\n"
+                '- [SQLite](https://sqlite.org) (public domain) through [rusqlite](https://github.com/rusqlite/rusqlite) (MIT): reading 0.20.4\'s data once, when it updates. [zip](https://github.com/zip-rs/zip2) (MIT): backups.\n'
+                '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')
+
 APPS = [
     dict(slug='talk', name='Plenty Talk', id='org.plentysoftware.talk', repo='plenty-talk', apk='plenty-talk', colour='#13233F',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          category='Phone & SMS', licence='GPL-3.0-only',
          summary='Calls, texts and contacts in one private app',
          tagline='Calls, texts and contacts in one app.',
          intro='Plenty Talk puts your calls, texts and contacts together in one private app. Everything stays '
-               "on your phone, and it can sync with your household's own Plenty Connect server.",
+               "on your phone, and it can sync with your household's own Plenty Connect server. Rewritten in Rust "
+               'from 0.21.0: your settings, call notes, private contacts, archived conversations and the recycle bin '
+               'come across by themselves the first time it opens.',
          features=[
-             ('Three tabs', 'Calls, Messages and Contacts, in a coloured bar at the bottom.'),
+             ('Three tabs', 'Calls, Messages and Contacts, in a coloured bar at the bottom. Turn off a tab you use '
+                            'another app for.'),
              ('Pinned people', 'Up to 8 favourites at the top, one tap to call or text.'),
              ('Needs you', "Missed calls and unread texts you haven't got back to yet, first."),
-             ('Calls', 'A full dialler, speed dial, call back, text, call details and blocking, a note on any call, '
-                       'and Silence unknown callers (they still reach voicemail and your history).'),
-             ('Voicemail', 'call it, open its settings, and (where your carrier sends visual voicemail) play each '
-                           'message, or turn it into words on the phone itself.'),
-             ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock. '
-                          'Mute a conversation for 1 to 24 hours or until you unmute it, quick replies (in the '
-                          'conversation and on the notification), a Copy button for one-time codes (and an option to '
-                          'tidy them away after a day), a sound of its own for a person or a whole contact group, '
-                          'reactions from iPhones and Google Messages shown on the right message, and picture '
-                          'messages as big as your carrier allows.'),
-             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and '
-                          'groups. Emergency contacts with a red ✱, Find duplicates (merge into one, the rest go to '
-                          'the bin), every call and text with someone in one timeline, and birthdays in Plenty '
-                          'Calendar.'),
-             ('Family contacts', "The household's contacts from Plenty Connect, in a Family group, kept in step both "
-                                 'ways.'),
-             ('Recycle bin', 'Deleted contacts (with their photos), calls and texts wait 30 days, in one bin shared '
-                             'with Plenty Phone, Messages and Contacts.'),
-             ('Share by QR code', "Show a contact as a QR code any phone's camera can read; bigger things go over "
-                                  'Wi-Fi, encrypted.'),
+             ('Use the app during a call', 'Opening Talk during a call no longer jumps to the call screen: a call bar '
+                                           'stays at the top with Mute, Speaker and End, and Back to Talk leaves the '
+                                           'call running. An incoming call still rings full screen.'),
+             ('Calls', 'A full dialler, speed dial, call back, call details with a note on any call, hold, merge and '
+                       'swap, blocking, and Silence unknown callers (they still reach voicemail and your history). A '
+                       'missed call shows a notification with Call back and Text.'),
+             ('Voicemail', 'Call it and, where your carrier sends visual voicemail, play each message or turn it into '
+                           'words on the phone itself (after a one-time download of the speech model, if you say yes).'),
+             ('Scam checks', 'Every incoming call and text is checked on the phone. **Suspicious number** marks the '
+                             'patterns scammers use (one-ring numbers on international networks, a number made to look '
+                             'like your own, a text with a link and scam wording); **Potential scam** marks numbers '
+                             "you've reported with This is a scam. Mark any number Not a scam, and send scam numbers "
+                             'to voicemail if you like (off to start). There is no downloaded scam list: no free list '
+                             'covers Australian numbers, so that download is off.'),
+             ('Messages', 'Texts and picture messages, archive, the recycle bin, quick replies (in the conversation '
+                          'and on the notification), a Copy button for one-time codes (and an option to tidy them away '
+                          'after a day), reactions from iPhones and Google Messages shown on the right message, blocked '
+                          'words, and picture messages as big as your carrier allows.'),
+             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts, every '
+                          'call and text with someone in one timeline, and a colour for each person that shows round '
+                          'their photo, in their texts and when they call.'),
+             ('Recycle bin', 'Deleted contacts, calls and texts wait 30 days, in one bin shared with Plenty Phone, '
+                             'Messages and Contacts.'),
              FAMILY_CONNECT,
-             ('Sync with your other phone', 'pair two phones by QR code and your contacts, contact groups, call '
-                                            'history (with call notes) and texts stay the same on both, over your '
-                                            'own Wi-Fi, encrypted. Or sync through a folder. No server needed '
-                                            '(Settings, Plenty Connect, Other ways to sync).'),
-             ('Your data', 'Choose what to export or import with a tick box each for call history, texts, contacts '
-                           'and settings. **Move your data** is a full copy of everything for a new phone: save it '
-                           'to a folder, or send it to another phone by QR code over Wi-Fi.'),
+             ('Sync with your other phone', 'Pair two phones by QR code (the six digits checked on both) and your '
+                                            'contacts, call history (with call notes) and texts stay the same on both, '
+                                            'over your own Wi-Fi, encrypted. Or sync through a folder. Calls and texts '
+                                            'sync while Talk is your phone and texting app, because Android only lets '
+                                            'that app write them.'),
+             ('Backups', 'Daily or weekly, keeping as many as you choose, and locked with a password if you like.'),
+             FAMILY_DATA,
              FAMILY_LOOK,
-             FAMILY_PRIVACY,
-             ('Send feedback', 'email Plenty Software (no account needed) or report it on GitHub; the app and phone '
-                               'details go in only if you tick them.'),
-             ('For tinkerers', 'export just your settings (a readable JSON file inside), bring them into another '
-                               'phone, and see exactly what the app stores.'),
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your calls, texts and contacts stay on your phone '
+                 'unless you join your own Plenty Connect server or pair your other phone. Scam checks happen on the '
+                 'phone, and numbers are never sent anywhere for them; there is no scam list download. Apart from your '
+                 'own server, the app goes online in one place only: FUTO (keyboard.futo.org), once, for the voicemail '
+                 'speech model, and only if you say yes. Texts and picture messages go through your carrier, as every '
+                 'texting app\'s do.',
          credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
                   ('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
                   ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         credits_note=TALK_CREDITS,
          default_app=True),
     dict(slug='phone', name='Plenty Phone', id='org.plentysoftware.phone', repo='plenty-talk', apk='plenty-phone', colour='#0E4A4A',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0), from plenty-talk
          category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
          summary='A private phone app for calls and contacts',
          tagline='Calls and contacts, nothing else.',
-         intro='Plenty Phone is Plenty Talk without the texting: a private phone app for your calls and contacts.',
+         intro='Plenty Phone is Plenty Talk without the texting: a private phone app for your calls and contacts. '
+               'Rewritten in Rust from 0.21.0; your settings, call notes and private contacts come across by themselves.',
          features=[
              ('Two tabs', 'Calls and Contacts, in a coloured bar at the bottom.'),
              ('Pinned people', 'Up to 8 favourites at the top, one tap to call.'),
              ('Needs you', "Missed calls you haven't returned yet, first."),
-             ('Calls', 'A full dialler, speed dial, call back, call details and blocking, a note on any call, and '
-                       'Silence unknown callers (they still reach voicemail and your history).'),
-             ('Voicemail', 'Call it, open its settings, and (where your carrier sends visual voicemail) play each '
-                           'message, or turn it into words on the phone itself.'),
-             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts and '
-                          'groups. Emergency contacts with a red ✱, Find duplicates (merge into one, the rest go to '
-                          'the bin), every call and text with someone in one timeline, and birthdays in Plenty '
-                          'Calendar.'),
-             ('Family contacts', "The household's contacts from Plenty Connect, in a Family group, kept in step both "
-                                 'ways.'),
-             ('Sync with your other phone', 'Pair two phones by QR code and your contacts, contact groups and call '
-                                            'history (with call notes) stay the same on both, over your own Wi-Fi, '
-                                            'encrypted. Or sync through a folder. No server needed.'),
+             ('Use the app during a call', 'A call bar stays at the top with Mute, Speaker and End, so you can look up '
+                                           'a contact while you talk. An incoming call still rings full screen.'),
+             ('Calls', 'A full dialler, speed dial, call back, call details with a note on any call, hold, merge and '
+                       'swap, blocking, and Silence unknown callers (they still reach voicemail and your history). A '
+                       'missed call shows a notification with Call back and Text.'),
+             ('Voicemail', 'Call it and, where your carrier sends visual voicemail, play each message or turn it into '
+                           'words on the phone itself (after a one-time download of the speech model, if you say yes).'),
+             ('Scam checks', 'Incoming calls are checked on the phone for the patterns scammers use and for numbers '
+                             "you've reported. There is no downloaded scam list: no free list covers Australian "
+                             'numbers, so that download is off.'),
+             ('Contacts', 'Every account in one list (this phone, DAVx⁵, Google and more), private contacts, every '
+                          'call with someone in one timeline, and a colour for each person.'),
+             ('Sync with your other phone', 'Pair two phones by QR code and your contacts and call history (with call '
+                                            'notes) stay the same on both, over your own Wi-Fi, encrypted. Or sync '
+                                            'through a folder. No server needed.'),
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your calls and contacts stay on your phone unless you '
+                 'join your own Plenty Connect server or pair your other phone. Scam checks happen on the phone. Apart '
+                 'from your own server, the app goes online in one place only: FUTO (keyboard.futo.org), once, for the '
+                 'voicemail speech model, and only if you say yes.',
          credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
                   ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         credits_note=TALK_CREDITS,
          default_app=True),
     dict(slug='messages', name='Plenty Messages', id='org.plentysoftware.messages', repo='plenty-talk', apk='plenty-messages',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0), from plenty-talk
          colour='#1E4FB3', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
          summary='Private texting for SMS and picture messages',
          tagline='Texts and picture messages.',
-         intro='Plenty Messages is a private texting app for SMS and picture messages (MMS).',
+         intro='Plenty Messages is a private texting app for SMS and picture messages (MMS). Rewritten in Rust from '
+               '0.21.0; your settings, archived conversations and the recycle bin come across by themselves.',
          features=[
              ('Two tabs', 'Messages and Contacts, in a coloured bar at the bottom.'),
              ('Pinned people', 'Up to 8 favourites at the top of your conversations.'),
-             ('Messages', 'Texts and picture messages, archive, recycle bin, scheduled messages and an app lock. '
-                          'Mute a conversation for 1 to 24 hours or until you unmute it, quick replies (in the '
-                          'conversation and on the notification), a Copy button for one-time codes (and an option to '
-                          'tidy them away after a day), a sound of its own for a person or a whole contact group, '
-                          'reactions from iPhones and Google Messages shown on the right message, and picture '
-                          'messages as big as your carrier allows.'),
+             ('Messages', 'Texts and picture messages, archive, the recycle bin, quick replies (in the conversation '
+                          'and on the notification), a Copy button for one-time codes (and an option to tidy them away '
+                          'after a day), reactions from iPhones and Google Messages shown on the right message, blocked '
+                          'words, and picture messages as big as your carrier allows.'),
+             ('Scam checks', 'Incoming texts are checked on the phone for a link with scam wording and for numbers '
+                             "you've reported. There is no downloaded scam list: no free list covers Australian "
+                             'numbers, so that download is off.'),
              ('Contacts', 'Every account in one list, to start a conversation in a tap.'),
              ('Sync with your other phone', 'Pair two phones by QR code and your texts and contacts stay the same on '
                                             'both, over your own Wi-Fi, encrypted. Or sync through a folder. No '
                                             'server needed.'),
          ],
+         privacy='No ads, no account, no analytics, no tracking. Your texts and contacts stay on your phone unless you '
+                 'join your own Plenty Connect server or pair your other phone. Scam checks happen on the phone. Texts '
+                 'and picture messages go through your carrier, as every texting app\'s do.',
          credits=[('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
                   ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         credits_note=TALK_CREDITS,
          default_app=True),
     dict(slug='contacts', name='Plenty Contacts', id='org.plentysoftware.contacts', repo='plenty-talk', apk='plenty-contacts',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0), from plenty-talk
          colour='#C0265E', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
          summary='Every contact from every account, in one list',
          tagline='Everyone you know, from every account.',
-         intro='Plenty Contacts gathers the people from every account on your phone into one tidy list.',
+         intro='Plenty Contacts gathers the people from every account on your phone into one tidy list. Rewritten in '
+               'Rust from 0.21.0; your private contacts and the recycle bin come across by themselves.',
          features=[
-             ('Every account', 'This phone, DAVx⁵, Google and more, in one list, with switches for what syncs where.'),
+             ('Every account', 'This phone, DAVx⁵, Google and more, in one list, with a page for which accounts show.'),
              ('Pinned people', 'Up to 8 favourites at the top.'),
              ('Private contacts', 'Kept only in the app, never in an account, and shared with Plenty Talk, Phone and '
                                   'Messages on the same phone.'),
-             ('Recycle bin', 'Deleted contacts wait 30 days with their photos, so you can put them back.'),
-             ('Tidy and safe', 'Emergency contacts with a red ✱, Find duplicates (merge into one, the rest go to the '
-                               'bin), every call and text with someone in one timeline, and birthdays in Plenty '
-                               'Calendar.'),
-             ('Groups', 'Make groups and text or email a whole group at once, and share a group with the household '
-                        'through Plenty Connect.'),
-             ('Family contacts', "The household's contacts from Plenty Connect, in a Family group, kept in step both "
-                                 'ways.'),
-             ('Sync with your other phone', 'Pair two phones by QR code and your contacts and groups stay the same '
-                                            'on both, over your own Wi-Fi, encrypted. Or sync through a folder. No '
-                                            'server needed.'),
+             ('A colour each', "Chosen from a wheel or picked from their photo, shown round their photo and on their "
+                               'page.'),
+             ('Recycle bin', 'Deleted contacts wait 30 days, so you can put them back.'),
+             ('Sync with your other phone', 'Pair two phones by QR code and your contacts stay the same on both, over '
+                                            'your own Wi-Fi, encrypted. Or sync through a folder. No server needed.'),
          ],
-         credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')]),
+         privacy='No ads, no account, no analytics, no tracking. Your contacts stay on your phone unless you join your '
+                 'own Plenty Connect server or pair your other phone.',
+         credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         credits_note=TALK_CREDITS),
     dict(slug='calendar', name='Plenty Calendar', id='org.plentysoftware.calendar', repo='plenty-calendar',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#2E2A6B', category='Time', licence='GPL-3.0-only',
@@ -1210,6 +1240,172 @@ APPS = [
          credits_note=('- [libreadability](https://crates.io/crates/libreadability) (MIT), a port of readeck\'s readability and Mozilla\'s Readability: readable page copies.\n'
                        '- [ammonia](https://github.com/rust-ammonia/ammonia) (MIT or Apache-2.0): page copies cleaned of anything unsafe.\n'
                        '- [scraper](https://github.com/rust-scraper/scraper) and [html5ever](https://github.com/servo/html5ever) (ISC, MIT or Apache-2.0): reading pages. [quick-xml](https://github.com/tafia/quick-xml) (MIT): XBEL and RSS. [url](https://github.com/servo/rust-url) (MIT or Apache-2.0): cleaning addresses.\n'
+                       '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
+    dict(slug='health', name='Plenty Health', id='org.plentysoftware.health', repo='plenty-health',
+         lang='rust',  # Rust on Plenty Core from the start (0.1.0)
+         colour='#0F7A6C', category='Sports & Health', licence='GPL-3.0-only',
+         summary='Steps, food, water, sleep and weight, kept private',
+         tagline='Steps, food, water, sleep and weight.',
+         intro='Plenty Health keeps your steps, water, food, workouts, sleep and weight in one private app, with '
+               'fasting and cycle tracking when you turn them on. It reads your watch through Health Connect only if '
+               'you allow it. It records and shows; it never gives medical, diet or fitness advice. New in the family '
+               '(0.1.0, beta).',
+         features=[
+             ('Five tabs', 'Today, Food, Move, Sleep and Trends, in a coloured bar at the bottom.'),
+             ('Today', 'Up to three rings for the goals you pick, and cards for water, food, sleep, weight, resting '
+                       'heart rate, workouts and more. Edit Today chooses the cards and their order.'),
+             ('Food', 'Log meals from the Australian food list (FSANZ, about 1,600 foods, kept on the phone: searching '
+                      'it never goes online), your recent and favourite foods, your own foods and saved meals, or Open '
+                      'Food Facts by name or barcode (with the camera, or from a photo). Quick add energy too. Energy '
+                      'shows in kJ.'),
+             ('Water and drinks', 'Add water in a tap, other drinks with their caffeine, and reminders that stop once '
+                                  'you reach your goal.'),
+             ('Move', 'Steps and move minutes from Health Connect, workouts you log (energy worked out from the 2024 '
+                      'Compendium of Physical Activities), and streaks. Counting steps on the phone itself, without '
+                      'Health Connect, comes later.'),
+             ('Sleep', 'From your watch or logged by hand, with naps kept apart from the main sleep.'),
+             ('Trends', 'Week, a month grid of the days you reached your goal, and year.'),
+             ('You', 'Your weight history, and About you and Your goals (every question can be skipped; goals are '
+                     'what you type, never worked out for you).'),
+             ('Fasting and cycle', 'Both off until you turn them on. Fasting with your own plan, and End fast on its '
+                                   'reminder. Cycle days with estimates of the next start and fertile days (never '
+                                   '"safe days"), its own lock, and reminders that only ever say "Health reminder".'),
+             ('Health Connect', 'Reads what your watch app puts in Health Connect, only the kinds you allow: when the '
+                                'app opens, on Read now and every 30 minutes. Readings from another of your phones say '
+                                'where they came from. Android 9 and newer; Health works without it too.'),
+             ('Bring in and take out', 'The Health file, your food as CSV, and imports from Apple Health, openScale '
+                                       'and a plain weights CSV.'),
+             ('Quick to reach', 'Today, Water and Steps widgets, an Add water tile, and shortcuts for Add water, Log '
+                                'food, Scan a barcode and Start a fast.'),
+             FAMILY_CONNECT,
+             FAMILY_SYNC,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking. Health reads Health Connect only for the kinds you '
+                 'allow. Your records, what it reads from Health Connect and your cycle data stay on your phone unless '
+                 'you join your own Plenty Connect server or pair your other phone (on the server they\'re private to '
+                 'you), and Keep cycle data on this phone only keeps cycle data off the server. The only other place Health goes online '
+                 'is Open Food Facts (world.openfoodfacts.org), for food searches and barcode lookups: only the words or '
+                 'the barcode you look up are sent. It\'s on to start; turn it off in Privacy and security › Going '
+                 'online. The Australian food list is inside the app and searched on the phone.',
+         credits=[],
+         credits_note=('- [Australian Food Composition Database](https://www.foodstandards.gov.au/), Release 3, © Food Standards Australia New Zealand (CC BY 4.0): the Australian food list. Built into the app from FSANZ\'s own file (checked against its SHA-256) and only changed into a list the phone can search.\n'
+                       '- [Open Food Facts](https://world.openfoodfacts.org) (ODbL): food searches and barcode lookups, while they\'re switched on.\n'
+                       '- The [2024 Adult Compendium of Physical Activities](https://pacompendium.com/) (Herrmann and others, 2024): the energy a workout uses.\n'
+                       '- [Health Connect client](https://developer.android.com/jetpack/androidx/releases/health-connect) (Apache-2.0): Health Connect on Android 9 to 13.\n'
+                       '- [SQLite](https://sqlite.org) (public domain) through [rusqlite](https://github.com/rusqlite/rusqlite) (MIT): the food list. [quick-xml](https://github.com/tafia/quick-xml) (MIT), [csv](https://github.com/BurntSushi/rust-csv) (MIT or Unlicense) and [zip](https://github.com/zip-rs/zip2) (MIT): bringing in and taking out. [jiff](https://github.com/BurntSushi/jiff) (MIT or Unlicense): days in your time zone.\n'
+                       '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
+    dict(slug='code-scanner', name='Plenty Code Scanner', id='org.plentysoftware.codescanner', repo='plenty-code-scanner',
+         lang='rust',  # Rust on Plenty Core from the start (0.1.0)
+         colour='#5E35B1', category='Multimedia', licence='GPL-3.0-only',
+         summary='Scan and make barcodes, QR codes and NFC tags',
+         tagline='Barcodes, QR codes and NFC tags.',
+         intro='Plenty Code Scanner (Codes on your home screen) reads barcodes, QR codes and NFC tags on the phone, '
+               'says plainly what each one is, and makes and designs codes of your own. Links never open by '
+               'themselves, and every online lookup is off until you turn it on. New in the family (0.1.0, beta).',
+         features=[
+             ('Three tabs', 'Scan, History and Make, in a coloured bar at the bottom.'),
+             ('Scan', 'One code, Keep scanning for many, or Count, with torch, zoom and the other camera. It also '
+                      'reads a picture, a PDF page and the clipboard, and NFC tags when you switch that on.'),
+             ('What it is, in plain words', 'A link (checked on the phone for look-alike names, number addresses and '
+                                            'other tricks, with tracking bits taken off, and its real address shown '
+                                            'first), Wi-Fi, a contact, an event, an email, a text, a phone number, a '
+                                            'place, a product, a book, a medicine\'s GS1 details or a Home Assistant '
+                                            'tag, each with the right next step. Sending a tag to Home Assistant comes '
+                                            'later.'),
+             ('Lookups, only if you want them', 'Open Food Facts, Open Beauty Facts, Open Pet Food Facts, Open Products '
+                                                'Facts, Open Library and MusicBrainz, each its own switch, all off to '
+                                                'start. Only the barcode number is sent.'),
+             ('History', 'Codes by day, with search, filter and sort, folders, favourites and a private folder.'),
+             ('Make', '21 kinds of code, from links and Wi-Fi to contacts, events and product barcodes, each checked '
+                      'as you type, with a live preview that\'s read back to be sure it scans.'),
+             ('Design', 'Colours, fades, dots and corners, a picture in the middle, a frame and a caption, with a '
+                        'contrast check. Share it as PNG, JPEG, SVG or PDF, or show it full screen.'),
+             ('My card', 'Your own contact as a QR code, ready to show.'),
+             ('Batch make and label sheets', 'Up to 5,000 codes from a list, a run of numbers or a CSV column, on '
+                                             'label sheets of 21, 24, 65, 14, 8 or 1, or your own.'),
+             ('Check a barcode', 'Type a product number to check its digit and see where it was registered.'),
+             ('NFC', 'Read and write NFC tags (links, text, contacts, Wi-Fi), format an empty tag, and lock one after '
+                     'a question.'),
+             ('Quick to reach', 'Favourite code and Scan widgets, a Scan a code tile, and shortcuts for Scan, Scan a '
+                                'picture, Make a QR code and My card.'),
+             FAMILY_CONNECT,
+             FAMILY_SYNC,
+             ('Wi-Fi passwords', 'go between your own paired phones, encrypted. Through Plenty Connect a Wi-Fi code '
+                                 'syncs without its password, which stays on the phone.'),
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking. Codes are read on the phone, and the camera\'s '
+                 'pictures never leave it. Your codes stay on your phone unless you join your own Plenty Connect server '
+                 'or pair your other phone; a Wi-Fi password goes only to your paired phones, never to the server. '
+                 'Codes goes online only for a lookup you\'ve switched on: world.openfoodfacts.org, '
+                 'world.openbeautyfacts.org, world.openpetfoodfacts.org, world.openproductsfacts.org, openlibrary.org '
+                 'or musicbrainz.org get the barcode number and nothing else, and a product\'s picture is fetched only '
+                 'with Show product pictures on. Links and search sites open in your browser only when you tap them.',
+         credits=[('Barcode Scanner by Atharok (ideas only)', 'https://gitlab.com/Atharok/BarcodeScanner')],
+         credits_note=('- [rxing](https://github.com/rxing-core/rxing) (Apache-2.0), a Rust port of ZXing: reading and making the codes.\n'
+                       '- [psl](https://github.com/addr-rs/psl) (MIT or Apache-2.0) and [url and idna](https://github.com/servo/rust-url) (MIT or Apache-2.0): the real site name behind a link.\n'
+                       '- [resvg](https://github.com/linebender/resvg) (Apache-2.0 or MIT): designed codes drawn as pictures.\n'
+                       '- [csv](https://github.com/BurntSushi/rust-csv) (MIT or Unlicense): batch lists, History and Count lists in and out.\n'
+                       '- Product details, only when you switch them on: [Open Food Facts](https://world.openfoodfacts.org), [Open Beauty Facts](https://world.openbeautyfacts.org), [Open Pet Food Facts](https://world.openpetfoodfacts.org) and [Open Products Facts](https://world.openproductsfacts.org) (database ODbL, pictures CC BY-SA), [Open Library](https://openlibrary.org) (Internet Archive) and [MusicBrainz](https://musicbrainz.org) (core data CC0).\n'
+                       '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
+    dict(slug='news', name='Plenty News', id='org.plentysoftware.news', repo='plenty-news',
+         lang='rust',  # Rust on Plenty Core from the start (0.1.0)
+         colour='#2F4A5E', category='Reading', licence='GPL-3.0-only',
+         summary='A feed reader that goes straight to each website',
+         tagline='Your feeds, straight from each website.',
+         intro='Plenty News reads RSS, Atom and JSON Feed straight from each website you add, with no feed service in '
+               'between. Sort feeds into coloured folders, read stories in a clean reader view, like and save them, '
+               'and bring your feeds in and out as OPML. New in the family (0.1.0, beta).',
+         features=[
+             ('Four tabs', 'Today, Feeds, Saved and History, in a coloured bar at the bottom.'),
+             ('Today', 'New stories from every feed by day, with a big top story, a chip for Unread and for each '
+                       'folder, pull to refresh, and Mark all as read in one tap, with Undo.'),
+             ('Its own reader', 'RSS, Atom and JSON Feed, read on the phone. Feeds are checked politely (never one '
+                                'website more than once every 15 minutes), and a feed with a problem says what\'s '
+                                'wrong in plain words.'),
+             ('Reading', 'The full story in a reader view with your own text size, spacing and font, pictures without '
+                         'tracking pixels, Like, Save (kept to read offline), Share, read aloud with the screen off, '
+                         'and a swipe sideways to the next story.'),
+             ('Folders', 'Feeds in folders, each with one of 48 icons and 13 colours.'),
+             ('Add a feed', 'Paste a website or scan a code, or pick from bundles (Australian news, weather and '
+                            'warnings, open source, self-hosting, staying safe online); YouTube channels and podcasts '
+                            'too. Feeds without a locked connection (plain http) are allowed after a warning, marked, '
+                            'and can all be paused with one switch.'),
+             ('Saved, Liked and History', 'Saved stories kept in full and searchable offline, your likes, stories '
+                                          'shared with you by your household, and what you\'ve read.'),
+             ('Hidden and watch words', 'Hide stories with words you don\'t want to see, and hear straight away about '
+                                        'the words you do.'),
+             ('Notifications', 'New stories from the feeds you choose, once a day at the time you pick, with Save and '
+                               'Mark as read on them.'),
+             ('Bring in and take out', 'OPML both ways (from Feedly, Inoreader, Nextcloud News and others), and share a '
+                                       'feed or a folder by QR code.'),
+             ('Quick to reach', 'Today and unread widgets, and shortcuts for Add a feed and Saved.'),
+             FAMILY_CONNECT,
+             FAMILY_SYNC,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking, and no feed service: News goes straight to each '
+                 'website you add, the way a browser does, and nowhere else. It reaches the feeds you add, a website '
+                 'you ask it to look for feeds on, a story\'s own page for the full story, and the pictures in stories, '
+                 'each with its own switch in Privacy and security › Going online. Tracking pixels are never loaded, and '
+                 'tracking bits are taken out of links you open, copy or share. Podcast episodes and YouTube videos open '
+                 'in another app. Your feeds, read marks, likes and saved stories stay on your phone unless you join '
+                 'your own Plenty Connect server or pair your other phone. A feed\'s login stays on the phone it was '
+                 'typed on.',
+         credits=[('Feeder and Read You (ideas only)', 'https://github.com/spacecowboy/Feeder')],
+         credits_note=('- [libreadability](https://crates.io/crates/libreadability) (MIT), a port of readeck\'s readability and Mozilla\'s Readability: the full story in the reader view.\n'
+                       '- [ammonia](https://github.com/rust-ammonia/ammonia) (MIT or Apache-2.0): stories cleaned of anything unsafe.\n'
+                       '- [quick-xml](https://github.com/tafia/quick-xml) (MIT): reading RSS, Atom and OPML. [scraper](https://github.com/rust-scraper/scraper) and [html5ever](https://github.com/servo/html5ever) (ISC, MIT or Apache-2.0): finding feeds and reading pages. [url](https://github.com/servo/rust-url) (MIT or Apache-2.0): cleaning links.\n'
                        '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
 ]
 
