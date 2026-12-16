@@ -138,11 +138,13 @@ APPS = [
          ],
          credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')]),
     dict(slug='calendar', name='Plenty Calendar', id='org.plentysoftware.calendar', repo='plenty-calendar',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#2E2A6B', category='Time', licence='GPL-3.0-only',
          summary='Your calendars and the household\'s, side by side',
          tagline='Your calendar and the family\'s, side by side.',
          intro='Plenty Calendar brings together the calendars on your phone, the ones you share with your household '
-               "and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.",
+               "and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose. "
+               'Rebuilt in Rust from 0.21.0.',
          features=[
              ('The bottom bar', "Calendars, the view you're on (tap to switch between Day, Week, Month, Agenda and "
                                 'Year), a + for a new event, task, calendar, linked calendar or files, Today, and '
@@ -178,7 +180,7 @@ APPS = [
              FAMILY_PRIVACY,
              FAMILY_TINKER,
          ],
-         credits=[('Fossify Calendar', 'https://github.com/FossifyOrg/Calendar')]),
+         credits=[('Fossify Calendar (what it does, written again)', 'https://github.com/FossifyOrg/Calendar')]),
     dict(slug='notes', name='Plenty Notes', id='org.plentysoftware.notes', repo='plenty-notes', colour='#3D1F5C',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          category='Writing', licence='GPL-3.0-only',

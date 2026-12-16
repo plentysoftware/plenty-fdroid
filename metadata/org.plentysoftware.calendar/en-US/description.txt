@@ -1,4 +1,4 @@
-Plenty Calendar brings together the calendars on your phone, the ones you share with your household and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose.
+Plenty Calendar brings together the calendars on your phone, the ones you share with your household and calendar links you subscribe to, with no account and nothing sent anywhere you didn't choose. Rebuilt in Rust from 0.21.0.
 
 * The bottom bar: Calendars, the view you're on (tap to switch between Day, Week, Month, Agenda and Year), a + for a new event, task, calendar, linked calendar or files, Today, and Menu (go to a date, sync now, print, holidays, contact birthdays and anniversaries).
 * The whole month: Every day of the month with its events, swipe to the next month, or tap the handle for a smaller month with the day's events below.
@@ -14,6 +14,8 @@ Plenty Calendar brings together the calendars on your phone, the ones you share 
 
 Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
-Built on Fossify Calendar. Thank you to everyone who made them.
+Built on Fossify Calendar (what it does, written again). Thank you to everyone who made them.
+
+Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
 Part of Plenty Apps: https://plentysoftware.org/apps/
