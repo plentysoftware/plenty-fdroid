@@ -1,7 +1,7 @@
-Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? Listen names it, plays it if you already have it, and can ask your server to get it.
+Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? Listen names it, plays it if you already have it, and can ask your server to get it. Rebuilt in Rust from 0.21.0.
 
-* All your music together: Jellyfin, Emby, Navidrome and Subsonic servers, SMB and WebDAV folders, and this phone, merged into one library with no doubles.
-* Plays nearly everything: MP3, AAC, ALAC, FLAC, Ogg, Opus, WAV, WebM, AMR, AC-3, E-AC-3, DTS and TrueHD on the phone. WMA, APE, WavPack, AIFF, DSD, TTA and Musepack play from Jellyfin, Emby and Navidrome, which convert them as they play.
+* All your music together: Jellyfin, Emby, Navidrome and Subsonic servers, WebDAV folders, and this phone, merged into one library with no doubles.
+* Plays nearly everything: MP3, AAC, ALAC, FLAC, Ogg Vorbis, WAV, AIFF, WebM and Matroska on the phone. Anything else (Opus, WMA, APE, WavPack, DSD and more) plays from Jellyfin, Emby and Navidrome, which convert it as it plays.
 * Sounds right: Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, volume levelling and a sleep timer.
 * Android Auto: Your pins, Liked songs, playlists, albums, artists and downloads on the car's screen, and "Hey Google, play … on Plenty Music".
 * Home your way: Pin albums, artists and playlists; choose which sections Home shows and in what order, and which tab it opens on. Recently played and pinned items sit at the top of Library too.
@@ -24,8 +24,6 @@ Free and open source, with no ads, no account and no tracking. It can sync with 
 
 Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. Lyrics come from LRCLIB and new releases from MusicBrainz.
 
-Built on Audile, SongRec, Media3 ExoPlayer, LRCLIB, MusicBrainz and Fossify Commons. Thank you to everyone who made them.
-
-Also uses Media3 ExoPlayer, Jellyfin's Media3 FFmpeg decoder and FFmpeg, OkHttp, smbj. Every library and its licence: https://plentysoftware.org/apps/credits/
+Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
 Part of Plenty Apps: https://plentysoftware.org/apps/

@@ -543,18 +543,19 @@ APPS = [
          credits=[('Catima', 'https://catima.app/'), ('FossWallet', 'https://github.com/SeineEloquenz/fosswallet'),
                   ('ZXing', 'https://github.com/zxing/zxing')]),
     dict(slug='music', name='Plenty Music', id='org.plentysoftware.music', repo='plenty-music',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#1D4ED8', category='Multimedia', licence='GPL-3.0-only',
          summary='Your own music from Jellyfin, Emby, Navidrome or this phone',
          tagline='Your own music, from home or the phone.',
          intro='Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, '
                'folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? '
-               'Listen names it, plays it if you already have it, and can ask your server to get it.',
+               'Listen names it, plays it if you already have it, and can ask your server to get it. Rebuilt in Rust from 0.21.0.',
          features=[
-             ('All your music together', 'Jellyfin, Emby, Navidrome and Subsonic servers, SMB and WebDAV folders, '
+             ('All your music together', 'Jellyfin, Emby, Navidrome and Subsonic servers, WebDAV folders, '
                                          'and this phone, merged into one library with no doubles.'),
-             ('Plays nearly everything', 'MP3, AAC, ALAC, FLAC, Ogg, Opus, WAV, WebM, AMR, AC-3, E-AC-3, DTS and '
-                                         'TrueHD on the phone. WMA, APE, WavPack, AIFF, DSD, TTA and Musepack play '
-                                         'from Jellyfin, Emby and Navidrome, which convert them as they play.'),
+             ('Plays nearly everything', 'MP3, AAC, ALAC, FLAC, Ogg Vorbis, WAV, AIFF, WebM and Matroska on the phone. '
+                                         'Anything else (Opus, WMA, APE, WavPack, DSD and more) plays from Jellyfin, '
+                                         'Emby and Navidrome, which convert it as it plays.'),
              ('Sounds right', 'Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, '
                               'volume levelling and a sleep timer.'),
              ('Android Auto', "your pins, Liked songs, playlists, albums, artists and downloads on the car's screen, "
@@ -593,9 +594,10 @@ APPS = [
              FAMILY_PRIVACY,
              FAMILY_TINKER,
          ],
-         credits=[('Audile', 'https://github.com/aleksey-saenko/MusicRecognizer'),
-                  ('SongRec', 'https://github.com/marin-m/SongRec'), ('Media3 ExoPlayer', 'https://github.com/androidx/media'),
-                  ('LRCLIB', 'https://lrclib.net/'), ('MusicBrainz', 'https://musicbrainz.org/')],
+         credits=[],
+         credits_note=('- [Audile](https://github.com/aleksey-saenko/MusicRecognizer) and [SongRec](https://github.com/marin-m/SongRec) (GPL-3.0): how Listen names a song, written again.\n'
+                       '- [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): reading songs on the phone.\n'
+                       '- [LRCLIB](https://lrclib.net/): lyrics. [MusicBrainz](https://musicbrainz.org/): new releases.'),
          extra_note='Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. '
                     'Lyrics come from LRCLIB and new releases from MusicBrainz.'),
     dict(slug='recipes', name='Plenty Recipes', id='org.plentysoftware.recipes', repo='plenty-recipes',
