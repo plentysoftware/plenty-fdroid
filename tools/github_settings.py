@@ -32,10 +32,14 @@ repos = []
 for a in APPS:
     if a.get('source'):
         continue
-    repos.append((a['repo'], f'{a["name"]}: {a["summary"][0].lower() + a["summary"][1:].rstrip(".")}.{TAIL}', f'{SITE}/{a["slug"]}/', [('rust' if x == 'kotlin' and a.get('lang') == 'rust' else x) for x in BASE] + TOPICS.get(a['slug'], [])))
+    repos.append((a['repo'], f'{a["name"]}: {a["summary"][0].lower() + a["summary"][1:].rstrip(".")}.{TAIL}', f'{SITE}/{a["slug"]}/', [('rust' if x == 'kotlin' and a.get('lang') == 'rust' else x) for x in BASE] +
+                  # a Rust app has none of Fossify's or CameraX's code, so its topics don't name them
+                  [t for t in TOPICS.get(a['slug'], []) if not (a.get('lang') == 'rust' and t in ('fossify', 'camerax'))]))
 repos += [
     ('plenty-connect', 'Plenty Connect: your household\'s own server for the Plenty apps. Docker, encrypted, no cloud.', f'{SITE}/connect/',
-     ['plenty-apps', 'self-hosted', 'docker', 'nodejs', 'sync-server', 'homelab', 'privacy', 'local-first', 'android']),
+     ['plenty-apps', 'self-hosted', 'docker', 'rust', 'sync-server', 'homelab', 'privacy', 'local-first', 'android']),
+    ('plenty-core', 'Plenty Core: the Rust workspace every Plenty Software app and the Plenty Connect server are built on', f'{SITE}/',
+     ['plenty-apps', 'rust', 'android', 'slint', 'open-source', 'privacy', 'local-first']),
     ('plenty-fdroid', 'The Plenty Apps F-Droid repo and website: every app, one repo.', f'{SITE}/', ['plenty-apps', 'fdroid', 'fdroid-repo', 'android', 'open-source', 'website']),
     ('plenty-apps', 'The shared code of every Plenty app (a Fossify Commons fork).', f'{SITE}/', ['plenty-apps', 'android', 'kotlin', 'android-library', 'fossify', 'open-source']),
     ('plentysoftware.org', 'The Plenty Software website: Plenty Apps and Restock.', 'https://plentysoftware.org/', ['plenty-apps', 'restock', 'website', 'static-site', 'cloudflare-workers']),
