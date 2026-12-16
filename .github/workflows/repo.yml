@@ -4,9 +4,12 @@ name: F-Droid repo
 # apps.txt, metadata, site or tools change on main. Each run's log goes on the ci-results branch (fdroid/latest.md).
 # GitHub can drop the hourly schedule when a repo moves (it did after the move to plentysoftware on 3 Dec 2026):
 # pushing a change to this file registers it again, and runs it straight away.
-# GitHub runs the hourly schedule only when it has room (in December 2026, every 9 to 15 hours). Apps whose release
-# workflow has the PLENTY_FDROID_DISPATCH secret start this straight away (repository_dispatch); or run it by hand.
-# Needs secrets PLENTY_FDROID_P12_B64 and PLENTY_FDROID_PASSWORD (the F-Droid repo key, alias plenty-fdroid).
+# GitHub runs the hourly schedule only when it has room (in December 2026, every 9 to 15 hours). Each family app's
+# release.yml starts this straight away after a release (plentysoftware/.github's plenty-release-notify.yml); or run
+# it by hand. When it's done and live, it starts the website's deploy (plentysoftware.org's deploy.yml), so the
+# website's app pages always show the new versions.
+# Needs secrets PLENTY_FDROID_P12_B64 and PLENTY_FDROID_PASSWORD (the F-Droid repo key, alias plenty-fdroid), and the
+# org secret PLENTY_RELEASE_TOKEN (Actions read and write on plenty-fdroid and plentysoftware.org) to start the website.
 on:
   schedule:
     - cron: '17 * * * *'
@@ -23,7 +26,7 @@ concurrency:
 jobs:
   repo:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         # every step's output also goes to repo.log, which the last step puts on the ci-results branch
@@ -140,6 +143,25 @@ jobs:
           git add -A
           git commit -qm "F-Droid repo"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+      - name: Then the website (plentysoftware.org's deploy.yml)
+        env:
+          GH_TOKEN: ${{ secrets.PLENTY_RELEASE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::No PLENTY_RELEASE_TOKEN secret: the website picks the new versions up on its own hourly run (or run its deploy.yml by hand)."
+            exit 0
+          fi
+          # the website reads the index from apps.plentysoftware.org, so wait until that address serves this run's
+          # (GitHub Pages and its cache take a few minutes; at most 12, then start it anyway)
+          want=$(python3 -c 'import json; print(json.load(open("fdroid/repo/index-v1.json"))["repo"]["timestamp"])')
+          for i in $(seq 1 48); do
+            got=$(curl -fsSL "https://apps.plentysoftware.org/repo/index-v1.json" | python3 -c 'import json, sys; print(json.load(sys.stdin)["repo"]["timestamp"])' 2>/dev/null || true)
+            if [ "$got" = "$want" ]; then echo "The new index is live."; break; fi
+            if [ "$i" = 48 ]; then echo "::warning::The new index wasn't live after 12 minutes; starting the website anyway."; fi
+            sleep 15
+          done
+          gh workflow run deploy.yml --repo plentysoftware/plentysoftware.org --ref main
+          echo "plentysoftware.org's deploy.yml started."
       - name: Report to the ci-results branch
         if: always()
         shell: bash
