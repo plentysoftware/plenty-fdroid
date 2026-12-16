@@ -681,19 +681,19 @@ APPS = [
          credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten), by Robert Knight (MIT or Apache-2.0): reading scanned pages on the phone.\n'
                        '- [Ocrs models](https://github.com/robertknight/ocrs-models) by Robert Knight (CC BY-SA 4.0, trained on the HierText dataset by Google Research): built into the app, checked against their SHA-256.')),
     dict(slug='files', name='Plenty Files', id='org.plentysoftware.files', repo='plenty-files',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#8A5A14', category='System', licence='GPL-3.0-only',
          summary='A private file manager with clouds, a document scanner and PDF editing',
          tagline='Your phone\'s files and your clouds.',
          intro='Plenty Files brings this phone, SD cards, USB drives and your own clouds (Nextcloud, OpenCloud, your '
-               'NAS) together in one private file manager. Scan documents, fill in and sign PDFs, edit text, '
+               'NAS) together in one private file manager. Scan documents, rearrange and split PDFs, edit text, '
                "free up space safely and send files to phones nearby. Your files never go anywhere you didn't send "
-               'them.',
+               'them. Rebuilt in Rust from 0.21.0.',
          features=[
              ('Browse', 'Downloads, Images, Videos, Audio, Documents and Apps at a tap; Favourites, a Safe folder '
                         'and the Bin; this phone, SD cards and USB drives (with eject), and your clouds, all on one '
                         'page.'),
-             ('Clouds and network shares', 'Nextcloud, OpenCloud, ownCloud and Seafile; WebDAV, SMB (Windows shares '
-                                           'and most NAS), SFTP, FTP/FTPS and S3-compatible storage; import remotes '
+             ('Clouds and network shares', 'Nextcloud, OpenCloud, ownCloud and Seafile; WebDAV, SFTP, FTP/FTPS and S3-compatible storage; import remotes '
                                            'from an rclone config. Any folder another app offers (Google Drive, '
                                            'OneDrive, Dropbox apps) opens too. Browse, open, upload, download, '
                                            'rename and delete.'),
@@ -702,15 +702,13 @@ APPS = [
                       'hold still (once per page). Save as a PDF or pictures to any folder or cloud. PDFs can have '
                       'their words read on the phone and laid under the picture, so you can select, copy and search '
                       'them anywhere.'),
-             ('PDFs', 'Read, find words, select and copy text (even from scanned pages), highlight, draw, type on '
-                      'the page, sign (your signatures are kept on the phone), fill in forms; add PDFs together, '
-                      'split, reorder, turn or remove pages, make smaller, add or remove a password, save pages as '
-                      'pictures, print. Share, Tools and More along the bottom, and a clear Save as soon as '
-                      "something's changed. Every change can be undone, and saving over the original puts the old "
-                      'version in the bin.'),
+             ('PDFs', 'Read and find words; add PDFs together, split, reorder, turn or remove pages. A clear Save '
+                      "as soon as something's changed, every change can be undone, and saving over the original puts "
+                      'the old version in the bin. (Marking up, signing and filling in forms come back in a later '
+                      'version.)'),
              ('Opens almost anything, right in the app',
               'Word, Excel and PowerPoint (and OpenDocument, RTF and CSV) to read, e-books (EPUB), Markdown, '
-              'pictures, songs and videos; look inside 7z, RAR, tar and other archives and take things out safely. '
+              'pictures, songs and videos; look inside zip, 7z, tar and other archives and take things out safely (RAR opens in another app). '
               'Calendar invites, contact cards and passes go straight to Plenty Calendar, Contacts and Wallet when '
               'you have them. Apps (APKs) show what they are and what they ask for before you install. File info '
               'shows a SHA-256 checksum. A settings page walks you through making Plenty Files the app that opens '
@@ -738,9 +736,10 @@ APPS = [
                                 'folders, root access, its name for nearby sharing). A reinstall or a new phone gets '
                                 'your clouds back, and a cloud you remove is removed on your other phones too.'),
          ],
-         credits=[('Fossify File Manager', 'https://github.com/FossifyOrg/File-Manager'), ('Fossify Commons', 'https://github.com/FossifyOrg/Commons'),
-                  ('LocalSend', 'https://localsend.org/'), ('PdfBox-Android', 'https://github.com/TomRoush/PdfBox-Android'),
-                  ('Zip4j', 'https://github.com/srikanth-lingala/zip4j')]),
+         credits=[('Fossify File Manager (what it does, written again)', 'https://github.com/FossifyOrg/File-Manager')],
+         credits_note=('- Phones nearby speak the open [LocalSend](https://localsend.org/) protocol.\n'
+                       '- [lopdf](https://github.com/J-F-Liu/lopdf) and pdf-writer (MIT): PDF pages. [russh](https://github.com/Eugeny/russh) (Apache-2.0) and suppaftp (Apache-2.0 or MIT): SFTP and FTP. sevenz-rust2, tar, zip and friends: archives. [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): songs.\n'
+                       '- [ocrs](https://github.com/robertknight/ocrs) and the [Ocrs models](https://github.com/robertknight/ocrs-models) by Robert Knight (MIT or Apache-2.0; models CC BY-SA 4.0, trained on the HierText dataset by Google Research): reading words in scans on the phone.')),
     dict(slug='weather', name='Plenty Weather', id='org.plentysoftware.weather', repo='plenty-weather',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#1D5FA6', category='Science & Education', licence='GPL-3.0-only',
@@ -1069,12 +1068,16 @@ APPS = [
          credits_note=('- [The Iris plant identifier](https://huggingface.co/brunopaiva15/iris) by Bruno Paiva (CC BY 4.0): fetched when the app is built, checked against its SHA-256, and run on the phone.\n'
                        '- [RTen](https://github.com/robertknight/rten), by Robert Knight (MIT or Apache-2.0): runs it.')),
     dict(slug='camera', name='Plenty Camera', id='org.plentysoftware.camera', repo='plenty-camera',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#000000', category='Multimedia', licence='GPL-3.0-only',
          summary='Photos, video and scanning that stay on your phone',
          tagline='Photos, video and scanning.',
          intro='Plenty Camera reads what your phone can do and shows only that. Photo, Video and Scan sit along the '
                'bottom (and Pro, on phones that allow manual control). Photos, videos and scans never leave your '
-               'phone. Camera has no sync and no internet permission, and moves its settings to a new phone with Your data.',
+               'phone. Camera has no sync and no internet permission, and moves its settings to a new phone with Your data. '
+               'Rebuilt in Rust from 0.21.0. Known problems in this beta: the live picture on the screen is the wrong '
+               'shape (the photos and videos are right), there is no feedback yet when a photo is taken, and Flash\'s '
+               'Always on has no icon. They are being fixed in the next version.',
          features=[
              ('Photo and Video', 'Quick to the shutter, with zoom, tap to focus, a timer, grid, level, flash, '
                                  'picture shape and a shutter that works from the volume keys or a Bluetooth button.'),
@@ -1087,7 +1090,7 @@ APPS = [
              ('Scan', 'QR codes and barcodes are read on the phone and each kind gets the right next step: a link '
                       'shows its real address first, a Wi-Fi network can be added, a contact or event can be saved, '
                       'a member card can go to Plenty Wallet. Pages are straightened and saved as a PDF, and text '
-                      'is read with Tesseract.'),
+                      'is read on the phone by Plenty\'s own reader.'),
              ('Lock-screen camera', 'Opens over the lock screen and only ever shows what you took in that visit. It '
                                     'has no Settings and no sending.'),
              ('Default camera', 'Other apps can ask Camera for a photo or a video (a profile picture, a scanned '
@@ -1103,13 +1106,11 @@ APPS = [
          privacy='No ads, no account, no analytics, no tracking. Photos, videos and scans stay on your phone and '
                  'never go anywhere: Camera has no sync and no internet permission. Where a photo was taken is off '
                  'unless you turn it on, and is removed from anything you share.',
-         built_with=[('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera', 'Apache-2.0'),
-                     ('zxing-cpp', 'https://github.com/zxing-cpp/zxing-cpp', 'Apache-2.0'),
-                     ('Tesseract OCR', 'https://github.com/tesseract-ocr/tesseract', 'Apache-2.0'),
-                     ('Tesseract4Android', 'https://github.com/adaptech-cz/Tesseract4Android', 'Apache-2.0')],
-         credits=[('CameraX', 'https://developer.android.com/jetpack/androidx/releases/camera'),
-                  ('zxing-cpp', 'https://github.com/zxing-cpp/zxing-cpp'),
-                  ('Tesseract', 'https://github.com/tesseract-ocr/tesseract')]),
+         credits=[],
+         credits_note=('- [CameraX](https://developer.android.com/jetpack/androidx/releases/camera) (Apache-2.0): the camera itself.\n'
+                       '- [rxing](https://github.com/rxing-core/rxing) (Apache-2.0): reading codes.\n'
+                       '- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten), by Robert Knight (MIT or Apache-2.0): reading words on the phone.\n'
+                       '- [Ocrs models](https://github.com/robertknight/ocrs-models) by Robert Knight (CC BY-SA 4.0, trained on the HierText dataset by Google Research): built into the app, checked against their SHA-256.')),
     dict(slug='budget', name='Plenty Budget', id='org.plentysoftware.budget', repo='plenty-budget',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#6E1F33', category='Money', licence='GPL-3.0-only',
