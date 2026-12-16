@@ -907,7 +907,7 @@ APPS = [
                                 'no internet.'),
              ('Your location stays private', 'Take out where photos were taken before you send them (on unless you '
                                              'turn it off).'),
-             ('Everything Fossify Gallery does', 'The viewer, videos, slideshows, hidden and left-out folders, '
+             ('And the rest', 'The viewer, videos, slideshows, hidden and left-out folders, '
                                                  'wallpapers and widgets.'),
              ('Plenty Connect', "your household's own server, for one thing only: sending photos and videos to your "
                                 'family. Photos sent to you are saved straight into Pictures › Shared with me. It '
@@ -1172,7 +1172,7 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                                   'everyone else sees a simple joined screen.'),
                    ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
                                  'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, plants '
-                                 'with their care journals, photos you send your family (only until they have them), music finds and requests, Weather\'s '
+                                 'with their care journals, photos you send your family (they go straight into Pictures › Shared with me on their phones, and the server keeps them only until then), music finds and requests, Weather\'s '
                                  'places, a locked backup of Plenty Mail\'s settings (never mail or passwords), and Plenty Files\' '
                                  'settings and saved clouds (never your files or passwords).'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
@@ -1327,7 +1327,8 @@ def obtainium(a):
     import urllib.parse
     if not a.get('apk'):
         return f'https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{GH}/{a["repo"]}'
-    settings = {'apkFilterRegEx': '^' + a['apk'] + '-'}
+    # every Plenty release is a beta, marked pre-release on GitHub: without this, Obtainium would offer an old one
+    settings = {'apkFilterRegEx': '^' + a['apk'] + '-', 'includePrereleases': True}
     if a['slug'] == 'connect':
         # the repo's newest release is often the server (no APK): only the Android app's releases, by their title
         settings.update({'filterReleaseTitlesByRegEx': 'Android app', 'fallbackToOlderReleases': True})

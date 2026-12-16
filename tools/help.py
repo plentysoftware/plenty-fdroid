@@ -551,8 +551,8 @@ FAQ = {
     ],
     'files': [
         ('How do I add my Nextcloud, NAS or other cloud?',
-         'Add it as a cloud: Nextcloud, OpenCloud, ownCloud, Seafile, WebDAV, SMB (Windows shares and most NAS), '
-         'SFTP, FTP or S3. Sign-ins are encrypted on the phone. Folders from other apps (like the Nextcloud app) '
+         'Add it as a cloud: Nextcloud, OpenCloud, ownCloud, Seafile, WebDAV, SFTP, FTP or S3 (SMB, for Windows '
+         'shares, comes in a later version). Sign-ins are encrypted on the phone. Folders from other apps (like the Nextcloud app) '
          'open too.'),
         ('What does Plenty Connect keep for Files?',
          "Only Files' settings and your saved clouds, so a new phone has them. Never your files, and never your "
@@ -578,8 +578,8 @@ FAQ = {
     ],
     'music': [
         ('Which servers does it work with?',
-         'Jellyfin, Emby, Navidrome and any Subsonic server, SMB and WebDAV folders (like a NAS), and the music on '
-         'your phone, all merged into one library with no doubles. Add each one as a source in the app.'),
+         'Jellyfin, Emby, Navidrome and any Subsonic server, WebDAV folders (like a NAS), and the music on '
+         'your phone (SMB folders come in a later version), all merged into one library with no doubles. Add each one as a source in the app.'),
         ('Do my likes and playlists stay on my server?',
          "Yes. Likes are your server's favourites, playlists are its playlists and plays are reported to it, so the "
          'Jellyfin app (or your other players) see the same.'),

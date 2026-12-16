@@ -46,7 +46,7 @@ def buttons(a):
     if a['slug'] == 'connect':
         return ''
     return f'''<p align="center">
-  <a href="{GH}/{a["repo"]}/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="{GH}/{a["repo"]}/releases"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
   <a href="{SITE}/{a["slug"]}/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
   <a href="{obtainium(a)}"><img alt="Get it on Obtainium" src="{OBTAINIUM_BADGE}" height="62"></a>
 </p>
@@ -97,7 +97,7 @@ def install(a):
 |---|---|
 | **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [{SITE}/{a["slug"]}/]({SITE}/{a["slug"]}/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for {a["name"]}. |
 | **Obtainium** | [Add {a["name"]} to Obtainium]({obt}), or add `{GH}/{a["repo"]}`. |
-| **APK** | Download it from [Releases]({GH}/{a["repo"]}/releases/latest). |
+| **APK** | Download it from [Releases]({GH}/{a["repo"]}/releases). |
 
 ```
 {ADD}
@@ -172,7 +172,10 @@ def credits_block(a):
     if a.get('credits'):
         parts = [f'[{n}]({u})' for n, u in a['credits']]
         names = parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
-        if a['credits'][0][1].startswith('https://github.com/FossifyOrg'):
+        if a.get('lang') == 'rust':
+            # a Rust app carries none of the code it started from: it thanks them instead of saying it's built on them
+            out += f'With thanks to {names}, and everyone who worked on them.\n\n'
+        elif a['credits'][0][1].startswith('https://github.com/FossifyOrg'):
             out += (f'Built on {names} (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile '
                     'Tools before them.\n\n')
         else:
@@ -182,8 +185,11 @@ def credits_block(a):
     elif a.get('built_with'):
         out += '| Also uses | Licence |\n|---|---|\n' + ''.join(f'| [{x[0]}]({x[1]}){x[3] if len(x) > 3 else ""} | {x[2]} |\n'
                                                             for x in a['built_with']) + '\n'
-    out += (f'And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): '
-            f'[every one, with its licence]({SITE}/credits/).\n')
+    if a.get('lang') == 'rust':
+        out += f'Every library it uses, with its licence: [the credits page]({SITE}/credits/).\n'
+    else:
+        out += (f'And the libraries in every Plenty app not yet rebuilt in Rust (Android Jetpack, Material Components, '
+                f'Glide, ZXing and more): [every one, with its licence]({SITE}/credits/).\n')
     return out
 
 

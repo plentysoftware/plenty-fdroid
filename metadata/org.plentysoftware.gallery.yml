@@ -23,7 +23,7 @@ Description: |-
   * Share with family: Full quality through your own Plenty Connect server, to everyone or just some people. They're taken off the server once everyone has them.
   * Phone to phone: A QR code, and the photos go straight to a phone next to you over Wi-Fi. No server, no internet.
   * Your location stays private: Take out where photos were taken before you send them (on unless you turn it off).
-  * Everything Fossify Gallery does: The viewer, videos, slideshows, hidden and left-out folders, wallpapers and widgets.
+  * And the rest: The viewer, videos, slideshows, hidden and left-out folders, wallpapers and widgets.
   * Plenty Connect: Your household's own server, for one thing only: sending photos and videos to your family. Photos sent to you are saved straight into Pictures › Shared with me. It never backs up your photos. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap.
   * Your other phone: Settings › Plenty Connect › Other ways to sync keeps your favourites and settings the same on your other phone (paired with a QR code, encrypted, over your Wi-Fi) or through a folder, without a server. Never the photos themselves.
   * Help in the app, and Send feedback by email or on GitHub, whichever you prefer.: 
@@ -32,7 +32,7 @@ Description: |-
 
   Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to your Plenty Connect server, and only until everyone you sent them to has them.
 
-  Built on Fossify Gallery (what it does, written again) and Image Toolbox (the editor's ideas, written again). Thank you to everyone who made them.
+  With thanks to Fossify Gallery (what it does, written again) and Image Toolbox (the editor's ideas, written again), and everyone who worked on them.
 
   Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 

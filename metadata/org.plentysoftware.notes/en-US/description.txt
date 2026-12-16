@@ -20,7 +20,7 @@ Every note in Plenty Notes is a plain Markdown (.md) file in a folder you choose
 
 Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
-Built on ideas from Joplin and FUTO Notes (the code is new). Thank you to everyone who made them.
+With thanks to ideas from Joplin and FUTO Notes (the code is new), and everyone who worked on them.
 
 Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
