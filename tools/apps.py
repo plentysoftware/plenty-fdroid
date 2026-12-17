@@ -1255,7 +1255,7 @@ APPS = [
          intro='Plenty News reads RSS, Atom and JSON Feed straight from each website you add, with no feed service in '
                'between. Sort feeds into coloured folders, read stories in a clean reader view, like and save them, '
                'and bring your feeds in and out as OPML. New in the family (0.1.0, beta): it syncs with your other phone '
-               'now, and through Plenty Connect from the server release that adds News (coming next).',
+               'now, and through your own Plenty Connect server (0.34.0 or newer).',
          features=[
              ('Four tabs', 'Today, Feeds, Saved and History, in a coloured bar at the bottom.'),
              ('Today', 'New stories from every feed by day, with a big top story, a chip for Unread and for each '
@@ -1314,11 +1314,24 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('One look, app and web page', 'Home, Apps, People and Server in both, in navy and Plenty green: '
                                                   'what needs you, each app\'s page with Sync now and Resync, and '
                                                   'everyone else sees a simple joined screen.'),
-                   ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards '
-                                 'and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims, plants '
-                                 'with their care journals, photos you send your family (they go straight into Pictures › Shared with me on their phones, and the server keeps them only until then), music finds and requests, Little Joey\'s feeds, sleeps and nappies (shared live between parents, with Log only for daycare; never shown on the web page), Plenty Bookmarks\' links, folders and reading list (locked folders sealed so the server can\'t read them; a shared folder can have a public page and RSS feed), Weather\'s '
-                                 'places, a locked backup of Plenty Mail\'s settings (never mail or passwords), and Plenty Files\' '
-                                 'settings and saved clouds (never your files or passwords).'),
+                   ('Every app', 'Contacts, call history, texts, calendars, notes, to-do lists, alarms and timers, saved places, cards'
+                                 ' and passes, voice recordings, recipes and the meal plan, warranties with their receipts and claims,'
+                                 ' plants with their care journals, photos you send your family (they go straight into Pictures › '
+                                 'Shared with me on their phones, and the server keeps them only until then), music finds and '
+                                 "requests, Plenty Code Scanner's codes, folders and styles (never shown on the web page), Little "
+                                 "Joey's feeds, sleeps and nappies (shared live between parents, with Log only for daycare; never "
+                                 "shown on the web page), Plenty Bookmarks' links, folders and reading list (locked folders sealed so "
+                                 "the server can't read them; a shared folder can have a public page and RSS feed), Plenty Health's "
+                                 'food, water, workouts, sleep, weight and cycle (private to each person, never shared or shown on the'
+                                 " web page; in Download data), Plenty News' feeds, folders and saved stories (what you've read stays "
+                                 "your own), Plenty Find's places and where the family is (each person chooses who sees what; a "
+                                 "share-for-a-while link is the only page a browser can open), Plenty Refuel's cars and fill-ups (a "
+                                 "car can be shared), Weather's places, a locked backup of Plenty Mail's settings (never mail or "
+                                 "passwords), and Plenty Files' settings and saved clouds (never your files or passwords)."),
+                   ('Fuel prices and chargers for Plenty Refuel', "An admin adds each state's key once, on the web page or in the Plenty Connect app, and the server "
+                                                                  'fetches prices and chargers for every phone in the house (the keys never leave the server).'),
+                   ('Country maps for Plenty Find and Plenty Refuel', "Anyone can ask for their country's map; the server gets it once and every phone in the house reads "
+                                                                      'it from there.'),
                    ('Join once for the whole phone', 'Scan the QR code in any Plenty app and tick the other Plenty apps '
                                                      'on the phone: they all join. An app installed later says '
                                                      'Welcome back and joins with a tap. Each app signs every request '
