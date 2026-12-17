@@ -1533,6 +1533,22 @@ APPS = [
                        '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
 ]
 
+# The four groups the apps are shown in, on the website's Plenty Apps page and the GitHub profile. An app not named
+# here shows up under Everything else until it's given its group.
+GROUPS = [('Calls, texts and contacts', 'Plenty Talk is all three in one app. Or take Phone, Messages and Contacts on their own.', ['talk', 'phone', 'messages', 'contacts']),
+          ('Your day', 'Plans, lists and money, kept on your phone.', ['calendar', 'notes', 'to-do', 'budget', 'clock']),
+          ('Everyday tools', 'The things you reach for without thinking.', ['maps', 'weather', 'calculator', 'files', 'wallet', 'camera', 'gallery', 'voice-recorder']),
+          ('Everything else', 'Email, music, food, plants, prices and more.', ['mail', 'music', 'recipes', 'warranty', 'plants', 'price-tracker'])]
+
+
+def grouped():
+    """GROUPS with every app in one: [(title, line, [slug, ...]), ...]."""
+    out = [(t, line, list(xs)) for t, line, xs in GROUPS]
+    listed = {x for _, _, xs in out for x in xs}
+    out[-1][2].extend(a['slug'] for a in APPS if a['slug'] not in listed)
+    return out
+
+
 CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',
                summary='The household server for the Plenty apps',
                tagline='Your household\'s own server.',

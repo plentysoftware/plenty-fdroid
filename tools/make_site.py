@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import brand  # noqa: E402
 import re  # noqa: E402
 from help import COMMON, FAQ, CONNECT_FAQ, CONNECT_GUIDE  # noqa: E402
-from apps import APPS, CONNECT, COMMONS, FAMILY, SHARED_BUILT_WITH, obtainium, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
+from apps import APPS, CONNECT, grouped, COMMONS, FAMILY, SHARED_BUILT_WITH, obtainium, PROMISES, REPO_URL, REPO_FP, REPO_FP_COLONS, APP_FP, SITE, GH  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPS_ICON = os.path.join(ROOT, 'brand', 'icons', 'maps.svg')   # Declan's original Plenty Maps icon, kept as is
@@ -388,7 +388,7 @@ def make_credits():
   <p>Plenty Connect and every app marked "rebuilt in Rust" are written in Rust on <a href="{GH}/plenty-core">Plenty Core</a>, our own shared code, with screens drawn by Slint. Each app's own libraries are listed below it.</p>
   {libs([('Plenty Core', GH + '/plenty-core', 'GPL-3.0'), ('Slint', 'https://slint.dev/', 'GPL-3.0')])}
   <h2>In the apps not yet rebuilt</h2>
-  <p>Plenty Talk (with Phone, Messages and Contacts), Mail and Maps are still Kotlin apps. Their shared code, <a href="{GH}/plenty-apps">plenty-apps</a>, started as a fork of Fossify Commons. Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.</p>
+  <p>Plenty Mail and Plenty Maps are still Kotlin apps. Their shared code, <a href="{GH}/plenty-apps">plenty-apps</a>, started as a fork of Fossify Commons. Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.</p>
   {libs(SHARED_BUILT_WITH)}
   <h2>App by app</h2>
   <div class="credits-grid">{per}</div>
@@ -405,15 +405,8 @@ NUMBER_WORD = NUMBERS.get(len(APPS), str(len(APPS)))
 def make_index():
     promises = ''.join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICON_PATHS[i]}</svg><h3>{e(t)}</h3><p>{e(d)}</p></li>'
                        for t, d, i in PROMISES)
-    groups = [('Calls, texts and contacts', 'Plenty Talk is all three in one app. Or take Phone, Messages and Contacts on their own.', ['talk', 'phone', 'messages', 'contacts']),
-              ('Your day', 'Plans, lists and money, kept on your phone.', ['calendar', 'notes', 'to-do', 'budget', 'clock']),
-              ('Everyday tools', 'The things you reach for without thinking.', ['maps', 'weather', 'calculator', 'files', 'wallet', 'camera', 'gallery', 'voice-recorder']),
-              ('Everything else', 'Email, music, food, plants, prices and more.', ['mail', 'music', 'recipes', 'warranty', 'plants', 'price-tracker'])]
+    groups = grouped()
     by = {a['slug']: a for a in APPS}
-    listed = {x for _, _, xs in groups for x in xs}
-    missing = [a['slug'] for a in APPS if a['slug'] not in listed]
-    if missing:
-        groups[-1][2].extend(missing)  # a new app shows up somewhere until it's given its group
     cards = ''.join(f'<div class="group"><h2 class="group-title">{e(t)}</h2><p class="group-line">{e(line)}</p></div><div class="tiles">'
                     + ''.join(app_card(by[x]) for x in xs if x in by) + '</div>' for t, line, xs in groups)
     body = f'''<section class="hero"><div class="wrap hero-in">
@@ -428,7 +421,7 @@ def make_index():
   </div>
 </div></section>
 <section id="apps" class="wrap section">
-  <p class="note">Every app is in beta (versions 0.x). That means they haven’t been fully tested yet and aren’t recommended for daily use. Expect rough edges, and back up anything important.</p>
+  <p class="note">Every app is in beta (versions 0.x). That means they haven’t been fully tested yet and aren’t recommended for daily use: the newest ones were released without a full check on a real phone. Expect rough edges, and back up anything important.</p>
   {cards}
 </section>
 <section class="wrap"><div class="band">

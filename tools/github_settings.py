@@ -27,6 +27,11 @@ TOPICS = {
     'warranty': ['warranty', 'warranties', 'receipts', 'warracker', 'home-inventory'],
     'price-tracker': ['price-tracker', 'price-alerts', 'price-history', 'shopping', 'price-monitoring'],
     'weather': ['weather', 'bom', 'weather-radar', 'open-meteo', 'australia', 'weather-warnings'],
+    'bookmarks': ['bookmarks', 'bookmark-manager', 'read-later', 'reading-list', 'link-checker'],
+    'health': ['health', 'step-counter', 'food-diary', 'sleep-tracker', 'water-tracker'],
+    'code-scanner': ['barcode-scanner', 'qr-code-scanner', 'qr-code-generator', 'nfc', 'barcode'],
+    'news': ['rss', 'rss-reader', 'feed-reader', 'atom', 'news'],
+    'find': ['location-sharing', 'family-locator', 'self-hosted', 'maps', 'gps'],
 }
 TAIL = ' Free, open source, no ads, no tracking. Android.'
 repos = []
@@ -42,8 +47,12 @@ repos += [
     ('plenty-core', 'Plenty Core: the Rust workspace every Plenty Software app and the Plenty Connect server are built on', f'{SITE}/',
      ['plenty-apps', 'rust', 'android', 'slint', 'open-source', 'privacy', 'local-first']),
     ('plenty-fdroid', 'The Plenty Apps F-Droid repo and website: every app, one repo.', f'{SITE}/', ['plenty-apps', 'fdroid', 'fdroid-repo', 'android', 'open-source', 'website']),
-    ('plenty-apps', 'The shared code of every Plenty app (a Fossify Commons fork).', f'{SITE}/', ['plenty-apps', 'android', 'kotlin', 'android-library', 'fossify', 'open-source']),
-    ('plentysoftware.org', 'The Plenty Software website: Plenty Apps and Restock.', 'https://plentysoftware.org/', ['plenty-apps', 'restock', 'website', 'static-site', 'cloudflare-workers']),
+    ('plenty-apps', 'The shared Kotlin code of Plenty Mail and Plenty Maps (a Fossify Commons fork), and the shared Household check.', f'{SITE}/', ['plenty-apps', 'android', 'kotlin', 'android-library', 'fossify', 'open-source']),
+    ('plentysoftware.org', 'The Plenty Software website: Plenty Apps, Restock, Little Joey, Refuel and Privacy Tools.', 'https://plentysoftware.org/', ['plenty-apps', 'restock', 'website', 'static-site', 'cloudflare-workers']),
+    ('little-joey', 'Little Joey: a baby tracker for feeds, sleeps and nappies, shared live between parents. Free, open source, no ads, no tracking. Android.', 'https://plentysoftware.org/little-joey/',
+     ['baby-tracker', 'parenting', 'android', 'open-source', 'privacy', 'local-first', 'fdroid', 'rust', 'self-hosted']),
+    ('plenty-refuel', 'Plenty Refuel: fuel prices and chargers near you, straight from each Australian state. Free, open source, no ads, no tracking. Android.', 'https://plentysoftware.org/refuel/',
+     ['fuel-prices', 'ev-charging', 'australia', 'android', 'open-source', 'privacy', 'local-first', 'fdroid', 'rust']),
     ('Restock', 'Restock: a free, open-source grocery price tracker for Coles, Woolworths and Aldi. Android, iPhone and iPad.', 'https://plentysoftware.org/restock/',
      ['restock', 'grocery', 'price-tracker', 'australia', 'coles', 'woolworths', 'aldi', 'android', 'ios', 'open-source', 'privacy', 'local-first']),
     ('restock-server', 'Restock server: your household\'s own sync server for Restock. Docker or a Home Assistant app.', 'https://plentysoftware.org/restock/',

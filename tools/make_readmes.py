@@ -162,9 +162,9 @@ def status(a, version):
         return ('> **Beta.** Plenty Connect is in beta (versions 0.x; the badge above shows the newest). It\'s well '
                 'tested and in daily use, but back up anything important. Update the server and the Plenty apps '
                 'together.\n')
-    return (f'> **Beta.** {a["name"]} is in beta (versions 0.x; the badge above shows the newest). It works and people '
-            'use it every day, but expect the odd rough edge, and back up anything important. Releases are marked '
-            '"(beta)".' + (' ' + a['status_note'] if a.get('status_note') else '') + '\n')
+    return (f'> **Beta.** {a["name"]} is in beta (versions 0.x; the badge above shows the newest). It hasn\'t been fully '
+            'tested yet and isn\'t recommended for daily use. Expect rough edges, and back up anything important. '
+            'Releases are marked "(beta)".' + (' ' + a['status_note'] if a.get('status_note') else '') + '\n')
 
 
 def credits_block(a):
@@ -227,7 +227,7 @@ check, and built to keep working for years without anyone's cloud.</p>
 
 <p align="center">{icons}</p>
 
-<p align="center"><a href="{SITE}/">See all the apps</a> · <a href="{GH}/plenty-apps">The shared code</a></p>
+<p align="center"><a href="{SITE}/">See all the apps</a> · <a href="{GH}/plenty-core">The shared code</a></p>
 '''
 
 
@@ -750,13 +750,15 @@ Parts of the sync, address and file handling come from [Restock server](https://
         footer('connect'), '## Licence\n\nGPL-3.0. See [LICENSE](LICENSE).\n']), 'connect')
     write('plenty-apps', f'''<p align="center"><img src="docs/icon.svg" width="112" height="112" alt="Plenty Apps logo"></p>
 <h1 align="center">plenty-apps</h1>
-<p align="center"><b>The shared code every Plenty app is built on.</b></p>
+<p align="center"><b>The shared Kotlin code of Plenty Mail and Plenty Maps.</b></p>
 <p align="center"><img alt="Licence GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A"> <img alt="Android 8 and newer" src="https://img.shields.io/badge/Android-8%2B-0F1F3A"></p>
 
 ---
 
-This library gives every [Plenty app]({SITE}/) one look, the same settings and the same sync. If you just want the
-apps, see **[{SITE.split("//")[1]}]({SITE}/)**.
+This library gives the Plenty apps still written in Kotlin, [Plenty Mail]({SITE}/mail/) and
+[Plenty Maps]({SITE}/maps/), the Plenty look, settings and sync, and holds the shared Household check workflow some
+apps' checks still use. Every other Plenty app is rebuilt in Rust on [Plenty Core]({GH}/plenty-core). This repo is
+archived once Mail and Maps are rewritten. If you just want the apps, see **[{SITE.split("//")[1]}]({SITE}/)**.
 
 ## What's in it
 
@@ -782,7 +784,7 @@ apps, see **[{SITE.split("//")[1]}]({SITE}/)**.
 
 ## How the apps use it
 
-Each app has this repo as a Git submodule in `plenty-apps/`, and its `settings.gradle.kts` swaps it in:
+Each Kotlin app has this repo as a Git submodule in `plenty-apps/`, and its `settings.gradle.kts` swaps it in:
 
 ```kotlin
 includeBuild("plenty-apps") {{
