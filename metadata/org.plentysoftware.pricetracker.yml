@@ -1,0 +1,33 @@
+# Written by tools/make_site.py from tools/apps.py: change it there.
+Categories:
+  - Money
+License: GPL-3.0-only
+AuthorName: Plenty Software
+WebSite: https://plentysoftware.org/apps/price-tracker/
+SourceCode: https://github.com/plentysoftware/plenty-price-tracker
+IssueTracker: https://github.com/plentysoftware/plenty-price-tracker/issues
+Changelog: https://github.com/plentysoftware/plenty-price-tracker/releases
+
+AutoName: Plenty Price Tracker
+Name: Plenty Price Tracker
+Summary: Watch a price at every shop, and buy when it's right
+Description: |-
+  Plenty Price Tracker watches the price of anything you want to buy. Add a link from each shop that sells it, and your phone checks them every day and tells you when a price moves. Rebuilt in Rust from 0.21.0, when it joined the Plenty Apps repo (it had its own before).
+
+  * Watching: Each thing with its best price now, which shop has it and what changed, grouped into Price dropped, Went up and No change. Search, sort, and filter by Dropped, On sale or Went up.
+  * Alerts you choose: Any change up or down, at or below your price, on sale, the lowest yet, or back in stock. All in one notification if you like, and quiet time at night.
+  * Price history: A line for each shop, over 30 days, 3 months or all of it, with your own price dashed across it and the lowest and highest marked.
+  * Any shop's website: Paste links, or share a page from your browser straight to Price Tracker. Each shop can be turned off in Settings › Shops.
+  * When a shop turns apps away: Open its page in the app and Read the price with me, or type the price. A price is never taken from an error or "too many requests" page: the last good price stays.
+  * Archive: What you bought, what you paid and what you saved, and the things you stopped watching.
+  * Send to someone: Share a thing and its shop links with a QR code or any app.
+  * Widget: Watching on your home screen: up to four things with their best price.
+
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
+
+  With thanks to Restock (its price reading), and everyone who worked on them.
+
+  Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
+
+  Part of Plenty Apps: https://plentysoftware.org/apps/
+

@@ -845,6 +845,22 @@ FAQ = {
          'code and opens the spot in a map app or in Plenty Weather; **Send another way** sends it by Bluetooth, a '
          "message or another app. The weather itself isn't sent: their phone asks for it."),
     ],
+    'price-tracker': [
+        ('A price can\'t be read',
+         'Some shops turn apps away, or only show a price after you pick a size. Open the thing, tap the shop and '
+         'choose **Read the price with me**: tick the shop\'s "I\'m not a robot" box if it has one, then **Use the '
+         'price on this page**. Or choose **Type the price**.'),
+        ('The wrong price',
+         'Tap the shop and check the link opens the exact product. A price marked "Read from the page\'s words" is a '
+         'best guess.'),
+        ('Checks come late',
+         'Android holds background work back to save battery. In Android\'s settings for Price Tracker, set battery '
+         'use to Unrestricted. A missed check happens when you open the app.'),
+        ('I had Price Tracker from its own F-Droid repo',
+         'From 0.21.0 it\'s in the Plenty Apps repo. Add the Plenty Apps repo to F-Droid and it updates from there, '
+         'keeping everything: it\'s the same app with the same key. You can then remove the old Price Tracker repo '
+         '(pricetracker.plentysoftware.org) from F-Droid.'),
+    ],
     'plants': [
         ('How good is the identifier?',
          'The built-in one (Iris) knows about 1,500 common plants and works with no internet: good for house plants '
@@ -936,4 +952,4 @@ CONNECT_FAQ = [
 ]
 
 # apps whose own help is a short list of tips (**Topic**: answer) rather than questions
-FAQ_AS_LIST = {'gallery'}
+FAQ_AS_LIST = {'gallery', 'price-tracker'}

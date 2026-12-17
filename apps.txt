@@ -21,3 +21,4 @@ plentysoftware/plenty-plants
 plentysoftware/plenty-camera
 plentysoftware/plenty-budget
 plentysoftware/plenty-bookmarks
+plentysoftware/plenty-price-tracker

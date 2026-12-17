@@ -25,6 +25,7 @@ TOPICS = {
     'plants': ['plants', 'plant-identification', 'gardening', 'plant-care', 'home-assistant'],
     'mail': ['email', 'mail', 'imap', 'thunderbird', 'k-9-mail', 'openpgp'],
     'warranty': ['warranty', 'warranties', 'receipts', 'warracker', 'home-inventory'],
+    'price-tracker': ['price-tracker', 'price-alerts', 'price-history', 'shopping', 'price-monitoring'],
     'weather': ['weather', 'bom', 'weather-radar', 'open-meteo', 'australia', 'weather-warnings'],
 }
 TAIL = ' Free, open source, no ads, no tracking. Android.'

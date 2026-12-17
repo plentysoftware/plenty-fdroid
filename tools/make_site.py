@@ -53,7 +53,7 @@ def icon_svg(slug, size=None):
     name = next((a['name'] for a in APPS if a['slug'] == slug), 'Plenty Connect')
     design = brand.ICONS[slug]()
     # Connect's and Plants' designs already leave room round the picture
-    return brand.svg(design if slug in ('connect', 'plants', 'camera', 'budget', 'bookmarks') else brand.breathe(design), size, name)
+    return brand.svg(design if slug in ('connect', 'plants', 'camera', 'budget', 'bookmarks', 'price-tracker') else brand.breathe(design), size, name)
 
 
 # ---- brand files --------------------------------------------------------------------------------------------
@@ -406,7 +406,7 @@ def make_index():
     groups = [('Calls, texts and contacts', 'Plenty Talk is all three in one app. Or take Phone, Messages and Contacts on their own.', ['talk', 'phone', 'messages', 'contacts']),
               ('Your day', 'Plans, lists and money, kept on your phone.', ['calendar', 'notes', 'to-do', 'budget', 'clock']),
               ('Everyday tools', 'The things you reach for without thinking.', ['maps', 'weather', 'calculator', 'files', 'wallet', 'camera', 'gallery', 'voice-recorder']),
-              ('Everything else', 'Email, music, food, plants and more.', ['mail', 'music', 'recipes', 'warranty', 'plants'])]
+              ('Everything else', 'Email, music, food, plants, prices and more.', ['mail', 'music', 'recipes', 'warranty', 'plants', 'price-tracker'])]
     by = {a['slug']: a for a in APPS}
     listed = {x for _, _, xs in groups for x in xs}
     missing = [a['slug'] for a in APPS if a['slug'] not in listed]
