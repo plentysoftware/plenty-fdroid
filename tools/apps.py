@@ -1302,6 +1302,68 @@ APPS = [
                  'the app. Product pictures can be turned off. Your list stays on your phone unless you join your own '
                  'Plenty Connect server or pair your other phone, and the server never looks up prices.',
          credits=[('Restock (its price reading)', 'https://github.com/plentysoftware/Restock')]),
+    dict(slug='health', name='Plenty Health', id='org.plentysoftware.health', repo='plenty-health',
+         lang='rust',  # Rust on Plenty Core from the start (0.1.0)
+         colour='#0F7A6C', category='Sports & Health', licence='GPL-3.0-only',
+         summary='Steps, food, water, sleep and weight, kept private',
+         tagline='Steps, food, water, sleep and weight.',
+         intro='Plenty Health keeps your steps, water, food, workouts, sleep and weight in one private app, with '
+               'fasting and cycle tracking when you turn them on. It reads your watch through Health Connect only if '
+               'you allow it. It records and shows; it never gives medical, diet or fitness advice. New in the family '
+               '(0.1.0, beta).',
+         features=[
+             ('Five tabs', 'Today, Food, Move, Sleep and Trends, in a coloured bar at the bottom.'),
+             ('Today', 'Up to three rings for the goals you pick, and cards for water, food, sleep, weight, resting '
+                       'heart rate, workouts and more. Edit Today chooses the cards and their order.'),
+             ('Food', 'Log meals from the Australian food list (FSANZ, about 1,600 foods, kept on the phone: searching '
+                      'it never goes online), your recent and favourite foods, your own foods and saved meals, or Open '
+                      'Food Facts by name or barcode (with the camera, or from a photo). Quick add energy too. Energy '
+                      'shows in kJ or Calories, as **Settings › Format › Energy** says (kJ in Australia and New '
+                      'Zealand to start).'),
+             ('Water and drinks', 'Add water in a tap, other drinks with their caffeine, and reminders that stop once '
+                                  'you reach your goal.'),
+             ('Move', 'Steps and move minutes from Health Connect, workouts you log (energy worked out from the 2024 '
+                      'Compendium of Physical Activities), and streaks. On Android 8 to 13 the phone counts its own '
+                      'steps too (**Count steps on this phone**), used only for the hours Health Connect has none.'),
+             ('Sleep', 'From your watch or logged by hand, with naps kept apart from the main sleep.'),
+             ('Trends', 'Week, a month grid of the days you reached your goal, and year.'),
+             ('You', 'Your weight history, and About you and Your goals (every question can be skipped; goals are '
+                     'what you type, never worked out for you).'),
+             ('Fasting and cycle', 'Both off until you turn them on. Fasting with your own plan, and End fast on its '
+                                   'reminder. Cycle days with estimates of the next start and fertile days (never '
+                                   '"safe days"), its own lock, reminders that only ever say "Health reminder", and a '
+                                   'cycle report as a PDF (the last 3, 6 or 12 cycles; sex and notes only if you tick '
+                                   'them), made on the phone and sent only where you share it.'),
+             ('Health Connect', 'Reads what your watch app puts in Health Connect, only the kinds you allow: when the '
+                                'app opens, on Read now and every 30 minutes. Readings from another of your phones say '
+                                'where they came from. Android 9 and newer; Health works without it too.'),
+             ('Bring in and take out', 'The Health file, your food as CSV, and imports from Apple Health, '
+                                       'OpenNutriTracker (its export .zip: what you ate and your workouts), openScale '
+                                       'and a plain weights CSV.'),
+             ('Quick to reach', 'Today, Water and Steps widgets, an Add water tile, and shortcuts for Add water, Log '
+                                'food, Scan a barcode and Start a fast.'),
+             FAMILY_CONNECT,
+             FAMILY_SYNC,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking. Health reads Health Connect only for the kinds you '
+                 'allow. Your records, what it reads from Health Connect and your cycle data stay on your phone unless '
+                 'you join your own Plenty Connect server or pair your other phone (on the server they\'re private to '
+                 'you), and Keep cycle data on this phone only keeps cycle data off the server. The only other place Health goes online '
+                 'is Open Food Facts (world.openfoodfacts.org), for food searches and barcode lookups: only the words or '
+                 'the barcode you look up are sent. It\'s on to start; turn it off in Privacy and security › Going '
+                 'online. The Australian food list is inside the app and searched on the phone.',
+         credits=[],
+         credits_note=('- [Australian Food Composition Database](https://www.foodstandards.gov.au/), Release 3, © Food Standards Australia New Zealand (CC BY 4.0): the Australian food list. Built into the app from FSANZ\'s own file (checked against its SHA-256) and only changed into a list the phone can search.\n'
+                       '- [Open Food Facts](https://world.openfoodfacts.org) (ODbL): food searches and barcode lookups, while they\'re switched on.\n'
+                       '- The [2024 Adult Compendium of Physical Activities](https://pacompendium.com/) (Herrmann SD, Willis EA, Ainsworth BE and others, *Journal of Sport and Health Science* 13, 2024): the energy a workout uses. Each MET value in `crates/health/src/energy.rs` names its Compendium code (checked 17 December 2026).\n'
+                       '- [pdf-writer](https://github.com/typst/pdf-writer) (MIT or Apache-2.0), through Plenty Core\'s PDF piece: the cycle report.\n'
+                       '- [Health Connect client](https://developer.android.com/jetpack/androidx/releases/health-connect) (Apache-2.0): Health Connect on Android 9 to 13.\n'
+                       '- [SQLite](https://sqlite.org) (public domain) through [rusqlite](https://github.com/rusqlite/rusqlite) (MIT): the food list. [quick-xml](https://github.com/tafia/quick-xml) (MIT), [csv](https://github.com/BurntSushi/rust-csv) (MIT or Unlicense) and [zip](https://github.com/zip-rs/zip2) (MIT): bringing in and taking out. [jiff](https://github.com/BurntSushi/jiff) (MIT or Unlicense): days in your time zone.\n'
+                       '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
     dict(slug='code-scanner', name='Plenty Code Scanner', id='org.plentysoftware.codescanner', repo='plenty-code-scanner',
          lang='rust',  # Rust on Plenty Core from the start (0.1.0)
          colour='#5E35B1', category='Multimedia', licence='GPL-3.0-only',
@@ -1416,6 +1478,58 @@ APPS = [
          credits_note=('- [libreadability](https://crates.io/crates/libreadability) (MIT), a port of readeck\'s readability and Mozilla\'s Readability: the full story in the reader view.\n'
                        '- [ammonia](https://github.com/rust-ammonia/ammonia) (MIT or Apache-2.0): stories cleaned of anything unsafe.\n'
                        '- [quick-xml](https://github.com/tafia/quick-xml) (MIT): reading RSS, Atom and OPML. [scraper](https://github.com/rust-scraper/scraper) and [html5ever](https://github.com/servo/html5ever) (ISC, MIT or Apache-2.0): finding feeds and reading pages. [url](https://github.com/servo/rust-url) (MIT or Apache-2.0): cleaning links.\n'
+                       '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
+    dict(slug='find', name='Plenty Find', id='org.plentysoftware.find', repo='plenty-find',
+         lang='rust',  # Rust on Plenty Core from the start (0.1.0)
+         colour='#16324F', category='Navigation', licence='GPL-3.0-only',
+         no_pair=True,  # shares only through the household's Plenty Connect server: no phone-to-phone sync
+         summary='Where your family is, on your own server',
+         tagline='Where your family is, on your own server.',
+         intro='Plenty Find shows where your family is on a live map, tells you when they arrive and leave, and lets you '
+               'look back over the day. Your location goes only to your household\'s own Plenty Connect server (0.34.0 '
+               'or newer), and each person chooses who sees what. No ads, no tracking, no account. New in the family '
+               '(0.1.0, beta, not yet checked on a real phone).',
+         features=[
+             ('Three tabs', 'Map, People and Places, in a coloured bar at the bottom.'),
+             ('Map', 'Everyone in your household on one map, with their circles, a panel you pull up for the list, and '
+                     '**Switch to** another group from the title. Live every few seconds while someone watches a pin; '
+                     'otherwise it follows how you move (GPS off while you\'re still), so the battery lasts.'),
+             ('People', 'Each person\'s day of history, their drives, Call and Message (your phone\'s own dial and '
+                        'messages screens; Find never calls or sends by itself).'),
+             ('Places', 'Home, school, work, with alerts when someone arrives or leaves, isn\'t there by a time, their '
+                        'phone goes quiet, or its battery runs low. Add a place by moving the map under the pin.'),
+             ('Drives', 'Top speed, fast driving, hard braking, fast starts and phone use, and the week\'s drives.'),
+             ('Who sees what', 'Each person chooses who in the household sees them, **Show only my area** for a while, '
+                               'and **Pause sharing** (also a tile).'),
+             ('Check in and get help', 'Check in with a message, **Get help** by holding a button, and **Are you OK?** '
+                                       'after what looks like a crash: it rings through Do Not Disturb and tells your '
+                                       'family if you don\'t answer. It never calls emergency services by itself, and '
+                                       'it can miss a crash or mistake a bump for one.'),
+             ('Share for a while', 'A link and QR code that show your first name and where you are, for 1 hour, 4 '
+                                   'hours or a day.'),
+             ('History', 'Kept 30 days to start (or 60, 90, 365, your own number of days, or until you delete it), and '
+                         '**Export my history** as GPX, KML or CSV.'),
+             ('Maps', 'From your own server (it gets your country\'s map once and keeps it up to date), or OpenFreeMap '
+                      'until it has one. The country you\'re in is worked out on the phone.'),
+             ('Quick to reach', 'Family, Person and Check in widgets, the Pause sharing tile, and shortcuts.'),
+             FAMILY_CONNECT,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+         ],
+         privacy='No ads, no account, no analytics, no tracking. Your location, history, drives and places go only to '
+                 'your household\'s own Plenty Connect server, and each person chooses who in the household sees what. '
+                 'Maps come from your server at home (a country\'s map, which the server gets from Protomaps\' build '
+                 'server, build.protomaps.com: the server reaches it, never your phone), or, when the server has no map '
+                 'there yet, from OpenFreeMap (tiles.openfreemap.org), which sees which part of the map you look at, not '
+                 'who you are; turn OpenFreeMap off in Settings › Maps. The country you\'re in is worked out on the '
+                 'phone. A share-for-a-while link shows your first name and where you are to whoever has it, until it '
+                 'ends. Crash detection can miss a crash or mistake a bump for one, and never calls emergency services '
+                 'by itself.',
+         credits=[],
+         credits_note=('- Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), cut by [Protomaps](https://protomaps.com) on your server or served by [OpenFreeMap](https://openfreemap.org), drawn by [MapLibre Native](https://maplibre.org) (BSD-2-Clause).\n'
+                       '- [country-boundaries](https://github.com/westnordost/countryboundaries) (Apache-2.0; its data ODbL, © OpenStreetMap contributors): the country you\'re in, worked out on the phone.\n'
+                       '- Ideas from Life360, OwnTracks, Traccar, Dawarich, OpenFamily, Grid and Starling (ideas only, no code).\n'
                        '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
 ]
 

@@ -24,3 +24,5 @@ plentysoftware/plenty-bookmarks
 plentysoftware/plenty-price-tracker
 plentysoftware/plenty-news
 plentysoftware/plenty-code-scanner
+plentysoftware/plenty-health
+plentysoftware/plenty-find
