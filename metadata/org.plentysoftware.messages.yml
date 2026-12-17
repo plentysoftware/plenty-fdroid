@@ -12,11 +12,12 @@ AutoName: Plenty Messages
 Name: Plenty Messages
 Summary: Private texting for SMS and picture messages
 Description: |-
-  Plenty Messages is a private texting app for SMS and picture messages (MMS).
+  Plenty Messages is a private texting app for SMS and picture messages (MMS). Rewritten in Rust from 0.21.0; your settings, archived conversations and the recycle bin come across by themselves.
 
   * Two tabs: Messages and Contacts, in a coloured bar at the bottom.
   * Pinned people: Up to 8 favourites at the top of your conversations.
-  * Messages: Texts and picture messages, archive, recycle bin, scheduled messages and an app lock. Mute a conversation for 1 to 24 hours or until you unmute it, quick replies (in the conversation and on the notification), a Copy button for one-time codes (and an option to tidy them away after a day), a sound of its own for a person or a whole contact group, reactions from iPhones and Google Messages shown on the right message, and picture messages as big as your carrier allows.
+  * Messages: Texts and picture messages, archive, the recycle bin, quick replies (in the conversation and on the notification), a Copy button for one-time codes (and an option to tidy them away after a day), reactions from iPhones and Google Messages shown on the right message, blocked words, and picture messages as big as your carrier allows. Scheduled texts send themselves at the time you pick; mute a conversation for 1 to 24 hours or until you turn it back on; give a person or a whole contact group their own message sound.
+  * Scam checks: Incoming texts are checked on the phone for a link with scam wording and for numbers you've reported (they sync through Plenty Connect from its next update). There is no downloaded scam list: no free list covers Australian numbers, so that download is off.
   * Contacts: Every account in one list, to start a conversation in a tap.
   * Sync with your other phone: Pair two phones by QR code and your texts and contacts stay the same on both, over your own Wi-Fi, encrypted. Or sync through a folder. No server needed.
 
@@ -24,9 +25,9 @@ Description: |-
 
   On Android 15 and newer, to make it your default app: Settings, Apps, Plenty Messages, the ⋮ menu, Allow restricted settings. Then choose it under Default apps.
 
-  Built on Fossify Messages and Fossify Contacts. Thank you to everyone who made them.
+  With thanks to Fossify Messages and Fossify Contacts, and everyone who worked on them.
 
-  Also uses libphonenumber, EventBus, Fossify MMS library, IndicatorFastScroll, AutoFitTextView. Every library and its licence: https://plentysoftware.org/apps/credits/
+  Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
   Part of Plenty Apps: https://plentysoftware.org/apps/
 

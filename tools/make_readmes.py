@@ -461,10 +461,15 @@ RUST_BUILD_EXTRA = {
     'plenty-budget': 'sh plenty-core/tools/ocr-models.sh android/app/src/main/assets\n',
     'plenty-recipes': 'sh plenty-core/tools/ocr-models.sh android/app/src/main/assets\n',
     'plenty-plants': 'sh tools/iris-model.sh android/app/src/main/assets\n',
+    'plenty-health': ('curl -sSfL -o afcd-nutrient-profiles.xlsx '
+                      '"https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx"\n'
+                      'sha256sum -c tools/afcd.sha256\n'
+                      'python3 -I tools/afcd.py afcd-nutrient-profiles.xlsx android/app/src/main/assets/afcd.sqlite\n'),
 }
 # Set before cargo ndk, for apps with C or C++ built from source.
 RUST_NDK_ENV = {
     'plenty-voice-recorder': 'GGML_NATIVE=OFF GGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16 ',
+    'plenty-talk': 'GGML_NATIVE=OFF GGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16 ',
 }
 # A paragraph after the build steps.
 RUST_BUILD_NOTE = {
@@ -472,6 +477,12 @@ RUST_BUILD_NOTE = {
                               'Android NDK, CMake and clang. arm64 is built for ARMv8.2 (dot product and half-precision maths); '
                               'a phone whose processor is older (Cortex-A53 only) says "Transcription needs a newer phone", and '
                               'records and plays as usual. The 32-bit build goes through `plenty-core/tools/android-bindgen.sh`.\n'),
+    'plenty-talk': ('\nOne Rust library serves all four apps; `assembleDebug` makes Talk, Phone, Messages and Contacts (product '
+                    'flavours `talk`, `phone`, `messages`, `contacts`). whisper.cpp (for voicemail\'s Turn into words) is '
+                    'built from source by `cargo ndk` with the Android NDK, CMake and clang; the 32-bit and x86_64 builds go '
+                    'through `plenty-core/tools/android-bindgen.sh`.\n'),
+    'plenty-health': ('\nThe Australian food list is made from FSANZ\'s own file at build time (checked against '
+                      '`tools/afcd.sha256`) and never kept in the repo. `tools/afcd.py` needs only Python\'s standard library.\n'),
 }
 
 

@@ -1,0 +1,1 @@
+Scan and make barcodes, QR codes and NFC tags
