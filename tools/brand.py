@@ -253,6 +253,16 @@ def _design(file, units):
     return inner if units == 120 else f'<g transform="scale({120 / units:.7f})">' + inner + '</g>'
 
 
+def health():
+    """A goal ring round three rising bars and a figure, on green (its design lives in plenty-health/docs/designs/Plenty Health.svg)."""
+    return _design('health-icon.svg', 120)
+
+
+def find():
+    """A map pin over ripples, on navy (its design lives in plenty-find/docs/icon.svg)."""
+    return _design('find-icon.svg', 150)
+
+
 def code_scanner():
     """A code in a viewfinder's corners, on violet (its design lives in plenty-code-scanner/docs/designs/)."""
     return _design('code-scanner-icon.svg', 148)
@@ -267,4 +277,4 @@ ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contact
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
          'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery, 'mail': mail, 'plants': plants, 'camera': camera, 'budget': budget,
-         'bookmarks': bookmarks, 'price-tracker': price_tracker, 'code-scanner': code_scanner, 'news': news}
+         'bookmarks': bookmarks, 'price-tracker': price_tracker, 'health': health, 'code-scanner': code_scanner, 'news': news, 'find': find}

@@ -53,7 +53,7 @@ def icon_svg(slug, size=None):
     name = next((a['name'] for a in APPS if a['slug'] == slug), 'Plenty Connect')
     design = brand.ICONS[slug]()
     # Connect's and Plants' designs already leave room round the picture
-    return brand.svg(design if slug in ('connect', 'plants', 'camera', 'budget', 'bookmarks', 'price-tracker', 'code-scanner', 'news') else brand.breathe(design), size, name)
+    return brand.svg(design if slug in ('connect', 'plants', 'camera', 'budget', 'bookmarks', 'price-tracker', 'health', 'code-scanner', 'news', 'find') else brand.breathe(design), size, name)
 
 
 # ---- brand files --------------------------------------------------------------------------------------------
@@ -125,6 +125,8 @@ def fdroid_description(a):
     lines += ['', 'Free and open source, with no ads, no account and no tracking.' + (
         ' Your data moves to a file or a new phone whenever you like.' if a.get('no_connect') else
         '' if a.get('standalone') else
+        ' It shares through Plenty Connect, your household\'s own server, and moves your data to a file or a new phone '
+        'whenever you like.' if a.get('no_pair') else
         ' It can sync with Plenty Connect, your household\'s own server, or straight with your other phone, and moves '
         'your data to a file or a new phone whenever you like.')]
     if a.get('default_app'):
@@ -505,6 +507,8 @@ def family_row(a):
     items = [] if a.get('no_connect') else [
         ('Plenty Connect', 'Sync and back up with your household server, joined by scanning its QR code, over an encrypted link.'),
         ('Sync with your other phone', 'Two phones paired once by QR code stay in step over Wi-Fi, encrypted, or through a folder. No server needed.')]
+    if a.get('no_pair'):  # nothing to pair: it works only through the household's server
+        items = [x for x in items if x[0] != 'Sync with your other phone']
     items += [
         ('Your data', 'Choose what to export or import, with a tick box for each part, or move everything to a new phone by QR code.'),
         ('Make it yours', 'Its own colours or the family’s, any colour from a wheel, corners, spacing, light, dark or true black, '
