@@ -28,9 +28,10 @@ COMMON = [
          'you. If you installed by hand from GitHub, download the newest APK from the app\'s releases and open it: it '
          'installs over the old one and keeps everything.'),
         ('Why is it called "beta"?',
-         'Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but '
-         'expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished '
-         'and checked on real phones.'),
+         'Versions starting with 0 (like 0.21.0) are beta releases: they haven\'t been fully tested yet and aren\'t '
+         'recommended for daily use, and the newest ones were released without a full check on a real phone. Expect '
+         'rough edges and keep a backup of anything important. Version 1.0 means the app is finished and checked on '
+         'real phones.'),
         ('Android says the app is from an unknown source, or blocks a setting',
          'That\'s normal for apps not from the Play Store. Allow your app store (or browser) to install apps when '
          'Android asks. On Android 13 and newer, some settings (like being the default phone app, or reading '
