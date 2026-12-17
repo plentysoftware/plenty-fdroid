@@ -1,18 +1,18 @@
-Plenty Contacts gathers the people from every account on your phone into one tidy list.
+Plenty Contacts gathers the people from every account on your phone into one tidy list. Rewritten in Rust from 0.21.0; your private contacts and the recycle bin come across by themselves.
 
-* Every account: This phone, DAVx⁵, Google and more, in one list, with switches for what syncs where.
+* Every account: This phone, DAVx⁵, Google and more, in one list, with a page for which accounts show.
 * Pinned people: Up to 8 favourites at the top.
 * Private contacts: Kept only in the app, never in an account, and shared with Plenty Talk, Phone and Messages on the same phone.
-* Recycle bin: Deleted contacts wait 30 days with their photos, so you can put them back.
-* Tidy and safe: Emergency contacts with a red ✱, Find duplicates (merge into one, the rest go to the bin), every call and text with someone in one timeline, and birthdays in Plenty Calendar.
-* Groups: Make groups and text or email a whole group at once, and share a group with the household through Plenty Connect.
-* Family contacts: The household's contacts from Plenty Connect, in a Family group, kept in step both ways.
-* Sync with your other phone: Pair two phones by QR code and your contacts and groups stay the same on both, over your own Wi-Fi, encrypted. Or sync through a folder. No server needed.
+* A colour each: Chosen from a wheel or picked from their photo, shown round their photo and on their page.
+* Tidy and safe: Emergency contacts with a red ✱, Find duplicates (merge copies of one person), birthdays in Plenty Calendar, and sharing a contact by QR code.
+* Family contacts: With Plenty Connect, the contacts your household shares (and contact groups people share with you) are kept as private contacts, and a change you make goes back to everyone where you're allowed to edit.
+* Recycle bin: Deleted contacts wait 30 days, so you can put them back.
+* Sync with your other phone: Pair two phones by QR code and your contacts stay the same on both, over your own Wi-Fi, encrypted. Or sync through a folder. No server needed.
 
 Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
-Built on Fossify Contacts. Thank you to everyone who made them.
+With thanks to Fossify Contacts, and everyone who worked on them.
 
-Also uses libphonenumber, EventBus, Fossify MMS library, IndicatorFastScroll, AutoFitTextView. Every library and its licence: https://plentysoftware.org/apps/credits/
+Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 
 Part of Plenty Apps: https://plentysoftware.org/apps/

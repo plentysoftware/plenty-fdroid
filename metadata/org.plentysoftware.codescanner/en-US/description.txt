@@ -1,0 +1,23 @@
+Plenty Code Scanner (Codes on your home screen) reads barcodes, QR codes and NFC tags on the phone, says plainly what each one is, and makes and designs codes of your own. Links never open by themselves, and every online lookup is off until you turn it on. New in the family (0.1.0, beta, released 17 December 2026 and not yet checked on a real phone).
+
+* Three tabs: Scan, History and Make, in a coloured bar at the bottom.
+* Scan: One code, Keep scanning for many, or Count, with torch, zoom and the other camera. It also reads a picture, a PDF page and the clipboard, and NFC tags when you switch that on.
+* What it is, in plain words: A link (checked on the phone for look-alike names, number addresses and other tricks, with tracking bits taken off, and its real address shown first), Wi-Fi, a contact, an event, an email, a text, a phone number, a place, a product, a book, a medicine's GS1 details or a Home Assistant tag, each with the right next step. A Home Assistant tag can be sent to your Home Assistant through your own Plenty Connect server (0.34.0 or newer).
+* Lookups, only if you want them: Open Food Facts, Open Beauty Facts, Open Pet Food Facts, Open Products Facts, Open Library and MusicBrainz, each its own switch, all off to start. Only the barcode number is sent.
+* History: Codes by day, with search, filter and sort, folders, favourites and a private folder.
+* Make: 21 kinds of code, from links and Wi-Fi to contacts, events and product barcodes, each checked as you type, with a live preview that's read back to be sure it scans.
+* Design: Colours, fades, dots and corners, a picture in the middle, a frame and a caption, with a contrast check. Share it as PNG, JPEG, SVG or PDF, or show it full screen.
+* My card: Your own contact as a QR code, ready to show.
+* Batch make and label sheets: Up to 5,000 codes from a list, a run of numbers or a CSV column, on label sheets of 21, 24, 65, 14, 8 or 1, or your own.
+* Check a barcode: Type a product number to check its digit and see where it was registered.
+* NFC: Read and write NFC tags (links, text, contacts, Wi-Fi), format an empty tag, and lock one after a question.
+* Quick to reach: Favourite code and Scan widgets, a Scan a code tile, and shortcuts for Scan, Scan a picture, Make a QR code and My card.
+* Wi-Fi passwords: Go between your own paired phones, encrypted. Through Plenty Connect they go only sealed, once you set a password typed once on each phone (Settings › Privacy and security › Wi-Fi passwords on Plenty Connect); until then a Wi-Fi code syncs without its password, which stays on the phone.
+
+Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
+
+With thanks to Barcode Scanner by Atharok (ideas only), and everyone who worked on them.
+
+Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
+
+Part of Plenty Apps: https://plentysoftware.org/apps/
