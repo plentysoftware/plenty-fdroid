@@ -1247,6 +1247,59 @@ APPS = [
                  'the app. Product pictures can be turned off. Your list stays on your phone unless you join your own '
                  'Plenty Connect server or pair your other phone, and the server never looks up prices.',
          credits=[('Restock (its price reading)', 'https://github.com/plentysoftware/Restock')]),
+    dict(slug='news', name='Plenty News', id='org.plentysoftware.news', repo='plenty-news',
+         lang='rust',  # Rust on Plenty Core from the start (0.1.0)
+         colour='#2F4A5E', category='Reading', licence='GPL-3.0-only',
+         summary='A feed reader that goes straight to each website',
+         tagline='Your feeds, straight from each website.',
+         intro='Plenty News reads RSS, Atom and JSON Feed straight from each website you add, with no feed service in '
+               'between. Sort feeds into coloured folders, read stories in a clean reader view, like and save them, '
+               'and bring your feeds in and out as OPML. New in the family (0.1.0, beta): it syncs with your other phone '
+               'now, and through Plenty Connect from the server release that adds News (coming next).',
+         features=[
+             ('Four tabs', 'Today, Feeds, Saved and History, in a coloured bar at the bottom.'),
+             ('Today', 'New stories from every feed by day, with a big top story, a chip for Unread and for each '
+                       'folder, pull to refresh, and Mark all as read in one tap, with Undo.'),
+             ('Its own reader', 'RSS, Atom and JSON Feed, read on the phone. Feeds are checked politely (never one '
+                                'website more than once every 15 minutes), and a feed with a problem says what\'s '
+                                'wrong in plain words.'),
+             ('Reading', 'The full story in a reader view with your own text size, spacing and font, pictures without '
+                         'tracking pixels, Like, Save (kept to read offline), Share, read aloud with the screen off, '
+                         'and a swipe sideways to the next story.'),
+             ('Folders', 'Feeds in folders, each with one of 48 icons and 13 colours.'),
+             ('Add a feed', 'Paste a website or scan a code, or pick from bundles (Australian news, weather and '
+                            'warnings, open source, self-hosting, staying safe online); YouTube channels and podcasts '
+                            'too. Feeds without a locked connection (plain http) are allowed after a warning, marked, '
+                            'and can all be paused with one switch.'),
+             ('Saved, Liked and History', 'Saved stories kept in full and searchable offline, your likes, stories '
+                                          'shared with you by your household, and what you\'ve read.'),
+             ('Hidden and watch words', 'Hide stories with words you don\'t want to see, and hear straight away about '
+                                        'the words you do.'),
+             ('Notifications', 'New stories from the feeds you choose, once a day at the time you pick, with Save and '
+                               'Mark as read on them.'),
+             ('Bring in and take out', 'OPML both ways (from Feedly, Inoreader, Nextcloud News and others), and share a '
+                                       'feed or a folder by QR code.'),
+             ('Quick to reach', 'Today and unread widgets, and shortcuts for Add a feed and Saved.'),
+             FAMILY_CONNECT,
+             FAMILY_SYNC,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking, and no feed service: News goes straight to each '
+                 'website you add, the way a browser does, and nowhere else. It reaches the feeds you add, a website '
+                 'you ask it to look for feeds on, a story\'s own page for the full story, and the pictures in stories, '
+                 'each with its own switch in Privacy and security › Going online. Tracking pixels are never loaded, and '
+                 'tracking bits are taken out of links you open, copy or share. Podcast episodes and YouTube videos open '
+                 'in another app. Your feeds, read marks, likes and saved stories stay on your phone unless you join '
+                 'your own Plenty Connect server or pair your other phone. A feed\'s login stays on the phone it was '
+                 'typed on.',
+         credits=[('Feeder and Read You (ideas only)', 'https://github.com/spacecowboy/Feeder')],
+         credits_note=('- [libreadability](https://crates.io/crates/libreadability) (MIT), a port of readeck\'s readability and Mozilla\'s Readability: the full story in the reader view.\n'
+                       '- [ammonia](https://github.com/rust-ammonia/ammonia) (MIT or Apache-2.0): stories cleaned of anything unsafe.\n'
+                       '- [quick-xml](https://github.com/tafia/quick-xml) (MIT): reading RSS, Atom and OPML. [scraper](https://github.com/rust-scraper/scraper) and [html5ever](https://github.com/servo/html5ever) (ISC, MIT or Apache-2.0): finding feeds and reading pages. [url](https://github.com/servo/rust-url) (MIT or Apache-2.0): cleaning links.\n'
+                       '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
 ]
 
 CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',
