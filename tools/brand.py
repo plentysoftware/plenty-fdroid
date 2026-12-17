@@ -243,8 +243,23 @@ def price_tracker():
     return src.split('</title>', 1)[1].rsplit('</svg>', 1)[0]
 
 
+def _design(file, units):
+    """An app's own icon design (kept in tools/, from its repo's docs/designs/), scaled to the 120-unit square."""
+    import os
+    import re
+    src = open(os.path.join(os.path.dirname(__file__), file)).read()
+    inner = re.sub(r'^.*?<svg[^>]*>', '', src, count=1, flags=re.S).rsplit('</svg>', 1)[0]
+    inner = re.sub(r'<title>.*?</title>', '', inner, flags=re.S)
+    return inner if units == 120 else f'<g transform="scale({120 / units:.7f})">' + inner + '</g>'
+
+
+def news():
+    """Paper and a cuppa on slate (its design lives in plenty-news/docs/designs/Plenty News.svg)."""
+    return _design('news-icon.svg', 150)
+
+
 ICONS = {'talk': talk, 'phone': phone, 'messages': messages, 'contacts': contacts, 'calendar': calendar,
          'notes': notes, 'to-do': todo, 'connect': connect,
          'calculator': calculator, 'voice-recorder': recorder, 'clock': clock, 'wallet': wallet, 'music': music,
          'recipes': recipes, 'files': files, 'weather': weather, 'warranty': warranty, 'gallery': gallery, 'mail': mail, 'plants': plants, 'camera': camera, 'budget': budget,
-         'bookmarks': bookmarks, 'price-tracker': price_tracker}
+         'bookmarks': bookmarks, 'price-tracker': price_tracker, 'news': news}

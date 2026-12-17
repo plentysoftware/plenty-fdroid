@@ -1,0 +1,36 @@
+# Written by tools/make_site.py from tools/apps.py: change it there.
+Categories:
+  - Reading
+License: GPL-3.0-only
+AuthorName: Plenty Software
+WebSite: https://plentysoftware.org/apps/news/
+SourceCode: https://github.com/plentysoftware/plenty-news
+IssueTracker: https://github.com/plentysoftware/plenty-news/issues
+Changelog: https://github.com/plentysoftware/plenty-news/releases
+
+AutoName: Plenty News
+Name: Plenty News
+Summary: A feed reader that goes straight to each website
+Description: |-
+  Plenty News reads RSS, Atom and JSON Feed straight from each website you add, with no feed service in between. Sort feeds into coloured folders, read stories in a clean reader view, like and save them, and bring your feeds in and out as OPML. New in the family (0.1.0, beta): it syncs with your other phone now, and through Plenty Connect from the server release that adds News (coming next).
+
+  * Four tabs: Today, Feeds, Saved and History, in a coloured bar at the bottom.
+  * Today: New stories from every feed by day, with a big top story, a chip for Unread and for each folder, pull to refresh, and Mark all as read in one tap, with Undo.
+  * Its own reader: RSS, Atom and JSON Feed, read on the phone. Feeds are checked politely (never one website more than once every 15 minutes), and a feed with a problem says what's wrong in plain words.
+  * Reading: The full story in a reader view with your own text size, spacing and font, pictures without tracking pixels, Like, Save (kept to read offline), Share, read aloud with the screen off, and a swipe sideways to the next story.
+  * Folders: Feeds in folders, each with one of 48 icons and 13 colours.
+  * Add a feed: Paste a website or scan a code, or pick from bundles (Australian news, weather and warnings, open source, self-hosting, staying safe online); YouTube channels and podcasts too. Feeds without a locked connection (plain http) are allowed after a warning, marked, and can all be paused with one switch.
+  * Saved, Liked and History: Saved stories kept in full and searchable offline, your likes, stories shared with you by your household, and what you've read.
+  * Hidden and watch words: Hide stories with words you don't want to see, and hear straight away about the words you do.
+  * Notifications: New stories from the feeds you choose, once a day at the time you pick, with Save and Mark as read on them.
+  * Bring in and take out: OPML both ways (from Feedly, Inoreader, Nextcloud News and others), and share a feed or a folder by QR code.
+  * Quick to reach: Today and unread widgets, and shortcuts for Add a feed and Saved.
+
+  Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
+
+  With thanks to Feeder and Read You (ideas only), and everyone who worked on them.
+
+  Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
+
+  Part of Plenty Apps: https://plentysoftware.org/apps/
+
