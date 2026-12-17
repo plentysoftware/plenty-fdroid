@@ -512,7 +512,7 @@ def fdroid_readme():
     rows += f'| <img src="brand/icons/connect.svg" width="44" alt=""> | [**Plenty Connect**]({SITE}/connect/) | The household server they can all sync with (optional). | [GitHub]({GH}/plenty-connect) |\n'
     return f'''<p align="center"><a href="{SITE}/"><img src="brand/plenty-apps-icon.svg" width="120" height="120" alt="Plenty Apps logo"></a></p>
 <h1 align="center">Plenty Apps</h1>
-<p align="center"><b>Apps that stay yours.</b><br>The F-Droid repo and website for every Plenty app: <a href="{SITE}/">apps.plentysoftware.org</a></p>
+<p align="center"><b>Apps that stay yours.</b><br>The F-Droid repo for every Plenty app, and the words and pictures for its pages on plentysoftware.org: <a href="{SITE}/">plentysoftware.org/apps</a></p>
 
 <p align="center">
   <a href="{SITE}/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="brand/badges/fdroid.svg" height="54"></a>
@@ -520,7 +520,7 @@ def fdroid_readme():
 
 ## Add the repo to F-Droid
 
-On your phone, open **[apps.plentysoftware.org]({SITE}/#install)** and tap **Add the Plenty Apps repo**, or scan
+On your phone, open **[plentysoftware.org/apps]({SITE}/#install)** and tap **Add the Plenty Apps repo**, or scan
 its QR code in F-Droid. Or in F-Droid go to Settings → Repositories → **+** and paste:
 
 ```
@@ -542,10 +542,12 @@ F-Droid, Obtainium and GitHub give you exactly the same app. Restock has its own
 
 - **Every hour**, the [F-Droid repo workflow](.github/workflows/repo.yml) picks up the newest three releases of each app
   in [`apps.txt`](apps.txt), adds each release's notes as F-Droid's *What's new*, builds and signs the index, and
-  publishes it with the website on GitHub Pages.
+  publishes it on GitHub Pages at apps.plentysoftware.org/repo (that address never changes).
 - **[`tools/apps.py`](tools/apps.py)** is the one place that describes every app: its words, features, credits and
-  the libraries it uses. [`tools/make_site.py`](tools/make_site.py) makes the website (`site/`), the F-Droid listings
-  (`metadata/`) and the brand files (`brand/`); [`tools/make_readmes.py`](tools/make_readmes.py) writes every repo's
+  the libraries it uses. [`tools/make_site.py`](tools/make_site.py) makes the F-Droid listings
+  (`metadata/`) and the brand files (`brand/`). The web pages are built from the same words by plentysoftware.org's
+  [`tools/make_apps.py`](https://github.com/plentysoftware/plentysoftware.org/blob/main/tools/make_apps.py) into
+  plentysoftware.org/apps; `site/` here keeps only the app pictures and notes that send old links there; [`tools/make_readmes.py`](tools/make_readmes.py) writes every repo's
   README, with versions read from the live releases.
 - **Pictures**: the [Showcase workflow](.github/workflows/showcase.yml) photographs each app's newest release on a test
   phone with made-up data, for the website, the READMEs and F-Droid.
