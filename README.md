@@ -49,6 +49,7 @@ F-Droid, Obtainium and GitHub give you exactly the same app. Restock has its own
 | <img src="brand/icons/budget.svg" width="44" alt=""> | [**Plenty Budget**](https://plentysoftware.org/apps/budget/) | What comes in, and what goes out. | [GitHub](https://github.com/plentysoftware/plenty-budget) |
 | <img src="brand/icons/bookmarks.svg" width="44" alt=""> | [**Plenty Bookmarks**](https://plentysoftware.org/apps/bookmarks/) | Links, folders and a reading list. | [GitHub](https://github.com/plentysoftware/plenty-bookmarks) |
 | <img src="brand/icons/price-tracker.svg" width="44" alt=""> | [**Plenty Price Tracker**](https://plentysoftware.org/apps/price-tracker/) | Watch a price at every shop. | [GitHub](https://github.com/plentysoftware/plenty-price-tracker) |
+| <img src="brand/icons/news.svg" width="44" alt=""> | [**Plenty News**](https://plentysoftware.org/apps/news/) | Your feeds, straight from each website. | [GitHub](https://github.com/plentysoftware/plenty-news) |
 | <img src="brand/icons/connect.svg" width="44" alt=""> | [**Plenty Connect**](https://plentysoftware.org/apps/connect/) | The household server they can all sync with (optional). | [GitHub](https://github.com/plentysoftware/plenty-connect) |
 
 ## How it works
