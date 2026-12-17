@@ -1211,6 +1211,42 @@ APPS = [
                        '- [ammonia](https://github.com/rust-ammonia/ammonia) (MIT or Apache-2.0): page copies cleaned of anything unsafe.\n'
                        '- [scraper](https://github.com/rust-scraper/scraper) and [html5ever](https://github.com/servo/html5ever) (ISC, MIT or Apache-2.0): reading pages. [quick-xml](https://github.com/tafia/quick-xml) (MIT): XBEL and RSS. [url](https://github.com/servo/rust-url) (MIT or Apache-2.0): cleaning addresses.\n'
                        '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
+    dict(slug='price-tracker', name='Plenty Price Tracker', id='org.plentysoftware.pricetracker', repo='plenty-price-tracker',
+         lang='rust',  # rewritten in Rust on Plenty Core (0.21.0); in this repo from 0.21.0 (Declan, 16 Dec 2026)
+         colour='#0A6661', category='Money', licence='GPL-3.0-only',
+         summary='Watch a price at every shop, and buy when it\'s right',
+         tagline='Watch a price at every shop.',
+         intro='Plenty Price Tracker watches the price of anything you want to buy. Add a link from each shop that '
+               'sells it, and your phone checks them every day and tells you when a price moves. Rebuilt in Rust '
+               'from 0.21.0, when it joined the Plenty Apps repo (it had its own before).',
+         features=[
+             ('Watching', 'Each thing with its best price now, which shop has it and what changed, grouped into '
+                          'Price dropped, Went up and No change. Search, sort, and filter by Dropped, On sale or '
+                          'Went up.'),
+             ('Alerts you choose', 'Any change up or down, at or below your price, on sale, the lowest yet, or back '
+                                   'in stock. All in one notification if you like, and quiet time at night.'),
+             ('Price history', 'A line for each shop, over 30 days, 3 months or all of it, with your own price '
+                               'dashed across it and the lowest and highest marked.'),
+             ('Any shop\'s website', 'Paste links, or share a page from your browser straight to Price Tracker. '
+                                     'Each shop can be turned off in Settings › Shops.'),
+             ('When a shop turns apps away', 'Open its page in the app and Read the price with me, or type the '
+                                             'price. A price is never taken from an error or "too many requests" '
+                                             'page: the last good price stays.'),
+             ('Archive', 'What you bought, what you paid and what you saved, and the things you stopped watching.'),
+             ('Send to someone', 'Share a thing and its shop links with a QR code or any app.'),
+             ('Widget', 'Watching on your home screen: up to four things with their best price.'),
+             FAMILY_CONNECT,
+             FAMILY_SYNC,
+             FAMILY_DATA,
+             FAMILY_LOOK,
+             FAMILY_PRIVACY,
+             FAMILY_TINKER,
+         ],
+         privacy='No ads, no account, no analytics, no tracking. Your phone opens only the shop pages you add, over '
+                 'https, the way a browser would; the shops see that visit and may keep their usual cookies inside '
+                 'the app. Product pictures can be turned off. Your list stays on your phone unless you join your own '
+                 'Plenty Connect server or pair your other phone, and the server never looks up prices.',
+         credits=[('Restock (its price reading)', 'https://github.com/plentysoftware/Restock')]),
 ]
 
 CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', colour='#0F1F3A',
