@@ -25,22 +25,23 @@ TALK_CREDITS = ('- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT),
 APPS = [
     dict(slug='talk', name='Plenty Talk', id='org.plentysoftware.talk', repo='plenty-talk', apk='plenty-talk', colour='#13233F',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
-         category='Phone & SMS', licence='GPL-3.0-only',
+         category='Phone & SMS', licence='GPL-3.0-or-later',
          summary='Calls, texts and contacts in one private app',
          tagline='Calls, texts and contacts in one app.',
-         intro='Plenty Talk puts your calls, texts and contacts together in one private app. Everything stays '
-               "on your phone, and it can sync with your household's own Plenty Connect server. Rewritten in Rust "
-               'from 0.21.0: your settings, call notes, private contacts, archived conversations and the recycle bin '
-               'come across by themselves the first time it opens. 0.21.0 (17 December 2026) is a beta not yet checked '
-               'on a real phone.',
+         intro='Plenty Talk is your phone, texting and contacts app in one: calls, voicemail, texts and picture '
+               'messages, and every contact, with no ads and no tracking. Your contacts, calls and texts stay in '
+               "Android's own lists, so other apps still see them and nothing is locked in. With Plenty Connect, your "
+               "household's own server, they stay in step across your phones, and the same contact is never made "
+               'twice.',
          features=[
              ('Three tabs', 'Calls, Messages and Contacts, in a coloured bar at the bottom. Turn off a tab you use '
                             'another app for.'),
              ('Pinned people', 'Up to 8 favourites at the top, one tap to call or text.'),
              ('Needs you', "Missed calls and unread texts you haven't got back to yet, first."),
              ('Use the app during a call', 'Opening Talk during a call no longer jumps to the call screen: a call bar '
-                                           'stays at the top with Mute, Speaker and End, and Back to Talk leaves the '
-                                           'call running. An incoming call still rings full screen.'),
+                                           'stays under the top bar with Mute, Speaker and End, and Back to Talk '
+                                           'leaves the call running. An incoming call rings full screen, with round '
+                                           'keys and nothing dropped down over it.'),
              ('Calls', 'A full dialler, speed dial, call back, call details with a note on any call, hold, merge and '
                        'swap, blocking, and Silence unknown callers (they still reach voicemail and your history). A '
                        'missed call shows a notification with Call back and Text. With two SIMs, choose which one calls '
@@ -69,8 +70,7 @@ APPS = [
                           'group: with Plenty Connect, the contacts your household shares (and contact groups people '
                           'share with you) are kept as private contacts, and a change you make goes back to everyone '
                           "where you're allowed to edit."),
-             ('Recycle bin', 'Deleted contacts, calls and texts wait 30 days, in one bin shared with Plenty Phone, '
-                             'Messages and Contacts.'),
+             ('Recycle bin', 'Deleted contacts, calls and texts wait 30 days, so you can put them back.'),
              FAMILY_CONNECT,
              ('Sync with your other phone', 'Pair two phones by QR code (the six digits checked on both) and your '
                                             'contacts, call history (with call notes) and texts stay the same on both, '
@@ -98,7 +98,7 @@ APPS = [
          default_app=True),
     dict(slug='phone', name='Plenty Phone', id='org.plentysoftware.phone', repo='plenty-talk', apk='plenty-phone', colour='#0E4A4A',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0), from plenty-talk
-         category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
+         category='Phone & SMS', licence='GPL-3.0-or-later', source='plenty-talk',
          summary='A private phone app for calls and contacts',
          tagline='Calls and contacts, nothing else.',
          intro='Plenty Phone is Plenty Talk without the texting: a private phone app for your calls and contacts. '
@@ -136,7 +136,7 @@ APPS = [
          default_app=True),
     dict(slug='messages', name='Plenty Messages', id='org.plentysoftware.messages', repo='plenty-talk', apk='plenty-messages',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0), from plenty-talk
-         colour='#1E4FB3', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
+         colour='#1E4FB3', category='Phone & SMS', licence='GPL-3.0-or-later', source='plenty-talk',
          summary='Private texting for SMS and picture messages',
          tagline='Texts and picture messages.',
          intro='Plenty Messages is a private texting app for SMS and picture messages (MMS). Rewritten in Rust from '
@@ -167,7 +167,7 @@ APPS = [
          default_app=True),
     dict(slug='contacts', name='Plenty Contacts', id='org.plentysoftware.contacts', repo='plenty-talk', apk='plenty-contacts',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0), from plenty-talk
-         colour='#C0265E', category='Phone & SMS', licence='GPL-3.0-only', source='plenty-talk',
+         colour='#C0265E', category='Phone & SMS', licence='GPL-3.0-or-later', source='plenty-talk',
          summary='Every contact from every account, in one list',
          tagline='Everyone you know, from every account.',
          intro='Plenty Contacts gathers the people from every account on your phone into one tidy list. Rewritten in '
