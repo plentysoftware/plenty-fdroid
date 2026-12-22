@@ -36,10 +36,11 @@ APPS = [
          features=[
              ('Three tabs', 'Calls, Messages and Contacts, in a coloured bar at the bottom. Turn off a tab you use '
                             'another app for.'),
-             ('Pinned people', 'Up to 8 favourites at the top, one tap to call or text.'),
+             ('Pinned people', 'Up to 8 favourites at the top of every tab, one tap to call or text; hold one '
+                               'for Copy number, Open contact or Unpin.'),
              ('Needs you', "Missed calls and unread texts you haven't got back to yet, first."),
              ('Use the app during a call', 'Opening Talk during a call no longer jumps to the call screen: a call bar '
-                                           'stays under the top bar with Mute, Speaker and End, and Back to Talk '
+                                           'stays at the very top with Mute, Speaker and End, and Back to Talk '
                                            'leaves the call running. An incoming call rings full screen, with round '
                                            'keys and nothing dropped down over it.'),
              ('Calls', 'A full dialler, speed dial, call back, call details with a note on any call, hold, merge and '
