@@ -197,14 +197,26 @@ TALK_FAMILY = [
     ('Do my texts and calls go to my server?',
      'Only if you join Plenty Connect. Then your contacts, call history and texts are kept on your own server (only '
      'you can see your calls and texts), so a new phone has them all. Nothing goes anywhere else.'),
+    ('Why doesn\'t Plenty Talk use RCS?',
+     'RCS is the "chat" kind of texting in Google Messages and on the iPhone. Its rules are open to read, but an app '
+     'can only send RCS if a carrier\'s or Google\'s RCS server lets it in, and Android keeps its RCS parts for apps '
+     'that come with the phone and are certified by the carrier. Apps from F-Droid, like Talk, can\'t get in, and we '
+     'won\'t send your texts through Google Messages.\n\n'
+     'So Talk uses ordinary texts and picture messages (SMS and MMS), which reach everyone, Google Messages and '
+     'iPhone users included. Later, Plenty chat will let Plenty users text each other through their own Plenty '
+     'Connect server, with read receipts, reactions and full-quality photos, falling back to SMS and MMS for '
+     'everyone else. If RCS opens up to apps like Talk, we\'ll add it.\n\n'
+     'Read more: [Android\'s documents on RCS for apps](https://source.android.com/docs/core/connect/ims-single-registration) '
+     '· [the GSMA\'s RCS standard](https://www.gsma.com/solutions-and-impact/technologies/networks/rcs%20/universal-profile/) '
+     '· [GrapheneOS\'s RCS work](https://www.privacyguides.org/news/2026/11/21/grapheneos-made-a-proof-of-concept-rcs-messaging-app/)'),
 ]
 
 FAQ = {
     'talk': TALK_FAMILY,
     # 0 which app, 1 default app, 2 emergency calls, 3 screen on for calls, 4 missing contacts, 5 group texts,
-    # 6 picture messages, 7 blocking, 8 using the app during a call, 9 what goes to the server
+    # 6 picture messages, 7 blocking, 8 using the app during a call, 9 what goes to the server, 10 why no RCS
     'phone': [TALK_FAMILY[i] for i in (0, 1, 2, 3, 4, 8, 9)],
-    'messages': [TALK_FAMILY[i] for i in (0, 1, 4, 5, 6, 7, 8, 9)],
+    'messages': [TALK_FAMILY[i] for i in (0, 1, 4, 5, 6, 7, 8, 9, 10)],
     'contacts': [TALK_FAMILY[0], TALK_FAMILY[4], TALK_FAMILY[8],
                  ('What are private contacts?',
                   'Contacts kept only inside the Plenty apps, never in a phone account, so other apps can\'t read them. '
