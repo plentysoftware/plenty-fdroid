@@ -207,7 +207,7 @@ TALK_FAMILY = [
      'Connect server, with read receipts, reactions and full-quality photos, falling back to SMS and MMS for '
      'everyone else. If RCS opens up to apps like Talk, we\'ll add it.\n\n'
      'Read more: [Android\'s documents on RCS for apps](https://source.android.com/docs/core/connect/ims-single-registration) '
-     '· [the GSMA\'s RCS standard](https://www.gsma.com/solutions-and-impact/technologies/networks/rcs%20/universal-profile/) '
+     '· [the GSMA\'s RCS standard](https://www.gsma.com/solutions-and-impact/technologies/networks/rcs/) '
      '· [GrapheneOS\'s RCS work](https://www.privacyguides.org/news/2026/11/21/grapheneos-made-a-proof-of-concept-rcs-messaging-app/)'),
 ]
 
