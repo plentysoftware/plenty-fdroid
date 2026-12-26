@@ -592,7 +592,7 @@ FAQ = {
     ],
     'music': [
         ('Which servers does it work with?',
-         'Jellyfin, Emby, Navidrome and any Subsonic server, WebDAV folders (like a NAS), and the music on '
+         'Jellyfin, Navidrome and any Subsonic server, WebDAV folders (like a NAS), and the music on '
          'your phone (SMB folders come in a later version), all merged into one library with no doubles. Add each one as a source in the app.'),
         ('Do my likes and playlists stay on my server?',
          "Yes. Likes are your server's favourites, playlists are its playlists and plays are reported to it, so the "
@@ -614,15 +614,15 @@ FAQ = {
         ('Which kinds of music file does it play?',
          'On the phone: MP3, AAC and ALAC (M4A), FLAC, Ogg Vorbis, Opus, WAV, WebM and Matroska audio, AMR, AC-3, '
          "E-AC-3, DTS and TrueHD. Files the phone can't open by itself (WMA, APE, WavPack, AIFF, DSD, TTA, Musepack, "
-         'TAK) play from Jellyfin and Emby, which convert them to FLAC as they play, or from Navidrome (converted to '
+         'TAK) play from Jellyfin, which converts them to FLAC as they play, or from Navidrome (converted to '
          'MP3). In a folder or on the phone, those files are counted under Settings › Music sources instead of '
          'failing to play.'),
         ("Can my household's Jellyfin be set up once for everyone?",
          'Yes, with Plenty Connect 0.20.0 or newer. An admin signs the server in to Jellyfin on its **Music** page '
          'and says which Jellyfin user each person is (or lets people pick). Then on any phone: Settings › Music '
          "sources › **Add from Plenty Connect**, and you're signed in without typing a password. Your sources, pins "
-         "and settings are in your phone's backups on the server, so a new phone gets them back. (Emby has no Quick "
-         "Connect, and Jellyfin's can be turned off: then the address and user name are filled in and you type the "
+         "and settings are in your phone's backups on the server, so a new phone gets them back. (Jellyfin's Quick "
+         "Connect can be turned off: then the address and user name are filled in and you type the "
          'password once.)'),
         ('Does it work with Android Auto?',
          'Yes. Plug in or connect to your car and Plenty Music is there with Home (pins, Liked songs, Recently '

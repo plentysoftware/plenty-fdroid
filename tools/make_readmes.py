@@ -557,7 +557,7 @@ F-Droid, Obtainium and GitHub give you exactly the same app. Restock has its own
 - **[`tools/apps.py`](tools/apps.py)** is the one place that describes every app: its words, features, credits and
   the libraries it uses. [`tools/make_site.py`](tools/make_site.py) makes the F-Droid listings
   (`metadata/`) and the brand files (`brand/`). The web pages are built from the same words by plentysoftware.org's
-  [`tools/make_apps.py`](https://github.com/plentysoftware/plentysoftware.org/blob/main/tools/make_apps.py) into
+  [`tools/build_site.py`](https://github.com/plentysoftware/plentysoftware.org/blob/main/tools/build_site.py) into
   plentysoftware.org/apps; `site/` here keeps only the app pictures and notes that send old links there; [`tools/make_readmes.py`](tools/make_readmes.py) writes every repo's
   README, with versions read from the live releases.
 - **Pictures**: the [Showcase workflow](.github/workflows/showcase.yml) photographs each app's newest release on a test

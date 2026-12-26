@@ -622,7 +622,7 @@ def make_privacy():
 
 
 def make_site():
-    """The pages themselves are built into plentysoftware.org/apps/ (its tools/make_apps.py uses the functions above).
+    """The pages themselves are built into plentysoftware.org/apps/ (its tools/build_site.py reads apps.py and help.py).
     This leaves site/ with the app pictures it reads, and a page at each old address here that sends people there."""
     for old in ['site.css', 'fdroid.js', 'a11y.js', 'fdroid-qr.svg']:
         if os.path.exists(os.path.join(ROOT, 'site', old)):

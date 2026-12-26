@@ -603,17 +603,19 @@ APPS = [
     dict(slug='music', name='Plenty Music', id='org.plentysoftware.music', repo='plenty-music',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#1D4ED8', category='Multimedia', licence='GPL-3.0-only',
-         summary='Your own music from Jellyfin, Emby, Navidrome or this phone',
+         summary='Your own music, from this phone, Jellyfin, Navidrome or your NAS',
          tagline='Your own music, from home or the phone.',
-         intro='Plenty Music plays your own music library from Jellyfin, Emby, Navidrome or any Subsonic server, '
-               'folders on your NAS, and the songs on your phone, all in one familiar app. Hear a song you like? '
+         intro='Plenty Music is a normal music player for the audio files downloaded to your phone, and it also plays your own library '
+               'from Jellyfin, Navidrome or any Subsonic server and from folders on your NAS, all in one familiar app. Hear a song you like? '
                'Listen names it, plays it if you already have it, and can ask your server to get it. Rebuilt in Rust from 0.21.0.',
          features=[
-             ('All your music together', 'Jellyfin, Emby, Navidrome and Subsonic servers, WebDAV folders, '
-                                         'and this phone, merged into one library with no doubles.'),
+             ('A normal music player too', 'With no server at all, Plenty Music plays the audio files downloaded to your phone: albums, artists, '
+                                           'playlists, a queue, gapless playback and the equaliser all work on their own.'),
+             ('All your music together', 'Jellyfin, Navidrome and Subsonic servers, WebDAV folders on your NAS, and the songs on this phone, '
+                                         'merged into one library with no doubles.'),
              ('Plays nearly everything', 'MP3, AAC, ALAC, FLAC, Ogg Vorbis, WAV, AIFF, WebM and Matroska on the phone. '
-                                         'Anything else (Opus, WMA, APE, WavPack, DSD and more) plays from Jellyfin, '
-                                         'Emby and Navidrome, which convert it as it plays.'),
+                                         'Anything else (Opus, WMA, APE, WavPack, DSD and more) plays from Jellyfin '
+                                         'and Navidrome, which convert it as it plays.'),
              ('Sounds right', 'Gapless playback, a 10-band equaliser saved for each pair of headphones or speaker, '
                               'volume levelling and a sleep timer.'),
              ('Android Auto', "your pins, Liked songs, playlists, albums, artists and downloads on the car's screen, "
@@ -1555,7 +1557,7 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                tagline='Your household\'s own server.',
                intro='Run Plenty Connect at home, on any NAS, mini PC or old laptop with Docker, and every phone in the '
                      'house syncs and backs up through it. No account, no cloud, no tracking: everything stays on your '
-                     'server. Rewritten in Rust from 0.30.0, with a new look for the app and the web page.',
+                     'server. Rewritten in Rust from 0.30.0.',
                features=[
                    ('Apps switch on as you use them', 'The first time anyone\'s phone syncs an app, it switches on. '
                                                       'Turn off any you don\'t want, and phones are told in plain words.'),
@@ -1740,3 +1742,176 @@ def obtainium(a):
     app = {'id': a['id'], 'url': f'{GH}/{a["repo"]}', 'author': 'Plenty Software', 'name': a['name'],
            'additionalSettings': json.dumps(settings)}
     return 'https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/' + urllib.parse.quote(json.dumps(app, separators=(',', ':')), safe='')
+
+
+# ---- What the website shows on each app's page (plentysoftware.org's tools/build_site.py reads these) ----------------
+# SYNC: what the app keeps in step through Plenty Connect. ONLINE: every place it goes online. An app without a line
+# gets the family's usual one. STANDOUT: the 4 to 6 features shown first on the app's page; a feature's title (its first
+# sentence is shown), or a (title, sentence) pair where the card's wording doesn't fit one sentence. Every feature
+# stays in the page's "Find out more" list. No claims about other apps by name.
+SYNC = {
+    'talk': ("Contacts, call history with call notes, texts and picture messages, each person's colour, and your scam reports. Your calls and texts are yours "
+         'only.'),
+    'phone': 'Contacts, call history with call notes, and your scam reports.',
+    'messages': 'Texts and picture messages, contacts and your scam reports.',
+    'contacts': "Contacts, private contacts and the household's Family group, where you're allowed to edit.",
+    'calendar': "Your calendars, the household's shared calendars (each person picks their colour) and calendar links the server fetches for everyone.",
+    'notes': "Notes and folders. Locked notes are sealed on the phone, so the server keeps them but can't read them.",
+    'to-do': 'Lists and shopping lists, shared with the people you pick, and in step with Home Assistant if your household links it.',
+    'clock': ('Alarms and groups, timers and saved times, world clocks and settings, each with its own switch. An alarm can start a Home Assistant scene as it '
+         'rings.'),
+    'calculator': "Nothing. Plenty Calculator has no Plenty Connect: there's nothing in it worth sending anywhere.",
+    'voice-recorder': 'Recordings with their transcripts.',
+    'wallet': 'Cards and passes, shared with the household if you like.',
+    'music': "Music finds and requests. Link your household's Jellyfin once and everyone signs in without a password.",
+    'recipes': 'Recipes and the meal plan, shared with the household.',
+    'files': "Settings and saved clouds, never your files or passwords. Send a file to someone at home, sealed so the server can't read it.",
+    'weather': 'Your places.',
+    'warranty': 'Warranties with their receipts and claims.',
+    'gallery': 'Photos you send your family: they go straight into Shared with me on their phones, and the server keeps them only until then.',
+    'mail': "A locked backup of Plenty Mail's settings, never your mail or passwords.",
+    'maps': 'Saved places.',
+    'plants': 'Plants with their care journals.',
+    'camera': ('Nothing. Camera has no sync and no internet permission: photos, videos and scans stay on your phone. Its settings move to a new phone with Your '
+         'data.'),
+    'budget': 'Your money and receipt photos, which only you can open on the server.',
+    'bookmarks': 'Links, folders and the reading list. Locked folders are sealed; a shared folder can have a public page and RSS feed.',
+    'price-tracker': 'Your list of watched products. The server never looks up prices.',
+    'health': 'Food, water, workouts, sleep, weight and cycle, private to each person and never shown on the web page.',
+    'code-scanner': 'Codes, folders and styles, never shown on the web page.',
+    'news': "Feeds, folders and saved stories. What you've read stays your own.",
+    'find': 'Places, and where the family is: each person chooses who sees what. A share-for-a-while link is the only page a browser can open.',
+}
+ONLINE = {
+    'talk': 'Only your own server, and FUTO once for the voicemail speech model, if you say yes.',
+    'phone': 'Only your own server, and FUTO once for the voicemail speech model, if you say yes.',
+    'messages': "Only your own server. Texts go through your carrier, as every texting app's do.",
+    'contacts': 'Only your own server, and the accounts you add.',
+    'calculator': 'Frankfurter, once a day, for currency rates, and only when you use currency.',
+    'weather': 'Open-Meteo for forecasts (or your own server), and the Bureau of Meteorology for warnings and radar.',
+    'plants': 'Pl@ntNet, Wikipedia and GBIF when you name a plant from a photo, and Open-Meteo for its weather.',
+    'music': 'Your own music server, and MusicBrainz and LRCLIB for album details and lyrics if you turn them on.',
+    'code-scanner': 'Open Food Facts, Open Library or MusicBrainz, only when you look up a code.',
+    'health': "Open Food Facts when you scan a food's barcode. The Australian food list is kept in the app.",
+    'bookmarks': 'The websites you save, for titles, pictures, page copies and link checks. You can turn that off.',
+    'news': 'The feeds you follow, straight from each website.',
+    'find': 'Your own server, and the map tiles from OpenFreeMap or your server.',
+    'maps': 'The map downloads you ask for. Maps, search and directions then work offline.',
+    'mail': 'Your own email accounts.',
+    'price-tracker': "The shops' own pages for the products you watch.",
+    'recipes': 'Only the recipe pages you give it.',
+    'files': 'Only the clouds you add.',
+}
+STANDOUT = {
+    'talk': ['Scam checks',
+         'Needs you',
+         'Pinned people',
+         ('Voicemail in words', 'Where your carrier sends visual voicemail, play each message or turn it into words on the phone itself.'),
+         ('Use the app during a call', 'A call bar stays at the top with Mute, Speaker and End, so you can look something up while you talk.')],
+    'phone': [('Scam checks', "Incoming calls are checked on the phone for the patterns scammers use and for numbers you've reported."),
+         'Needs you',
+         'Pinned people',
+         ('Voicemail in words', 'Where your carrier sends visual voicemail, play each message or turn it into words on the phone itself.'),
+         ('Use the app during a call', 'A call bar stays at the top with Mute, Speaker and End, so you can look something up while you talk.')],
+    'messages': [('Scam checks', "Incoming texts are checked on the phone for scam wording in links and for numbers you've reported."),
+         'Pinned people',
+         ('One-time codes made easy', 'A Copy button for one-time codes, and an option to tidy them away after a day.'),
+         'Sync with your other phone'],
+    'contacts': ['Private contacts',
+         'Tidy and safe',
+         ('Family contacts',
+          "With Plenty Connect, the contacts your household shares stay in step, and your changes go back to everyone where you're allowed to edit."),
+         'A colour each',
+         'Every account'],
+    'calendar': [('Household calendars',
+          'Share each calendar with the household or just some people, each able to change it or only see it, through Plenty Connect.'),
+         'Linked calendars',
+         'Every calendar',
+         'Home Assistant',
+         'Import and export'],
+    'notes': ['Locked notes', 'Old versions', 'Shared notes', 'Write', 'Templates'],
+    'to-do': ['Shared lists', 'Shopping', 'Lists as notes', 'Home Assistant', 'Widgets, shortcuts and a tile'],
+    'clock': ["Prove you're awake",
+         'Groups and pausing',
+         'Rings after a restart',
+         'Morning read-out',
+         ('Home Assistant', 'An alarm can start a scene as it rings, and lights can come on slowly before you wake.')],
+    'calculator': ['Answers as you type',
+         'Percentages done properly',
+         ('Converter', 'Currency, length, weight, temperature, volume with Australian cups and tablespoons, and many more.'),
+         'Answers as fractions',
+         'Offline'],
+    'voice-recorder': ['Transcription on the phone', 'Never lost', 'Transcripts you can use', 'Trim and cut', 'One tap to record'],
+    'wallet': ['Add anything',
+         'Every barcode',
+         ('Passes', 'Boarding passes and tickets with their gate, seat and time, and a reminder on the day.'),
+         'ID cards',
+         'Quick Settings tile, widget and shortcuts'],
+    'music': [('A normal music player too', 'With no server at all, it plays the audio files downloaded to your phone.'),
+         ('All your music together',
+          'Jellyfin, Navidrome and Subsonic servers, folders on your NAS and the songs on this phone, merged into one library with no doubles.'),
+         ('Listen', 'Names the song playing around you, and plays it from your library if you have it.'),
+         'Offline mode',
+         'Your server stays in charge',
+         'No lock-in'],
+    'recipes': ['From a link', 'Scan a cookbook', 'Find', 'Cook', 'Meal plan'],
+    'files': ['Clouds and network shares', 'PDFs', 'Search inside documents', 'Safe folder', 'Share'],
+    'weather': [('Live radar from the BOM', "The Bureau's own radar pictures from the radar nearest you, played back over the last hour."),
+         'Warnings',
+         'Your choice of source',
+         "Today's forecast for your other Plenty apps",
+         ('Your places', 'Where you are, a search, a point on the map, or a place shared from a map app.')],
+    'warranty': ['Scan a receipt',
+         'Reminders',
+         'Claims',
+         ('Find my product', "Paste the shop's page and the name, brand, model, price and picture fill themselves in."),
+         'Household sharing'],
+    'gallery': [('A proper photo editor', 'Crop, straighten and adjust light, colour and detail, without leaving the app.'),
+         'Your location stays private',
+         'Share with family',
+         'Video editing',
+         'Photos'],
+    'mail': ['Every account',
+         "Help where it's needed",
+         ('Locked settings backup', 'Your accounts and settings, never your email or passwords, locked with your passphrase before they leave the phone.'),
+         'Private'],
+    'maps': ['Works offline', 'Navigation', 'Record tracks', 'Android Auto (beta)', 'Your data, your way'],
+    'plants': [('Identify', 'Name a plant from up to five photos: a leaf, a flower, the whole plant.'),
+         ('Diagnose', "Photos, a few questions and what you've noticed, to work out what's wrong with a plant."),
+         'Today',
+         'More than one home',
+         'Household sharing'],
+    'camera': [('Scan', 'QR codes and barcodes are read on the phone, and a link shows its real address before you open it.'),
+         'Private',
+         'Lock-screen camera',
+         'Video modes'],
+    'budget': ['Left to spend', 'Budget sheet', 'Receipts', 'Bills and regular payments', 'Savings goals'],
+    'bookmarks': ['Reading list', 'Link checks', 'Locked folders', 'Rules', 'Save from anywhere'],
+    'price-tracker': ["Any shop's website", 'Alerts you choose', 'Price history', 'When a shop turns apps away', 'Watching'],
+    'health': [('Food', 'Log meals from the Australian food list, kept on the phone so searching it never goes online.'),
+         'Health Connect',
+         'Trends',
+         'Bring in and take out',
+         ('Fasting and cycle', 'Both there if you want them, and off until you turn them on.')],
+    'code-scanner': [('What it is, in plain words', 'A link is checked on the phone for look-alike names and other tricks, and its real address is shown first.'),
+         'Lookups, only if you want them',
+         'Make',
+         'NFC',
+         'Wi-Fi passwords'],
+    'news': ['Its own reader',
+         ('Reading', 'The full story in a clean reader view, without tracking pixels, saved to read offline or read aloud.'),
+         'Hidden and watch words',
+         ('Add a feed', 'Paste a website, scan a code, or pick from bundles such as Australian news, weather and warnings.'),
+         'Bring in and take out'],
+    'find': ['Who sees what',
+         'Share for a while',
+         ('Check in and get help', 'Check in with a message, or hold a button to get help from your family.'),
+         'Drives',
+         'Places'],
+}
+for _a in APPS:
+    for _key, _lines in (('sync', SYNC), ('online', ONLINE), ('standout', STANDOUT)):
+        if _a['slug'] in _lines:
+            _a[_key] = _lines[_a['slug']]
+    for _t in _a.get('standout', []):
+        assert not isinstance(_t, str) or any(isinstance(_f, tuple) and _f[0] == _t for _f in _a['features']), (_a['slug'], _t)
