@@ -23,7 +23,7 @@ Plenty Music is a normal music player for the audio files downloaded to your pho
 
 Free and open source, with no ads, no account and no tracking. It can sync with Plenty Connect, your household's own server, or straight with your other phone, and moves your data to a file or a new phone whenever you like.
 
-Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. Lyrics come from LRCLIB and new releases from MusicBrainz.
+Listen sends a short fingerprint of the sound (never the recording) to a song-recognition service to name the song; a coming update moves it to services that officially allow it (AudD or ACRCloud, with your own key). Lyrics come from LRCLIB and new releases from MusicBrainz.
 
 Also uses Plenty Core, Slint. Every library and its licence: https://plentysoftware.org/apps/credits/
 

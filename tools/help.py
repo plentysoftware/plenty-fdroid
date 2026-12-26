@@ -106,9 +106,12 @@ COMMON = [
          'Plenty Connect 0.2.0 can\'t do that. Scan a new code (the server\'s **Add a device**, or **Join all my apps** '
          'in the Plenty Connect app) and everything carries on: nothing on the phone or the server is lost.'),
         ('Is it safe? Who can see my things on the server?',
-         'Only you, and the people you share with. The link between phone and server is encrypted (even at home), the '
-         'data is encrypted on the server\'s disk, and each app signs every request with its own key. Admins run the '
-         'server, but each person has their own space.'),
+         'The people you share with, and the household\'s admins. The link between phone and server is encrypted '
+         '(even at home), the data is encrypted on the server\'s disk, and each app signs every request with its own '
+         'key. But until end-to-end encryption arrives, the household\'s admins can see and download people\'s data '
+         '(each download is logged, and shows in that person\'s **Who saw what**). Things sealed on the phone, like '
+         'locked notes and folders, stay sealed. A household server is run by someone the family trusts. End-to-end '
+         'encryption is planned as a step in setting up the server, on unless the admin turns it off.'),
         ('Where do I find the full guide?',
          f'The [Plenty Connect guide]({CONNECT_GUIDE}) covers setting the server up, people and admins, passphrases, '
          'phones, sharing, backups, updates, Home Assistant and getting to it away from home.'),
@@ -598,7 +601,9 @@ FAQ = {
          "Yes. Likes are your server's favourites, playlists are its playlists and plays are reported to it, so the "
          'Jellyfin app (or your other players) see the same.'),
         ('How does Listen name a song? Does it record me?',
-         'It sends a short fingerprint of the sound (never the recording itself) to Shazam to name the song, then '
+         'It sends a short fingerprint of the sound (never the recording itself) to a song-recognition service to name '
+         'the song (a coming update moves this to services that officially allow it: AudD or ACRCloud, with your own '
+         'key), then '
          'plays it from your library if you have it, or opens it in another app.'),
         ('How do music requests work?',
          "Ask for a song, album or artist, and your Plenty Connect server sends it to Lidarr (with an admin's "
@@ -834,7 +839,7 @@ FAQ = {
          "Your places (in order) and your settings: Weather's own (sources, wind and pressure units, tiles, "
          'notifications, radar range) and the family look (Make it yours, Accessibility, Language and region, '
          "Format). Never the weather, your location, your Open-Meteo key or your own server's address. Only you can "
-         "see them. It needs a Plenty Connect server that keeps Weather's places (0.20.0 or newer): if yours is "
+         "see them in the apps (the household's admins can see them on the server until end-to-end encryption arrives). It needs a Plenty Connect server that keeps Weather's places (0.20.0 or newer): if yours is "
          'older, Settings › Plenty Connect says it needs an update, and everything stays on your phone until '
          'then.\n\nA sync folder (**Settings › Plenty Connect › Other ways to sync**) keeps the same places and '
          'settings in step between your phones, with or without a server. (Pairing two phones over your Wi-Fi is '

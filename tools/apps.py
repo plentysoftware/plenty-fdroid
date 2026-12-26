@@ -658,8 +658,9 @@ APPS = [
          credits_note=('- [Audile](https://github.com/aleksey-saenko/MusicRecognizer) and [SongRec](https://github.com/marin-m/SongRec) (GPL-3.0): how Listen names a song, written again.\n'
                        '- [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): reading songs on the phone.\n'
                        '- [LRCLIB](https://lrclib.net/): lyrics. [MusicBrainz](https://musicbrainz.org/): new releases.'),
-         extra_note='Listen sends a short fingerprint of the sound (never the recording) to Shazam to name the song. '
-                    'Lyrics come from LRCLIB and new releases from MusicBrainz.'),
+         extra_note='Listen sends a short fingerprint of the sound (never the recording) to a song-recognition service to '
+                    'name the song. A coming update moves it to services that officially allow it (AudD or ACRCloud, with '
+                    'your own key). Lyrics come from LRCLIB and new releases from MusicBrainz.'),
     dict(slug='recipes', name='Plenty Recipes', id='org.plentysoftware.recipes', repo='plenty-recipes',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#2E4A2A', category='Science & Education', licence='GPL-3.0-only',
@@ -852,7 +853,7 @@ APPS = [
                                'another phone, and see exactly what the app stores.'),
          ],
          privacy='No ads, no account, no analytics, no tracking. Your data stays on your phone, on your own Plenty '
-                 "Connect server if you join one (only you can see Weather's records there), and in a sync folder if "
+                 "Connect server if you join one (private to you there, though your household's admins can see them until end-to-end encryption arrives), and in a sync folder if "
                  'you pick one.\n\nWeather asks the Bureau of Meteorology and Open-Meteo about the places you add, '
                  "straight from your phone: only the place is sent, nothing about you. BOM's radar pictures come "
                  "from BOM's public radar server, which only offers them unencrypted (only which radar is asked "
@@ -1215,7 +1216,7 @@ APPS = [
          ],
          privacy='No ads, no account, no analytics, no tracking, and no bank or card connection. Receipts are read on '
                  'the phone. Your money stays on your phone unless you join your own Plenty Connect server or pair '
-                 'your other phone; receipt photos go with it, and only you can open them on the server.',
+                 'your other phone; receipt photos go with it, private to you on the server (your household\'s admins can see them until end-to-end encryption arrives).',
          credits=[('Actual Budget, Ivy Wallet and Cashew (ideas only)', 'https://actualbudget.org/')],
          credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten), by Robert Knight (MIT or Apache-2.0): reading receipts on the phone.\n'
                        '- [Ocrs models](https://github.com/robertknight/ocrs-models) by Robert Knight (CC BY-SA 4.0, trained on the HierText dataset by Google Research): built into the app, checked against their SHA-256.')),
@@ -1355,7 +1356,7 @@ APPS = [
          privacy='No ads, no account, no analytics, no tracking. Health reads Health Connect only for the kinds you '
                  'allow. Your records, what it reads from Health Connect and your cycle data stay on your phone unless '
                  'you join your own Plenty Connect server or pair your other phone (on the server they\'re private to '
-                 'you), and Keep cycle data on this phone only keeps cycle data off the server. The only other place Health goes online '
+                 'you, though your household\'s admins can see them until end-to-end encryption arrives), and Keep cycle data on this phone only keeps cycle data off the server. The only other place Health goes online '
                  'is Open Food Facts (world.openfoodfacts.org), for food searches and barcode lookups: only the words or '
                  'the barcode you look up are sent. It\'s on to start; turn it off in Privacy and security › Going '
                  'online. The Australian food list is inside the app and searched on the phone.',
@@ -1573,7 +1574,7 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                  "shown on the web page), Plenty Bookmarks' links, folders and reading list (locked folders sealed so "
                                  "the server can't read them; a shared folder can have a public page and RSS feed), Plenty Health's "
                                  'food, water, workouts, sleep, weight and cycle (private to each person, never shared or shown on the'
-                                 " web page; in Download data), Plenty News' feeds, folders and saved stories (what you've read stays "
+                                 " web page; in Download data, which admins can use), Plenty News' feeds, folders and saved stories (what you've read stays "
                                  "your own), Plenty Find's places and where the family is (each person chooses who sees what; a "
                                  "share-for-a-while link is the only page a browser can open), Plenty Refuel's cars and fill-ups (a "
                                  "car can be shared), Weather's places, a locked backup of Plenty Mail's settings (never mail or "
@@ -1639,8 +1640,10 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('Small and quick', 'Written in Rust, on Plenty Core: the server uses about 32 MB of memory, and the '
                                        'app updates in place and stays joined.'),
                    ('Careful by default', 'Downloads protected by a password, phone sign-in to the web page only at '
-                                          'home unless you allow it, each person their own space, and calendar link '
-                                          'addresses only shown to admins.'),
+                                          'home unless you allow it, private things never shown on the web page, and '
+                                          'calendar link addresses only shown to admins. Admins can still download '
+                                          "people's data until end-to-end encryption arrives (planned as a set-up "
+                                          'step, on by default).'),
                ])
 
 PROMISES = [
@@ -1774,10 +1777,10 @@ SYNC = {
     'plants': 'Plants with their care journals.',
     'camera': ('Nothing. Camera has no sync and no internet permission: photos, videos and scans stay on your phone. Its settings move to a new phone with Your '
          'data.'),
-    'budget': 'Your money and receipt photos, which only you can open on the server.',
+    'budget': "Your money and receipt photos, private to you on the server (your household's admins can see them until end-to-end encryption arrives).",
     'bookmarks': 'Links, folders and the reading list. Locked folders are sealed; a shared folder can have a public page and RSS feed.',
     'price-tracker': 'Your list of watched products. The server never looks up prices.',
-    'health': 'Food, water, workouts, sleep, weight and cycle, private to each person and never shown on the web page.',
+    'health': "Food, water, workouts, sleep, weight and cycle, private to each person and never shown on the web page (your household's admins can see them until end-to-end encryption arrives).",
     'code-scanner': 'Codes, folders and styles, never shown on the web page.',
     'news': "Feeds, folders and saved stories. What you've read stays your own.",
     'find': 'Places, and where the family is: each person chooses who sees what. A share-for-a-while link is the only page a browser can open.',
