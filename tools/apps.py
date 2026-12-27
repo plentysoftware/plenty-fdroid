@@ -92,9 +92,7 @@ APPS = [
                  'own server, the app goes online in one place only: FUTO (keyboard.futo.org), once, for the voicemail '
                  'speech model, and only if you say yes. Texts and picture messages go through your carrier, as every '
                  'texting app\'s do.',
-         credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
-                  ('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
-                  ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         credits=[],
          credits_note=TALK_CREDITS,
          default_app=True),
     dict(slug='phone', name='Plenty Phone', id='org.plentysoftware.phone', repo='plenty-talk', apk='plenty-phone', colour='#0E4A4A',
@@ -131,8 +129,7 @@ APPS = [
                  'join your own Plenty Connect server or pair your other phone. Scam checks happen on the phone. Apart '
                  'from your own server, the app goes online in one place only: FUTO (keyboard.futo.org), once, for the '
                  'voicemail speech model, and only if you say yes.',
-         credits=[('Fossify Phone', 'https://github.com/FossifyOrg/Phone'),
-                  ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         credits=[],
          credits_note=TALK_CREDITS,
          default_app=True),
     dict(slug='messages', name='Plenty Messages', id='org.plentysoftware.messages', repo='plenty-talk', apk='plenty-messages',
@@ -162,8 +159,7 @@ APPS = [
          privacy='No ads, no account, no analytics, no tracking. Your texts and contacts stay on your phone unless you '
                  'join your own Plenty Connect server or pair your other phone. Scam checks happen on the phone. Texts '
                  'and picture messages go through your carrier, as every texting app\'s do.',
-         credits=[('Fossify Messages', 'https://github.com/FossifyOrg/Messages'),
-                  ('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         credits=[],
          credits_note=TALK_CREDITS,
          default_app=True),
     dict(slug='contacts', name='Plenty Contacts', id='org.plentysoftware.contacts', repo='plenty-talk', apk='plenty-contacts',
@@ -191,7 +187,7 @@ APPS = [
          ],
          privacy='No ads, no account, no analytics, no tracking. Your contacts stay on your phone unless you join your '
                  'own Plenty Connect server or pair your other phone.',
-         credits=[('Fossify Contacts', 'https://github.com/FossifyOrg/Contacts')],
+         credits=[],
          credits_note=TALK_CREDITS),
     dict(slug='calendar', name='Plenty Calendar', id='org.plentysoftware.calendar', repo='plenty-calendar',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
@@ -236,7 +232,7 @@ APPS = [
              FAMILY_PRIVACY,
              FAMILY_TINKER,
          ],
-         credits=[('Fossify Calendar (what it does, written again)', 'https://github.com/FossifyOrg/Calendar')]),
+         credits=[]),
     dict(slug='notes', name='Plenty Notes', id='org.plentysoftware.notes', repo='plenty-notes', colour='#3D1F5C',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          category='Writing', licence='GPL-3.0-only',
@@ -295,7 +291,7 @@ APPS = [
                  'encrypted; nothing goes through the internet). Plenty Notes never fetches pictures from the '
                  "internet that a note links to. A locked note can't be read by anyone without its password, the "
                  'server included, and photos added to notes lose where they were taken.',
-         credits=[('ideas from Joplin and FUTO Notes (the code is new)', 'https://joplinapp.org/')]),
+         credits=[]),
     dict(slug='to-do', name='Plenty To Do', id='org.plentysoftware.todo', repo='plenty-to-do', colour='#2A2823',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0): its GitHub topics say rust, not kotlin
          category='Time', licence='GPL-3.0-only',
@@ -598,8 +594,7 @@ APPS = [
                  'when it checks for a new gate or time (over https only; you can turn this off in Settings › Pass '
                  'updates), and a phone nearby you send a card to. ID cards are never shared, and with **Keep ID '
                  'cards on this phone only** they never leave this phone unless you export them yourself.',
-         credits=[('Catima', 'https://catima.app/'), ('FossWallet', 'https://github.com/SeineEloquenz/fosswallet'),
-                  ('ZXing', 'https://github.com/zxing/zxing')]),
+         credits=[('ZXing', 'https://github.com/zxing/zxing')]),
     dict(slug='music', name='Plenty Music', id='org.plentysoftware.music', repo='plenty-music',
          lang='rust',  # rewritten in Rust on Plenty Core (0.21.0)
          colour='#1D4ED8', category='Multimedia', licence='GPL-3.0-only',
@@ -655,8 +650,7 @@ APPS = [
              FAMILY_TINKER,
          ],
          credits=[],
-         credits_note=('- [Audile](https://github.com/aleksey-saenko/MusicRecognizer) and [SongRec](https://github.com/marin-m/SongRec) (GPL-3.0): how Listen names a song, written again.\n'
-                       '- [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): reading songs on the phone.\n'
+         credits_note=('- [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): reading songs on the phone.\n'
                        '- [LRCLIB](https://lrclib.net/): lyrics. [MusicBrainz](https://musicbrainz.org/): new releases.'),
          extra_note='Listen sends a short fingerprint of the sound (never the recording) to a song-recognition service to '
                     'name the song. A coming update moves it to services that officially allow it (AudD or ACRCloud, with '
@@ -797,7 +791,7 @@ APPS = [
                                 'folders, root access, its name for nearby sharing). A reinstall or a new phone gets '
                                 'your clouds back, and a cloud you remove is removed on your other phones too.'),
          ],
-         credits=[('Fossify File Manager (what it does, written again)', 'https://github.com/FossifyOrg/File-Manager')],
+         credits=[],
          credits_note=('- Phones nearby speak the open [LocalSend](https://localsend.org/) protocol.\n'
                        '- [lopdf](https://github.com/J-F-Liu/lopdf) and pdf-writer (MIT): PDF pages. [russh](https://github.com/Eugeny/russh) (Apache-2.0) and suppaftp (Apache-2.0 or MIT): SFTP and FTP. sevenz-rust2, tar, zip and friends: archives. [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL-2.0): songs.\n'
                        '- [ocrs](https://github.com/robertknight/ocrs) and the [Ocrs models](https://github.com/robertknight/ocrs-models) by Robert Knight (MIT or Apache-2.0; models CC BY-SA 4.0, trained on the HierText dataset by Google Research): reading words in scans on the phone.')),
@@ -863,7 +857,6 @@ APPS = [
                  "it's named by its coordinates instead. Other Plenty apps on your phone can read today's "
                  'forecast for your first place, unless you turn that off.',
          credits=[('Bureau of Meteorology', 'https://www.bom.gov.au/'), ('Open-Meteo', 'https://open-meteo.com/'),
-                  ('Socket Weather (how the BOM data is read)', 'https://github.com/chris-horner/SocketWeather'),
                   ('OpenStreetMap contributors (the map, and names through Nominatim)', 'https://www.openstreetmap.org/copyright')],
          extra_note='Forecasts, radar and warnings come straight to your phone from the Bureau of Meteorology and '
                     'Open-Meteo, for your own personal use. Lightning, satellite pictures and pollen outside Europe '
@@ -927,8 +920,7 @@ APPS = [
                  'Find my product only the shop page you give it (and its picture), from your phone, the way a '
                  'browser would, over https. It never goes to an address on your home network unless you typed it '
                  'yourself.',
-         credits=[('Warracker (what it does, written again)', 'https://github.com/sassanix/Warracker'),
-                  ],
+         credits=[],
          extra_note='Paperless-ngx, for keeping receipts and manuals in your own Paperless-ngx, is coming in a later '
                     'version.'),
     dict(slug='gallery', name='Plenty Gallery', id='org.plentysoftware.gallery', repo='plenty-gallery',
@@ -983,8 +975,7 @@ APPS = [
              '**Help in the app**, and **Send feedback** by email or on GitHub, whichever you prefer.',
              FAMILY_TINKER,
          ],
-         credits=[('Fossify Gallery (what it does, written again)', 'https://github.com/FossifyOrg/Gallery'),
-                  ('Image Toolbox (the editor\'s ideas, written again)', 'https://github.com/T8RIN/ImageToolbox')],
+         credits=[],
          extra_note='Plenty Gallery never backs your photos up anywhere. Only the photos you choose to send go to '
                     'your Plenty Connect server, and only until everyone you sent them to has them.'),
     dict(slug='mail', name='Plenty Mail', id='org.plentysoftware.mail', repo='plenty-mail',
@@ -1217,7 +1208,7 @@ APPS = [
          privacy='No ads, no account, no analytics, no tracking, and no bank or card connection. Receipts are read on '
                  'the phone. Your money stays on your phone unless you join your own Plenty Connect server or pair '
                  'your other phone; receipt photos go with it, private to you on the server (your household\'s admins can see them until end-to-end encryption arrives).',
-         credits=[('Actual Budget, Ivy Wallet and Cashew (ideas only)', 'https://actualbudget.org/')],
+         credits=[],
          credits_note=('- [ocrs](https://github.com/robertknight/ocrs) and [RTen](https://github.com/robertknight/rten), by Robert Knight (MIT or Apache-2.0): reading receipts on the phone.\n'
                        '- [Ocrs models](https://github.com/robertknight/ocrs-models) by Robert Knight (CC BY-SA 4.0, trained on the HierText dataset by Google Research): built into the app, checked against their SHA-256.')),
     dict(slug='bookmarks', name='Plenty Bookmarks', id='org.plentysoftware.bookmarks', repo='plenty-bookmarks',
@@ -1265,7 +1256,7 @@ APPS = [
                  'join your own Plenty Connect server or pair your other phone. The app only goes online to the '
                  'websites you save (for titles, pictures, page copies and link checks), and you can turn that off. '
                  'Locked folders are sealed on the phone, so your server can\'t read them.',
-         credits=[('Karakeep, Linkwarden, linkding, Linkora and Wallabag (ideas only)', 'https://karakeep.app/')],
+         credits=[],
          credits_note=('- [libreadability](https://crates.io/crates/libreadability) (MIT), a port of readeck\'s readability and Mozilla\'s Readability: readable page copies.\n'
                        '- [ammonia](https://github.com/rust-ammonia/ammonia) (MIT or Apache-2.0): page copies cleaned of anything unsafe.\n'
                        '- [scraper](https://github.com/rust-scraper/scraper) and [html5ever](https://github.com/servo/html5ever) (ISC, MIT or Apache-2.0): reading pages. [quick-xml](https://github.com/tafia/quick-xml) (MIT): XBEL and RSS. [url](https://github.com/servo/rust-url) (MIT or Apache-2.0): cleaning addresses.\n'
@@ -1423,7 +1414,7 @@ APPS = [
                  'world.openbeautyfacts.org, world.openpetfoodfacts.org, world.openproductsfacts.org, openlibrary.org '
                  'or musicbrainz.org get the barcode number and nothing else, and a product\'s picture is fetched only '
                  'with Show product pictures on. Links and search sites open in your browser only when you tap them.',
-         credits=[('Barcode Scanner by Atharok (ideas only)', 'https://gitlab.com/Atharok/BarcodeScanner')],
+         credits=[],
          credits_note=('- [rxing](https://github.com/rxing-core/rxing) (Apache-2.0), a Rust port of ZXing: reading and making the codes.\n'
                        '- [psl](https://github.com/addr-rs/psl) (MIT or Apache-2.0) and [url and idna](https://github.com/servo/rust-url) (MIT or Apache-2.0): the real site name behind a link.\n'
                        '- [resvg](https://github.com/linebender/resvg) (Apache-2.0 or MIT): designed codes drawn as pictures.\n'
@@ -1478,7 +1469,7 @@ APPS = [
                  'in another app. Your feeds, read marks, likes and saved stories stay on your phone unless you join '
                  'your own Plenty Connect server or pair your other phone. A feed\'s login stays on the phone it was '
                  'typed on.',
-         credits=[('Feeder and Read You (ideas only)', 'https://github.com/spacecowboy/Feeder')],
+         credits=[],
          credits_note=('- [libreadability](https://crates.io/crates/libreadability) (MIT), a port of readeck\'s readability and Mozilla\'s Readability: the full story in the reader view.\n'
                        '- [ammonia](https://github.com/rust-ammonia/ammonia) (MIT or Apache-2.0): stories cleaned of anything unsafe.\n'
                        '- [quick-xml](https://github.com/tafia/quick-xml) (MIT): reading RSS, Atom and OPML. [scraper](https://github.com/rust-scraper/scraper) and [html5ever](https://github.com/servo/html5ever) (ISC, MIT or Apache-2.0): finding feeds and reading pages. [url](https://github.com/servo/rust-url) (MIT or Apache-2.0): cleaning links.\n'
@@ -1533,16 +1524,15 @@ APPS = [
          credits=[],
          credits_note=('- Maps © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), cut by [Protomaps](https://protomaps.com) on your server or served by [OpenFreeMap](https://openfreemap.org), drawn by [MapLibre Native](https://maplibre.org) (BSD-2-Clause).\n'
                        '- [country-boundaries](https://github.com/westnordost/countryboundaries) (Apache-2.0; its data ODbL, © OpenStreetMap contributors): the country you\'re in, worked out on the phone.\n'
-                       '- Ideas from Life360, OwnTracks, Traccar, Dawarich, OpenFamily, Grid and Starling (ideas only, no code).\n'
                        '- [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0) and [Slint](https://slint.dev) (GPL-3.0): the app\'s base and its screens.')),
 ]
 
 # The four groups the apps are shown in, on the website's Plenty Apps page and the GitHub profile. An app not named
 # here shows up under Everything else until it's given its group.
-GROUPS = [('Calls, texts and contacts', 'Plenty Talk is all three in one app. Or take Phone, Messages and Contacts on their own.', ['talk', 'phone', 'messages', 'contacts']),
-          ('Your day', 'Plans, lists and money, kept on your phone.', ['calendar', 'notes', 'to-do', 'budget', 'clock']),
-          ('Everyday tools', 'The things you reach for without thinking.', ['maps', 'weather', 'calculator', 'files', 'wallet', 'camera', 'gallery', 'voice-recorder']),
-          ('Everything else', 'Email, music, food, plants, prices and more.', ['mail', 'music', 'recipes', 'warranty', 'plants', 'price-tracker'])]
+GROUPS = [('Calls, texts and contacts', 'Plenty Talk does all three in one app, or you can have Phone, Messages and Contacts on their own.', ['talk', 'phone', 'messages', 'contacts']),
+          ('Your day', 'The things you look at every day: notes, lists, your calendar, the time, the weather, your cards and the news.', ['notes', 'to-do', 'calendar', 'clock', 'weather', 'wallet', 'news']),
+          ('Everyday tools', 'Handy things you reach for without thinking about it.', ['maps', 'calculator', 'files', 'camera', 'gallery', 'voice-recorder', 'mail', 'budget', 'code-scanner']),
+          ('Everything else', 'Music, food, plants, health, bookmarks, prices and more.', ['music', 'recipes', 'health', 'plants', 'bookmarks', 'warranty', 'price-tracker', 'find'])]
 
 
 def grouped():
