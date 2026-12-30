@@ -1579,6 +1579,19 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                                      'with its own key.'),
                    ('People and devices', 'Each person with each of their phones and tablets once, the Plenty apps on '
                                           'it, their versions and when each last synced.'),
+                   ('Invite links that end', 'A link works once and ends after 48 hours, with a label and the role '
+                                             'someone new gets. The list says which are waiting, used (and by whom) or '
+                                             'ended, and a link can be ended early.'),
+                   ('A new person in one QR code', 'Prepare someone once (their name, role, Simple mode on their phone, '
+                                                   'what of yours to share and the apps to offer) and one QR code sets '
+                                                   'up their phone. It works once and ends in 48 hours.'),
+                   ('Guests with an end date', 'A babysitter or a visiting relative gets just what you give them, View '
+                                               'only or Can change, until the day you choose. Guests never see what\'s '
+                                               'shared with the whole household, and lose all access when their time '
+                                               'is up.'),
+                   ('Move or merge', 'Put one person\'s things, files and phones into another\'s, choosing what happens '
+                                     'when both have the same thing. Replace everything needs REPLACE typed; a snapshot '
+                                     'is kept for 30 days, and Undo works for an hour.'),
                    ('The household\'s things', 'Calendars (with a colour each person can change), notes, to-do lists '
                                                'and family contacts made on the server: every admin can change them, '
                                                'and everyone else gets what the share says.'),
@@ -1599,7 +1612,9 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                                  'activity log (kept 90 days) are sealed on disk, and 0.20.0 had a full security '
                                  'review with every finding fixed.'),
                    ('Home and away', 'Phones try the home address first, then the away address (Cloudflare Tunnel, '
-                                     'a reverse proxy or Tailscale).'),
+                                     'a reverse proxy or Tailscale). Away from home, in Server settings, explains each '
+                                     'way, ticks off the steps it can see, and Test from outside says how this phone '
+                                     'reached the server.'),
                    ('Share in the household', 'Keep things to yourself, share with everyone (view only or can change), '
                                               'or with picked people. Taking a share away takes it off their phones.'),
                    ('The Plenty Connect app', 'Join once and every Plenty app on the phone joins with it. Admins run '
@@ -1610,6 +1625,14 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('Two-step sign-in', 'Signing in to the web page can also need a yes in the Plenty Connect app: tap '
                                         'the number the page shows. Off until you turn it on; then away from home, and '
                                         'at home too if you like. Locked out? A one-time recovery code from the server.'),
+                   ('Calendars and contacts in other apps', 'Use your Plenty calendars and contacts in Thunderbird, '
+                                                            'GNOME, KDE, an iPhone or DAVx⁵ (CalDAV and CardDAV). Off '
+                                                            'until an admin turns it on; then each person makes an app '
+                                                            'password for each app, and can remove one at any time.'),
+                   ('Switching from Google or Microsoft', 'A step list in Settings › Plenty Connect brings in your '
+                                                          'contacts, calendars, texts, photos and notes, each ticked '
+                                                          'once your things have come in. About 20 minutes, and your '
+                                                          'old account keeps working until you\'re ready.'),
                    ('Home Assistant', 'Household to-do lists in step with Home Assistant, both ways, and Home '
                                       'Assistant\'s calendars in Plenty Calendar (two-way where Home Assistant can '
                                       'change them).'),
@@ -1619,10 +1642,22 @@ CONNECT = dict(slug='connect', name='Plenty Connect', repo='plenty-connect', col
                    ('Your data, your way', 'Download contacts (.vcf), calls and lists (.csv), calendars (.ics) and '
                                            'notes (.md), everyone\'s or one person\'s.'),
                    ('Nightly backups', 'A copy of everything every night, kept as long as you choose, and put back '
-                                       'from the web page or the app in a tap.'),
+                                       'from the web page or the app in a tap. Each night\'s copy can also go to a USB '
+                                       'drive on the server.'),
+                   ('Backups that prove themselves', 'Every Sunday the newest backup is opened in a closed-off copy and '
+                                                     'checked, kind by kind, and Backups says "Last test restore: OK". '
+                                                     'Nothing on the server changes, and Test now runs it straight away.'),
+                   ('History on the server', 'Contacts, events, lists and other everyday things keep each version for '
+                                             '30 days, and one can be put back without losing today\'s. It\'s on, and '
+                                             'admins can turn it off in Backups.'),
                    ('Room for everyone', 'Each person gets 20 GB on the server for their things, pictures, recordings '
                                          'and phone backups (of any size). An admin changes one person\'s room on the '
                                          'web page, or gives them no limit.'),
+                   ('Storage clean-up', 'Each person\'s page shows what takes their room on the server (old phone '
+                                        'backups, Recently deleted, the rest), with Tidy or Empty for each, asked first.'),
+                   ('The admin\'s letter', 'A summary for admins in the app every week, month or 3 months: who joined, '
+                                           'backups, updates, room and sign-ins. It\'s off and silent until you turn it '
+                                           'on in Server settings.'),
                    ('Leaving and removing', 'Leave keeping your data, or have it deleted after 30 days. People an admin '
                                             'takes off wait in a recycle bin for 30 days, their data kept or deleted.'),
                    ('Updates in a tap', 'Update the server from its web page or the app, with the small updater '

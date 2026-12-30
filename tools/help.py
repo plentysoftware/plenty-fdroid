@@ -929,7 +929,15 @@ CONNECT_FAQ = [
      'name your household and set your own passphrase: you\'re the first admin.'),
     ('How do I add people and phones?',
      'On the web page (or in the Plenty Connect app as an admin): **People › Add a person**, then **Add a device** for '
-     'them. The new phone scans the QR code in the Plenty Connect app (or any Plenty app) within 15 minutes.'),
+     'them. The new phone scans the QR code in the Plenty Connect app (or any Plenty app) within 15 minutes.\n\n'
+     'Or send an **invite link** (**People › Invite links** in the Plenty Connect app): it works once, ends after 48 '
+     'hours, and gives the role you choose. **Add a person** there prepares a whole phone with one QR code: their name, '
+     'role, Simple mode, what of yours to share and the apps to offer.'),
+    ('Can a visitor have access for a while?',
+     'Add them as a **guest** (**People › Guests › New guest** in the Plenty Connect app) with the day their time ends. '
+     'Tick just what they see, each **View only** or **Can change**: your calendars, lists and cards. Guests never see '
+     'what\'s shared with the whole household, see only a few people, and lose all access when their time is up. A '
+     'thing\'s page lists its guests, and one tap takes it back.'),
     ('How do I make someone an admin?',
      'Open them under **People** and turn on **Admin**. Admins can open the web page and change everything; someone '
      'always has to be an admin. Give them a passphrase there too, or they can sign in by scanning the web page\'s code '
@@ -951,14 +959,50 @@ CONNECT_FAQ = [
     ('How do I back it up, and put a backup back?',
      'It backs itself up every night, kept as long as you choose (**Backups**). Tap a backup to put the server back to '
      'that night (changes since are set aside, not deleted). **Also keep `data/keys.json` safe**, somewhere off the '
-     'server: without it, the data and backups can\'t be read.'),
+     'server: without it, the data and backups can\'t be read.\n\n'
+     'Every Sunday the newest backup is opened in a closed-off copy and checked, so **Backups** can say "Last test '
+     'restore: OK" (**Test now** runs it straight away). Each night\'s copy can also go to a USB drive on the server '
+     '(**Off-site copy**; none until you choose). And everyday things (contacts, events, lists) keep each version for 30 '
+     'days, so one thing can be put back without turning the whole server back.'),
     ('How do I update it?',
      'With the updater container added (see the README), tap **Update** on the web page\'s Settings or in the Plenty '
      'Connect app. Without it: pull the newest image and restart (Dockge: **Update**).'),
     ('How do phones reach it away from home?',
      'Give it an **away address** (Settings): a Cloudflare Tunnel, your own reverse proxy with a certificate, or '
      'Tailscale. Phones try home first, then away. Behind Cloudflare, set `PLENTY_TRUST_PROXY: "cloudflare"`; behind '
-     'your own proxy, `"1"`. A proxy on another machine at home also needs its address in `PLENTY_TRUSTED_PROXIES`.'),
+     'your own proxy, `"1"`. A proxy on another machine at home also needs its address in `PLENTY_TRUSTED_PROXIES`.\n\n'
+     'In the Plenty Connect app, **Server settings › Away from home** explains each way, ticks off the steps it can '
+     'see, and **Test from outside** (with Wi-Fi off) says how the phone reached the server.'),
+    ('Someone has two accounts, or moved to a new one',
+     'Open the person in the Plenty Connect app and choose **Move or merge**: their things, files and phones go into '
+     'the other person\'s, and you choose what happens when both have the same thing. **Replace everything** needs '
+     'REPLACE typed. A snapshot is kept for 30 days, and **Undo** works for an hour.'),
+    ('The server is filling up',
+     'Each person\'s page shows what takes their room (old phone backups, Recently deleted, everything else), with '
+     '**Tidy** or **Empty** for each, asked first. Someone with 4 or more devices gets **Disconnect old ones**, with '
+     'Undo; their phones\' backups stay unless you tick **Delete their data too**.'),
+    ('Can I get a summary now and then?',
+     'Turn on **the admin\'s letter** in **Server settings**: every week, month or 3 months, admins get a summary in '
+     'the app of who joined, the backups, updates, room and sign-ins. It\'s off until you turn it on.'),
+    ('Can I use my calendars and contacts in Thunderbird or on an iPhone?',
+     'Yes, with CalDAV and CardDAV. An admin turns on **Calendars and contacts in other apps** in **Server settings**. '
+     'Then each person, in **Settings › Plenty Connect › Calendars and contacts in other apps**, makes an **app '
+     'password** for each app (Thunderbird, GNOME, KDE, an iPhone or DAVx⁵) and types the server address, user name and '
+     'password shown. The app sees and changes exactly what your phones do. Remove an app password and that app stops '
+     'at once. Away from home it only works over https.'),
+    ('How do I move from Google or Microsoft?',
+     'About 20 minutes, and your old account keeps working until you\'re ready. The same steps are in the Plenty Connect '
+     'app (**Settings › Plenty Connect › Switching from Google or Microsoft**), ticked once your things come in.\n\n'
+     '**Contacts:** at contacts.google.com (or People in Outlook), **Export › vCard**. In Plenty Talk, **Settings › Your '
+     'data › Bring in from other apps** and pick the file: Talk only adds people who aren\'t there already.\n\n'
+     '**Calendar:** calendar.google.com **› Settings › Import and export › Export** (Outlook: **Save calendar**), unzip '
+     'it (one .ics file for each calendar) and bring each into Plenty Calendar the same way.\n\n'
+     '**Texts and calls:** make Plenty Talk your phone\'s texting and phone app, and the texts and calls on your phone are '
+     'there straight away. Talk keeps them with Plenty Connect from then on, so a new phone gets them back.\n\n'
+     '**Photos:** download them (takeout.google.com › Google Photos, or OneDrive › Download) and copy them into your '
+     'phone\'s Pictures folder. They stay on your phone; only photos you send to family pass through Plenty Connect.\n\n'
+     '**Notes and to-dos:** export them (takeout.google.com › Keep, or OneNote\'s and To Do\'s own export) and bring them '
+     'into Plenty Notes and Plenty To Do with **Settings › Your data › Bring in from other apps**.'),
     ('How do I connect Home Assistant?',
      'In Home Assistant, make a long-lived access token (your profile › Security). On the web page or Connect app, '
      '**Home Assistant › Connect Home Assistant**, with its address and the token. Then choose who gets its to-do lists '
