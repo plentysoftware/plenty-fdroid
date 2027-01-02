@@ -922,8 +922,8 @@ FAQ = {
 # ---- Plenty Connect: the short version (the long one is docs/guide.md in plenty-connect) ------------------------------
 CONNECT_FAQ = [
     ('What do I need to run it?',
-     'Any computer that can run Docker and stays on: a NAS (TrueNAS, Unraid, Synology, QNAP), a mini PC, a Raspberry Pi '
-     '4 or 5, or an old laptop. It\'s light: a little memory, and disk space for your things and backups.'),
+     'Any computer or NAS that runs Docker and stays on, such as an old laptop, a Proxmox mini PC, TrueNAS or Unraid; '
+     'dedicated installs are coming. It\'s light: a little memory, and disk space for your things and backups.'),
     ('How do I set it up the first time?',
      'Start the container, open `http://<server>:8787`, and enter the **setup code** from the container\'s log. Then '
      'name your household and set your own passphrase: you\'re the first admin.'),
