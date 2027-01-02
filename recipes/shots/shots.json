@@ -1,0 +1,38 @@
+[
+ {
+  "src": "shots/1.webp",
+  "alt": "Plenty Recipes: main screen",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/2.webp",
+  "alt": "Plenty Recipes: Find, tab 2 of 4",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/3.webp",
+  "alt": "Plenty Recipes: Plan, tab 3 of 4",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/4.webp",
+  "alt": "Plenty Recipes: Books, tab 4 of 4",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/5.webp",
+  "alt": "Plenty Recipes: opened",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/6.webp",
+  "alt": "Plenty Recipes: main screen, dark",
+  "w": 540,
+  "h": 1200
+ }
+]

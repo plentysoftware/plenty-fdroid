@@ -1,0 +1,20 @@
+[
+ {
+  "src": "shots/1.webp",
+  "alt": "Plenty Wallet: main screen",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/2.webp",
+  "alt": "Plenty Wallet: opened",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/3.webp",
+  "alt": "Plenty Wallet: main screen, dark",
+  "w": 540,
+  "h": 1200
+ }
+]

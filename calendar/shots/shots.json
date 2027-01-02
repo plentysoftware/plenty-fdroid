@@ -1,0 +1,38 @@
+[
+ {
+  "src": "shots/1.webp",
+  "alt": "Plenty Calendar: main screen",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/2.webp",
+  "alt": "Plenty Calendar: Show a smaller month, with the day's events under it",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/3.webp",
+  "alt": "Plenty Calendar: 7 January",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/4.webp",
+  "alt": "Plenty Calendar: 8 January",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/5.webp",
+  "alt": "Plenty Calendar: 9 January",
+  "w": 540,
+  "h": 1200
+ },
+ {
+  "src": "shots/6.webp",
+  "alt": "Plenty Calendar: main screen, dark",
+  "w": 540,
+  "h": 1200
+ }
+]
